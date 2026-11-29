@@ -1,0 +1,52 @@
+{
+  "embedding": [
+    "Encode this sentence as a normalized semantic vector.",
+    "Compute a text embedding for similarity search.",
+    "Convert a passage into a numerical meaning representation.",
+    "Produce a dense vector for semantic retrieval.",
+    "Map these words into embedding space.",
+    "Return a semantic fingerprint of the text.",
+    "Represent a document as a feature vector.",
+    "Create vector search features for this phrase."
+  ],
+  "sentiment": [
+    "Classify the emotional tone as positive or negative.",
+    "Detect whether a review expresses satisfaction or disappointment.",
+    "Determine the sentiment of the customer's feedback.",
+    "Is this opinion favorable or unfavorable?",
+    "Analyze the polarity of a product review.",
+    "Identify praise versus criticism in the message.",
+    "Decide whether the writer likes or dislikes the service.",
+    "Assess positive and negative attitudes in the passage."
+  ],
+  "entities": [
+    "Extract named people and places from the sentence.",
+    "Identify mentions of persons and geographic locations.",
+    "Recognize named entities in this text.",
+    "Find proper names and cities in the article.",
+    "Tag person and location names.",
+    "List the named individuals and places mentioned.",
+    "Identify the names of organizations and people.",
+    "Detect named geographic entities in a passage."
+  ],
+  "generation": [
+    "Continue this unfinished sentence with new text.",
+    "Generate a short completion for the prompt.",
+    "Write the next few words of this passage.",
+    "Compose a continuation of the supplied paragraph.",
+    "Complete the following text using language generation.",
+    "Produce a brief written response to the prompt.",
+    "Draft more text following the opening phrase.",
+    "Finish the incomplete statement."
+  ],
+  "vision": [
+    "Classify the objects visible in this photograph.",
+    "Recognize the animal in the image.",
+    "Identify what is depicted in the picture.",
+    "Predict the object category of the supplied image.",
+    "Use visual recognition to label the photo.",
+    "Detect the main subject of this photograph.",
+    "Describe the object class from the pixels.",
+    "Identify the contents of the attached image."
+  ]
+}
