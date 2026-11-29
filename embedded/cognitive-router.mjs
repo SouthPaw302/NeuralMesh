@@ -6,7 +6,6 @@ import crypto from 'node:crypto';
 import {performance} from 'node:perf_hooks';
 const lock=JSON.parse(await fs.readFile('verified-model-lock.json','utf8'));
 const train=JSON.parse(await fs.readFile('routing-train.json','utf8'));
-const tasks=JSON.parse(await fs.readFile('routing-tasks.json','utf8'));
 const roles=Object.keys(lock);
 const run=process.env.GITHUB_RUN_ID,commit=process.env.GITHUB_SHA;
 const sha=x=>crypto.createHash('sha256').update(x).digest('hex');
@@ -58,6 +57,7 @@ function verifyPlan(p){
 }
 export {lock,train,roles,loadModel,encode,centroid,rank,select,validateNative,canonical,digest,unit};
 if(process.argv[1] && import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){
+const tasks=JSON.parse(await fs.readFile('routing-tasks.json','utf8'));
 const [mode,a,b,c]=process.argv.slice(2);
 if(mode==='plan'){
  const pipe=await loadModel('embedding'),training={},centroids={};

@@ -1,0 +1,66 @@
+name: NeuralMesh Stage 11 - Runtime Restore
+on:
+  push:
+    branches: [feat/stage11-operational-runtime]
+    paths: [.github/workflows/stage11-restore.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  HF_HUB_DISABLE_XET: '1'
+  HF_HUB_DISABLE_TELEMETRY: '1'
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+jobs:
+  restore:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python -m pip install huggingface_hub==0.34.4
+      - run: npm install --prefix embedded --no-audit --no-fund --onnxruntime-node-install-cuda=skip
+      - working-directory: embedded
+        env:
+          RUNTIME_FETCH_MODELS: '1'
+        run: |
+          mkdir -p runtime-proof
+          node runtime-cli.mjs restore runtime-proof/queue.db memory/runtime-state-v1.json
+          node runtime-proof.mjs restore-check runtime-proof
+          node runtime-cli.mjs run-one runtime-proof/queue.db
+          node runtime-proof.mjs restore-evaluate runtime-proof
+      - run: python -m unittest discover -s tests
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: runtime-restoration-${{ github.run_id }}
+          path: |
+            embedded/runtime-proof/restored-state.json
+            embedded/runtime-proof/restore-metrics.json
+          retention-days: 30
+          if-no-files-found: error
+  persist:
+    needs: restore
+    if: github.ref == 'refs/heads/feat/stage11-operational-runtime'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: runtime-restoration-${{ github.run_id }}
+          path: embedded/runtime-proof
+      - working-directory: embedded
+        run: |
+          node runtime-cli.mjs restore verify.db runtime-proof/restored-state.json
+          cp runtime-proof/restored-state.json memory/runtime-state-v2.json
+          cp runtime-proof/restore-metrics.json memory/runtime-restore-metrics.json
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add embedded/memory/runtime-state-v2.json embedded/memory/runtime-restore-metrics.json
+          git commit -m "Persist verified Stage 11 follow-up recall"
+          git push origin HEAD:refs/heads/feat/stage11-operational-runtime
+          git rev-parse HEAD
