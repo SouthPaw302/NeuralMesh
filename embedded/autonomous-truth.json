@@ -1,0 +1,108 @@
+{
+  "goal-00-0": {
+    "role": "embedding"
+  },
+  "goal-01-0": {
+    "role": "sentiment",
+    "label": "POSITIVE"
+  },
+  "goal-02-0": {
+    "role": "entities",
+    "words": [
+      "Alice",
+      "James",
+      "Paris"
+    ]
+  },
+  "goal-03-0": {
+    "role": "generation"
+  },
+  "goal-04-0": {
+    "role": "vision",
+    "pattern": "cat|tabby"
+  },
+  "goal-05-0": {
+    "role": "embedding"
+  },
+  "goal-06-0": {
+    "role": "sentiment",
+    "label": "NEGATIVE"
+  },
+  "goal-07-0": {
+    "role": "entities",
+    "words": [
+      "Mary",
+      "Rome",
+      "David"
+    ]
+  },
+  "goal-08-0": {
+    "role": "generation"
+  },
+  "goal-09-0": {
+    "role": "vision",
+    "pattern": "espresso|coffee|cup"
+  },
+  "goal-10-0": {
+    "role": "recall",
+    "target": "task-00-0:embedding"
+  },
+  "goal-11-0": {
+    "role": "recall",
+    "target": "task-06-0:sentiment"
+  },
+  "goal-12-0": {
+    "role": "recall",
+    "target": "task-11-0:entities"
+  },
+  "goal-13-0": {
+    "role": "recall",
+    "target": "task-11-1:generation"
+  },
+  "goal-14-0": {
+    "role": "recall",
+    "target": "task-04-0:vision"
+  },
+  "goal-15-0": {
+    "role": "embedding"
+  },
+  "goal-15-1": {
+    "role": "sentiment",
+    "label": "POSITIVE"
+  },
+  "goal-16-0": {
+    "role": "entities",
+    "words": [
+      "John",
+      "London"
+    ]
+  },
+  "goal-16-1": {
+    "role": "generation"
+  },
+  "goal-17-0": {
+    "role": "vision",
+    "pattern": "missile|rocket|space shuttle|projectile"
+  },
+  "goal-17-1": {
+    "role": "embedding"
+  },
+  "goal-18-0": {
+    "role": "sentiment",
+    "label": "NEGATIVE"
+  },
+  "goal-18-1": {
+    "role": "entities",
+    "words": [
+      "Emma",
+      "Berlin"
+    ]
+  },
+  "goal-19-0": {
+    "role": "generation"
+  },
+  "goal-19-1": {
+    "role": "vision",
+    "pattern": "oxygen mask|space shuttle|helmet|respirator|astronaut"
+  }
+}
