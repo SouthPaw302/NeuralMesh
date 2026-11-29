@@ -1,0 +1,14 @@
+# Stage 5 completion experiment: cooperative multi-view learning
+
+Distinct hypothesis: when specialists observe the same physical event through independent noisy sensors, training a shared readout on the aligned joint observations learns a better predictor than independently learned readouts. The former sufficient-statistic experiment is frozen and its rejection preserved. This tests multi-view representation learning, not another adjustment to the earlier rejected candidate.
+
+Each of 20 workers generates its own sensor measurements for the same 2,400 balanced training trajectories (seed 938411; five regimes). Identical ground-truth trajectories and sample counts are available to each arm. Each independently fits the same 11-feature ridge predictor (lambda=1). Each transmits its aligned observed tracks and labels, local model, and digest. The cooperative learner fits an otherwise identical ridge predictor using the pointwise mean of the 20 training tracks; existing independent weights are immutable. The joint learned head is a separate sidecar. Synthetic public data only.
+
+Three arms:
+- Independent late ensemble: mean of each independently trained node's prediction on its own test sensor track.
+- Inference-only cooperation: same independent weights and same test mean track supplied to every local predictor; this isolates the benefit of learning on cooperative observations from merely fusing observations at inference.
+- Jointly learned fusion: shared learned readout applied to that identical mean test track.
+
+Use the same feature transform, solver, regularization, 2,400 target trajectories and held-out observations across arms. Cooperative training sees 20 independent measurements per trajectory, not 20 times as many labels; compute and information are not equal across arms. Compare paired squared 2D error on 400 balanced test trajectories per fresh seed 961013, 961037, 961079. No regime labels are passed to any predictor. Seeds and parameters are fixed before code and evaluation. Evaluate and report three arms and all five per-regime errors. Scientific pass requires joint MSE lower than both controls in aggregate, improvement against both on at least two of three seeds, and no per-regime deterioration versus either independent control. Also report best individual, but not a promotion condition. No historical checkpoint is overwritten; this does not prove no forgetting of a previously trained model (which is frozen), nor general intelligence. If failure, publish and stop this trial; do not retune on these seeds.
+
+Execution: 20 separate worker jobs; audit actual overlap, not assumed from matrix size. Because 20-way overlap was separately demonstrated by previous experiments, the learning acceptance here is independent of runner scheduling; all 20 worker receipts are mandatory. Evidence, candidate weights, and concurrency are retained. No automatic promotion. This is a bounded project-specific experiment.
