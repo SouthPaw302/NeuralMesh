@@ -1,0 +1,164 @@
+name: NeuralMesh Stage 10 - Autonomous Loop
+on:
+  push:
+    branches: [feat/stage10-autonomous-loop]
+    paths: [.github/workflows/stage10-autonomous.yml, embedded/autonomous-loop.mjs]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  HF_HUB_DISABLE_XET: '1'
+  HF_HUB_DISABLE_TELEMETRY: '1'
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python -m pip install huggingface_hub==0.34.4
+      - run: python embedded/models.py download --role embedding --lock embedded/verified-model-lock.json
+      - run: npm install --prefix embedded --no-audit --no-fund --onnxruntime-node-install-cuda=skip
+      - working-directory: embedded
+        run: node autonomous-loop.mjs plan plan.json
+      - id: matrix
+        run: |
+          python - <<'PY'
+          import json,os
+          p=json.load(open('embedded/plan.json'))['payload']
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              f.write('matrix='+json.dumps({'task':[t['id'] for t in p['tasks']]},separators=(',',':'))+'\n')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: autonomy-plan
+          path: embedded/plan.json
+          if-no-files-found: error
+          retention-days: 30
+  workers:
+    needs: plan
+    name: autonomous-worker-${{ matrix.task }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: autonomy-plan
+          path: embedded
+      - run: python -m pip install huggingface_hub==0.34.4
+      - working-directory: embedded
+        env:
+          TASK: ${{ matrix.task }}
+        run: |
+          set -euo pipefail
+          roles=$(node autonomous-loop.mjs roles plan.json "$TASK")
+          for role in $roles; do
+            if [ "$role" = vision ]; then python -m pip install scikit-image==0.25.2; fi
+            python models.py download --role "$role" --lock verified-model-lock.json
+            if [ "$role" = vision ]; then
+              python -c 'from skimage import data; from PIL import Image; Image.fromarray(data.coffee()).save("coffee.png"); Image.fromarray(data.rocket()).save("rocket.png")'
+            fi
+          done
+      - run: npm install --prefix embedded --no-audit --no-fund --onnxruntime-node-install-cuda=skip
+      - working-directory: embedded
+        env:
+          TASK: ${{ matrix.task }}
+        run: node autonomous-loop.mjs execute plan.json "$TASK" receipts
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: autonomy-receipt-${{ matrix.task }}
+          path: embedded/receipts/
+          if-no-files-found: error
+          retention-days: 30
+  evaluate:
+    needs: workers
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: autonomy-plan
+          path: embedded
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: autonomy-receipt-*
+          path: embedded/receipts
+      - working-directory: embedded
+        run: node autonomous-loop.mjs evaluate plan.json receipts proof
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: autonomy-proof-${{ github.run_id }}
+          path: |
+            embedded/proof/
+            embedded/receipts/
+            embedded/plan.json
+          retention-days: 30
+          if-no-files-found: error
+      - run: python -c 'import json; assert json.load(open("embedded/proof/metrics.json"))["accepted"], "Autonomous loop acceptance failed"'
+  audit:
+    needs: workers
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?per_page=100" > jobs.json
+          python - <<'PY'
+          import json
+          from datetime import datetime
+          jobs=[j for j in json.load(open("jobs.json"))["jobs"] if j["name"].startswith("autonomous-worker-")]
+          assert len(jobs)==20 and all(j["conclusion"]=="success" for j in jobs)
+          times=[(datetime.fromisoformat(j["started_at"].replace("Z","+00:00")),datetime.fromisoformat(j["completed_at"].replace("Z","+00:00"))) for j in jobs]
+          peak=max(sum(a<=t<b for a,b in times) for t,_ in times)
+          print("Observed peak concurrent autonomous workers:",peak)
+          json.dump({"workers":len(jobs),"peak":peak,"jobs":[{"id":j["id"],"name":j["name"],"started_at":j["started_at"],"completed_at":j["completed_at"]} for j in jobs]},open("concurrency.json","w"))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: autonomy-concurrency-${{ github.run_id }}
+          path: concurrency.json
+          retention-days: 30
+          if-no-files-found: error
+  persist:
+    needs: [evaluate, audit]
+    if: github.ref == 'refs/heads/feat/stage10-autonomous-loop'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: autonomy-proof-${{ github.run_id }}
+          path: embedded/evidence
+      - working-directory: embedded
+        run: |
+          node autonomous-loop.mjs verify evidence/proof/snapshot-v3.json evidence/proof/metrics.json
+          cp evidence/proof/snapshot-v3.json memory/snapshot-v3.json
+          cp evidence/proof/metrics.json memory/autonomous-metrics.json
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add embedded/memory/snapshot-v3.json embedded/memory/autonomous-metrics.json
+          git commit -m "Persist accepted Stage 10 autonomous episodes"
+          git push origin HEAD:refs/heads/feat/stage10-autonomous-loop
+          git rev-parse HEAD
