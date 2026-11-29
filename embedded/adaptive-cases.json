@@ -1,0 +1,142 @@
+[
+  {
+    "id": "edge-00",
+    "split": "train",
+    "language": "es",
+    "context": "La puerta principal es azul. El techo es rojo.",
+    "question": "What color is the main door?"
+  },
+  {
+    "id": "edge-01",
+    "split": "train",
+    "language": "es",
+    "context": "Elena compró pan en la tienda. Su hermano compró leche.",
+    "question": "What did Elena buy?"
+  },
+  {
+    "id": "edge-02",
+    "split": "train",
+    "language": "es",
+    "context": "El gato duerme en la silla. El perro está en el jardín.",
+    "question": "Where is the cat sleeping?"
+  },
+  {
+    "id": "edge-03",
+    "split": "train",
+    "language": "es",
+    "context": "La caja contiene manzanas. La bolsa contiene peras.",
+    "question": "What is inside the box?"
+  },
+  {
+    "id": "edge-04",
+    "split": "train",
+    "language": "es",
+    "context": "El tren sale por la mañana. El autobús sale por la noche.",
+    "question": "When does the train leave?"
+  },
+  {
+    "id": "edge-05",
+    "split": "train",
+    "language": "en",
+    "context": "The main door is yellow. The roof is black.",
+    "question": "What color is the main door?"
+  },
+  {
+    "id": "edge-06",
+    "split": "train",
+    "language": "en",
+    "context": "Maya bought rice at the market. Her sister bought cheese.",
+    "question": "What did Maya buy?"
+  },
+  {
+    "id": "edge-07",
+    "split": "train",
+    "language": "en",
+    "context": "The dog sleeps on the sofa. The cat is in the kitchen.",
+    "question": "Where is the dog sleeping?"
+  },
+  {
+    "id": "edge-08",
+    "split": "train",
+    "language": "en",
+    "context": "The basket contains oranges. The bag contains lemons.",
+    "question": "What is inside the basket?"
+  },
+  {
+    "id": "edge-09",
+    "split": "train",
+    "language": "en",
+    "context": "The bus departs in the afternoon. The train departs at night.",
+    "question": "When does the bus depart?"
+  },
+  {
+    "id": "edge-10",
+    "split": "test",
+    "language": "es",
+    "context": "El coche de Pedro es verde. El coche de María es blanco.",
+    "question": "What color is Pedro's car?"
+  },
+  {
+    "id": "edge-11",
+    "split": "test",
+    "language": "es",
+    "context": "Ana bebe agua. Luis bebe café.",
+    "question": "What does Ana drink?"
+  },
+  {
+    "id": "edge-12",
+    "split": "test",
+    "language": "es",
+    "context": "El libro está sobre la mesa. La llave está en el bolsillo.",
+    "question": "Where is the book?"
+  },
+  {
+    "id": "edge-13",
+    "split": "test",
+    "language": "es",
+    "context": "El plato contiene pescado. La taza contiene té.",
+    "question": "What is on the plate?"
+  },
+  {
+    "id": "edge-14",
+    "split": "test",
+    "language": "es",
+    "context": "La tienda abre el lunes. El museo abre el martes.",
+    "question": "On which day does the store open?"
+  },
+  {
+    "id": "edge-15",
+    "split": "test",
+    "language": "en",
+    "context": "The bicycle is purple. The truck is orange.",
+    "question": "What color is the bicycle?"
+  },
+  {
+    "id": "edge-16",
+    "split": "test",
+    "language": "en",
+    "context": "Sarah drinks tea. Daniel drinks juice.",
+    "question": "What does Sarah drink?"
+  },
+  {
+    "id": "edge-17",
+    "split": "test",
+    "language": "en",
+    "context": "The phone is on the desk. The wallet is in the drawer.",
+    "question": "Where is the phone?"
+  },
+  {
+    "id": "edge-18",
+    "split": "test",
+    "language": "en",
+    "context": "The bowl contains soup. The glass contains milk.",
+    "question": "What is in the bowl?"
+  },
+  {
+    "id": "edge-19",
+    "split": "test",
+    "language": "en",
+    "context": "The library opens on Friday. The gallery opens on Saturday.",
+    "question": "On which day does the library open?"
+  }
+]
