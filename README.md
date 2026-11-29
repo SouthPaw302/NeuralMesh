@@ -7,6 +7,10 @@
 
 An experimental distributed neural mesh built on GitHub Actions.
 
+## Stage 15 — memory consolidation (verified)
+
+[Three-layer memory catalog and evidence](docs/STAGE15_MEMORY_CONSOLIDATION.md): 214 derived entries, 221 variants, all 112 original records preserved, 20/20 top-three scoped recall, 18/20 top-one versus 15/20 unscoped, 868 versus 4420 vector comparisons, twenty concurrent readers and 76 legacy tests passed. Stage 16 addresses continuous learning.
+
 ## Stage 14 — adaptive neural connections (verified)
 
 [Adaptive path learning and evidence](docs/STAGE14_ADAPTIVE_CONNECTIONS.md): learned contextual reliability from ten training cases, achieved 9/10 held-out answers versus 5/10 direct-only and 7/10 always-translated, with 15 selected-path calls versus 20 for always-translated. All 23 jobs and 76 legacy tests passed; actual benchmark calls 60. Stage 15 addresses memory consolidation.

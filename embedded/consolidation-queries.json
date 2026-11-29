@@ -1,0 +1,122 @@
+[
+  {
+    "id": "consolidate-00",
+    "layer": "episodic",
+    "role": null,
+    "text": "The earlier live task about an amber lighthouse guiding ships through fog"
+  },
+  {
+    "id": "consolidate-01",
+    "layer": "episodic",
+    "role": null,
+    "text": "The programming task asking for the absolute value of x in Python"
+  },
+  {
+    "id": "consolidate-02",
+    "layer": "episodic",
+    "role": null,
+    "text": "The experience of recalling the lighthouse observation in a follow-up"
+  },
+  {
+    "id": "consolidate-03",
+    "layer": "episodic",
+    "role": null,
+    "text": "The English translation experience involving a girl reading a book"
+  },
+  {
+    "id": "consolidate-04",
+    "layer": "episodic",
+    "role": null,
+    "text": "The museum inventory problem about rooms and paintings lent"
+  },
+  {
+    "id": "consolidate-05",
+    "layer": "episodic",
+    "role": null,
+    "text": "The Spanish plate and cup question where the adaptive system mistakenly answered tea instead of fish"
+  },
+  {
+    "id": "consolidate-06",
+    "layer": "semantic",
+    "role": "embedding",
+    "text": "A lighthouse showing ships the way in fog at midnight"
+  },
+  {
+    "id": "consolidate-07",
+    "layer": "semantic",
+    "role": "sentiment",
+    "text": "An excellent concert and wonderful musical performance that the reviewer loved"
+  },
+  {
+    "id": "consolidate-08",
+    "layer": "semantic",
+    "role": "entities",
+    "text": "The people Emma and Alice meeting in London"
+  },
+  {
+    "id": "consolidate-09",
+    "layer": "semantic",
+    "role": "generation",
+    "text": "The incomplete phrase about birds flying over something"
+  },
+  {
+    "id": "consolidate-10",
+    "layer": "semantic",
+    "role": "vision",
+    "text": "A domestic cat or tabby"
+  },
+  {
+    "id": "consolidate-11",
+    "layer": "semantic",
+    "role": "math",
+    "text": "Solve the equation 3x plus 5 equals 26"
+  },
+  {
+    "id": "consolidate-12",
+    "layer": "semantic",
+    "role": "coding",
+    "text": "Python length of the list called items"
+  },
+  {
+    "id": "consolidate-13",
+    "layer": "semantic",
+    "role": "reasoning",
+    "text": "The opening year of a railway station planned for 2031"
+  },
+  {
+    "id": "consolidate-14",
+    "layer": "semantic",
+    "role": "translation",
+    "text": "El tren llega a la estación"
+  },
+  {
+    "id": "consolidate-15",
+    "layer": "semantic",
+    "role": "audio",
+    "text": "Please open the window"
+  },
+  {
+    "id": "consolidate-16",
+    "layer": "procedural",
+    "role": null,
+    "text": "Procedure for cross-lingual inventory arithmetic, multiplication followed by subtraction"
+  },
+  {
+    "id": "consolidate-17",
+    "layer": "procedural",
+    "role": null,
+    "text": "Route an English language document directly to extractive question answering without translation"
+  },
+  {
+    "id": "consolidate-18",
+    "layer": "procedural",
+    "role": null,
+    "text": "Translate a Spanish document into English before question answering"
+  },
+  {
+    "id": "consolidate-19",
+    "layer": "procedural",
+    "role": null,
+    "text": "Reject a tampered or rehashed incorrect arithmetic result and require independent solver agreement"
+  }
+]
