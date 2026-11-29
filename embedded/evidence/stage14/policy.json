@@ -1,0 +1,143 @@
+{
+  "payload": {
+    "schema": "neuralmesh-adaptive-policy-v1",
+    "run": "46258694616",
+    "commit": "08155a6aad7d93473d951ef1146a5655354136b6",
+    "models": {
+      "reasoning": {
+        "repo": "Xenova/distilbert-base-cased-distilled-squad",
+        "task": "question-answering",
+        "dtype": "q8",
+        "files": [
+          "onnx/model_quantized.onnx"
+        ],
+        "revision": "bdbb0a5e9c617c3c7ea9f3cbaf2be3ad871bcd7d",
+        "artifacts": {
+          "config.json": {
+            "sha256": "7fb86e3e72b743b46c4aae43933e0e8cd5b5691e2a4884c795a68845f56f2e99",
+            "bytes": 569
+          },
+          "onnx/model_quantized.onnx": {
+            "sha256": "fb134f63a53c22ce070ccaedd3a299b57ed546e71ab391579e418e8d0bd69ee6",
+            "bytes": 65811627
+          },
+          "special_tokens_map.json": {
+            "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+            "bytes": 125
+          },
+          "tokenizer.json": {
+            "sha256": "343989712a36cd8b253efeaf8baf6a08b9d2583f78e395e83832e8ee9f8d8ee1",
+            "bytes": 668923
+          },
+          "tokenizer_config.json": {
+            "sha256": "90f2948be0167107e7663ad93ad5b83066bb4eb8431e1bfcbef4921f5fdd039e",
+            "bytes": 321
+          },
+          "vocab.txt": {
+            "sha256": "eeaa9875b23b04b4c54ef759d03db9d1ba1554838f8fb26c5d96fa551df93d02",
+            "bytes": 213450
+          }
+        }
+      },
+      "translation": {
+        "repo": "Xenova/opus-mt-es-en",
+        "task": "translation",
+        "dtype": "q8",
+        "files": [
+          "onnx/encoder_model_quantized.onnx",
+          "onnx/decoder_model_merged_quantized.onnx"
+        ],
+        "revision": "eadfd7c658a9d8929ac3b8e996b68a68e2c7d480",
+        "artifacts": {
+          "config.json": {
+            "sha256": "fab3a7f93185bc5aa7b419f6a1e6e74d98c8f2a506c94493d3019bf46da3478d",
+            "bytes": 1433
+          },
+          "generation_config.json": {
+            "sha256": "b743baabb7da4c1a2f19fe558bd6b4c0c7c3b0762fcb5ca7a48fe5a2c2219803",
+            "bytes": 293
+          },
+          "onnx/decoder_model_merged_quantized.onnx": {
+            "sha256": "4cd91ab30240d295ce907b5100826031838c672005e57e524d711122d75605fa",
+            "bytes": 60212804
+          },
+          "onnx/encoder_model_quantized.onnx": {
+            "sha256": "c01e70f8455efc350831aa2af7ed187b16829241f0018ba07d1ba643a391bc18",
+            "bytes": 52899742
+          },
+          "quantize_config.json": {
+            "sha256": "32efb50846460e87751a4633d7045ec354da0234b02d8bce8960ba6a69b00ea5",
+            "bytes": 3124
+          },
+          "source.spm": {
+            "sha256": "e236ee6d866b635c0142114f8647f39831f9d92534aa2aad75c942f6a78ad0e3",
+            "bytes": 825924
+          },
+          "special_tokens_map.json": {
+            "sha256": "5e4d1f5e759d74cb1c2fe1d165cfc62b5237aa904de759380cd6f43042eec723",
+            "bytes": 74
+          },
+          "target.spm": {
+            "sha256": "4dd547c24816a335e7b0b2e63376a8f1b3cbfc671eda5ab808dd44fdadaa8791",
+            "bytes": 801636
+          },
+          "tokenizer.json": {
+            "sha256": "285eb29e7155ee48851a77960797813f86a125f70d2c1a124f613f1fbd2b19c3",
+            "bytes": 6262682
+          },
+          "tokenizer_config.json": {
+            "sha256": "e1fac15a910169d5b5ec07a13b0374273626a239b5142db10be229ca66cc52a9",
+            "bytes": 282
+          },
+          "vocab.json": {
+            "sha256": "b074b4cca0036ade5a39ea97faabd534e1015482c480fc2cb02c6481983eb163",
+            "bytes": 1720044
+          }
+        }
+      }
+    },
+    "training_receipts": [
+      "178c52d43823e9aa454f8d243dcf92e8d1edaf5d84db906d0241b76d472b7800",
+      "cc7a17a30fadba84494e94c5ca187c733d32e18d49de0ada7c9c56c92700d193",
+      "7a417833078c764d88a78fdb90a28f797f9ab7a3062f650e372bfa20ac65f185",
+      "467c4520b5b889ed6c31155c2a3447d13b9c3cbbfe76d6c3c0779415089061be",
+      "0e5fd2c40dc11671b2801067948f5551080847855ae2e2440b81612fc332fa7f",
+      "e75ff6c07e26ba48787892d37014937998ace9065a023425e9d18b9d614015b5",
+      "133e4da01ea84bf5de657a3e319426d58ff61790289bc3e8527c4a6d7f06e0a6",
+      "911468a74ffbe142e5edd738e4f406c2be0a1aae825deb96feb8cb0d1566caa4",
+      "edd34fc081aab39905c3dc344f4877944742d6e83e2466cf5ff6f1b9c9c5d8f7",
+      "f71f8535dd7107bb5ab51e52d6cf43ed5676e0780f2c6abc0c5c160bed6d4792"
+    ],
+    "stats": {
+      "en": {
+        "direct": {
+          "wins": 5,
+          "trials": 5,
+          "weight": 0.8571428571428571
+        },
+        "translated": {
+          "wins": 4,
+          "trials": 5,
+          "weight": 0.7142857142857143
+        }
+      },
+      "es": {
+        "direct": {
+          "wins": 0,
+          "trials": 5,
+          "weight": 0.14285714285714285
+        },
+        "translated": {
+          "wins": 4,
+          "trials": 5,
+          "weight": 0.7142857142857143
+        }
+      }
+    },
+    "routes": {
+      "en": "direct",
+      "es": "translated"
+    }
+  },
+  "sha256": "c67e3a573c4b44ec02668c056a2ea4cc7191abcd16c9e35b2186ef569f066f3f"
+}

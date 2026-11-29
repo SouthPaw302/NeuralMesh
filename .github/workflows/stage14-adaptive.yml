@@ -1,0 +1,156 @@
+name: NeuralMesh Stage 14 - Adaptive Connections
+on:
+  push:
+    branches: [feat/stage14-adaptive-connections]
+    paths: [.github/workflows/stage14-adaptive.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  HF_HUB_DISABLE_XET: '1'
+  HF_HUB_DISABLE_TELEMETRY: '1'
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  RUNTIME_FETCH_MODELS: '1'
+jobs:
+  training:
+    runs-on: ubuntu-24.04
+    name: adaptive-train-${{ matrix.case }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        case: [edge-00,edge-01,edge-02,edge-03,edge-04,edge-05,edge-06,edge-07,edge-08,edge-09]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python -m pip install huggingface_hub==0.34.4
+      - run: npm install --prefix embedded --no-audit --no-fund --onnxruntime-node-install-cuda=skip
+      - working-directory: embedded
+        run: node adaptive-connections.mjs worker "${{ matrix.case }}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: adaptive-train-${{ matrix.case }}
+          path: embedded/adaptive-out/
+          if-no-files-found: error
+          retention-days: 30
+  learn:
+    needs: training
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: adaptive-train-*
+          merge-multiple: true
+          path: embedded/adaptive-training
+      - working-directory: embedded
+        run: node adaptive-connections.mjs train adaptive-training adaptive-policy.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: adaptive-policy
+          path: embedded/adaptive-policy.json
+          if-no-files-found: error
+          retention-days: 30
+  holdout:
+    needs: learn
+    runs-on: ubuntu-24.04
+    name: adaptive-test-${{ matrix.case }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        case: [edge-10,edge-11,edge-12,edge-13,edge-14,edge-15,edge-16,edge-17,edge-18,edge-19]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python -m pip install huggingface_hub==0.34.4
+      - run: npm install --prefix embedded --no-audit --no-fund --onnxruntime-node-install-cuda=skip
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: adaptive-policy
+          merge-multiple: true
+          path: embedded/.
+      - working-directory: embedded
+        run: node adaptive-connections.mjs worker "${{ matrix.case }}" adaptive-policy.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: adaptive-test-${{ matrix.case }}
+          path: embedded/adaptive-out/
+          if-no-files-found: error
+          retention-days: 30
+  evaluate:
+    needs: holdout
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: adaptive-train-*
+          merge-multiple: true
+          path: embedded/adaptive-training
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: adaptive-test-*
+          merge-multiple: true
+          path: embedded/adaptive-test
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: adaptive-policy
+          merge-multiple: true
+          path: embedded/.
+      - working-directory: embedded
+        run: node adaptive-connections.mjs evaluate adaptive-training adaptive-test adaptive-policy.json adaptive-results
+      - run: python -m unittest discover -s tests
+      - run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?per_page=100" > jobs.json
+          python - <<'PY'
+          import json
+          from datetime import datetime
+          jobs=[j for j in json.load(open("jobs.json"))["jobs"] if j["name"].startswith(("adaptive-train-","adaptive-test-"))]
+          assert len(jobs)==20 and all(j["conclusion"]=="success" for j in jobs)
+          results={}
+          for wave in ("train","test"):
+              group=[j for j in jobs if j["name"].startswith("adaptive-"+wave+"-")]
+              ts=[(datetime.fromisoformat(j["started_at"].replace("Z","+00:00")),datetime.fromisoformat(j["completed_at"].replace("Z","+00:00"))) for j in group]
+              results[wave]={"jobs":len(group),"peak":max(sum(a<=t<b for a,b in ts) for t,_ in ts)}
+          print(json.dumps(results))
+          json.dump(results,open("embedded/adaptive-results/concurrency.json","w"),indent=2)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: adaptive-proof-${{ github.run_id }}
+          path: embedded/adaptive-results/
+          if-no-files-found: error
+          retention-days: 30
+      - run: python -c 'import json; assert json.load(open("embedded/adaptive-results/metrics.json"))["accepted"], "Adaptive acceptance failed"'
+  persist:
+    needs: evaluate
+    if: github.ref == 'refs/heads/feat/stage14-adaptive-connections'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: adaptive-proof-${{ github.run_id }}
+          merge-multiple: true
+          path: embedded/adaptive-results
+      - run: |
+          mkdir -p embedded/evidence/stage14
+          cp embedded/adaptive-results/*.json embedded/evidence/stage14/
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add embedded/evidence/stage14/
+          git commit -m "Persist accepted adaptive connections policy and evidence"
+          git push origin HEAD:refs/heads/feat/stage14-adaptive-connections

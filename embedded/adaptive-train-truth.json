@@ -1,0 +1,38 @@
+{
+  "edge-00": [
+    "blue"
+  ],
+  "edge-01": [
+    "bread"
+  ],
+  "edge-02": [
+    "chair",
+    "on the chair"
+  ],
+  "edge-03": [
+    "apples"
+  ],
+  "edge-04": [
+    "morning",
+    "in the morning"
+  ],
+  "edge-05": [
+    "yellow"
+  ],
+  "edge-06": [
+    "rice"
+  ],
+  "edge-07": [
+    "sofa",
+    "on the sofa",
+    "couch",
+    "on the couch"
+  ],
+  "edge-08": [
+    "oranges"
+  ],
+  "edge-09": [
+    "afternoon",
+    "in the afternoon"
+  ]
+}
