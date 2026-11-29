@@ -1,0 +1,8 @@
+{
+  "name": "neuralmesh-embedded",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@huggingface/transformers": "3.5.2"
+  }
+}
