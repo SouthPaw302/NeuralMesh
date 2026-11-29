@@ -7,6 +7,10 @@
 
 An experimental distributed neural mesh built on GitHub Actions.
 
+## Stage 13 — distributed reasoning (verified)
+
+[Collective reasoning protocol and evidence](docs/STAGE13_DISTRIBUTED_REASONING.md): 20 workers, 5/5 collective answers versus 4/5 isolated math, 15/15 extracted quantities, 5/5 code expressions, both integrity challenges rejected, 22/22 jobs and 76/76 legacy tests passed. Bounded cross-lingual arithmetic graph; 30 collective inference calls versus five isolated. Stage 14 addresses adaptive neural connections.
+
 ## Stage 12 — cognitive expansion (verified)
 
 [Expanded specialist catalog and evidence](docs/STAGE12_COGNITIVE_EXPANSION.md): ten model families, 20/20 new worker receipts, 19/20 semantic checks, 112 durable records after independent restoration and 76/76 legacy tests. New math, coding, extractive QA, Spanish-to-English translation and audio capabilities use explicit selection. Peak overlap 16 in the accepted run. Stage 13 addresses distributed reasoning.
