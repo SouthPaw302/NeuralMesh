@@ -2,7 +2,7 @@ name: NeuralMesh Stage 6 - Embedded Pretrained Models
 on:
   push:
     branches: [feat/stage6-embedded-models]
-    paths: [.github/workflows/stage6-embedded.yml]
+    paths: [.github/workflows/stage6-embedded.yml, embedded/models.json]
   workflow_dispatch:
 permissions:
   contents: read
