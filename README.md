@@ -7,6 +7,10 @@
 
 An experimental distributed neural mesh built on GitHub Actions.
 
+## Stage 12 — cognitive expansion (verified)
+
+[Expanded specialist catalog and evidence](docs/STAGE12_COGNITIVE_EXPANSION.md): ten model families, 20/20 new worker receipts, 19/20 semantic checks, 112 durable records after independent restoration and 76/76 legacy tests. New math, coding, extractive QA, Spanish-to-English translation and audio capabilities use explicit selection. Peak overlap 16 in the accepted run. Stage 13 addresses distributed reasoning.
+
 ## Stage 11 — operational runtime (verified)
 
 [Runtime API, CLI and verification](docs/STAGE11_OPERATIONAL_RUNTIME.md): 20/20 caller-submitted tasks, 24/24 workflow jobs, authenticated loopback HTTP intake, transactional SQLite queue and memory, and separate restoration to 91 records with 76/76 legacy tests passing. Peak overlap 14; no always-on cloud dispatcher. Stage 12 expands cognitive specialists.

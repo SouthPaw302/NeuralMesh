@@ -1,0 +1,44 @@
+{
+  "math": {
+    "repo": "onnx-community/Qwen2.5-Math-1.5B-Instruct",
+    "task": "text-generation",
+    "dtype": "q4",
+    "files": [
+      "onnx/model_q4.onnx"
+    ]
+  },
+  "coding": {
+    "repo": "onnx-community/Qwen2.5-Coder-0.5B-Instruct",
+    "task": "text-generation",
+    "dtype": "q4",
+    "files": [
+      "onnx/model_q4.onnx"
+    ]
+  },
+  "reasoning": {
+    "repo": "Xenova/distilbert-base-cased-distilled-squad",
+    "task": "question-answering",
+    "dtype": "q8",
+    "files": [
+      "onnx/model_quantized.onnx"
+    ]
+  },
+  "translation": {
+    "repo": "Xenova/opus-mt-es-en",
+    "task": "translation",
+    "dtype": "q8",
+    "files": [
+      "onnx/encoder_model_quantized.onnx",
+      "onnx/decoder_model_merged_quantized.onnx"
+    ]
+  },
+  "audio": {
+    "repo": "Xenova/whisper-tiny.en",
+    "task": "automatic-speech-recognition",
+    "dtype": "q8",
+    "files": [
+      "onnx/encoder_model_quantized.onnx",
+      "onnx/decoder_model_merged_quantized.onnx"
+    ]
+  }
+}

@@ -1,0 +1,259 @@
+{
+  "math": {
+    "repo": "onnx-community/Qwen2.5-Math-1.5B-Instruct",
+    "task": "text-generation",
+    "dtype": "q4",
+    "files": [
+      "onnx/model_q4.onnx"
+    ],
+    "revision": "29b745e87b28faa666ea598ee43b4db439144be6",
+    "artifacts": {
+      "added_tokens.json": {
+        "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+        "bytes": 605
+      },
+      "config.json": {
+        "sha256": "dba177a9d487bda1f47b6ad34485768b7136d2267b9fcecd328d27d77926d835",
+        "bytes": 811
+      },
+      "generation_config.json": {
+        "sha256": "cf58dd569bfdde55d3d62b43416ad2a4da3be089089a0c432d86506fb618ccb5",
+        "bytes": 139
+      },
+      "merges.txt": {
+        "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+        "bytes": 1671853
+      },
+      "onnx/model_q4.onnx": {
+        "sha256": "c00fb4d8c11c5888845408916d126d2c636c2c4f0f4b96ed4bb59531a79c5594",
+        "bytes": 1758206404
+      },
+      "quantize_config.json": {
+        "sha256": "8da6e4e50ef7c210ba66a98a4256e6d60e38cef8a9a9c74d327251aaf4e78767",
+        "bytes": 285
+      },
+      "special_tokens_map.json": {
+        "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+        "bytes": 613
+      },
+      "tokenizer.json": {
+        "sha256": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf",
+        "bytes": 7031673
+      },
+      "tokenizer_config.json": {
+        "sha256": "1a4b7678803ae074740c378b8de4d7ef22e3f6b436ccdd8a3a9ebea5d34c9dcf",
+        "bytes": 7316
+      },
+      "vocab.json": {
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "bytes": 2776833
+      }
+    }
+  },
+  "coding": {
+    "repo": "onnx-community/Qwen2.5-Coder-0.5B-Instruct",
+    "task": "text-generation",
+    "dtype": "q4",
+    "files": [
+      "onnx/model_q4.onnx"
+    ],
+    "revision": "604bb1988ff789d5024d589c63cf9ae81c0c8ab5",
+    "artifacts": {
+      "added_tokens.json": {
+        "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+        "bytes": 605
+      },
+      "config.json": {
+        "sha256": "0cc602159ab086bffa8500296b95f067dfc6b690863f7393b3ac5c82137c059b",
+        "bytes": 916
+      },
+      "generation_config.json": {
+        "sha256": "519a8db66fcfd0d18731eb75169ff8393a6f9c479fd50142fb5ee2580bb9ae64",
+        "bytes": 243
+      },
+      "merges.txt": {
+        "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+        "bytes": 1671853
+      },
+      "onnx/model_q4.onnx": {
+        "sha256": "2df7ea9739c3c26bd9d2cad0815768a5a0a985d4b5548b7de80c5e85e9a97b47",
+        "bytes": 862087110
+      },
+      "special_tokens_map.json": {
+        "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+        "bytes": 613
+      },
+      "tokenizer.json": {
+        "sha256": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa",
+        "bytes": 11421896
+      },
+      "tokenizer_config.json": {
+        "sha256": "6a14243f0ae04884e597b3f032c05e15de9f417318fdcac24ab4e2680e691430",
+        "bytes": 7849
+      },
+      "vocab.json": {
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "bytes": 2776833
+      }
+    }
+  },
+  "reasoning": {
+    "repo": "Xenova/distilbert-base-cased-distilled-squad",
+    "task": "question-answering",
+    "dtype": "q8",
+    "files": [
+      "onnx/model_quantized.onnx"
+    ],
+    "revision": "bdbb0a5e9c617c3c7ea9f3cbaf2be3ad871bcd7d",
+    "artifacts": {
+      "config.json": {
+        "sha256": "7fb86e3e72b743b46c4aae43933e0e8cd5b5691e2a4884c795a68845f56f2e99",
+        "bytes": 569
+      },
+      "onnx/model_quantized.onnx": {
+        "sha256": "fb134f63a53c22ce070ccaedd3a299b57ed546e71ab391579e418e8d0bd69ee6",
+        "bytes": 65811627
+      },
+      "special_tokens_map.json": {
+        "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+        "bytes": 125
+      },
+      "tokenizer.json": {
+        "sha256": "343989712a36cd8b253efeaf8baf6a08b9d2583f78e395e83832e8ee9f8d8ee1",
+        "bytes": 668923
+      },
+      "tokenizer_config.json": {
+        "sha256": "90f2948be0167107e7663ad93ad5b83066bb4eb8431e1bfcbef4921f5fdd039e",
+        "bytes": 321
+      },
+      "vocab.txt": {
+        "sha256": "eeaa9875b23b04b4c54ef759d03db9d1ba1554838f8fb26c5d96fa551df93d02",
+        "bytes": 213450
+      }
+    }
+  },
+  "translation": {
+    "repo": "Xenova/opus-mt-es-en",
+    "task": "translation",
+    "dtype": "q8",
+    "files": [
+      "onnx/encoder_model_quantized.onnx",
+      "onnx/decoder_model_merged_quantized.onnx"
+    ],
+    "revision": "eadfd7c658a9d8929ac3b8e996b68a68e2c7d480",
+    "artifacts": {
+      "config.json": {
+        "sha256": "fab3a7f93185bc5aa7b419f6a1e6e74d98c8f2a506c94493d3019bf46da3478d",
+        "bytes": 1433
+      },
+      "generation_config.json": {
+        "sha256": "b743baabb7da4c1a2f19fe558bd6b4c0c7c3b0762fcb5ca7a48fe5a2c2219803",
+        "bytes": 293
+      },
+      "onnx/decoder_model_merged_quantized.onnx": {
+        "sha256": "4cd91ab30240d295ce907b5100826031838c672005e57e524d711122d75605fa",
+        "bytes": 60212804
+      },
+      "onnx/encoder_model_quantized.onnx": {
+        "sha256": "c01e70f8455efc350831aa2af7ed187b16829241f0018ba07d1ba643a391bc18",
+        "bytes": 52899742
+      },
+      "quantize_config.json": {
+        "sha256": "32efb50846460e87751a4633d7045ec354da0234b02d8bce8960ba6a69b00ea5",
+        "bytes": 3124
+      },
+      "source.spm": {
+        "sha256": "e236ee6d866b635c0142114f8647f39831f9d92534aa2aad75c942f6a78ad0e3",
+        "bytes": 825924
+      },
+      "special_tokens_map.json": {
+        "sha256": "5e4d1f5e759d74cb1c2fe1d165cfc62b5237aa904de759380cd6f43042eec723",
+        "bytes": 74
+      },
+      "target.spm": {
+        "sha256": "4dd547c24816a335e7b0b2e63376a8f1b3cbfc671eda5ab808dd44fdadaa8791",
+        "bytes": 801636
+      },
+      "tokenizer.json": {
+        "sha256": "285eb29e7155ee48851a77960797813f86a125f70d2c1a124f613f1fbd2b19c3",
+        "bytes": 6262682
+      },
+      "tokenizer_config.json": {
+        "sha256": "e1fac15a910169d5b5ec07a13b0374273626a239b5142db10be229ca66cc52a9",
+        "bytes": 282
+      },
+      "vocab.json": {
+        "sha256": "b074b4cca0036ade5a39ea97faabd534e1015482c480fc2cb02c6481983eb163",
+        "bytes": 1720044
+      }
+    }
+  },
+  "audio": {
+    "repo": "Xenova/whisper-tiny.en",
+    "task": "automatic-speech-recognition",
+    "dtype": "q8",
+    "files": [
+      "onnx/encoder_model_quantized.onnx",
+      "onnx/decoder_model_merged_quantized.onnx"
+    ],
+    "revision": "79fb389fc764e7c395bd330e9531d9d32ada7049",
+    "artifacts": {
+      "added_tokens.json": {
+        "sha256": "598c98875c01fe7ebd08ba6779f052f1136de6d36d9e7b99e04b432f78ecb28d",
+        "bytes": 2082
+      },
+      "config.json": {
+        "sha256": "37a1073be00d19118c06557896c7c148598f4d8277edc0f5bc07c9f5554839f1",
+        "bytes": 2202
+      },
+      "generation_config.json": {
+        "sha256": "132c95ba9db45f4498f2eab3fea7c1d6a174005010f8f6b7d20cfd5e9795996b",
+        "bytes": 1590
+      },
+      "merges.txt": {
+        "sha256": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+        "bytes": 456318
+      },
+      "normalizer.json": {
+        "sha256": "bf1c507dc8724ca9cf9903640dacfb69dae2f00edee4f21ceba106a7392f26dd",
+        "bytes": 52666
+      },
+      "onnx/decoder_model_merged_quantized.onnx": {
+        "sha256": "dbb2e063b7fbc41d9803b9698f93ecb035c50cbb3fb87b56cb131e4a5eb99059",
+        "bytes": 30727382
+      },
+      "onnx/encoder_model_quantized.onnx": {
+        "sha256": "8cc3c6f8563d1b3fbd2c5af9f64c2bed8b020bc593c402d1ef53b9f08fbf1b90",
+        "bytes": 10124913
+      },
+      "preprocessor_config.json": {
+        "sha256": "a6a76d28c93edb273669eb9e0b0636a2bddbb1272c3261e47b7ca6dfdbac1b8d",
+        "bytes": 339
+      },
+      "quant_config.json": {
+        "sha256": "757dc2d96699ce44e209c63c79ee4d41758a4baff39de9c5bc59ad90de454e81",
+        "bytes": 2840
+      },
+      "quantize_config.json": {
+        "sha256": "6cc8120dd11eac1a4fbc463c4729e4e1a6eed5bdb50b55f61c3210396d0ee3dc",
+        "bytes": 2840
+      },
+      "special_tokens_map.json": {
+        "sha256": "7da611d517fe29e77335b8d8384e71795fb7b37cbf95bdc3b5252fa7e09dd1f8",
+        "bytes": 1717
+      },
+      "tokenizer.json": {
+        "sha256": "c6ee8f089220a5b1188f6426456772572671c6141ae007eecb83c6a8349f5deb",
+        "bytes": 2128494
+      },
+      "tokenizer_config.json": {
+        "sha256": "e082c1ad251541bf277967a703252cddd4bb37a71a43737e03d050c22ec08238",
+        "bytes": 835
+      },
+      "vocab.json": {
+        "sha256": "f6bd25a65e4e63ca31360e9fb11c7e4f9a391a78385d640acd814092dd6eee4f",
+        "bytes": 999186
+      }
+    }
+  }
+}

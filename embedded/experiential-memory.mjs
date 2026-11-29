@@ -4,6 +4,7 @@ import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import crypto from 'node:crypto';
 const lock=JSON.parse(await fs.readFile('verified-model-lock.json','utf8'));
+const expandedLock=JSON.parse(await fs.readFile('expanded-model-lock.json','utf8'));
 const SOURCE_RUN='46252582968',SOURCE_COMMIT='6e723937380e97c8404e0f789e9378f482b63ea7';
 const run=process.env.GITHUB_RUN_ID,commit=process.env.GITHUB_SHA;
 const hash=x=>crypto.createHash('sha256').update(typeof x==='string'?x:JSON.stringify(x)).digest('hex');
@@ -43,7 +44,7 @@ function validateContent(c){
   assert.equal(c.prior_root,p.prior_root);assert.deepEqual(c.vector,p.vector);
   assert.equal(c.text,p.task.clauses.map(q=>q.instruction??q.query).join('; '));
   assert(Array.isArray(p.outputs)&&p.outputs.length===p.task.clauses.length&&p.outputs.length>=1&&p.outputs.length<=4);
-  for(const o of p.outputs){const n=unwrap(o.packet);assert(typeof n.text==='string'&&unit(o.vector));assert(n.role==='recall'||Object.hasOwn(lock,n.role));}
+  for(const o of p.outputs){const n=unwrap(o.packet);assert(typeof n.text==='string'&&unit(o.vector));assert(n.role==='recall'||Object.hasOwn(lock,n.role)||Object.hasOwn(expandedLock,n.role));if(Object.hasOwn(expandedLock,n.role))assert.deepEqual(n.model,expandedLock[n.role]);}
  }else throw Error('unknown record kind');
 }
 function validate(s){

@@ -1,0 +1,106 @@
+[
+  {
+    "role": "math",
+    "text": "What is 37 + 48? Give the final answer.",
+    "id": "expand-00"
+  },
+  {
+    "role": "math",
+    "text": "What is 12 multiplied by 7? Give the final answer.",
+    "id": "expand-01"
+  },
+  {
+    "role": "math",
+    "text": "Find 25 percent of 200. Give the final answer.",
+    "id": "expand-02"
+  },
+  {
+    "role": "math",
+    "text": "Solve for x: 3x + 5 = 26. Give the final value of x.",
+    "id": "expand-03"
+  },
+  {
+    "role": "coding",
+    "text": "Write a Python expression that adds the variables a and b. Return only the expression.",
+    "id": "expand-04"
+  },
+  {
+    "role": "coding",
+    "text": "Write a Python expression for the number of elements in the list items. Return only the expression.",
+    "id": "expand-05"
+  },
+  {
+    "role": "coding",
+    "text": "Write a Python expression giving the absolute value of x. Return only the expression.",
+    "id": "expand-06"
+  },
+  {
+    "role": "coding",
+    "text": "Write a Python expression that raises x to the second power. Return only the expression.",
+    "id": "expand-07"
+  },
+  {
+    "role": "reasoning",
+    "text": "Which city hosted the exhibition?",
+    "context": "The annual science exhibition was held in Paris. The organizers had previously considered Rome.",
+    "id": "expand-08"
+  },
+  {
+    "role": "reasoning",
+    "text": "In which year will the station open?",
+    "context": "The station is under construction. Its public opening is planned for 2031, after testing in 2030.",
+    "id": "expand-09"
+  },
+  {
+    "role": "reasoning",
+    "text": "What color is the main door?",
+    "context": "The house has a red roof and a blue main door. A white fence surrounds the garden.",
+    "id": "expand-10"
+  },
+  {
+    "role": "reasoning",
+    "text": "Who designed the garden?",
+    "context": "Maya designed the garden. Daniel painted the fence and Alice planted the roses.",
+    "id": "expand-11"
+  },
+  {
+    "role": "translation",
+    "text": "El gato duerme en la silla.",
+    "id": "expand-12"
+  },
+  {
+    "role": "translation",
+    "text": "La niña lee un libro.",
+    "id": "expand-13"
+  },
+  {
+    "role": "translation",
+    "text": "El tren llega a la estación.",
+    "id": "expand-14"
+  },
+  {
+    "role": "translation",
+    "text": "Necesito un vaso de agua.",
+    "id": "expand-15"
+  },
+  {
+    "role": "audio",
+    "speech": "The blue sky is clear today.",
+    "id": "expand-16"
+  },
+  {
+    "role": "audio",
+    "speech": "Please open the window.",
+    "id": "expand-17"
+  },
+  {
+    "role": "audio",
+    "speech": "A small dog runs in the park.",
+    "id": "expand-18"
+  },
+  {
+    "role": "audio",
+    "speech": "The train arrives at noon.",
+    "id": "expand-19"
+  }
+]
