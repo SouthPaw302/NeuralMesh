@@ -1,0 +1,47 @@
+{
+  "embedding": {
+    "repo": "Xenova/all-MiniLM-L6-v2",
+    "task": "feature-extraction",
+    "dtype": "q8",
+    "file": "onnx/model_quantized.onnx",
+    "revision": "751bff37182d3f1213fa05d7196b954e230abad9",
+    "sha256": "afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1",
+    "bytes": 22972370
+  },
+  "sentiment": {
+    "repo": "Xenova/distilbert-base-uncased-finetuned-sst-2-english",
+    "task": "sentiment-analysis",
+    "dtype": "q8",
+    "file": "onnx/model_quantized.onnx",
+    "revision": "0b6928efcb76139cae2c6881d49cda67fe119f42",
+    "sha256": "79b45c7fd8c2673aa53615aba07caeb2de798f63a95a2393a365982429c94f7f",
+    "bytes": 67581197
+  },
+  "entities": {
+    "repo": "Xenova/bert-base-NER",
+    "task": "token-classification",
+    "dtype": "q8",
+    "file": "onnx/model_quantized.onnx",
+    "revision": "8e892123e8b7c2c0c2bd1dcb598b7d244c4e53aa",
+    "sha256": "caaee70a5518ec7f9e46e5308fcc9263a8c227703a9ce46cf61c69a552349648",
+    "bytes": 108952255
+  },
+  "generation": {
+    "repo": "onnx-community/SmolLM2-135M-Instruct-ONNX",
+    "task": "text-generation",
+    "dtype": "q4",
+    "file": "onnx/model_q4.onnx",
+    "revision": "b8a5c0f183b78c55955a5364f610c36668b5e681",
+    "sha256": "eb0d67c7e3b7d40f42d681b5f2eff4cef78968afe3f76c954f987dd870327a2a",
+    "bytes": 180581125
+  },
+  "vision": {
+    "repo": "Xenova/vit-base-patch16-224",
+    "task": "image-classification",
+    "dtype": "q8",
+    "file": "onnx/model_quantized.onnx",
+    "revision": "66fef688e8dbe77dd9d5aa256353f9ad8b0ef799",
+    "sha256": "fe13a717a54c0f6ef1a966e0dd67a82e532e0898018fc50f7c37d437c225074a",
+    "bytes": 88257413
+  }
+}

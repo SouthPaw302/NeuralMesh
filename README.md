@@ -7,6 +7,10 @@
 
 An experimental distributed neural mesh built on GitHub Actions.
 
+## Stage 6 — embedded pretrained AI (verified)
+
+[Embedded model runtime and measured results](docs/STAGE6_EMBEDDED_MODELS.md): 20 independent CPU workers, five quantized ONNX model families, 48 behavioral checks passed, peak observed concurrency 20. The canonical numerical experiments remain intact. Stage 7 will address shared semantic representations.
+
 ## Stage 5 — cooperative learning (optional research capability)
 
 [Measured cooperative learning results and reusable CPU implementation](docs/STAGE5_COOPERATIVE_LEARNING.md). A twenty-worker real-data experiment achieved 96.88% recognition accuracy, compared with 91.56% for inference-only product fusion. The strict per-class acceptance gate remains failed, so no candidate weights replace the protected model. The optional sidecar does not change the canonical experiment.

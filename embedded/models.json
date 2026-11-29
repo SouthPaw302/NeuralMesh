@@ -1,0 +1,36 @@
+{
+  "schema": "neuralmesh-embedded-v1",
+  "runtime": "@huggingface/transformers@3.5.2",
+  "models": {
+    "embedding": {
+      "repo": "Xenova/all-MiniLM-L6-v2",
+      "task": "feature-extraction",
+      "dtype": "q8",
+      "file": "onnx/model_quantized.onnx"
+    },
+    "sentiment": {
+      "repo": "Xenova/distilbert-base-uncased-finetuned-sst-2-english",
+      "task": "sentiment-analysis",
+      "dtype": "q8",
+      "file": "onnx/model_quantized.onnx"
+    },
+    "entities": {
+      "repo": "Xenova/bert-base-NER",
+      "task": "token-classification",
+      "dtype": "q8",
+      "file": "onnx/model_quantized.onnx"
+    },
+    "generation": {
+      "repo": "onnx-community/SmolLM2-135M-Instruct-ONNX",
+      "task": "text-generation",
+      "dtype": "q4",
+      "file": "onnx/model_q4.onnx"
+    },
+    "vision": {
+      "repo": "Xenova/vit-base-patch16-224",
+      "task": "image-classification",
+      "dtype": "q8",
+      "file": "onnx/model_quantized.onnx"
+    }
+  }
+}
