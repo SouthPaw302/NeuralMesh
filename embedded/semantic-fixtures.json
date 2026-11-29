@@ -1,0 +1,136 @@
+{
+  "inputs": {
+    "embedding": [
+      "A telescope observes distant galaxies in the night sky.",
+      "A pianist practices classical music on a grand piano.",
+      "A humpback whale swims through the deep ocean.",
+      "Hikers climb a steep mountain trail carrying backpacks."
+    ],
+    "sentiment": [
+      "The pizza at this restaurant was delicious and I loved every bite.",
+      "The hotel room was filthy and the stay was awful.",
+      "These wireless headphones sound wonderful and I am very pleased.",
+      "The airline lost my suitcase and the service was terrible."
+    ],
+    "entities": [
+      "Alice visited London last summer.",
+      "John traveled to Paris for a meeting.",
+      "Mary works in Berlin.",
+      "David spent a week in Rome."
+    ],
+    "generation": [
+      "Plants use photosynthesis to convert sunlight into",
+      "A bicycle has two wheels and is powered by",
+      "A volcano erupts when molten rock",
+      "In chess, the king is protected by"
+    ],
+    "vision": [
+      "cat.png",
+      "astronaut.png",
+      "coffee.png",
+      "rocket.png"
+    ]
+  },
+  "queries": [
+    {
+      "id": "q00",
+      "text": "An astronomical instrument for looking at faraway stars",
+      "consumer": 0
+    },
+    {
+      "id": "q01",
+      "text": "Playing keyboard music on a concert instrument",
+      "consumer": 1
+    },
+    {
+      "id": "q02",
+      "text": "A large marine mammal in seawater",
+      "consumer": 2
+    },
+    {
+      "id": "q03",
+      "text": "Walking uphill on a rugged alpine path",
+      "consumer": 3
+    },
+    {
+      "id": "q04",
+      "text": "A favorable review of Italian food",
+      "consumer": 0
+    },
+    {
+      "id": "q05",
+      "text": "A complaint about dirty accommodation",
+      "consumer": 1
+    },
+    {
+      "id": "q06",
+      "text": "Praise for wireless audio earphones",
+      "consumer": 2
+    },
+    {
+      "id": "q07",
+      "text": "A negative experience with missing baggage on a flight",
+      "consumer": 3
+    },
+    {
+      "id": "q08",
+      "text": "The person named Alice and the capital of England",
+      "consumer": 0
+    },
+    {
+      "id": "q09",
+      "text": "A man called John traveling to the French capital",
+      "consumer": 1
+    },
+    {
+      "id": "q10",
+      "text": "A woman named Mary employed in Germany's capital",
+      "consumer": 2
+    },
+    {
+      "id": "q11",
+      "text": "David visiting the capital city of Italy",
+      "consumer": 3
+    },
+    {
+      "id": "q12",
+      "text": "How green plants use light to make energy",
+      "consumer": 0
+    },
+    {
+      "id": "q13",
+      "text": "A human-powered two-wheeled vehicle",
+      "consumer": 1
+    },
+    {
+      "id": "q14",
+      "text": "Magma coming out of a mountain",
+      "consumer": 2
+    },
+    {
+      "id": "q15",
+      "text": "The royal piece in a board game",
+      "consumer": 3
+    },
+    {
+      "id": "q16",
+      "text": "A pet feline with fur",
+      "consumer": 0
+    },
+    {
+      "id": "q17",
+      "text": "A person wearing a spacesuit",
+      "consumer": 1
+    },
+    {
+      "id": "q18",
+      "text": "A cup of hot caffeinated drink",
+      "consumer": 2
+    },
+    {
+      "id": "q19",
+      "text": "A spacecraft launch vehicle",
+      "consumer": 3
+    }
+  ]
+}
