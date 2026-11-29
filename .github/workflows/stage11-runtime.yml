@@ -1,0 +1,144 @@
+name: NeuralMesh Stage 11 - Operational Runtime
+on:
+  push:
+    branches: [feat/stage11-operational-runtime]
+    paths: [.github/workflows/stage11-runtime.yml, embedded/operational-runtime.mjs, embedded/runtime-proof.mjs]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  HF_HUB_DISABLE_XET: '1'
+  HF_HUB_DISABLE_TELEMETRY: '1'
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+jobs:
+  intake:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: node --version
+      - run: python -m pip install scikit-image==0.25.2
+      - working-directory: embedded
+        run: |
+          mkdir -p proof-images
+          python - <<'PY'
+          from skimage import data
+          from PIL import Image
+          for name,source in [('cat',data.chelsea),('coffee',data.coffee),('rocket',data.rocket),('astronaut',data.astronaut)]:
+              image=Image.fromarray(source())
+              image.thumbnail((512,512))
+              image.save('proof-images/'+name+'.png',optimize=True)
+          PY
+          node runtime-proof.mjs prepare runtime-proof
+          rm -f runtime-proof/test.db*
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: runtime-intake
+          path: embedded/runtime-proof/
+          retention-days: 30
+          if-no-files-found: error
+  workers:
+    needs: intake
+    runs-on: ubuntu-24.04
+    name: runtime-worker-${{ matrix.task }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        task: [live-00, live-01, live-02, live-03, live-04, live-05, live-06, live-07, live-08, live-09, live-10, live-11, live-12, live-13, live-14, live-15, live-16, live-17, live-18, live-19]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: runtime-intake
+          path: embedded/runtime-proof
+      - run: python -m pip install huggingface_hub==0.34.4 scikit-image==0.25.2
+      - run: npm install --prefix embedded --no-audit --no-fund --onnxruntime-node-install-cuda=skip
+      - working-directory: embedded
+        env:
+          TASK: ${{ matrix.task }}
+          RUNTIME_FETCH_MODELS: '1'
+        run: node runtime-cli.mjs work worker.db "runtime-proof/tickets/$TASK.json" "receipts/$TASK.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: runtime-receipt-${{ matrix.task }}
+          path: embedded/receipts/
+          retention-days: 30
+          if-no-files-found: error
+  evaluate:
+    needs: workers
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: runtime-intake
+          path: embedded/runtime-proof
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: runtime-receipt-*
+          merge-multiple: true
+          path: embedded/runtime-proof/receipts
+      - working-directory: embedded
+        run: node runtime-proof.mjs evaluate runtime-proof
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: runtime-proof-${{ github.run_id }}
+          path: |
+            embedded/runtime-proof/state.json
+            embedded/runtime-proof/metrics.json
+          retention-days: 30
+          if-no-files-found: error
+  audit:
+    needs: workers
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?per_page=100" > jobs.json
+          python - <<'PY'
+          import json
+          from datetime import datetime
+          jobs=[j for j in json.load(open("jobs.json"))["jobs"] if j["name"].startswith("runtime-worker-")]
+          assert len(jobs)==20 and all(j["conclusion"]=="success" for j in jobs)
+          times=[(datetime.fromisoformat(j["started_at"].replace("Z","+00:00")),datetime.fromisoformat(j["completed_at"].replace("Z","+00:00"))) for j in jobs]
+          peak=max(sum(a<=t<b for a,b in times) for t,_ in times)
+          print("Observed peak concurrent runtime workers:",peak)
+          PY
+  persist:
+    needs: [evaluate,audit]
+    if: github.ref == 'refs/heads/feat/stage11-operational-runtime'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: runtime-proof-${{ github.run_id }}
+          path: embedded/runtime-proof
+      - working-directory: embedded
+        run: |
+          node runtime-cli.mjs restore verify.db runtime-proof/state.json
+          cp runtime-proof/state.json memory/runtime-state-v1.json
+          cp runtime-proof/metrics.json memory/runtime-metrics.json
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add embedded/memory/runtime-state-v1.json embedded/memory/runtime-metrics.json
+          git commit -m "Persist public Stage 11 operational benchmark"
+          git push origin HEAD:refs/heads/feat/stage11-operational-runtime
+          git rev-parse HEAD
