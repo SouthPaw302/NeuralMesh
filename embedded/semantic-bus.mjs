@@ -64,11 +64,14 @@ if(mode==='produce'){
  assert(p.text.trim());await write(outputDir,p.node,p);console.log(p.node,p.text);await pipe.dispose();
 }else if(mode==='consume'){
  const rows=await readPackets(inputDir),pipe=await model('embedding');
- const vectors=await embed(pipe,rows.map(w=>w.payload.text));
+ const vectors=[];
+ for(const w of rows) vectors.push((await embed(pipe,[w.payload.text]))[0]);
  const roundtrip=rows.flatMap((w,i)=>w.payload.role==='embedding'?[{node:w.payload.node,cosine:dot(vectors[i],w.payload.native)}]:[]);
+ console.log('Embedding round-trip:',JSON.stringify(roundtrip));
  assert(roundtrip.every(x=>x.cosine>=.999));
  const queries=fixtures.queries.filter(q=>q.consumer===replica);
- const qv=await embed(pipe,queries.map(q=>q.text));
+ const qv=[];
+ for(const q of queries) qv.push((await embed(pipe,[q.text]))[0]);
  const results=queries.map((q,i)=>({id:q.id,vector:qv[i],rank:rows.map((w,j)=>({node:w.payload.node,cosine:dot(qv[i],vectors[j])})).sort((a,b)=>b.cosine-a.cosine||a.node.localeCompare(b.node))}));
  const p={schema:'neuralmesh-semantic-reader-v1',reader:replica,run,commit,model:lock.embedding,corpus_digest:digest(rows.map(w=>w.sha256)),index:rows.map((w,i)=>({node:w.payload.node,sha256:w.sha256,vector:vectors[i]})),roundtrip,results};
  await write(outputDir,'reader-'+replica,p);console.log(JSON.stringify({reader:replica,packets:rows.length,results:results.map(x=>({id:x.id,top3:x.rank.slice(0,3)}))},null,2));await pipe.dispose();
