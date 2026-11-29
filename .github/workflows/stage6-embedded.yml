@@ -51,7 +51,7 @@ jobs:
       - if: matrix.role == 'vision'
         run: python -m pip install scikit-image==0.25.2
       - run: python embedded/models.py download --role "${{ matrix.role }}" --lock embedded/model-lock.json
-      - run: npm install --prefix embedded --no-audit --no-fund
+      - run: npm install --prefix embedded --no-audit --no-fund --onnxruntime-node-install-cuda=skip
       - working-directory: embedded
         run: node worker.mjs "${{ matrix.role }}" "${{ matrix.replica }}" model-lock.json receipts
       - if: always()
