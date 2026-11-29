@@ -1,0 +1,19 @@
+name: NeuralMesh Stage 10 - Durable Restore
+on:
+  push:
+    branches: [feat/stage10-autonomous-loop]
+    paths: [.github/workflows/stage10-restore.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  restore:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - working-directory: embedded
+        run: node autonomous-loop.mjs verify memory/snapshot-v3.json memory/autonomous-metrics.json
+      - run: python -m unittest discover -s tests
