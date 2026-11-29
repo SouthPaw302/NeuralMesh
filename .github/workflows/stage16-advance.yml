@@ -1,0 +1,124 @@
+name: NeuralMesh Stage 16 - Restore Learn and Test
+on:
+  push:
+    branches: [feat/stage16-continuous-learning]
+    paths: [.github/workflows/stage16-advance.yml]
+permissions:
+  contents: read
+  actions: read
+env:
+  HF_HUB_DISABLE_XET: '1'
+  HF_HUB_DISABLE_TELEMETRY: '1'
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+jobs:
+  advance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python -m pip install huggingface_hub==0.34.4
+      - run: python embedded/models.py download --role embedding --lock embedded/verified-model-lock.json
+      - run: npm install --prefix embedded --no-audit --no-fund --onnxruntime-node-install-cuda=skip
+      - working-directory: embedded
+        run: node continuous-learning.mjs advance evidence/stage16 learning/generation-2.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: learned-generation-2
+          path: embedded/learning/generation-2.json
+          if-no-files-found: error
+          retention-days: 30
+  readers:
+    needs: advance
+    runs-on: ubuntu-24.04
+    name: continual-query-${{ matrix.query }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        query: [learn-00,learn-01,learn-02,learn-03,learn-04,learn-05,learn-06,learn-07,learn-08,learn-09,learn-10,learn-11,learn-12,learn-13,learn-14,learn-15,learn-16,learn-17,learn-18,learn-19]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: learned-generation-2
+          path: embedded/learning
+      - run: python -m pip install huggingface_hub==0.34.4
+      - run: python embedded/models.py download --role embedding --lock embedded/verified-model-lock.json
+      - run: npm install --prefix embedded --no-audit --no-fund --onnxruntime-node-install-cuda=skip
+      - working-directory: embedded
+        env:
+          QUERY: ${{ matrix.query }}
+        run: node continuous-learning.mjs query learning/generation-2.json "$QUERY" "learning-queries/$QUERY.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: continual-query-${{ matrix.query }}
+          path: embedded/learning-queries/
+          if-no-files-found: error
+          retention-days: 30
+  evaluate:
+    needs: readers
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: learned-generation-2
+          path: embedded/learning
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: continual-query-*
+          merge-multiple: true
+          path: embedded/learning-queries
+      - working-directory: embedded
+        run: |
+          node continuous-learning.mjs evaluate learning/generation-2.json learning-queries learning-proof/metrics.json
+          cp learning/generation-2.json learning-proof/
+          cp -r learning-queries learning-proof/receipts
+      - run: python -m unittest discover -s tests
+      - run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?per_page=100" > jobs.json
+          python - <<'PY'
+          import json
+          from datetime import datetime
+          jobs=[j for j in json.load(open('jobs.json'))['jobs'] if j['name'].startswith('continual-query-')]
+          assert len(jobs)==20 and all(j['conclusion']=='success' for j in jobs)
+          ts=[(datetime.fromisoformat(j['started_at'].replace('Z','+00:00')),datetime.fromisoformat(j['completed_at'].replace('Z','+00:00'))) for j in jobs]
+          peak=max(sum(a<=t<b for a,b in ts) for t,_ in ts)
+          print("Observed peak concurrent learning readers:",peak)
+          json.dump({'workers':20,'peak':peak},open('embedded/learning-proof/concurrency.json','w'))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: continual-proof-${{ github.run_id }}
+          path: embedded/learning-proof/
+          if-no-files-found: error
+          retention-days: 30
+      - run: python -c 'import json; assert json.load(open("embedded/learning-proof/metrics.json"))["accepted"], "Continuous learning acceptance failed"'
+  persist:
+    needs: evaluate
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: continual-proof-${{ github.run_id }}
+          path: embedded/evidence/stage16
+      - working-directory: embedded
+        run: node continuous-learning.mjs verify evidence/stage16
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add embedded/evidence/stage16/
+          git commit -m "Persist accepted continual learning generation and retention evidence"
+          git push origin HEAD:refs/heads/feat/stage16-continuous-learning
