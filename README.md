@@ -7,6 +7,10 @@
 
 An experimental distributed neural mesh built on GitHub Actions.
 
+## Stage 5 — cooperative learning (optional research capability)
+
+[Measured cooperative learning results and reusable CPU implementation](docs/STAGE5_COOPERATIVE_LEARNING.md). A twenty-worker real-data experiment achieved 96.88% recognition accuracy, compared with 91.56% for inference-only product fusion. The strict per-class acceptance gate remains failed, so no candidate weights replace the protected model. The optional sidecar does not change the canonical experiment.
+
 ## Twenty local learners — sparse cooperative training (experimental)
 
 The new [20-local-learner stack](docs/SPARSE20_LEARNING.md) runs **20 independent training jobs at once**, learns a **five-peer graph** from held-out calibration, and runs a second 20-worker learning wave. Each node maintains its own tiny CPU-based predictive model; peer communication consists of compact, shared-world-coordinate forecast probes. The second wave trains a matched no-peer control alongside the peer-informed candidate.
