@@ -1,0 +1,145 @@
+name: NeuralMesh Stage 17 - Dynamic Resource Allocation
+on:
+  push:
+    branches: [feat/stage17-resource-allocation]
+    paths: [.github/workflows/stage17-resources.yml, embedded/resource-allocation.mjs]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  HF_HUB_DISABLE_XET: '1'
+  HF_HUB_DISABLE_TELEMETRY: '1'
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  RUNTIME_FETCH_MODELS: '1'
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update -qq && sudo apt-get install -y espeak-ng ffmpeg
+      - run: python -m pip install huggingface_hub==0.34.4 scikit-image==0.25.2
+      - run: python embedded/models.py download --role embedding --lock embedded/verified-model-lock.json
+      - run: npm install --prefix embedded --no-audit --no-fund --onnxruntime-node-install-cuda=skip
+      - working-directory: embedded
+        run: |
+          mkdir -p resource-input
+          python - <<'PY'
+          from skimage import data
+          from PIL import Image
+          for name,fn in [('cat',data.chelsea),('coffee',data.coffee)]:
+              im=Image.fromarray(fn())
+              im.thumbnail((512,512))
+              im.save('resource-input/'+name+'.png',optimize=True)
+          PY
+          node resource-allocation.mjs plan resource-plan.json resource-input
+      - id: matrix
+        run: |
+          python - <<'PY'
+          import json,os
+          p=json.load(open('embedded/resource-plan.json'))['payload']
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              f.write('matrix='+json.dumps({'job':[j['id'] for j in p['allocation']['jobs']]},separators=(',',':'))+'\n')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: resource-plan
+          path: embedded/resource-plan.json
+          retention-days: 30
+          if-no-files-found: error
+  workers:
+    needs: plan
+    runs-on: ubuntu-24.04
+    name: resource-${{ matrix.job }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: resource-plan
+          path: embedded
+      - run: python -m pip install huggingface_hub==0.34.4 scikit-image==0.25.2
+      - run: npm install --prefix embedded --no-audit --no-fund --onnxruntime-node-install-cuda=skip
+      - working-directory: embedded
+        env:
+          JOB: ${{ matrix.job }}
+        run: node resource-allocation.mjs worker resource-plan.json "$JOB" "resource-receipts/$JOB.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: resource-receipt-${{ matrix.job }}
+          path: embedded/resource-receipts/
+          retention-days: 30
+          if-no-files-found: error
+  evaluate:
+    needs: workers
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: resource-plan
+          path: embedded
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: resource-receipt-*
+          merge-multiple: true
+          path: embedded/resource-receipts
+      - working-directory: embedded
+        run: node resource-allocation.mjs evaluate resource-plan.json resource-receipts resource-proof
+      - run: python -m unittest discover -s tests
+      - run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?per_page=100" > jobs.json
+          python - <<'PY'
+          import json
+          from datetime import datetime
+          jobs=[j for j in json.load(open('jobs.json'))['jobs'] if j['name'].startswith('resource-worker-')]
+          m=json.load(open('embedded/resource-proof/metrics.json'))
+          assert len(jobs)==m['workers'] and all(j['conclusion']=='success' for j in jobs)
+          ts=[(datetime.fromisoformat(j['started_at'].replace('Z','+00:00')),datetime.fromisoformat(j['completed_at'].replace('Z','+00:00'))) for j in jobs]
+          peak=max(sum(a<=t<b for a,b in ts) for t,_ in ts)
+          print("Observed peak concurrent resource workers:",peak)
+          json.dump({'workers':len(jobs),'peak':peak},open('embedded/resource-proof/concurrency.json','w'))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: resource-proof-${{ github.run_id }}
+          path: embedded/resource-proof/
+          retention-days: 30
+          if-no-files-found: error
+      - run: python -c 'import json; assert json.load(open("embedded/resource-proof/metrics.json"))["accepted"], "Resource allocation acceptance failed"'
+  persist:
+    needs: evaluate
+    if: github.ref == 'refs/heads/feat/stage17-resource-allocation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: resource-proof-${{ github.run_id }}
+          path: embedded/evidence/stage17
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add embedded/evidence/stage17/
+          git commit -m "Persist accepted dynamic scheduling plan and measured inference evidence"
+          git push origin HEAD:refs/heads/feat/stage17-resource-allocation
