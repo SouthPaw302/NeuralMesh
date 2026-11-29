@@ -7,6 +7,10 @@
 
 An experimental distributed neural mesh built on GitHub Actions.
 
+## Stage 7 — shared semantic representation (verified)
+
+[Semantic bus protocol and results](docs/STAGE7_SEMANTIC_BUS.md): twenty pinned-model producers, four independent readers, 80 validated packet deliveries, normalized 384-dimensional shared MiniLM space, 20/20 top-1 retrieval and 20-way measured concurrency on the fixed integration benchmark. Stage 8 addresses dynamic cognitive routing.
+
 ## Stage 6 — embedded pretrained AI (verified)
 
 [Embedded model runtime and measured results](docs/STAGE6_EMBEDDED_MODELS.md): 20 independent CPU workers, five quantized ONNX model families, 48 behavioral checks passed, peak observed concurrency 20. The canonical numerical experiments remain intact. Stage 7 will address shared semantic representations.
