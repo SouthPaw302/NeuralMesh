@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import {pathToFileURL} from 'node:url';
 import crypto from 'node:crypto';
 import {performance} from 'node:perf_hooks';
 const lock=JSON.parse(await fs.readFile('verified-model-lock.json','utf8'));
@@ -55,6 +56,8 @@ function verifyPlan(p){
  assert.deepEqual(p.tasks.map(t=>t.id),tasks.map(t=>t.id));
  p.tasks.forEach((t,i)=>{assert.equal(t.requests.length,tasks[i].requests.length);t.requests.forEach((r,j)=>{assert.deepEqual(r.request,tasks[i].requests[j]);assert(unit(r.vector));assert.deepEqual(r.rank,rank(r.vector,p.centroids));assert.deepEqual(r.selected,select(r.rank));});assert.deepEqual(t.roles,[...new Set(t.requests.flatMap(r=>r.selected))].sort());});
 }
+export {lock,train,roles,loadModel,encode,centroid,rank,select,validateNative,canonical,digest,unit};
+if(process.argv[1] && import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){
 const [mode,a,b,c]=process.argv.slice(2);
 if(mode==='plan'){
  const pipe=await loadModel('embedding'),training={},centroids={};
@@ -117,3 +120,5 @@ if(mode==='plan'){
  const report={schema:'neuralmesh-routing-proof-v1',tasks:20,clauses:30,top1,covered,precision:covered/calls,exact_tasks:exact,calls,loads,call_reduction:1-calls/150,load_reduction:1-loads/100,baseline:{static_single:{calls:30,coverage:6},exhaustive:{calls:150,coverage:30,loads:100}},per_family:counts,gates,accepted:Object.values(gates).every(Boolean),details};
  await fs.mkdir(c,{recursive:true});await fs.writeFile(path.join(c,'metrics.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));
 }else throw Error('unknown mode');
+
+}

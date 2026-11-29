@@ -7,6 +7,10 @@
 
 An experimental distributed neural mesh built on GitHub Actions.
 
+## Stage 10 — bounded autonomous task execution (verified)
+
+[Autonomous loop protocol and evidence](docs/STAGE10_AUTONOMOUS_LOOP.md): 20/20 tasks, 25/25 verified operations, both injected failures recovered, 70 durable memory records, 24/24 integration jobs and 76/76 legacy tests passed. A separate fresh runner verified the persisted snapshot. Peak integration overlap was 14; earlier stages verified 20. The ten-stage research prototype is complete within its bounded benchmark scope; arbitrary task intake and continuous operation remain future work.
+
 ## Stage 9 — persistent experiential memory (verified)
 
 [Memory protocol and cross-run evidence](docs/STAGE9_EXPERIENTIAL_MEMORY.md): 30 original model observations restored by 20 fresh concurrent readers; 20 actual recall experiences appended; 50 records durably committed to Git, 95% top-1 and 100% top-3 recall on the fixed benchmark. All integrity checks passed. Stage 10 addresses autonomous task execution.

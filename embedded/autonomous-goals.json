@@ -1,0 +1,82 @@
+[
+  {
+    "id": "goal-00",
+    "goal": "Compute a semantic embedding for the following passage :: text=Fresh snow covers the mountain ridge."
+  },
+  {
+    "id": "goal-01",
+    "goal": "Determine whether this review is positive or negative :: text=I loved the comfortable room and excellent service."
+  },
+  {
+    "id": "goal-02",
+    "goal": "Identify the named people and locations in this sentence :: text=Alice met James in Paris."
+  },
+  {
+    "id": "goal-03",
+    "goal": "Continue the following unfinished sentence with a few words :: text=The stars shine brightly in"
+  },
+  {
+    "id": "goal-04",
+    "goal": "Identify the object in this photograph :: image=cat.png"
+  },
+  {
+    "id": "goal-05",
+    "goal": "Produce a dense meaning vector for similarity retrieval :: text=A small bird sings on a branch."
+  },
+  {
+    "id": "goal-06",
+    "goal": "Analyze the emotional polarity of the feedback :: text=The terrible meal was cold and disgusting."
+  },
+  {
+    "id": "goal-07",
+    "goal": "Extract person names and geographic locations :: text=Mary traveled to Rome with David."
+  },
+  {
+    "id": "goal-08",
+    "goal": "Write a brief continuation of this opening phrase :: text=The mountain trail winds through"
+  },
+  {
+    "id": "goal-09",
+    "goal": "Classify the visible object in the supplied image :: image=coffee.png"
+  },
+  {
+    "id": "goal-10",
+    "goal": "Recall embedding :: A watercourse running through a wooded valley"
+  },
+  {
+    "id": "goal-11",
+    "goal": "Recall sentiment :: The awful flight and disliked airline service"
+  },
+  {
+    "id": "goal-12",
+    "goal": "Recall entities :: Sophia living in the German capital Berlin"
+  },
+  {
+    "id": "goal-13",
+    "goal": "Recall generation :: The earlier unfinished phrase about plants needing sunlight"
+  },
+  {
+    "id": "goal-14",
+    "goal": "Recall vision :: A photograph of a furry domestic feline"
+  },
+  {
+    "id": "goal-15",
+    "goal": "Encode the text as a semantic feature vector :: text=An orchestra performs in a concert hall.; Classify the sentiment of the review :: text=These shoes are wonderful and I am very happy."
+  },
+  {
+    "id": "goal-16",
+    "goal": "Recognize named individuals and cities in the passage :: text=John visited London.; Generate a short continuation of the supplied text :: text=A library contains many"
+  },
+  {
+    "id": "goal-17",
+    "goal": "Predict the object category from the attached picture :: image=rocket.png; Map the sentence to an embedding for semantic search :: text=A sailboat crosses the lake."
+  },
+  {
+    "id": "goal-18",
+    "goal": "Evaluate whether this opinion conveys praise or criticism :: text=I hated the awful and broken product.; Find named persons and places in the text :: text=Emma lives in Berlin."
+  },
+  {
+    "id": "goal-19",
+    "goal": "Complete the partial sentence in natural language :: text=The garden is filled with; Recognize the subject in the photograph :: image=astronaut.png"
+  }
+]
