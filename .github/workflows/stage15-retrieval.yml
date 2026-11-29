@@ -1,0 +1,96 @@
+name: NeuralMesh Stage 15 - Restored Memory Retrieval
+on:
+  push:
+    branches: [feat/stage15-memory-consolidation]
+    paths: [.github/workflows/stage15-retrieval.yml]
+permissions:
+  contents: read
+  actions: read
+env:
+  HF_HUB_DISABLE_XET: '1'
+  HF_HUB_DISABLE_TELEMETRY: '1'
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+jobs:
+  query:
+    runs-on: ubuntu-24.04
+    name: consolidated-query-${{ matrix.query }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        query: [consolidate-00,consolidate-01,consolidate-02,consolidate-03,consolidate-04,consolidate-05,consolidate-06,consolidate-07,consolidate-08,consolidate-09,consolidate-10,consolidate-11,consolidate-12,consolidate-13,consolidate-14,consolidate-15,consolidate-16,consolidate-17,consolidate-18,consolidate-19]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python -m pip install huggingface_hub==0.34.4
+      - run: python embedded/models.py download --role embedding --lock embedded/verified-model-lock.json
+      - run: npm install --prefix embedded --no-audit --no-fund --onnxruntime-node-install-cuda=skip
+      - working-directory: embedded
+        env:
+          QUERY: ${{ matrix.query }}
+        run: node memory-consolidation.mjs query evidence/stage15/catalog.json "$QUERY" "consolidated-queries/$QUERY.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: consolidated-query-${{ matrix.query }}
+          path: embedded/consolidated-queries/
+          if-no-files-found: error
+          retention-days: 30
+  evaluate:
+    needs: query
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: consolidated-query-*
+          merge-multiple: true
+          path: embedded/consolidated-queries
+      - working-directory: embedded
+        run: |
+          node memory-consolidation.mjs evaluate evidence/stage15/catalog.json consolidated-queries consolidated-results/metrics.json
+          cp -r consolidated-queries consolidated-results/receipts
+      - run: python -m unittest discover -s tests
+      - run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?per_page=100" > jobs.json
+          python - <<'PY'
+          import json
+          from datetime import datetime
+          jobs=[j for j in json.load(open('jobs.json'))['jobs'] if j['name'].startswith('consolidated-query-')]
+          assert len(jobs)==20 and all(j['conclusion']=='success' for j in jobs)
+          ts=[(datetime.fromisoformat(j['started_at'].replace('Z','+00:00')),datetime.fromisoformat(j['completed_at'].replace('Z','+00:00'))) for j in jobs]
+          peak=max(sum(a<=t<b for a,b in ts) for t,_ in ts)
+          print("Observed peak concurrent memory readers:",peak)
+          json.dump({'workers':20,'peak':peak},open('embedded/consolidated-results/concurrency.json','w'))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: consolidation-proof-${{ github.run_id }}
+          path: embedded/consolidated-results/
+          if-no-files-found: error
+          retention-days: 30
+      - run: python -c 'import json; assert json.load(open("embedded/consolidated-results/metrics.json"))["accepted"], "Consolidation acceptance failed"'
+  persist:
+    needs: evaluate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: consolidation-proof-${{ github.run_id }}
+          path: embedded/consolidated-results
+      - run: |
+          cp -r embedded/consolidated-results/* embedded/evidence/stage15/
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add embedded/evidence/stage15/
+          git commit -m "Persist accepted independent consolidated memory retrieval"
+          git push origin HEAD:refs/heads/feat/stage15-memory-consolidation
