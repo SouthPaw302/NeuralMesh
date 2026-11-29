@@ -2,7 +2,7 @@ name: NeuralMesh Stage 7 - Shared Semantic Bus
 on:
   push:
     branches: [feat/stage7-semantic-bus]
-    paths: [.github/workflows/stage7-semantic.yml]
+    paths: [.github/workflows/stage7-semantic.yml, embedded/semantic-bus.mjs]
   workflow_dispatch:
 permissions:
   contents: read
