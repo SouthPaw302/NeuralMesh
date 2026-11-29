@@ -1,0 +1,282 @@
+[
+  {
+    "id": "task-00",
+    "requests": [
+      {
+        "id": "task-00-0",
+        "instruction": "Build a meaning-based vector index entry for this passage.",
+        "text": "The river flows through a wooded valley.",
+        "image": "cat.png"
+      }
+    ]
+  },
+  {
+    "id": "task-01",
+    "requests": [
+      {
+        "id": "task-01-0",
+        "instruction": "Judge whether this customer's opinion is approving or disapproving.",
+        "text": "This restaurant was wonderful and I loved the meal.",
+        "image": "coffee.png"
+      }
+    ]
+  },
+  {
+    "id": "task-02",
+    "requests": [
+      {
+        "id": "task-02-0",
+        "instruction": "Pull out the personal names and city names in this report.",
+        "text": "Emma visited Madrid with Oliver.",
+        "image": "rocket.png"
+      }
+    ]
+  },
+  {
+    "id": "task-03",
+    "requests": [
+      {
+        "id": "task-03-0",
+        "instruction": "Supply a short continuation to the opening words.",
+        "text": "The ocean is home to",
+        "image": "cat.png"
+      }
+    ]
+  },
+  {
+    "id": "task-04",
+    "requests": [
+      {
+        "id": "task-04-0",
+        "instruction": "Name the main object shown in the supplied photograph.",
+        "text": "A visual sample.",
+        "image": "cat.png"
+      }
+    ]
+  },
+  {
+    "id": "task-05",
+    "requests": [
+      {
+        "id": "task-05-0",
+        "instruction": "Turn this paragraph into a dense numerical semantic representation.",
+        "text": "The moon reflects sunlight.",
+        "image": "coffee.png"
+      }
+    ]
+  },
+  {
+    "id": "task-06",
+    "requests": [
+      {
+        "id": "task-06-0",
+        "instruction": "Work out if the author feels happy or unhappy about the service.",
+        "text": "The flight was awful and I hated the service.",
+        "image": "rocket.png"
+      }
+    ]
+  },
+  {
+    "id": "task-07",
+    "requests": [
+      {
+        "id": "task-07-0",
+        "instruction": "Locate the named individuals and geographical places in the passage.",
+        "text": "James traveled to Paris.",
+        "image": "cat.png"
+      }
+    ]
+  },
+  {
+    "id": "task-08",
+    "requests": [
+      {
+        "id": "task-08-0",
+        "instruction": "Extend the incomplete phrase with a few additional words.",
+        "text": "A bicycle is a vehicle that",
+        "image": "coffee.png"
+      }
+    ]
+  },
+  {
+    "id": "task-09",
+    "requests": [
+      {
+        "id": "task-09-0",
+        "instruction": "Determine the category of the pictured subject.",
+        "text": "A visual sample.",
+        "image": "rocket.png"
+      }
+    ]
+  },
+  {
+    "id": "task-10",
+    "requests": [
+      {
+        "id": "task-10-0",
+        "instruction": "Obtain a vector suitable for comparing the meaning of text.",
+        "text": "The violin produces music.",
+        "image": "cat.png"
+      },
+      {
+        "id": "task-10-1",
+        "instruction": "Assess whether this feedback is enthusiastic or critical.",
+        "text": "The headphones sound fantastic.",
+        "image": "coffee.png"
+      }
+    ]
+  },
+  {
+    "id": "task-11",
+    "requests": [
+      {
+        "id": "task-11-0",
+        "instruction": "Mark the proper names referring to people or locations.",
+        "text": "Sophia lives in Berlin.",
+        "image": "rocket.png"
+      },
+      {
+        "id": "task-11-1",
+        "instruction": "Complete the partial sentence in natural language.",
+        "text": "Plants need sunlight to",
+        "image": "cat.png"
+      }
+    ]
+  },
+  {
+    "id": "task-12",
+    "requests": [
+      {
+        "id": "task-12-0",
+        "instruction": "Recognize the visible subject and assign an image label.",
+        "text": "A visual sample.",
+        "image": "coffee.png"
+      },
+      {
+        "id": "task-12-1",
+        "instruction": "Encode the passage for meaning-oriented similarity retrieval.",
+        "text": "A dog plays outside.",
+        "image": "rocket.png"
+      }
+    ]
+  },
+  {
+    "id": "task-13",
+    "requests": [
+      {
+        "id": "task-13-0",
+        "instruction": "Decide if the review conveys praise or dissatisfaction.",
+        "text": "The hotel was dirty and disappointing.",
+        "image": "cat.png"
+      },
+      {
+        "id": "task-13-1",
+        "instruction": "Extract references to named persons and towns.",
+        "text": "Daniel visited Rome.",
+        "image": "coffee.png"
+      }
+    ]
+  },
+  {
+    "id": "task-14",
+    "requests": [
+      {
+        "id": "task-14-0",
+        "instruction": "Generate the next part of the supplied text fragment.",
+        "text": "The capital of France is",
+        "image": "rocket.png"
+      },
+      {
+        "id": "task-14-1",
+        "instruction": "Identify the class of the object in this picture.",
+        "text": "A visual sample.",
+        "image": "astronaut.png"
+      }
+    ]
+  },
+  {
+    "id": "task-15",
+    "requests": [
+      {
+        "id": "task-15-0",
+        "instruction": "Create a numerical feature embedding representing the sentence.",
+        "text": "The sky is blue.",
+        "image": "coffee.png"
+      },
+      {
+        "id": "task-15-1",
+        "instruction": "Evaluate the writer's favorable or unfavorable attitude.",
+        "text": "I am delighted with the purchase.",
+        "image": "rocket.png"
+      }
+    ]
+  },
+  {
+    "id": "task-16",
+    "requests": [
+      {
+        "id": "task-16-0",
+        "instruction": "Find and label the people and cities named in the text.",
+        "text": "Alice works in London.",
+        "image": "cat.png"
+      },
+      {
+        "id": "task-16-1",
+        "instruction": "Write a brief continuation of the unfinished prompt.",
+        "text": "The Earth revolves around",
+        "image": "coffee.png"
+      }
+    ]
+  },
+  {
+    "id": "task-17",
+    "requests": [
+      {
+        "id": "task-17-0",
+        "instruction": "Use the photograph to recognize its primary visual subject.",
+        "text": "A visual sample.",
+        "image": "rocket.png"
+      },
+      {
+        "id": "task-17-1",
+        "instruction": "Produce a semantic vector for this document retrieval query.",
+        "text": "A mountain rises above the forest.",
+        "image": "cat.png"
+      }
+    ]
+  },
+  {
+    "id": "task-18",
+    "requests": [
+      {
+        "id": "task-18-0",
+        "instruction": "Classify the review's positive or negative emotional polarity.",
+        "text": "This was a terrible experience.",
+        "image": "coffee.png"
+      },
+      {
+        "id": "task-18-1",
+        "instruction": "Identify the proper nouns that name persons and places.",
+        "text": "John visited Tokyo.",
+        "image": "rocket.png"
+      }
+    ]
+  },
+  {
+    "id": "task-19",
+    "requests": [
+      {
+        "id": "task-19-0",
+        "instruction": "Finish the opening statement with a short generated passage.",
+        "text": "A cat is an animal that",
+        "image": "cat.png"
+      },
+      {
+        "id": "task-19-1",
+        "instruction": "Predict the visible object label using the image itself.",
+        "text": "A visual sample.",
+        "image": "coffee.png"
+      }
+    ]
+  }
+]
