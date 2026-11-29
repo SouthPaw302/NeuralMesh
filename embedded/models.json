@@ -27,7 +27,7 @@
       "file": "onnx/model_q4.onnx"
     },
     "vision": {
-      "repo": "onnx-community/mobilenet_v2_1.0_224",
+      "repo": "Xenova/vit-base-patch16-224",
       "task": "image-classification",
       "dtype": "q8",
       "file": "onnx/model_quantized.onnx"
