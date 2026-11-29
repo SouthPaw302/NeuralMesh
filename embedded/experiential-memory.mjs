@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import {pathToFileURL} from 'node:url';
 import crypto from 'node:crypto';
 const lock=JSON.parse(await fs.readFile('verified-model-lock.json','utf8'));
 const SOURCE_RUN='46252582968',SOURCE_COMMIT='6e723937380e97c8404e0f789e9378f482b63ea7';
@@ -29,6 +30,13 @@ function validateContent(c){
   assert(c.id.startsWith('recall:')&&typeof c.source.run==='string'&&c.source.run!==SOURCE_RUN);
   assert(/^[a-f0-9]{64}$/.test(c.prior_root));assert(Array.isArray(c.rank)&&c.rank.length===30);
   assert(c.rank.every(x=>typeof x.id==='string'&&Number.isFinite(x.score)));
+ }else if(c.kind==='episode'){
+  assert(c.id.startsWith('episode:')&&typeof c.source.run==='string'&&typeof c.source.commit==='string');
+  assert(/^[a-f0-9]{64}$/.test(c.prior_root));const p=unwrap(c.receipt);
+  assert.equal(p.schema,'neuralmesh-autonomous-receipt-v1');assert.equal(p.run,c.source.run);assert.equal(p.commit,c.source.commit);assert.equal(p.prior_root,c.prior_root);
+  assert.equal(c.id,'episode:'+p.run+':'+p.task);assert.equal(c.text,p.goal);
+  assert(Array.isArray(p.outputs)&&p.outputs.length>0&&p.outputs.length<=2);
+  for(const o of p.outputs){const n=unwrap(o.packet);assert(typeof n.request==='string'&&typeof n.text==='string');assert(n.role==='recall'||Object.hasOwn(lock,n.role));}
  }else throw Error('unknown record kind');
 }
 function validate(s){
@@ -60,6 +68,8 @@ async function encoder(){
  return pipeline(m.task,m.repo,{device:'cpu',dtype:m.dtype,local_files_only:true});
 }
 async function encode(p,t){const v=(await p([t],{pooling:'mean',normalize:true})).tolist()[0];assert(unit(v));return v;}
+export {validate,append,rank,invariants,hash,wrap,unwrap,unit};
+if(process.argv[1] && import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){
 const [mode,a,b,c]=process.argv.slice(2);
 if(mode==='import'){
  const ff=await files(a),findOne=name=>{const matches=ff.filter(f=>path.basename(f)===name);assert.equal(matches.length,1,name);return matches[0];};
@@ -103,3 +113,5 @@ if(mode==='import'){
 }else if(mode==='verify'){
  const s=validate(await read(a));assert.equal(s.records.length,Number(b));if(s.records.length===50){const prior=validate(await read(c));assert.deepEqual(s.records.slice(0,30),prior.records);assert(s.records.slice(30).every(r=>r.content.prior_root===prior.root));}console.log(JSON.stringify({records:s.records.length,root:s.root,tests:invariants(s)}));
 }else throw Error('unknown mode');
+
+}
