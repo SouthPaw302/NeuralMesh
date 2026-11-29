@@ -7,6 +7,10 @@
 
 An experimental distributed neural mesh built on GitHub Actions.
 
+## Stage 14 — adaptive neural connections (verified)
+
+[Adaptive path learning and evidence](docs/STAGE14_ADAPTIVE_CONNECTIONS.md): learned contextual reliability from ten training cases, achieved 9/10 held-out answers versus 5/10 direct-only and 7/10 always-translated, with 15 selected-path calls versus 20 for always-translated. All 23 jobs and 76 legacy tests passed; actual benchmark calls 60. Stage 15 addresses memory consolidation.
+
 ## Stage 13 — distributed reasoning (verified)
 
 [Collective reasoning protocol and evidence](docs/STAGE13_DISTRIBUTED_REASONING.md): 20 workers, 5/5 collective answers versus 4/5 isolated math, 15/15 extracted quantities, 5/5 code expressions, both integrity challenges rejected, 22/22 jobs and 76/76 legacy tests passed. Bounded cross-lingual arithmetic graph; 30 collective inference calls versus five isolated. Stage 14 addresses adaptive neural connections.
