@@ -1,0 +1,42 @@
+[
+  {
+    "id": "mesh-00",
+    "source": "El almacén recibió 18 cajas. Cada caja contiene 4 botellas. Se enviaron 12 botellas al hospital.",
+    "question": "How many bottles does each box contain?",
+    "query": "How many bottles were sent to the hospital?",
+    "operation": "Multiply the number of boxes by the bottles per box, then subtract the bottles shipped.",
+    "boxesQuestion": "How many boxes did the warehouse receive?"
+  },
+  {
+    "id": "mesh-01",
+    "source": "La escuela compró 15 paquetes. Cada paquete contiene 6 lápices. Los estudiantes usaron 10 lápices.",
+    "question": "How many pencils does each package contain?",
+    "query": "How many pencils did the students use?",
+    "operation": "Multiply the packages by the pencils per package, then subtract the pencils used.",
+    "boxesQuestion": "How many packages did the school buy?"
+  },
+  {
+    "id": "mesh-02",
+    "source": "La granja tiene 12 cestas. Cada cesta contiene 8 manzanas. La familia comió 16 manzanas.",
+    "question": "How many apples does each basket contain?",
+    "query": "How many apples did the family eat?",
+    "operation": "Multiply the baskets by the apples per basket, then subtract the apples eaten.",
+    "boxesQuestion": "How many baskets does the farm have?"
+  },
+  {
+    "id": "mesh-03",
+    "source": "La tienda recibió 20 cajas. Cada caja contiene 5 libros. La tienda vendió 25 libros.",
+    "question": "How many books does each box contain?",
+    "query": "How many books did the store sell?",
+    "operation": "Multiply the boxes by the books per box, then subtract the books sold.",
+    "boxesQuestion": "How many boxes did the store receive?"
+  },
+  {
+    "id": "mesh-04",
+    "source": "El museo tiene 14 salas. Cada sala contiene 3 pinturas. El museo prestó 7 pinturas.",
+    "question": "How many paintings does each room contain?",
+    "query": "How many paintings did the museum lend?",
+    "operation": "Multiply the rooms by the paintings per room, then subtract the paintings lent.",
+    "boxesQuestion": "How many rooms does the museum have?"
+  }
+]

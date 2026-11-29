@@ -1,0 +1,159 @@
+name: NeuralMesh Stage 13 - Distributed Reasoning
+on:
+  push:
+    branches: [feat/stage13-distributed-reasoning]
+    paths: [.github/workflows/stage13-reasoning.yml, embedded/distributed-reasoning.mjs]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  HF_HUB_DISABLE_XET: '1'
+  HF_HUB_DISABLE_TELEMETRY: '1'
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  RUNTIME_FETCH_MODELS: '1'
+jobs:
+  translation:
+    runs-on: ubuntu-24.04
+    name: mesh-translation-${{ matrix.case }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        case: [mesh-00, mesh-01, mesh-02, mesh-03, mesh-04]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python -m pip install huggingface_hub==0.34.4
+      - run: npm install --prefix embedded --no-audit --no-fund --onnxruntime-node-install-cuda=skip
+      - working-directory: embedded
+        run: node distributed-reasoning.mjs worker "${{ matrix.case }}" translation
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mesh-translation-${{ matrix.case }}
+          path: embedded/distributed-out/
+          if-no-files-found: error
+          retention-days: 30
+  reasoning:
+    needs: translation
+    runs-on: ubuntu-24.04
+    name: mesh-reasoning-${{ matrix.case }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        case: [mesh-00, mesh-01, mesh-02, mesh-03, mesh-04]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: mesh-translation-${{ matrix.case }}
+          path: embedded/distributed-proof
+      - run: python -m pip install huggingface_hub==0.34.4
+      - run: npm install --prefix embedded --no-audit --no-fund --onnxruntime-node-install-cuda=skip
+      - working-directory: embedded
+        run: node distributed-reasoning.mjs worker "${{ matrix.case }}" reasoning
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mesh-reasoning-${{ matrix.case }}
+          path: embedded/distributed-out/
+          if-no-files-found: error
+          retention-days: 30
+  solve:
+    needs: reasoning
+    runs-on: ubuntu-24.04
+    name: mesh-${{ matrix.role }}-${{ matrix.case }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        case: [mesh-00, mesh-01, mesh-02, mesh-03, mesh-04]
+        role: [math, coding]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: mesh-translation-${{ matrix.case }}
+          path: embedded/distributed-proof
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: mesh-reasoning-${{ matrix.case }}
+          path: embedded/distributed-proof
+      - run: python -m pip install huggingface_hub==0.34.4
+      - run: npm install --prefix embedded --no-audit --no-fund --onnxruntime-node-install-cuda=skip
+      - working-directory: embedded
+        run: node distributed-reasoning.mjs worker "${{ matrix.case }}" "${{ matrix.role }}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mesh-${{ matrix.role }}-${{ matrix.case }}
+          path: embedded/distributed-out/
+          if-no-files-found: error
+          retention-days: 30
+  evaluate:
+    needs: solve
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: mesh-*
+          merge-multiple: true
+          path: embedded/distributed-proof
+      - working-directory: embedded
+        run: node distributed-reasoning.mjs evaluate distributed-proof distributed-results
+      - run: python -m unittest discover -s tests
+      - run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?per_page=100" > jobs.json
+          python - <<'PY'
+          import json
+          from datetime import datetime
+          jobs=[j for j in json.load(open("jobs.json"))["jobs"] if j["name"].startswith("mesh-")]
+          assert len(jobs)==20 and all(j["conclusion"]=="success" for j in jobs)
+          result={}
+          for wave,roles in [('translate',['translation']),('extract',['reasoning']),('solve',['math','coding'])]:
+              ts=[(datetime.fromisoformat(j["started_at"].replace("Z","+00:00")),datetime.fromisoformat(j["completed_at"].replace("Z","+00:00"))) for j in jobs if j["name"].split("-")[1] in roles]
+              result[wave]={"jobs":len(ts),"peak":max(sum(a<=t<b for a,b in ts) for t,_ in ts)}
+          print(json.dumps(result))
+          json.dump(result,open("embedded/distributed-results/concurrency.json","w"),indent=2)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: distributed-proof-${{ github.run_id }}
+          path: embedded/distributed-results/
+          if-no-files-found: error
+          retention-days: 30
+      - run: python -c 'import json; assert json.load(open("embedded/distributed-results/metrics.json"))["accepted"], "Distributed reasoning acceptance failed"'
+  persist:
+    needs: evaluate
+    if: github.ref == 'refs/heads/feat/stage13-distributed-reasoning'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: distributed-proof-${{ github.run_id }}
+          path: embedded/distributed-results
+      - run: |
+          mkdir -p embedded/evidence/stage13
+          cp embedded/distributed-results/*.json embedded/evidence/stage13/
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add embedded/evidence/stage13/
+          git commit -m "Persist accepted Stage 13 distributed reasoning evidence"
+          git push origin HEAD:refs/heads/feat/stage13-distributed-reasoning
