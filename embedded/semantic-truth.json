@@ -1,0 +1,22 @@
+{
+  "q00": "embedding-0",
+  "q01": "embedding-1",
+  "q02": "embedding-2",
+  "q03": "embedding-3",
+  "q04": "sentiment-0",
+  "q05": "sentiment-1",
+  "q06": "sentiment-2",
+  "q07": "sentiment-3",
+  "q08": "entities-0",
+  "q09": "entities-1",
+  "q10": "entities-2",
+  "q11": "entities-3",
+  "q12": "generation-0",
+  "q13": "generation-1",
+  "q14": "generation-2",
+  "q15": "generation-3",
+  "q16": "vision-0",
+  "q17": "vision-1",
+  "q18": "vision-2",
+  "q19": "vision-3"
+}
