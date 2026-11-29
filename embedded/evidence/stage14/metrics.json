@@ -1,0 +1,177 @@
+{
+  "schema": "neuralmesh-adaptive-proof-v1",
+  "run": "46258694616",
+  "commit": "08155a6aad7d93473d951ef1146a5655354136b6",
+  "accepted": true,
+  "workers": 20,
+  "training": 10,
+  "holdout": 10,
+  "selected": 9,
+  "direct": 5,
+  "translated": 7,
+  "selected_calls": 15,
+  "always_direct_calls": 10,
+  "always_translated_calls": 20,
+  "actual_benchmark_calls": 60,
+  "policy_sha": "c67e3a573c4b44ec02668c056a2ea4cc7191abcd16c9e35b2186ef569f066f3f",
+  "gates": {
+    "different_routes": true,
+    "accuracy": true,
+    "baseline": true,
+    "calls": true,
+    "strengthened": true,
+    "weakened": true
+  },
+  "details": [
+    {
+      "id": "edge-10",
+      "language": "es",
+      "selected": "translated",
+      "answers": {
+        "direct": "El coche de Pedro es verde",
+        "translated": "green"
+      },
+      "hits": {
+        "direct": false,
+        "translated": true
+      },
+      "correct": true,
+      "calls": 2
+    },
+    {
+      "id": "edge-11",
+      "language": "es",
+      "selected": "translated",
+      "answers": {
+        "direct": "bebe agua",
+        "translated": "water"
+      },
+      "hits": {
+        "direct": false,
+        "translated": true
+      },
+      "correct": true,
+      "calls": 2
+    },
+    {
+      "id": "edge-12",
+      "language": "es",
+      "selected": "translated",
+      "answers": {
+        "direct": "El libro está sobre la mesa. La llave está en el bolsillo",
+        "translated": "on the table"
+      },
+      "hits": {
+        "direct": false,
+        "translated": true
+      },
+      "correct": true,
+      "calls": 2
+    },
+    {
+      "id": "edge-13",
+      "language": "es",
+      "selected": "translated",
+      "answers": {
+        "direct": "La taza contiene té",
+        "translated": "tea"
+      },
+      "hits": {
+        "direct": false,
+        "translated": false
+      },
+      "correct": false,
+      "calls": 2
+    },
+    {
+      "id": "edge-14",
+      "language": "es",
+      "selected": "translated",
+      "answers": {
+        "direct": "La tienda abre el lunes",
+        "translated": "Monday"
+      },
+      "hits": {
+        "direct": false,
+        "translated": true
+      },
+      "correct": true,
+      "calls": 2
+    },
+    {
+      "id": "edge-15",
+      "language": "en",
+      "selected": "direct",
+      "answers": {
+        "direct": "purple",
+        "translated": "lindie"
+      },
+      "hits": {
+        "direct": true,
+        "translated": false
+      },
+      "correct": true,
+      "calls": 1
+    },
+    {
+      "id": "edge-16",
+      "language": "en",
+      "selected": "direct",
+      "answers": {
+        "direct": "tea",
+        "translated": "tea"
+      },
+      "hits": {
+        "direct": true,
+        "translated": true
+      },
+      "correct": true,
+      "calls": 1
+    },
+    {
+      "id": "edge-17",
+      "language": "en",
+      "selected": "direct",
+      "answers": {
+        "direct": "on the desk",
+        "translated": "on the desk"
+      },
+      "hits": {
+        "direct": true,
+        "translated": true
+      },
+      "correct": true,
+      "calls": 1
+    },
+    {
+      "id": "edge-18",
+      "language": "en",
+      "selected": "direct",
+      "answers": {
+        "direct": "soup",
+        "translated": "The Glass 420, The Black"
+      },
+      "hits": {
+        "direct": true,
+        "translated": false
+      },
+      "correct": true,
+      "calls": 1
+    },
+    {
+      "id": "edge-19",
+      "language": "en",
+      "selected": "direct",
+      "answers": {
+        "direct": "Friday",
+        "translated": "Friday"
+      },
+      "hits": {
+        "direct": true,
+        "translated": true
+      },
+      "correct": true,
+      "calls": 1
+    }
+  ]
+}
