@@ -47,7 +47,7 @@ function rank(s,v){assert(unit(v));return s.records.map(r=>({id:r.content.id,sco
 function invariants(s){
  const duplicate=structuredClone(s),first=duplicate.records[0].content,root=duplicate.root;
  assert.equal(append(duplicate,structuredClone(first)),false);assert.equal(duplicate.root,root);
- assert.throws(()=>append(duplicate,{...first,text:first.text+' conflict'}));
+ assert.throws(()=>append(duplicate,{...first,vector:first.vector.map(x=>-x)}), /conflicting immutable record/);
  const tampered=structuredClone(s);tampered.records[0].content.vector[0]+=.1;assert.throws(()=>validate(tampered));
  const reordered=structuredClone(s);[reordered.records[0],reordered.records[1]]=[reordered.records[1],reordered.records[0]];assert.throws(()=>validate(reordered));
  return {duplicate_idempotent:true,conflicting_id_rejected:true,tampering_rejected:true,reordering_rejected:true};
