@@ -7,6 +7,10 @@
 
 An experimental distributed neural mesh built on GitHub Actions.
 
+## Stage 17 — dynamic resource allocation (verified)
+
+[Resource-aware scheduling and evidence](docs/STAGE17_RESOURCE_ALLOCATION.md): all 20 tasks routed correctly and executed by 12 workers, 19/20 behavioral checks, 40% fewer specialist loads and 48.65% lower locked specialist file volume versus analytical singleton allocation, all 15 jobs and 76 regression tests passed. Constrained planning preserves urgent jobs and defers overflow. Stage 18 addresses external tools.
+
 ## Stage 16 — continuous learning (verified)
 
 [Incremental supervised router learning](docs/STAGE16_CONTINUOUS_LEARNING.md): two successive updates, 40→58→70 feedback events, five→eight→ten learned specialist classes, 10/20→16/20→20/20 fresh routing accuracy, 30/30 historical retention, 20 concurrent readers and 76 legacy tests passed. The pretrained models and accepted default runtime remain unchanged. Stage 17 addresses dynamic resource allocation.
