@@ -1,0 +1,82 @@
+[
+  {
+    "id": "learn-00",
+    "text": "Create a numerical vector encoding the meaning of a text passage."
+  },
+  {
+    "id": "learn-01",
+    "text": "Represent this document in a semantic similarity search space."
+  },
+  {
+    "id": "learn-02",
+    "text": "Judge if the customer review expresses a positive or negative opinion."
+  },
+  {
+    "id": "learn-03",
+    "text": "Determine whether this feedback conveys approval or dissatisfaction."
+  },
+  {
+    "id": "learn-04",
+    "text": "Extract the names of people and cities mentioned in this article."
+  },
+  {
+    "id": "learn-05",
+    "text": "Label named persons and geographical locations in the supplied text."
+  },
+  {
+    "id": "learn-06",
+    "text": "Continue the incomplete opening sentence with a few new words."
+  },
+  {
+    "id": "learn-07",
+    "text": "Write the next part of an unfinished paragraph in natural language."
+  },
+  {
+    "id": "learn-08",
+    "text": "Classify the subject shown in the attached photograph."
+  },
+  {
+    "id": "learn-09",
+    "text": "Recognize the main object in the supplied image."
+  },
+  {
+    "id": "learn-10",
+    "text": "Calculate the numerical solution of this algebraic equation."
+  },
+  {
+    "id": "learn-11",
+    "text": "Determine the result of the arithmetic calculation involving percentages."
+  },
+  {
+    "id": "learn-12",
+    "text": "Implement the requested software function using Python code."
+  },
+  {
+    "id": "learn-13",
+    "text": "Return a programming snippet that solves the stated algorithm."
+  },
+  {
+    "id": "learn-14",
+    "text": "Find the answer to the question within the provided reference passage."
+  },
+  {
+    "id": "learn-15",
+    "text": "Read the context document and extract the specific answer span."
+  },
+  {
+    "id": "learn-16",
+    "text": "Give the English equivalent of this Spanish-language sentence."
+  },
+  {
+    "id": "learn-17",
+    "text": "Translate the attached Spanish paragraph into English text."
+  },
+  {
+    "id": "learn-18",
+    "text": "Write a transcript of the speech in the supplied audio clip."
+  },
+  {
+    "id": "learn-19",
+    "text": "Recognize spoken language in this recording and return the words as text."
+  }
+]

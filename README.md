@@ -7,6 +7,10 @@
 
 An experimental distributed neural mesh built on GitHub Actions.
 
+## Stage 16 — continuous learning (verified)
+
+[Incremental supervised router learning](docs/STAGE16_CONTINUOUS_LEARNING.md): two successive updates, 40→58→70 feedback events, five→eight→ten learned specialist classes, 10/20→16/20→20/20 fresh routing accuracy, 30/30 historical retention, 20 concurrent readers and 76 legacy tests passed. The pretrained models and accepted default runtime remain unchanged. Stage 17 addresses dynamic resource allocation.
+
 ## Stage 15 — memory consolidation (verified)
 
 [Three-layer memory catalog and evidence](docs/STAGE15_MEMORY_CONSOLIDATION.md): 214 derived entries, 221 variants, all 112 original records preserved, 20/20 top-three scoped recall, 18/20 top-one versus 15/20 unscoped, 868 versus 4420 vector comparisons, twenty concurrent readers and 76 legacy tests passed. Stage 16 addresses continuous learning.
