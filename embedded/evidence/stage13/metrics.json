@@ -1,0 +1,87 @@
+{
+  "schema": "neuralmesh-distributed-proof-v1",
+  "accepted": true,
+  "run": "46257910643",
+  "commit": "60e4f90680c8c12d832cb5ab51c858776ff81d15",
+  "workers": 20,
+  "collective": 5,
+  "isolated": 4,
+  "quantities": 15,
+  "code": 5,
+  "packet_integrity_challenge": true,
+  "semantic_challenge": true,
+  "collective_model_calls": 30,
+  "isolated_model_calls": 5,
+  "details": [
+    {
+      "id": "mesh-00",
+      "correct": true,
+      "quantities": 3,
+      "code_correct": true,
+      "baseline_correct": true,
+      "answer": 60,
+      "baseline": 60,
+      "gates": {
+        "source_quantities": true,
+        "math_agreement": true,
+        "code_agreement": true
+      }
+    },
+    {
+      "id": "mesh-01",
+      "correct": true,
+      "quantities": 3,
+      "code_correct": true,
+      "baseline_correct": true,
+      "answer": 80,
+      "baseline": 80,
+      "gates": {
+        "source_quantities": true,
+        "math_agreement": true,
+        "code_agreement": true
+      }
+    },
+    {
+      "id": "mesh-02",
+      "correct": true,
+      "quantities": 3,
+      "code_correct": true,
+      "baseline_correct": true,
+      "answer": 80,
+      "baseline": 80,
+      "gates": {
+        "source_quantities": true,
+        "math_agreement": true,
+        "code_agreement": true
+      }
+    },
+    {
+      "id": "mesh-03",
+      "correct": true,
+      "quantities": 3,
+      "code_correct": true,
+      "baseline_correct": true,
+      "answer": 75,
+      "baseline": 75,
+      "gates": {
+        "source_quantities": true,
+        "math_agreement": true,
+        "code_agreement": true
+      }
+    },
+    {
+      "id": "mesh-04",
+      "correct": true,
+      "quantities": 3,
+      "code_correct": true,
+      "baseline_correct": false,
+      "answer": 35,
+      "baseline": 7,
+      "gates": {
+        "source_quantities": true,
+        "math_agreement": true,
+        "code_agreement": true
+      }
+    }
+  ]
+}

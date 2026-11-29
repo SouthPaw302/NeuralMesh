@@ -1,0 +1,157 @@
+[
+  {
+    "payload": {
+      "schema": "neuralmesh-distributed-result-v1",
+      "case": "mesh-00",
+      "run": "46257910643",
+      "commit": "60e4f90680c8c12d832cb5ab51c858776ff81d15",
+      "packet_hashes": [
+        "02322010cecf535b20393d6010ae00dad5edfb92aefc61f27e4cb072e6dbcf92",
+        "376e6c05688c37ba041e442f2f5f45083d735828dc0692121eb542a2f509cb62",
+        "2a645e0b37de4f91beec90401a2af8700f16a2cf8e1d37c0637f39a7ca6c07c0",
+        "2d01ce8c1ae8d68e97696d5b8901508b6bf12279e09469e77163a358eaf7f7e0"
+      ],
+      "translation": "The warehouse received 18 boxes, each box contains 4 bottles, 12 bottles were sent to the hospital.",
+      "extracted": [
+        18,
+        4,
+        12
+      ],
+      "math": 60,
+      "code": 60,
+      "baseline": 60,
+      "gates": {
+        "source_quantities": true,
+        "math_agreement": true,
+        "code_agreement": true
+      },
+      "accepted": true,
+      "answer": 60
+    },
+    "sha256": "61f706f022da686569a228260802e2d36a0e6e8f5aa8c595cfbfc4c0866d3d89"
+  },
+  {
+    "payload": {
+      "schema": "neuralmesh-distributed-result-v1",
+      "case": "mesh-01",
+      "run": "46257910643",
+      "commit": "60e4f90680c8c12d832cb5ab51c858776ff81d15",
+      "packet_hashes": [
+        "1a1fed103a99c58fc7b05f2dd63340fc26bc8d8cba1b947c73302e77d88634b4",
+        "a9ac563107b8b2522d796f0296d97ccea826d2a8659a8a71eae039d642105398",
+        "c7e9eeeba93954031f8bbe1fd8f15db20e3a47f5292bc825036e7c25f3e478e8",
+        "b399ad479b5f044a7fd482b69ce51d7a8deef0743752850d4f0d599ae371d9e5"
+      ],
+      "translation": "The school bought 15 packages. Each package contains 6 pencils. Students used 10 pencils.",
+      "extracted": [
+        15,
+        6,
+        10
+      ],
+      "math": 80,
+      "code": 80,
+      "baseline": 80,
+      "gates": {
+        "source_quantities": true,
+        "math_agreement": true,
+        "code_agreement": true
+      },
+      "accepted": true,
+      "answer": 80
+    },
+    "sha256": "920be810aae7667c9e9b20c1f5d475d7ea66f68fd444d0369968066f5c44d3eb"
+  },
+  {
+    "payload": {
+      "schema": "neuralmesh-distributed-result-v1",
+      "case": "mesh-02",
+      "run": "46257910643",
+      "commit": "60e4f90680c8c12d832cb5ab51c858776ff81d15",
+      "packet_hashes": [
+        "de1a0ccf103983eebc9d88b13ebfb92ab07f2aa48e90956b53b55c4b616ca57d",
+        "548b2641260ff0d977d452059da787a3d7b60c5444c70e0b7a9b2b891514d9eb",
+        "33bd3ecf4192870127c7e2f9caa333d1611de7e331dd38e850708c2d65309732",
+        "453cfdcc2ee23c2cc0973b8ad102931b14b1c9186ae0093e2618774a457fa478"
+      ],
+      "translation": "The farm has 12 baskets. Each basket contains 8 apples. The family ate 16 apples.",
+      "extracted": [
+        12,
+        8,
+        16
+      ],
+      "math": 80,
+      "code": 80,
+      "baseline": 80,
+      "gates": {
+        "source_quantities": true,
+        "math_agreement": true,
+        "code_agreement": true
+      },
+      "accepted": true,
+      "answer": 80
+    },
+    "sha256": "9471276afae3a684e7d5638794d97b15f67cdfe9eddc848ee618f7efabe5f522"
+  },
+  {
+    "payload": {
+      "schema": "neuralmesh-distributed-result-v1",
+      "case": "mesh-03",
+      "run": "46257910643",
+      "commit": "60e4f90680c8c12d832cb5ab51c858776ff81d15",
+      "packet_hashes": [
+        "0056bf544a1b08eed638c6a4f598f681e1eaca8386c6c2e441059105e68efb87",
+        "15b2a969fec089b703032bc4fdf43384c5a511640add01179dc57ca5e978d547",
+        "060ab26bcbdd3b07a13cc2d983e6a8c34e01fbb6b1eeb32cacb8c3428caa41f0",
+        "db77f6553c95232edc33c4c32b8e84104f9b96e043b151a8cdedb0f0b794b264"
+      ],
+      "translation": "The store received 20 boxes, each box contains 5 books, the store sold 25 books.",
+      "extracted": [
+        20,
+        5,
+        25
+      ],
+      "math": 75,
+      "code": 75,
+      "baseline": 75,
+      "gates": {
+        "source_quantities": true,
+        "math_agreement": true,
+        "code_agreement": true
+      },
+      "accepted": true,
+      "answer": 75
+    },
+    "sha256": "e77b85d174ee5fc76e7645a886ab713368824abf70a0dc293bb1c656ff38ebdd"
+  },
+  {
+    "payload": {
+      "schema": "neuralmesh-distributed-result-v1",
+      "case": "mesh-04",
+      "run": "46257910643",
+      "commit": "60e4f90680c8c12d832cb5ab51c858776ff81d15",
+      "packet_hashes": [
+        "fd0245461ecb730f0ace5c60bb9eaa6d3d527cdc3529811c1767e89c709d6d35",
+        "077639475b9d2b8c21ddafdbb601315672f12a67a1fab14b073f4e4d9f1222ff",
+        "cd6f1aee1410b069bba25ebeae575ac31d651fd61af38e19a466bae77404b81e",
+        "4efa85d6e03b30aa5d7d6d146d26a7842ef4cdb3753712f3f99692d1fe58a115"
+      ],
+      "translation": "The museum has 14 rooms. Each room contains 3 paintings. The museum lent 7 paintings.",
+      "extracted": [
+        14,
+        3,
+        7
+      ],
+      "math": 35,
+      "code": 35,
+      "baseline": 7,
+      "gates": {
+        "source_quantities": true,
+        "math_agreement": true,
+        "code_agreement": true
+      },
+      "accepted": true,
+      "answer": 35
+    },
+    "sha256": "ff95e1126bf56d031948c45a33dc4daf023b12defcd1e10ff5a703518b6a6514"
+  }
+]

@@ -1,0 +1,1687 @@
+[
+  {
+    "payload": {
+      "schema": "neuralmesh-distributed-packet-v1",
+      "case": "mesh-00",
+      "case_sha": "1509c1fc772a6d5843b5de6a7066ae7fdf17bfa3cda2635170a7bd447aee15d9",
+      "role": "translation",
+      "run": "46257910643",
+      "commit": "60e4f90680c8c12d832cb5ab51c858776ff81d15",
+      "model": {
+        "repo": "Xenova/opus-mt-es-en",
+        "task": "translation",
+        "dtype": "q8",
+        "files": [
+          "onnx/encoder_model_quantized.onnx",
+          "onnx/decoder_model_merged_quantized.onnx"
+        ],
+        "revision": "eadfd7c658a9d8929ac3b8e996b68a68e2c7d480",
+        "artifacts": {
+          "config.json": {
+            "sha256": "fab3a7f93185bc5aa7b419f6a1e6e74d98c8f2a506c94493d3019bf46da3478d",
+            "bytes": 1433
+          },
+          "generation_config.json": {
+            "sha256": "b743baabb7da4c1a2f19fe558bd6b4c0c7c3b0762fcb5ca7a48fe5a2c2219803",
+            "bytes": 293
+          },
+          "onnx/decoder_model_merged_quantized.onnx": {
+            "sha256": "4cd91ab30240d295ce907b5100826031838c672005e57e524d711122d75605fa",
+            "bytes": 60212804
+          },
+          "onnx/encoder_model_quantized.onnx": {
+            "sha256": "c01e70f8455efc350831aa2af7ed187b16829241f0018ba07d1ba643a391bc18",
+            "bytes": 52899742
+          },
+          "quantize_config.json": {
+            "sha256": "32efb50846460e87751a4633d7045ec354da0234b02d8bce8960ba6a69b00ea5",
+            "bytes": 3124
+          },
+          "source.spm": {
+            "sha256": "e236ee6d866b635c0142114f8647f39831f9d92534aa2aad75c942f6a78ad0e3",
+            "bytes": 825924
+          },
+          "special_tokens_map.json": {
+            "sha256": "5e4d1f5e759d74cb1c2fe1d165cfc62b5237aa904de759380cd6f43042eec723",
+            "bytes": 74
+          },
+          "target.spm": {
+            "sha256": "4dd547c24816a335e7b0b2e63376a8f1b3cbfc671eda5ab808dd44fdadaa8791",
+            "bytes": 801636
+          },
+          "tokenizer.json": {
+            "sha256": "285eb29e7155ee48851a77960797813f86a125f70d2c1a124f613f1fbd2b19c3",
+            "bytes": 6262682
+          },
+          "tokenizer_config.json": {
+            "sha256": "e1fac15a910169d5b5ec07a13b0374273626a239b5142db10be229ca66cc52a9",
+            "bytes": 282
+          },
+          "vocab.json": {
+            "sha256": "b074b4cca0036ade5a39ea97faabd534e1015482c480fc2cb02c6481983eb163",
+            "bytes": 1720044
+          }
+        }
+      },
+      "dependencies": [],
+      "inputs": [
+        {
+          "specialist": "translation",
+          "text": "El almacén recibió 18 cajas. Cada caja contiene 4 botellas. Se enviaron 12 botellas al hospital."
+        }
+      ],
+      "input_digests": [
+        "06ce42a1307cc426796e4ba0d900e9d30248ccaf6a4cfd526faa8990a49896f2"
+      ],
+      "outputs": [
+        [
+          {
+            "translation_text": "The warehouse received 18 boxes, each box contains 4 bottles, 12 bottles were sent to the hospital."
+          }
+        ]
+      ]
+    },
+    "sha256": "02322010cecf535b20393d6010ae00dad5edfb92aefc61f27e4cb072e6dbcf92"
+  },
+  {
+    "payload": {
+      "schema": "neuralmesh-distributed-packet-v1",
+      "case": "mesh-00",
+      "case_sha": "1509c1fc772a6d5843b5de6a7066ae7fdf17bfa3cda2635170a7bd447aee15d9",
+      "role": "reasoning",
+      "run": "46257910643",
+      "commit": "60e4f90680c8c12d832cb5ab51c858776ff81d15",
+      "model": {
+        "repo": "Xenova/distilbert-base-cased-distilled-squad",
+        "task": "question-answering",
+        "dtype": "q8",
+        "files": [
+          "onnx/model_quantized.onnx"
+        ],
+        "revision": "bdbb0a5e9c617c3c7ea9f3cbaf2be3ad871bcd7d",
+        "artifacts": {
+          "config.json": {
+            "sha256": "7fb86e3e72b743b46c4aae43933e0e8cd5b5691e2a4884c795a68845f56f2e99",
+            "bytes": 569
+          },
+          "onnx/model_quantized.onnx": {
+            "sha256": "fb134f63a53c22ce070ccaedd3a299b57ed546e71ab391579e418e8d0bd69ee6",
+            "bytes": 65811627
+          },
+          "special_tokens_map.json": {
+            "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+            "bytes": 125
+          },
+          "tokenizer.json": {
+            "sha256": "343989712a36cd8b253efeaf8baf6a08b9d2583f78e395e83832e8ee9f8d8ee1",
+            "bytes": 668923
+          },
+          "tokenizer_config.json": {
+            "sha256": "90f2948be0167107e7663ad93ad5b83066bb4eb8431e1bfcbef4921f5fdd039e",
+            "bytes": 321
+          },
+          "vocab.txt": {
+            "sha256": "eeaa9875b23b04b4c54ef759d03db9d1ba1554838f8fb26c5d96fa551df93d02",
+            "bytes": 213450
+          }
+        }
+      },
+      "dependencies": [
+        "02322010cecf535b20393d6010ae00dad5edfb92aefc61f27e4cb072e6dbcf92"
+      ],
+      "inputs": [
+        {
+          "specialist": "reasoning",
+          "text": "How many boxes did the warehouse receive?",
+          "context": "The warehouse received 18 boxes, each box contains 4 bottles, 12 bottles were sent to the hospital."
+        },
+        {
+          "specialist": "reasoning",
+          "text": "How many bottles does each box contain?",
+          "context": "The warehouse received 18 boxes, each box contains 4 bottles, 12 bottles were sent to the hospital."
+        },
+        {
+          "specialist": "reasoning",
+          "text": "How many bottles were sent to the hospital?",
+          "context": "The warehouse received 18 boxes, each box contains 4 bottles, 12 bottles were sent to the hospital."
+        }
+      ],
+      "input_digests": [
+        "1d7b0f8a9bda803d5525e7db47da94004f8bf16ba30fdc33fefb4e7ed3e004b3",
+        "cc365dde3e317a51136e5b0a6864611eb92812ba84313ae5146a33659a0d560d",
+        "0a89582c12e3d2e12436591345a6944fcdb7a672a2265070f2b7361acda05ded"
+      ],
+      "outputs": [
+        {
+          "answer": "18",
+          "score": 0.8691859723917076
+        },
+        {
+          "answer": "4",
+          "score": 0.6735370814113161
+        },
+        {
+          "answer": "12",
+          "score": 0.8784993250904106
+        }
+      ]
+    },
+    "sha256": "376e6c05688c37ba041e442f2f5f45083d735828dc0692121eb542a2f509cb62"
+  },
+  {
+    "payload": {
+      "schema": "neuralmesh-distributed-packet-v1",
+      "case": "mesh-00",
+      "case_sha": "1509c1fc772a6d5843b5de6a7066ae7fdf17bfa3cda2635170a7bd447aee15d9",
+      "role": "math",
+      "run": "46257910643",
+      "commit": "60e4f90680c8c12d832cb5ab51c858776ff81d15",
+      "model": {
+        "repo": "onnx-community/Qwen2.5-Math-1.5B-Instruct",
+        "task": "text-generation",
+        "dtype": "q4",
+        "files": [
+          "onnx/model_q4.onnx"
+        ],
+        "revision": "29b745e87b28faa666ea598ee43b4db439144be6",
+        "artifacts": {
+          "added_tokens.json": {
+            "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+            "bytes": 605
+          },
+          "config.json": {
+            "sha256": "dba177a9d487bda1f47b6ad34485768b7136d2267b9fcecd328d27d77926d835",
+            "bytes": 811
+          },
+          "generation_config.json": {
+            "sha256": "cf58dd569bfdde55d3d62b43416ad2a4da3be089089a0c432d86506fb618ccb5",
+            "bytes": 139
+          },
+          "merges.txt": {
+            "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+            "bytes": 1671853
+          },
+          "onnx/model_q4.onnx": {
+            "sha256": "c00fb4d8c11c5888845408916d126d2c636c2c4f0f4b96ed4bb59531a79c5594",
+            "bytes": 1758206404
+          },
+          "quantize_config.json": {
+            "sha256": "8da6e4e50ef7c210ba66a98a4256e6d60e38cef8a9a9c74d327251aaf4e78767",
+            "bytes": 285
+          },
+          "special_tokens_map.json": {
+            "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+            "bytes": 613
+          },
+          "tokenizer.json": {
+            "sha256": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf",
+            "bytes": 7031673
+          },
+          "tokenizer_config.json": {
+            "sha256": "1a4b7678803ae074740c378b8de4d7ef22e3f6b436ccdd8a3a9ebea5d34c9dcf",
+            "bytes": 7316
+          },
+          "vocab.json": {
+            "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+            "bytes": 2776833
+          }
+        }
+      },
+      "dependencies": [
+        "376e6c05688c37ba041e442f2f5f45083d735828dc0692121eb542a2f509cb62"
+      ],
+      "inputs": [
+        {
+          "specialist": "math",
+          "text": "Calculate 18 * 4 - 12. Give the final numerical answer."
+        },
+        {
+          "specialist": "math",
+          "text": "El almacén recibió 18 cajas. Cada caja contiene 4 botellas. Se enviaron 12 botellas al hospital. Multiply the number of boxes by the bottles per box, then subtract the bottles shipped. Give the final numerical answer."
+        }
+      ],
+      "input_digests": [
+        "7bafda153c6d5760b7c2435569fead0a58955d14d471103cb5ca87984ebc2ed3",
+        "5724f701ef956c4fc47b63109bba1c472c2d9602d04a3af77d117ae48856f04b"
+      ],
+      "outputs": [
+        [
+          {
+            "generated_text": "To solve the arithmetic problem \\(18 \\times 4 - 12\\), we need to follow the order of operations, often remembered by the acronym PEMDAS (Parentheses, Exponents, Multiplication and Division (from left to right), Addition and Subtraction (from left to right)).\n\nStep 1: Perform the multiplication.\n\\[18 \\times 4 = 72\\]\n\nStep 2: Perform the subtraction.\n\\[72 - 12 = 60\\]\n\nSo, the final numerical answer is \\(\\boxed{60}\\)."
+          }
+        ],
+        [
+          {
+            "generated_text": "To solve the problem, we need to follow these steps:\n\n1. Determine the total number of botas.\n2. Multiply the number of boxes by the number of bottles per box.\n3. Subtract the number of bottles shipped to the hospital from the total number of bottles.\n\nLet's go through each step in detail.\n\n1. Determine the total number of botas.\n   - El almena has 18 jays.\n   - Each jay contains 4 botas.\n   - Therefore, the total number of botas is \\(18 \\times 4 = 72\\).\n\n2. Multiply the number of boxes by the number of bottles per box.\n   - The number of boxes is 18.\n   - The number of bottles per box is 4.\n   - Therefore, the total number of bottles is \\(18 \\times 4 = 72\\).\n\n3. Subtract the number of bottles shipped to the hospital from the total number of bottles.\n   - The total number of bottles is 72.\n   - The number of bottles shipped to the hospital is 12.\n   - Therefore, the final number of bottles is \\(72 - 12 = 60\\).\n\nThe final numerical answer is \\(\\boxed{60}\\)."
+          }
+        ]
+      ]
+    },
+    "sha256": "2a645e0b37de4f91beec90401a2af8700f16a2cf8e1d37c0637f39a7ca6c07c0"
+  },
+  {
+    "payload": {
+      "schema": "neuralmesh-distributed-packet-v1",
+      "case": "mesh-00",
+      "case_sha": "1509c1fc772a6d5843b5de6a7066ae7fdf17bfa3cda2635170a7bd447aee15d9",
+      "role": "coding",
+      "run": "46257910643",
+      "commit": "60e4f90680c8c12d832cb5ab51c858776ff81d15",
+      "model": {
+        "repo": "onnx-community/Qwen2.5-Coder-0.5B-Instruct",
+        "task": "text-generation",
+        "dtype": "q4",
+        "files": [
+          "onnx/model_q4.onnx"
+        ],
+        "revision": "604bb1988ff789d5024d589c63cf9ae81c0c8ab5",
+        "artifacts": {
+          "added_tokens.json": {
+            "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+            "bytes": 605
+          },
+          "config.json": {
+            "sha256": "0cc602159ab086bffa8500296b95f067dfc6b690863f7393b3ac5c82137c059b",
+            "bytes": 916
+          },
+          "generation_config.json": {
+            "sha256": "519a8db66fcfd0d18731eb75169ff8393a6f9c479fd50142fb5ee2580bb9ae64",
+            "bytes": 243
+          },
+          "merges.txt": {
+            "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+            "bytes": 1671853
+          },
+          "onnx/model_q4.onnx": {
+            "sha256": "2df7ea9739c3c26bd9d2cad0815768a5a0a985d4b5548b7de80c5e85e9a97b47",
+            "bytes": 862087110
+          },
+          "special_tokens_map.json": {
+            "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+            "bytes": 613
+          },
+          "tokenizer.json": {
+            "sha256": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa",
+            "bytes": 11421896
+          },
+          "tokenizer_config.json": {
+            "sha256": "6a14243f0ae04884e597b3f032c05e15de9f417318fdcac24ab4e2680e691430",
+            "bytes": 7849
+          },
+          "vocab.json": {
+            "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+            "bytes": 2776833
+          }
+        }
+      },
+      "dependencies": [
+        "376e6c05688c37ba041e442f2f5f45083d735828dc0692121eb542a2f509cb62"
+      ],
+      "inputs": [
+        {
+          "specialist": "coding",
+          "text": "Write a Python arithmetic expression for 18 * 4 - 12. Return only the expression, without evaluating it."
+        }
+      ],
+      "input_digests": [
+        "e6c66d548c4b86dacc9245e9ce444713b6b7b18fb19c1b6d9bb728609d985bc6"
+      ],
+      "outputs": [
+        [
+          {
+            "generated_text": "18 * 4 - 12"
+          }
+        ]
+      ]
+    },
+    "sha256": "2d01ce8c1ae8d68e97696d5b8901508b6bf12279e09469e77163a358eaf7f7e0"
+  },
+  {
+    "payload": {
+      "schema": "neuralmesh-distributed-packet-v1",
+      "case": "mesh-01",
+      "case_sha": "915beef7c332a3ddb9feec6443bb30e7732ead7f5c2cea3550615abfc6a1b6af",
+      "role": "translation",
+      "run": "46257910643",
+      "commit": "60e4f90680c8c12d832cb5ab51c858776ff81d15",
+      "model": {
+        "repo": "Xenova/opus-mt-es-en",
+        "task": "translation",
+        "dtype": "q8",
+        "files": [
+          "onnx/encoder_model_quantized.onnx",
+          "onnx/decoder_model_merged_quantized.onnx"
+        ],
+        "revision": "eadfd7c658a9d8929ac3b8e996b68a68e2c7d480",
+        "artifacts": {
+          "config.json": {
+            "sha256": "fab3a7f93185bc5aa7b419f6a1e6e74d98c8f2a506c94493d3019bf46da3478d",
+            "bytes": 1433
+          },
+          "generation_config.json": {
+            "sha256": "b743baabb7da4c1a2f19fe558bd6b4c0c7c3b0762fcb5ca7a48fe5a2c2219803",
+            "bytes": 293
+          },
+          "onnx/decoder_model_merged_quantized.onnx": {
+            "sha256": "4cd91ab30240d295ce907b5100826031838c672005e57e524d711122d75605fa",
+            "bytes": 60212804
+          },
+          "onnx/encoder_model_quantized.onnx": {
+            "sha256": "c01e70f8455efc350831aa2af7ed187b16829241f0018ba07d1ba643a391bc18",
+            "bytes": 52899742
+          },
+          "quantize_config.json": {
+            "sha256": "32efb50846460e87751a4633d7045ec354da0234b02d8bce8960ba6a69b00ea5",
+            "bytes": 3124
+          },
+          "source.spm": {
+            "sha256": "e236ee6d866b635c0142114f8647f39831f9d92534aa2aad75c942f6a78ad0e3",
+            "bytes": 825924
+          },
+          "special_tokens_map.json": {
+            "sha256": "5e4d1f5e759d74cb1c2fe1d165cfc62b5237aa904de759380cd6f43042eec723",
+            "bytes": 74
+          },
+          "target.spm": {
+            "sha256": "4dd547c24816a335e7b0b2e63376a8f1b3cbfc671eda5ab808dd44fdadaa8791",
+            "bytes": 801636
+          },
+          "tokenizer.json": {
+            "sha256": "285eb29e7155ee48851a77960797813f86a125f70d2c1a124f613f1fbd2b19c3",
+            "bytes": 6262682
+          },
+          "tokenizer_config.json": {
+            "sha256": "e1fac15a910169d5b5ec07a13b0374273626a239b5142db10be229ca66cc52a9",
+            "bytes": 282
+          },
+          "vocab.json": {
+            "sha256": "b074b4cca0036ade5a39ea97faabd534e1015482c480fc2cb02c6481983eb163",
+            "bytes": 1720044
+          }
+        }
+      },
+      "dependencies": [],
+      "inputs": [
+        {
+          "specialist": "translation",
+          "text": "La escuela compró 15 paquetes. Cada paquete contiene 6 lápices. Los estudiantes usaron 10 lápices."
+        }
+      ],
+      "input_digests": [
+        "b7eede35551948413e06b997722993baba2fd95833043f2ce48d66688b264fee"
+      ],
+      "outputs": [
+        [
+          {
+            "translation_text": "The school bought 15 packages. Each package contains 6 pencils. Students used 10 pencils."
+          }
+        ]
+      ]
+    },
+    "sha256": "1a1fed103a99c58fc7b05f2dd63340fc26bc8d8cba1b947c73302e77d88634b4"
+  },
+  {
+    "payload": {
+      "schema": "neuralmesh-distributed-packet-v1",
+      "case": "mesh-01",
+      "case_sha": "915beef7c332a3ddb9feec6443bb30e7732ead7f5c2cea3550615abfc6a1b6af",
+      "role": "reasoning",
+      "run": "46257910643",
+      "commit": "60e4f90680c8c12d832cb5ab51c858776ff81d15",
+      "model": {
+        "repo": "Xenova/distilbert-base-cased-distilled-squad",
+        "task": "question-answering",
+        "dtype": "q8",
+        "files": [
+          "onnx/model_quantized.onnx"
+        ],
+        "revision": "bdbb0a5e9c617c3c7ea9f3cbaf2be3ad871bcd7d",
+        "artifacts": {
+          "config.json": {
+            "sha256": "7fb86e3e72b743b46c4aae43933e0e8cd5b5691e2a4884c795a68845f56f2e99",
+            "bytes": 569
+          },
+          "onnx/model_quantized.onnx": {
+            "sha256": "fb134f63a53c22ce070ccaedd3a299b57ed546e71ab391579e418e8d0bd69ee6",
+            "bytes": 65811627
+          },
+          "special_tokens_map.json": {
+            "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+            "bytes": 125
+          },
+          "tokenizer.json": {
+            "sha256": "343989712a36cd8b253efeaf8baf6a08b9d2583f78e395e83832e8ee9f8d8ee1",
+            "bytes": 668923
+          },
+          "tokenizer_config.json": {
+            "sha256": "90f2948be0167107e7663ad93ad5b83066bb4eb8431e1bfcbef4921f5fdd039e",
+            "bytes": 321
+          },
+          "vocab.txt": {
+            "sha256": "eeaa9875b23b04b4c54ef759d03db9d1ba1554838f8fb26c5d96fa551df93d02",
+            "bytes": 213450
+          }
+        }
+      },
+      "dependencies": [
+        "1a1fed103a99c58fc7b05f2dd63340fc26bc8d8cba1b947c73302e77d88634b4"
+      ],
+      "inputs": [
+        {
+          "specialist": "reasoning",
+          "text": "How many packages did the school buy?",
+          "context": "The school bought 15 packages. Each package contains 6 pencils. Students used 10 pencils."
+        },
+        {
+          "specialist": "reasoning",
+          "text": "How many pencils does each package contain?",
+          "context": "The school bought 15 packages. Each package contains 6 pencils. Students used 10 pencils."
+        },
+        {
+          "specialist": "reasoning",
+          "text": "How many pencils did the students use?",
+          "context": "The school bought 15 packages. Each package contains 6 pencils. Students used 10 pencils."
+        }
+      ],
+      "input_digests": [
+        "528e41607a01c5520e1a6c880d870a86bb8c2ed69a6c1a5dbb6753c208f5a3c9",
+        "9392a7c1c964efa4c230a20580cf6756212cbbcde16c85051f40e8d8755bdbd1",
+        "fe14395b076b971cee0716914cba3bc65b5b6d4fef407520444bc251466fb505"
+      ],
+      "outputs": [
+        {
+          "answer": "15",
+          "score": 0.9207039576869218
+        },
+        {
+          "answer": "6",
+          "score": 0.8206530403698539
+        },
+        {
+          "answer": "10",
+          "score": 0.8071125614285719
+        }
+      ]
+    },
+    "sha256": "a9ac563107b8b2522d796f0296d97ccea826d2a8659a8a71eae039d642105398"
+  },
+  {
+    "payload": {
+      "schema": "neuralmesh-distributed-packet-v1",
+      "case": "mesh-01",
+      "case_sha": "915beef7c332a3ddb9feec6443bb30e7732ead7f5c2cea3550615abfc6a1b6af",
+      "role": "math",
+      "run": "46257910643",
+      "commit": "60e4f90680c8c12d832cb5ab51c858776ff81d15",
+      "model": {
+        "repo": "onnx-community/Qwen2.5-Math-1.5B-Instruct",
+        "task": "text-generation",
+        "dtype": "q4",
+        "files": [
+          "onnx/model_q4.onnx"
+        ],
+        "revision": "29b745e87b28faa666ea598ee43b4db439144be6",
+        "artifacts": {
+          "added_tokens.json": {
+            "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+            "bytes": 605
+          },
+          "config.json": {
+            "sha256": "dba177a9d487bda1f47b6ad34485768b7136d2267b9fcecd328d27d77926d835",
+            "bytes": 811
+          },
+          "generation_config.json": {
+            "sha256": "cf58dd569bfdde55d3d62b43416ad2a4da3be089089a0c432d86506fb618ccb5",
+            "bytes": 139
+          },
+          "merges.txt": {
+            "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+            "bytes": 1671853
+          },
+          "onnx/model_q4.onnx": {
+            "sha256": "c00fb4d8c11c5888845408916d126d2c636c2c4f0f4b96ed4bb59531a79c5594",
+            "bytes": 1758206404
+          },
+          "quantize_config.json": {
+            "sha256": "8da6e4e50ef7c210ba66a98a4256e6d60e38cef8a9a9c74d327251aaf4e78767",
+            "bytes": 285
+          },
+          "special_tokens_map.json": {
+            "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+            "bytes": 613
+          },
+          "tokenizer.json": {
+            "sha256": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf",
+            "bytes": 7031673
+          },
+          "tokenizer_config.json": {
+            "sha256": "1a4b7678803ae074740c378b8de4d7ef22e3f6b436ccdd8a3a9ebea5d34c9dcf",
+            "bytes": 7316
+          },
+          "vocab.json": {
+            "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+            "bytes": 2776833
+          }
+        }
+      },
+      "dependencies": [
+        "a9ac563107b8b2522d796f0296d97ccea826d2a8659a8a71eae039d642105398"
+      ],
+      "inputs": [
+        {
+          "specialist": "math",
+          "text": "Calculate 15 * 6 - 10. Give the final numerical answer."
+        },
+        {
+          "specialist": "math",
+          "text": "La escuela compró 15 paquetes. Cada paquete contiene 6 lápices. Los estudiantes usaron 10 lápices. Multiply the packages by the pencils per package, then subtract the pencils used. Give the final numerical answer."
+        }
+      ],
+      "input_digests": [
+        "025ffa2456bf2d172edfc9ab2006ba2c1e1fac673d7a061e7f2e00c6181a90c9",
+        "977bf3bfc30c15d37811cb085acd2222388e06a3f5a07b9318db3963295224e8"
+      ],
+      "outputs": [
+        [
+          {
+            "generated_text": "To solve the arithmetic problem \\(15 \\times 6 - 10\\), we need to follow the order of operations, often remembered by the acronym PEMDAS (Parentheses, Exponents, Multiplication and Division (from left to right), Addition and Subtraction (from left to right)).\n\nStep 1: Perform the multiplication.\n\\[15 \\times 6 = 90\\]\n\nStep 2: Perform the subtraction.\n\\[90 - 10 = 80\\]\n\nSo, the final numerical answer is \\(\\boxed{80}\\)."
+          }
+        ],
+        [
+          {
+            "generated_text": "To solve the problem, we need to follow these steps:\n\n1. Calculate the total number of pencils La countrey had initially.\n2. Subtract the number of pencils used from the total number of pencils.\n\nFirst, we calculate the total number of pencils:\n\\[\n15 \\text{ packages} \\times 6 \\text{ pencils per package} = 90 \\text{ pencils}\n\\]\n\nNext, we subtract the number of pencils used:\n\\[\n90 \\text{ pencils} - 10 \\text{ pencils used} = 80 \\text{ pencils}\n\\]\n\nSo, the final numerical answer is:\n\\[\n\\boxed{80}\n\\]"
+          }
+        ]
+      ]
+    },
+    "sha256": "c7e9eeeba93954031f8bbe1fd8f15db20e3a47f5292bc825036e7c25f3e478e8"
+  },
+  {
+    "payload": {
+      "schema": "neuralmesh-distributed-packet-v1",
+      "case": "mesh-01",
+      "case_sha": "915beef7c332a3ddb9feec6443bb30e7732ead7f5c2cea3550615abfc6a1b6af",
+      "role": "coding",
+      "run": "46257910643",
+      "commit": "60e4f90680c8c12d832cb5ab51c858776ff81d15",
+      "model": {
+        "repo": "onnx-community/Qwen2.5-Coder-0.5B-Instruct",
+        "task": "text-generation",
+        "dtype": "q4",
+        "files": [
+          "onnx/model_q4.onnx"
+        ],
+        "revision": "604bb1988ff789d5024d589c63cf9ae81c0c8ab5",
+        "artifacts": {
+          "added_tokens.json": {
+            "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+            "bytes": 605
+          },
+          "config.json": {
+            "sha256": "0cc602159ab086bffa8500296b95f067dfc6b690863f7393b3ac5c82137c059b",
+            "bytes": 916
+          },
+          "generation_config.json": {
+            "sha256": "519a8db66fcfd0d18731eb75169ff8393a6f9c479fd50142fb5ee2580bb9ae64",
+            "bytes": 243
+          },
+          "merges.txt": {
+            "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+            "bytes": 1671853
+          },
+          "onnx/model_q4.onnx": {
+            "sha256": "2df7ea9739c3c26bd9d2cad0815768a5a0a985d4b5548b7de80c5e85e9a97b47",
+            "bytes": 862087110
+          },
+          "special_tokens_map.json": {
+            "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+            "bytes": 613
+          },
+          "tokenizer.json": {
+            "sha256": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa",
+            "bytes": 11421896
+          },
+          "tokenizer_config.json": {
+            "sha256": "6a14243f0ae04884e597b3f032c05e15de9f417318fdcac24ab4e2680e691430",
+            "bytes": 7849
+          },
+          "vocab.json": {
+            "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+            "bytes": 2776833
+          }
+        }
+      },
+      "dependencies": [
+        "a9ac563107b8b2522d796f0296d97ccea826d2a8659a8a71eae039d642105398"
+      ],
+      "inputs": [
+        {
+          "specialist": "coding",
+          "text": "Write a Python arithmetic expression for 15 * 6 - 10. Return only the expression, without evaluating it."
+        }
+      ],
+      "input_digests": [
+        "746f1fd5bed36113425b91ce661093470c4119f2bfa570eba4836f8d0ed32162"
+      ],
+      "outputs": [
+        [
+          {
+            "generated_text": "15 * 6 - 10"
+          }
+        ]
+      ]
+    },
+    "sha256": "b399ad479b5f044a7fd482b69ce51d7a8deef0743752850d4f0d599ae371d9e5"
+  },
+  {
+    "payload": {
+      "schema": "neuralmesh-distributed-packet-v1",
+      "case": "mesh-02",
+      "case_sha": "8b925b9c32aafc42601f716c90a0f6c60382fc366cfc90eb3689bc97c39d15d1",
+      "role": "translation",
+      "run": "46257910643",
+      "commit": "60e4f90680c8c12d832cb5ab51c858776ff81d15",
+      "model": {
+        "repo": "Xenova/opus-mt-es-en",
+        "task": "translation",
+        "dtype": "q8",
+        "files": [
+          "onnx/encoder_model_quantized.onnx",
+          "onnx/decoder_model_merged_quantized.onnx"
+        ],
+        "revision": "eadfd7c658a9d8929ac3b8e996b68a68e2c7d480",
+        "artifacts": {
+          "config.json": {
+            "sha256": "fab3a7f93185bc5aa7b419f6a1e6e74d98c8f2a506c94493d3019bf46da3478d",
+            "bytes": 1433
+          },
+          "generation_config.json": {
+            "sha256": "b743baabb7da4c1a2f19fe558bd6b4c0c7c3b0762fcb5ca7a48fe5a2c2219803",
+            "bytes": 293
+          },
+          "onnx/decoder_model_merged_quantized.onnx": {
+            "sha256": "4cd91ab30240d295ce907b5100826031838c672005e57e524d711122d75605fa",
+            "bytes": 60212804
+          },
+          "onnx/encoder_model_quantized.onnx": {
+            "sha256": "c01e70f8455efc350831aa2af7ed187b16829241f0018ba07d1ba643a391bc18",
+            "bytes": 52899742
+          },
+          "quantize_config.json": {
+            "sha256": "32efb50846460e87751a4633d7045ec354da0234b02d8bce8960ba6a69b00ea5",
+            "bytes": 3124
+          },
+          "source.spm": {
+            "sha256": "e236ee6d866b635c0142114f8647f39831f9d92534aa2aad75c942f6a78ad0e3",
+            "bytes": 825924
+          },
+          "special_tokens_map.json": {
+            "sha256": "5e4d1f5e759d74cb1c2fe1d165cfc62b5237aa904de759380cd6f43042eec723",
+            "bytes": 74
+          },
+          "target.spm": {
+            "sha256": "4dd547c24816a335e7b0b2e63376a8f1b3cbfc671eda5ab808dd44fdadaa8791",
+            "bytes": 801636
+          },
+          "tokenizer.json": {
+            "sha256": "285eb29e7155ee48851a77960797813f86a125f70d2c1a124f613f1fbd2b19c3",
+            "bytes": 6262682
+          },
+          "tokenizer_config.json": {
+            "sha256": "e1fac15a910169d5b5ec07a13b0374273626a239b5142db10be229ca66cc52a9",
+            "bytes": 282
+          },
+          "vocab.json": {
+            "sha256": "b074b4cca0036ade5a39ea97faabd534e1015482c480fc2cb02c6481983eb163",
+            "bytes": 1720044
+          }
+        }
+      },
+      "dependencies": [],
+      "inputs": [
+        {
+          "specialist": "translation",
+          "text": "La granja tiene 12 cestas. Cada cesta contiene 8 manzanas. La familia comió 16 manzanas."
+        }
+      ],
+      "input_digests": [
+        "11442c4b70513b4fb3f6c149c74ecca5dd179af926052fa61df83de4872f49fb"
+      ],
+      "outputs": [
+        [
+          {
+            "translation_text": "The farm has 12 baskets. Each basket contains 8 apples. The family ate 16 apples."
+          }
+        ]
+      ]
+    },
+    "sha256": "de1a0ccf103983eebc9d88b13ebfb92ab07f2aa48e90956b53b55c4b616ca57d"
+  },
+  {
+    "payload": {
+      "schema": "neuralmesh-distributed-packet-v1",
+      "case": "mesh-02",
+      "case_sha": "8b925b9c32aafc42601f716c90a0f6c60382fc366cfc90eb3689bc97c39d15d1",
+      "role": "reasoning",
+      "run": "46257910643",
+      "commit": "60e4f90680c8c12d832cb5ab51c858776ff81d15",
+      "model": {
+        "repo": "Xenova/distilbert-base-cased-distilled-squad",
+        "task": "question-answering",
+        "dtype": "q8",
+        "files": [
+          "onnx/model_quantized.onnx"
+        ],
+        "revision": "bdbb0a5e9c617c3c7ea9f3cbaf2be3ad871bcd7d",
+        "artifacts": {
+          "config.json": {
+            "sha256": "7fb86e3e72b743b46c4aae43933e0e8cd5b5691e2a4884c795a68845f56f2e99",
+            "bytes": 569
+          },
+          "onnx/model_quantized.onnx": {
+            "sha256": "fb134f63a53c22ce070ccaedd3a299b57ed546e71ab391579e418e8d0bd69ee6",
+            "bytes": 65811627
+          },
+          "special_tokens_map.json": {
+            "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+            "bytes": 125
+          },
+          "tokenizer.json": {
+            "sha256": "343989712a36cd8b253efeaf8baf6a08b9d2583f78e395e83832e8ee9f8d8ee1",
+            "bytes": 668923
+          },
+          "tokenizer_config.json": {
+            "sha256": "90f2948be0167107e7663ad93ad5b83066bb4eb8431e1bfcbef4921f5fdd039e",
+            "bytes": 321
+          },
+          "vocab.txt": {
+            "sha256": "eeaa9875b23b04b4c54ef759d03db9d1ba1554838f8fb26c5d96fa551df93d02",
+            "bytes": 213450
+          }
+        }
+      },
+      "dependencies": [
+        "de1a0ccf103983eebc9d88b13ebfb92ab07f2aa48e90956b53b55c4b616ca57d"
+      ],
+      "inputs": [
+        {
+          "specialist": "reasoning",
+          "text": "How many baskets does the farm have?",
+          "context": "The farm has 12 baskets. Each basket contains 8 apples. The family ate 16 apples."
+        },
+        {
+          "specialist": "reasoning",
+          "text": "How many apples does each basket contain?",
+          "context": "The farm has 12 baskets. Each basket contains 8 apples. The family ate 16 apples."
+        },
+        {
+          "specialist": "reasoning",
+          "text": "How many apples did the family eat?",
+          "context": "The farm has 12 baskets. Each basket contains 8 apples. The family ate 16 apples."
+        }
+      ],
+      "input_digests": [
+        "51287fd50a46b31088416c301ec8eb2d6ae66dbdd664e6305a998e6259d54a0f",
+        "2893a16c5b08c9a66ae221a86eb58efe98aed9ae8aa22a44608f3a61171e1b7d",
+        "eb87b3f19cf706a453800ef11ad63b4babd6c5a57dc683909abe8910d8a802a9"
+      ],
+      "outputs": [
+        {
+          "answer": "12",
+          "score": 0.915414890377974
+        },
+        {
+          "answer": "8",
+          "score": 0.8406911770370709
+        },
+        {
+          "answer": "16",
+          "score": 0.8884536718981545
+        }
+      ]
+    },
+    "sha256": "548b2641260ff0d977d452059da787a3d7b60c5444c70e0b7a9b2b891514d9eb"
+  },
+  {
+    "payload": {
+      "schema": "neuralmesh-distributed-packet-v1",
+      "case": "mesh-02",
+      "case_sha": "8b925b9c32aafc42601f716c90a0f6c60382fc366cfc90eb3689bc97c39d15d1",
+      "role": "math",
+      "run": "46257910643",
+      "commit": "60e4f90680c8c12d832cb5ab51c858776ff81d15",
+      "model": {
+        "repo": "onnx-community/Qwen2.5-Math-1.5B-Instruct",
+        "task": "text-generation",
+        "dtype": "q4",
+        "files": [
+          "onnx/model_q4.onnx"
+        ],
+        "revision": "29b745e87b28faa666ea598ee43b4db439144be6",
+        "artifacts": {
+          "added_tokens.json": {
+            "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+            "bytes": 605
+          },
+          "config.json": {
+            "sha256": "dba177a9d487bda1f47b6ad34485768b7136d2267b9fcecd328d27d77926d835",
+            "bytes": 811
+          },
+          "generation_config.json": {
+            "sha256": "cf58dd569bfdde55d3d62b43416ad2a4da3be089089a0c432d86506fb618ccb5",
+            "bytes": 139
+          },
+          "merges.txt": {
+            "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+            "bytes": 1671853
+          },
+          "onnx/model_q4.onnx": {
+            "sha256": "c00fb4d8c11c5888845408916d126d2c636c2c4f0f4b96ed4bb59531a79c5594",
+            "bytes": 1758206404
+          },
+          "quantize_config.json": {
+            "sha256": "8da6e4e50ef7c210ba66a98a4256e6d60e38cef8a9a9c74d327251aaf4e78767",
+            "bytes": 285
+          },
+          "special_tokens_map.json": {
+            "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+            "bytes": 613
+          },
+          "tokenizer.json": {
+            "sha256": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf",
+            "bytes": 7031673
+          },
+          "tokenizer_config.json": {
+            "sha256": "1a4b7678803ae074740c378b8de4d7ef22e3f6b436ccdd8a3a9ebea5d34c9dcf",
+            "bytes": 7316
+          },
+          "vocab.json": {
+            "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+            "bytes": 2776833
+          }
+        }
+      },
+      "dependencies": [
+        "548b2641260ff0d977d452059da787a3d7b60c5444c70e0b7a9b2b891514d9eb"
+      ],
+      "inputs": [
+        {
+          "specialist": "math",
+          "text": "Calculate 12 * 8 - 16. Give the final numerical answer."
+        },
+        {
+          "specialist": "math",
+          "text": "La granja tiene 12 cestas. Cada cesta contiene 8 manzanas. La familia comió 16 manzanas. Multiply the baskets by the apples per basket, then subtract the apples eaten. Give the final numerical answer."
+        }
+      ],
+      "input_digests": [
+        "d0652f2af26c4f520c013f090df9b5672ba2076035f4c5c1ba72174541a4547b",
+        "f6e6e2411a7cd58a06fd12087ebbb0c6bf0b5725609da2fa29339b5d04bd3d3f"
+      ],
+      "outputs": [
+        [
+          {
+            "generated_text": "To solve the arithmetic problem \\(12 \\times 8 - 16\\), we need to follow the order of operations, often remembered by the acronym PEMDAS (Parentheses, Exponents, Multiplication and Division (from left to right), Addition and Subtraction (from left to right)).\n\nStep 1: Perform the multiplication.\n\\[12 \\times 8 = 96\\]\n\nStep 2: Perform the subtraction.\n\\[96 - 16 = 80\\]\n\nSo, the final numerical answer is \\(\\boxed{80}\\)."
+          }
+        ],
+        [
+          {
+            "generated_text": "To solve the problem, we need to follow these steps:\n\n1. Determine the total number of apples in all the baskets.\n2. Subtract the number of apples eaten by theODDAD from the total number of apples.\n\nFirst, we calculate the total number of apples in all the baskets. There are 12 baskets, and each basket contains 8 manzanas. So, we multiply the number of baskets by the number of manzanas per basket:\n\n\\[ 12 \\text{ baskets} \\times 8 \\text{ manzanas per basket} = 96 \\text{ manzanas} \\]\n\nNext, we need to subtract the number of manzanas eaten by theODDAD. TheODDAD ate 16 manzanas. So, we subtract 16 from the total number of manzanas:\n\n\\[ 96 \\text{ manzanas} - 16 \\text{ manzanas} = 80 \\text{ manzanas} \\]\n\nTherefore, the final numerical answer is:\n\n\\[\n\\boxed{80}\n\\]"
+          }
+        ]
+      ]
+    },
+    "sha256": "33bd3ecf4192870127c7e2f9caa333d1611de7e331dd38e850708c2d65309732"
+  },
+  {
+    "payload": {
+      "schema": "neuralmesh-distributed-packet-v1",
+      "case": "mesh-02",
+      "case_sha": "8b925b9c32aafc42601f716c90a0f6c60382fc366cfc90eb3689bc97c39d15d1",
+      "role": "coding",
+      "run": "46257910643",
+      "commit": "60e4f90680c8c12d832cb5ab51c858776ff81d15",
+      "model": {
+        "repo": "onnx-community/Qwen2.5-Coder-0.5B-Instruct",
+        "task": "text-generation",
+        "dtype": "q4",
+        "files": [
+          "onnx/model_q4.onnx"
+        ],
+        "revision": "604bb1988ff789d5024d589c63cf9ae81c0c8ab5",
+        "artifacts": {
+          "added_tokens.json": {
+            "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+            "bytes": 605
+          },
+          "config.json": {
+            "sha256": "0cc602159ab086bffa8500296b95f067dfc6b690863f7393b3ac5c82137c059b",
+            "bytes": 916
+          },
+          "generation_config.json": {
+            "sha256": "519a8db66fcfd0d18731eb75169ff8393a6f9c479fd50142fb5ee2580bb9ae64",
+            "bytes": 243
+          },
+          "merges.txt": {
+            "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+            "bytes": 1671853
+          },
+          "onnx/model_q4.onnx": {
+            "sha256": "2df7ea9739c3c26bd9d2cad0815768a5a0a985d4b5548b7de80c5e85e9a97b47",
+            "bytes": 862087110
+          },
+          "special_tokens_map.json": {
+            "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+            "bytes": 613
+          },
+          "tokenizer.json": {
+            "sha256": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa",
+            "bytes": 11421896
+          },
+          "tokenizer_config.json": {
+            "sha256": "6a14243f0ae04884e597b3f032c05e15de9f417318fdcac24ab4e2680e691430",
+            "bytes": 7849
+          },
+          "vocab.json": {
+            "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+            "bytes": 2776833
+          }
+        }
+      },
+      "dependencies": [
+        "548b2641260ff0d977d452059da787a3d7b60c5444c70e0b7a9b2b891514d9eb"
+      ],
+      "inputs": [
+        {
+          "specialist": "coding",
+          "text": "Write a Python arithmetic expression for 12 * 8 - 16. Return only the expression, without evaluating it."
+        }
+      ],
+      "input_digests": [
+        "56fc61d278f915c894d6a5ecf616f56b86cd7be56c0e22eb32b1cc24477fc6f6"
+      ],
+      "outputs": [
+        [
+          {
+            "generated_text": "12 * 8 - 16"
+          }
+        ]
+      ]
+    },
+    "sha256": "453cfdcc2ee23c2cc0973b8ad102931b14b1c9186ae0093e2618774a457fa478"
+  },
+  {
+    "payload": {
+      "schema": "neuralmesh-distributed-packet-v1",
+      "case": "mesh-03",
+      "case_sha": "a230f92aea65f23644ce011e55978c5ebe7a250b93706474421f44bf980e597e",
+      "role": "translation",
+      "run": "46257910643",
+      "commit": "60e4f90680c8c12d832cb5ab51c858776ff81d15",
+      "model": {
+        "repo": "Xenova/opus-mt-es-en",
+        "task": "translation",
+        "dtype": "q8",
+        "files": [
+          "onnx/encoder_model_quantized.onnx",
+          "onnx/decoder_model_merged_quantized.onnx"
+        ],
+        "revision": "eadfd7c658a9d8929ac3b8e996b68a68e2c7d480",
+        "artifacts": {
+          "config.json": {
+            "sha256": "fab3a7f93185bc5aa7b419f6a1e6e74d98c8f2a506c94493d3019bf46da3478d",
+            "bytes": 1433
+          },
+          "generation_config.json": {
+            "sha256": "b743baabb7da4c1a2f19fe558bd6b4c0c7c3b0762fcb5ca7a48fe5a2c2219803",
+            "bytes": 293
+          },
+          "onnx/decoder_model_merged_quantized.onnx": {
+            "sha256": "4cd91ab30240d295ce907b5100826031838c672005e57e524d711122d75605fa",
+            "bytes": 60212804
+          },
+          "onnx/encoder_model_quantized.onnx": {
+            "sha256": "c01e70f8455efc350831aa2af7ed187b16829241f0018ba07d1ba643a391bc18",
+            "bytes": 52899742
+          },
+          "quantize_config.json": {
+            "sha256": "32efb50846460e87751a4633d7045ec354da0234b02d8bce8960ba6a69b00ea5",
+            "bytes": 3124
+          },
+          "source.spm": {
+            "sha256": "e236ee6d866b635c0142114f8647f39831f9d92534aa2aad75c942f6a78ad0e3",
+            "bytes": 825924
+          },
+          "special_tokens_map.json": {
+            "sha256": "5e4d1f5e759d74cb1c2fe1d165cfc62b5237aa904de759380cd6f43042eec723",
+            "bytes": 74
+          },
+          "target.spm": {
+            "sha256": "4dd547c24816a335e7b0b2e63376a8f1b3cbfc671eda5ab808dd44fdadaa8791",
+            "bytes": 801636
+          },
+          "tokenizer.json": {
+            "sha256": "285eb29e7155ee48851a77960797813f86a125f70d2c1a124f613f1fbd2b19c3",
+            "bytes": 6262682
+          },
+          "tokenizer_config.json": {
+            "sha256": "e1fac15a910169d5b5ec07a13b0374273626a239b5142db10be229ca66cc52a9",
+            "bytes": 282
+          },
+          "vocab.json": {
+            "sha256": "b074b4cca0036ade5a39ea97faabd534e1015482c480fc2cb02c6481983eb163",
+            "bytes": 1720044
+          }
+        }
+      },
+      "dependencies": [],
+      "inputs": [
+        {
+          "specialist": "translation",
+          "text": "La tienda recibió 20 cajas. Cada caja contiene 5 libros. La tienda vendió 25 libros."
+        }
+      ],
+      "input_digests": [
+        "98a77c5ba9067a96d0b7a6c9e1c832ad08de0f4336316ea1487a24d2697a5850"
+      ],
+      "outputs": [
+        [
+          {
+            "translation_text": "The store received 20 boxes, each box contains 5 books, the store sold 25 books."
+          }
+        ]
+      ]
+    },
+    "sha256": "0056bf544a1b08eed638c6a4f598f681e1eaca8386c6c2e441059105e68efb87"
+  },
+  {
+    "payload": {
+      "schema": "neuralmesh-distributed-packet-v1",
+      "case": "mesh-03",
+      "case_sha": "a230f92aea65f23644ce011e55978c5ebe7a250b93706474421f44bf980e597e",
+      "role": "reasoning",
+      "run": "46257910643",
+      "commit": "60e4f90680c8c12d832cb5ab51c858776ff81d15",
+      "model": {
+        "repo": "Xenova/distilbert-base-cased-distilled-squad",
+        "task": "question-answering",
+        "dtype": "q8",
+        "files": [
+          "onnx/model_quantized.onnx"
+        ],
+        "revision": "bdbb0a5e9c617c3c7ea9f3cbaf2be3ad871bcd7d",
+        "artifacts": {
+          "config.json": {
+            "sha256": "7fb86e3e72b743b46c4aae43933e0e8cd5b5691e2a4884c795a68845f56f2e99",
+            "bytes": 569
+          },
+          "onnx/model_quantized.onnx": {
+            "sha256": "fb134f63a53c22ce070ccaedd3a299b57ed546e71ab391579e418e8d0bd69ee6",
+            "bytes": 65811627
+          },
+          "special_tokens_map.json": {
+            "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+            "bytes": 125
+          },
+          "tokenizer.json": {
+            "sha256": "343989712a36cd8b253efeaf8baf6a08b9d2583f78e395e83832e8ee9f8d8ee1",
+            "bytes": 668923
+          },
+          "tokenizer_config.json": {
+            "sha256": "90f2948be0167107e7663ad93ad5b83066bb4eb8431e1bfcbef4921f5fdd039e",
+            "bytes": 321
+          },
+          "vocab.txt": {
+            "sha256": "eeaa9875b23b04b4c54ef759d03db9d1ba1554838f8fb26c5d96fa551df93d02",
+            "bytes": 213450
+          }
+        }
+      },
+      "dependencies": [
+        "0056bf544a1b08eed638c6a4f598f681e1eaca8386c6c2e441059105e68efb87"
+      ],
+      "inputs": [
+        {
+          "specialist": "reasoning",
+          "text": "How many boxes did the store receive?",
+          "context": "The store received 20 boxes, each box contains 5 books, the store sold 25 books."
+        },
+        {
+          "specialist": "reasoning",
+          "text": "How many books does each box contain?",
+          "context": "The store received 20 boxes, each box contains 5 books, the store sold 25 books."
+        },
+        {
+          "specialist": "reasoning",
+          "text": "How many books did the store sell?",
+          "context": "The store received 20 boxes, each box contains 5 books, the store sold 25 books."
+        }
+      ],
+      "input_digests": [
+        "fa926efa648115adf77dfa5e657d949a316fd85c725f9bdf9f8d3ea9dd8fba66",
+        "e1c8b67a494cf61228972c689262fbb21f06a5441b7812d98253a263bf77536f",
+        "b6b940276ce8fbeb412b9ab7658aa977e1528b103d6694b6df19c05bab02f838"
+      ],
+      "outputs": [
+        {
+          "answer": "20",
+          "score": 0.8081941413986395
+        },
+        {
+          "answer": "5",
+          "score": 0.8083796013899615
+        },
+        {
+          "answer": "25",
+          "score": 0.8359545658215399
+        }
+      ]
+    },
+    "sha256": "15b2a969fec089b703032bc4fdf43384c5a511640add01179dc57ca5e978d547"
+  },
+  {
+    "payload": {
+      "schema": "neuralmesh-distributed-packet-v1",
+      "case": "mesh-03",
+      "case_sha": "a230f92aea65f23644ce011e55978c5ebe7a250b93706474421f44bf980e597e",
+      "role": "math",
+      "run": "46257910643",
+      "commit": "60e4f90680c8c12d832cb5ab51c858776ff81d15",
+      "model": {
+        "repo": "onnx-community/Qwen2.5-Math-1.5B-Instruct",
+        "task": "text-generation",
+        "dtype": "q4",
+        "files": [
+          "onnx/model_q4.onnx"
+        ],
+        "revision": "29b745e87b28faa666ea598ee43b4db439144be6",
+        "artifacts": {
+          "added_tokens.json": {
+            "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+            "bytes": 605
+          },
+          "config.json": {
+            "sha256": "dba177a9d487bda1f47b6ad34485768b7136d2267b9fcecd328d27d77926d835",
+            "bytes": 811
+          },
+          "generation_config.json": {
+            "sha256": "cf58dd569bfdde55d3d62b43416ad2a4da3be089089a0c432d86506fb618ccb5",
+            "bytes": 139
+          },
+          "merges.txt": {
+            "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+            "bytes": 1671853
+          },
+          "onnx/model_q4.onnx": {
+            "sha256": "c00fb4d8c11c5888845408916d126d2c636c2c4f0f4b96ed4bb59531a79c5594",
+            "bytes": 1758206404
+          },
+          "quantize_config.json": {
+            "sha256": "8da6e4e50ef7c210ba66a98a4256e6d60e38cef8a9a9c74d327251aaf4e78767",
+            "bytes": 285
+          },
+          "special_tokens_map.json": {
+            "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+            "bytes": 613
+          },
+          "tokenizer.json": {
+            "sha256": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf",
+            "bytes": 7031673
+          },
+          "tokenizer_config.json": {
+            "sha256": "1a4b7678803ae074740c378b8de4d7ef22e3f6b436ccdd8a3a9ebea5d34c9dcf",
+            "bytes": 7316
+          },
+          "vocab.json": {
+            "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+            "bytes": 2776833
+          }
+        }
+      },
+      "dependencies": [
+        "15b2a969fec089b703032bc4fdf43384c5a511640add01179dc57ca5e978d547"
+      ],
+      "inputs": [
+        {
+          "specialist": "math",
+          "text": "Calculate 20 * 5 - 25. Give the final numerical answer."
+        },
+        {
+          "specialist": "math",
+          "text": "La tienda recibió 20 cajas. Cada caja contiene 5 libros. La tienda vendió 25 libros. Multiply the boxes by the books per box, then subtract the books sold. Give the final numerical answer."
+        }
+      ],
+      "input_digests": [
+        "22c6d28b846bb78e7121f28dbfabe7f14a0ed37cacb1537da1c093fe0f9ff68b",
+        "cc1eb8b30975fcceafb58523f2e5249f0a3f3537ac2bab4ce14b5c0e5de255a4"
+      ],
+      "outputs": [
+        [
+          {
+            "generated_text": "To solve the arithmetic problem \\(20 \\times 5 - 25\\), we need to follow the order of operations, often remembered by the acronym PEMDAS (Parentheses, Exponents, Multiplication and Division (from left to right), Addition and Subtraction (from left to right)).\n\nStep 1: Perform the multiplication.\n\\[20 \\times 5 = 100\\]\n\nStep 2: Perform the subtraction.\n\\[100 - 25 = 75\\]\n\nSo, the final numerical answer is \\(\\boxed{75}\\)."
+          }
+        ],
+        [
+          {
+            "generated_text": "To solve the problem, we need to follow these steps:\n\n1. Determine the total number of books in the boxes.\n2. Subtract the number of books sold from the total number of books.\n\nFirst, let's find the total number of books in the boxes. We know that each box contains 5 books and there are 20 boxes. So, we multiply the number of boxes by the number of books per box:\n\n\\[ 20 \\text{ boxes} \\times 5 \\text{ books per box} = 100 \\text{ books} \\]\n\nNext, we need to subtract the number of books sold from the total number of books. We know that 25 books were sold. So, we subtract 25 from 100:\n\n\\[ 100 \\text{ books} - 25 \\text{ books} = 75 \\text{ books} \\]\n\nTherefore, the final numerical answer is:\n\n\\[\n\\boxed{75}\n\\]"
+          }
+        ]
+      ]
+    },
+    "sha256": "060ab26bcbdd3b07a13cc2d983e6a8c34e01fbb6b1eeb32cacb8c3428caa41f0"
+  },
+  {
+    "payload": {
+      "schema": "neuralmesh-distributed-packet-v1",
+      "case": "mesh-03",
+      "case_sha": "a230f92aea65f23644ce011e55978c5ebe7a250b93706474421f44bf980e597e",
+      "role": "coding",
+      "run": "46257910643",
+      "commit": "60e4f90680c8c12d832cb5ab51c858776ff81d15",
+      "model": {
+        "repo": "onnx-community/Qwen2.5-Coder-0.5B-Instruct",
+        "task": "text-generation",
+        "dtype": "q4",
+        "files": [
+          "onnx/model_q4.onnx"
+        ],
+        "revision": "604bb1988ff789d5024d589c63cf9ae81c0c8ab5",
+        "artifacts": {
+          "added_tokens.json": {
+            "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+            "bytes": 605
+          },
+          "config.json": {
+            "sha256": "0cc602159ab086bffa8500296b95f067dfc6b690863f7393b3ac5c82137c059b",
+            "bytes": 916
+          },
+          "generation_config.json": {
+            "sha256": "519a8db66fcfd0d18731eb75169ff8393a6f9c479fd50142fb5ee2580bb9ae64",
+            "bytes": 243
+          },
+          "merges.txt": {
+            "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+            "bytes": 1671853
+          },
+          "onnx/model_q4.onnx": {
+            "sha256": "2df7ea9739c3c26bd9d2cad0815768a5a0a985d4b5548b7de80c5e85e9a97b47",
+            "bytes": 862087110
+          },
+          "special_tokens_map.json": {
+            "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+            "bytes": 613
+          },
+          "tokenizer.json": {
+            "sha256": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa",
+            "bytes": 11421896
+          },
+          "tokenizer_config.json": {
+            "sha256": "6a14243f0ae04884e597b3f032c05e15de9f417318fdcac24ab4e2680e691430",
+            "bytes": 7849
+          },
+          "vocab.json": {
+            "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+            "bytes": 2776833
+          }
+        }
+      },
+      "dependencies": [
+        "15b2a969fec089b703032bc4fdf43384c5a511640add01179dc57ca5e978d547"
+      ],
+      "inputs": [
+        {
+          "specialist": "coding",
+          "text": "Write a Python arithmetic expression for 20 * 5 - 25. Return only the expression, without evaluating it."
+        }
+      ],
+      "input_digests": [
+        "0c96fff1d22a4e577dd2e141cd7c7cc7a775ca6ed825d423d00fa9f89bc4fc95"
+      ],
+      "outputs": [
+        [
+          {
+            "generated_text": "(20 * 5) - 25"
+          }
+        ]
+      ]
+    },
+    "sha256": "db77f6553c95232edc33c4c32b8e84104f9b96e043b151a8cdedb0f0b794b264"
+  },
+  {
+    "payload": {
+      "schema": "neuralmesh-distributed-packet-v1",
+      "case": "mesh-04",
+      "case_sha": "79b5027066147c48bc18e38c53795fee96c040da028bca05f8bfccdc4381d915",
+      "role": "translation",
+      "run": "46257910643",
+      "commit": "60e4f90680c8c12d832cb5ab51c858776ff81d15",
+      "model": {
+        "repo": "Xenova/opus-mt-es-en",
+        "task": "translation",
+        "dtype": "q8",
+        "files": [
+          "onnx/encoder_model_quantized.onnx",
+          "onnx/decoder_model_merged_quantized.onnx"
+        ],
+        "revision": "eadfd7c658a9d8929ac3b8e996b68a68e2c7d480",
+        "artifacts": {
+          "config.json": {
+            "sha256": "fab3a7f93185bc5aa7b419f6a1e6e74d98c8f2a506c94493d3019bf46da3478d",
+            "bytes": 1433
+          },
+          "generation_config.json": {
+            "sha256": "b743baabb7da4c1a2f19fe558bd6b4c0c7c3b0762fcb5ca7a48fe5a2c2219803",
+            "bytes": 293
+          },
+          "onnx/decoder_model_merged_quantized.onnx": {
+            "sha256": "4cd91ab30240d295ce907b5100826031838c672005e57e524d711122d75605fa",
+            "bytes": 60212804
+          },
+          "onnx/encoder_model_quantized.onnx": {
+            "sha256": "c01e70f8455efc350831aa2af7ed187b16829241f0018ba07d1ba643a391bc18",
+            "bytes": 52899742
+          },
+          "quantize_config.json": {
+            "sha256": "32efb50846460e87751a4633d7045ec354da0234b02d8bce8960ba6a69b00ea5",
+            "bytes": 3124
+          },
+          "source.spm": {
+            "sha256": "e236ee6d866b635c0142114f8647f39831f9d92534aa2aad75c942f6a78ad0e3",
+            "bytes": 825924
+          },
+          "special_tokens_map.json": {
+            "sha256": "5e4d1f5e759d74cb1c2fe1d165cfc62b5237aa904de759380cd6f43042eec723",
+            "bytes": 74
+          },
+          "target.spm": {
+            "sha256": "4dd547c24816a335e7b0b2e63376a8f1b3cbfc671eda5ab808dd44fdadaa8791",
+            "bytes": 801636
+          },
+          "tokenizer.json": {
+            "sha256": "285eb29e7155ee48851a77960797813f86a125f70d2c1a124f613f1fbd2b19c3",
+            "bytes": 6262682
+          },
+          "tokenizer_config.json": {
+            "sha256": "e1fac15a910169d5b5ec07a13b0374273626a239b5142db10be229ca66cc52a9",
+            "bytes": 282
+          },
+          "vocab.json": {
+            "sha256": "b074b4cca0036ade5a39ea97faabd534e1015482c480fc2cb02c6481983eb163",
+            "bytes": 1720044
+          }
+        }
+      },
+      "dependencies": [],
+      "inputs": [
+        {
+          "specialist": "translation",
+          "text": "El museo tiene 14 salas. Cada sala contiene 3 pinturas. El museo prestó 7 pinturas."
+        }
+      ],
+      "input_digests": [
+        "9aa046ef79ef634d0c0f6c0fcdb0e9d2697dda3341b831321c5c2d7721d17e16"
+      ],
+      "outputs": [
+        [
+          {
+            "translation_text": "The museum has 14 rooms. Each room contains 3 paintings. The museum lent 7 paintings."
+          }
+        ]
+      ]
+    },
+    "sha256": "fd0245461ecb730f0ace5c60bb9eaa6d3d527cdc3529811c1767e89c709d6d35"
+  },
+  {
+    "payload": {
+      "schema": "neuralmesh-distributed-packet-v1",
+      "case": "mesh-04",
+      "case_sha": "79b5027066147c48bc18e38c53795fee96c040da028bca05f8bfccdc4381d915",
+      "role": "reasoning",
+      "run": "46257910643",
+      "commit": "60e4f90680c8c12d832cb5ab51c858776ff81d15",
+      "model": {
+        "repo": "Xenova/distilbert-base-cased-distilled-squad",
+        "task": "question-answering",
+        "dtype": "q8",
+        "files": [
+          "onnx/model_quantized.onnx"
+        ],
+        "revision": "bdbb0a5e9c617c3c7ea9f3cbaf2be3ad871bcd7d",
+        "artifacts": {
+          "config.json": {
+            "sha256": "7fb86e3e72b743b46c4aae43933e0e8cd5b5691e2a4884c795a68845f56f2e99",
+            "bytes": 569
+          },
+          "onnx/model_quantized.onnx": {
+            "sha256": "fb134f63a53c22ce070ccaedd3a299b57ed546e71ab391579e418e8d0bd69ee6",
+            "bytes": 65811627
+          },
+          "special_tokens_map.json": {
+            "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+            "bytes": 125
+          },
+          "tokenizer.json": {
+            "sha256": "343989712a36cd8b253efeaf8baf6a08b9d2583f78e395e83832e8ee9f8d8ee1",
+            "bytes": 668923
+          },
+          "tokenizer_config.json": {
+            "sha256": "90f2948be0167107e7663ad93ad5b83066bb4eb8431e1bfcbef4921f5fdd039e",
+            "bytes": 321
+          },
+          "vocab.txt": {
+            "sha256": "eeaa9875b23b04b4c54ef759d03db9d1ba1554838f8fb26c5d96fa551df93d02",
+            "bytes": 213450
+          }
+        }
+      },
+      "dependencies": [
+        "fd0245461ecb730f0ace5c60bb9eaa6d3d527cdc3529811c1767e89c709d6d35"
+      ],
+      "inputs": [
+        {
+          "specialist": "reasoning",
+          "text": "How many rooms does the museum have?",
+          "context": "The museum has 14 rooms. Each room contains 3 paintings. The museum lent 7 paintings."
+        },
+        {
+          "specialist": "reasoning",
+          "text": "How many paintings does each room contain?",
+          "context": "The museum has 14 rooms. Each room contains 3 paintings. The museum lent 7 paintings."
+        },
+        {
+          "specialist": "reasoning",
+          "text": "How many paintings did the museum lend?",
+          "context": "The museum has 14 rooms. Each room contains 3 paintings. The museum lent 7 paintings."
+        }
+      ],
+      "input_digests": [
+        "a13c9cebd3efd794f1100869db3ae0c92dbc20d08ede08a4cd7cea53061e4d12",
+        "dfe5f8758b1575d48c7822e2dde0a16671ccf9c7082d751fd6089461d13bf9f8",
+        "26c5d5eab934991cfef1ad69ddc6adf3917e6f64bad911437702cbd018014b00"
+      ],
+      "outputs": [
+        {
+          "answer": "14",
+          "score": 0.8921718374690598
+        },
+        {
+          "answer": "3",
+          "score": 0.7841271293529521
+        },
+        {
+          "answer": "7",
+          "score": 0.7561283859920108
+        }
+      ]
+    },
+    "sha256": "077639475b9d2b8c21ddafdbb601315672f12a67a1fab14b073f4e4d9f1222ff"
+  },
+  {
+    "payload": {
+      "schema": "neuralmesh-distributed-packet-v1",
+      "case": "mesh-04",
+      "case_sha": "79b5027066147c48bc18e38c53795fee96c040da028bca05f8bfccdc4381d915",
+      "role": "math",
+      "run": "46257910643",
+      "commit": "60e4f90680c8c12d832cb5ab51c858776ff81d15",
+      "model": {
+        "repo": "onnx-community/Qwen2.5-Math-1.5B-Instruct",
+        "task": "text-generation",
+        "dtype": "q4",
+        "files": [
+          "onnx/model_q4.onnx"
+        ],
+        "revision": "29b745e87b28faa666ea598ee43b4db439144be6",
+        "artifacts": {
+          "added_tokens.json": {
+            "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+            "bytes": 605
+          },
+          "config.json": {
+            "sha256": "dba177a9d487bda1f47b6ad34485768b7136d2267b9fcecd328d27d77926d835",
+            "bytes": 811
+          },
+          "generation_config.json": {
+            "sha256": "cf58dd569bfdde55d3d62b43416ad2a4da3be089089a0c432d86506fb618ccb5",
+            "bytes": 139
+          },
+          "merges.txt": {
+            "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+            "bytes": 1671853
+          },
+          "onnx/model_q4.onnx": {
+            "sha256": "c00fb4d8c11c5888845408916d126d2c636c2c4f0f4b96ed4bb59531a79c5594",
+            "bytes": 1758206404
+          },
+          "quantize_config.json": {
+            "sha256": "8da6e4e50ef7c210ba66a98a4256e6d60e38cef8a9a9c74d327251aaf4e78767",
+            "bytes": 285
+          },
+          "special_tokens_map.json": {
+            "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+            "bytes": 613
+          },
+          "tokenizer.json": {
+            "sha256": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf",
+            "bytes": 7031673
+          },
+          "tokenizer_config.json": {
+            "sha256": "1a4b7678803ae074740c378b8de4d7ef22e3f6b436ccdd8a3a9ebea5d34c9dcf",
+            "bytes": 7316
+          },
+          "vocab.json": {
+            "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+            "bytes": 2776833
+          }
+        }
+      },
+      "dependencies": [
+        "077639475b9d2b8c21ddafdbb601315672f12a67a1fab14b073f4e4d9f1222ff"
+      ],
+      "inputs": [
+        {
+          "specialist": "math",
+          "text": "Calculate 14 * 3 - 7. Give the final numerical answer."
+        },
+        {
+          "specialist": "math",
+          "text": "El museo tiene 14 salas. Cada sala contiene 3 pinturas. El museo prestó 7 pinturas. Multiply the rooms by the paintings per room, then subtract the paintings lent. Give the final numerical answer."
+        }
+      ],
+      "input_digests": [
+        "453a6a3aa5be32efabe0c0951a994eff32dc1ecab94cff03e3ddd8693d012cea",
+        "f96241b8a6758a8afc544d30924c85756086cd695b5143d43a85aa3b1c0eab44"
+      ],
+      "outputs": [
+        [
+          {
+            "generated_text": "To solve the arithmetic problem \\(14 \\times 3 - 7\\), we need to follow the order of operations, often remembered by the acronym PEMDAS (Parentheses, Exponents, Multiplication and Division (from left to right), Addition and Subtraction (from left to right)).\n\nStep 1: Perform the multiplication.\n\\[14 \\times 3 = 42\\]\n\nStep 2: Perform the subtraction.\n\\[42 - 7 = 35\\]\n\nSo, the final numerical answer is \\(\\boxed{35}\\)."
+          }
+        ],
+        [
+          {
+            "generated_text": "To solve the problem, we need to follow the steps outlined in the question. Let's break it down step by step.\n\n1. Determine the number of rooms.\n   The problem states that El module has 14 salas and each room has 3 paintings. However, the number of rooms is not directly given. Instead, we are told that El module has 7 paintings. This seems to be a misinterpretation or a typo since the number of rooms is not provided. Let's assume the problem meant to ask for the total number of paintings if each room had 3 paintings and El module has 7 paintings.\n\n2. Calculate the total number of paintings if each room had 3 paintings.\n   Since the number of rooms is not given, we can't calculate the total number of paintings based on the rooms. Instead, we can assume the problem meant to ask for the total number of paintings if El module has 7 paintings and each room has 3 paintings. This would mean the total number of paintings is simply 7.\n\n3. Since the problem asks to multiply the rooms by the paintings per room and then subtract the paintings lent, and we don't have the number of rooms, we can only consider the given information that El module has 7 paintings.\n\nTherefore, the final numerical answer is:\n\n\\boxed{7}"
+          }
+        ]
+      ]
+    },
+    "sha256": "cd6f1aee1410b069bba25ebeae575ac31d651fd61af38e19a466bae77404b81e"
+  },
+  {
+    "payload": {
+      "schema": "neuralmesh-distributed-packet-v1",
+      "case": "mesh-04",
+      "case_sha": "79b5027066147c48bc18e38c53795fee96c040da028bca05f8bfccdc4381d915",
+      "role": "coding",
+      "run": "46257910643",
+      "commit": "60e4f90680c8c12d832cb5ab51c858776ff81d15",
+      "model": {
+        "repo": "onnx-community/Qwen2.5-Coder-0.5B-Instruct",
+        "task": "text-generation",
+        "dtype": "q4",
+        "files": [
+          "onnx/model_q4.onnx"
+        ],
+        "revision": "604bb1988ff789d5024d589c63cf9ae81c0c8ab5",
+        "artifacts": {
+          "added_tokens.json": {
+            "sha256": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+            "bytes": 605
+          },
+          "config.json": {
+            "sha256": "0cc602159ab086bffa8500296b95f067dfc6b690863f7393b3ac5c82137c059b",
+            "bytes": 916
+          },
+          "generation_config.json": {
+            "sha256": "519a8db66fcfd0d18731eb75169ff8393a6f9c479fd50142fb5ee2580bb9ae64",
+            "bytes": 243
+          },
+          "merges.txt": {
+            "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+            "bytes": 1671853
+          },
+          "onnx/model_q4.onnx": {
+            "sha256": "2df7ea9739c3c26bd9d2cad0815768a5a0a985d4b5548b7de80c5e85e9a97b47",
+            "bytes": 862087110
+          },
+          "special_tokens_map.json": {
+            "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+            "bytes": 613
+          },
+          "tokenizer.json": {
+            "sha256": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa",
+            "bytes": 11421896
+          },
+          "tokenizer_config.json": {
+            "sha256": "6a14243f0ae04884e597b3f032c05e15de9f417318fdcac24ab4e2680e691430",
+            "bytes": 7849
+          },
+          "vocab.json": {
+            "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+            "bytes": 2776833
+          }
+        }
+      },
+      "dependencies": [
+        "077639475b9d2b8c21ddafdbb601315672f12a67a1fab14b073f4e4d9f1222ff"
+      ],
+      "inputs": [
+        {
+          "specialist": "coding",
+          "text": "Write a Python arithmetic expression for 14 * 3 - 7. Return only the expression, without evaluating it."
+        }
+      ],
+      "input_digests": [
+        "3544024ac313e2fd0a7ca5e3c55969379a9435208b11c0dbbebbb827988aaf6e"
+      ],
+      "outputs": [
+        [
+          {
+            "generated_text": "14 * 3 - 7"
+          }
+        ]
+      ]
+    },
+    "sha256": "4efa85d6e03b30aa5d7d6d146d26a7842ef4cdb3753712f3f99692d1fe58a115"
+  }
+]

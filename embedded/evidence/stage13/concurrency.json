@@ -1,0 +1,14 @@
+{
+  "translate": {
+    "jobs": 5,
+    "peak": 5
+  },
+  "extract": {
+    "jobs": 5,
+    "peak": 5
+  },
+  "solve": {
+    "jobs": 10,
+    "peak": 10
+  }
+}
