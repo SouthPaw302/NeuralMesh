@@ -1,0 +1,22 @@
+{
+  "learn-00": "embedding",
+  "learn-01": "embedding",
+  "learn-02": "sentiment",
+  "learn-03": "sentiment",
+  "learn-04": "entities",
+  "learn-05": "entities",
+  "learn-06": "generation",
+  "learn-07": "generation",
+  "learn-08": "vision",
+  "learn-09": "vision",
+  "learn-10": "math",
+  "learn-11": "math",
+  "learn-12": "coding",
+  "learn-13": "coding",
+  "learn-14": "reasoning",
+  "learn-15": "reasoning",
+  "learn-16": "translation",
+  "learn-17": "translation",
+  "learn-18": "audio",
+  "learn-19": "audio"
+}

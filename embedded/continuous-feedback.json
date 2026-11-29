@@ -1,0 +1,182 @@
+[
+  {
+    "id": "feedback-0-0",
+    "role": "math",
+    "text": "Solve this equation and find the numerical answer.",
+    "generation": 1
+  },
+  {
+    "id": "feedback-0-1",
+    "role": "math",
+    "text": "Calculate an arithmetic expression.",
+    "generation": 1
+  },
+  {
+    "id": "feedback-0-2",
+    "role": "math",
+    "text": "Work out the percentage and give the result.",
+    "generation": 1
+  },
+  {
+    "id": "feedback-0-3",
+    "role": "math",
+    "text": "Compute the solution to an algebra problem.",
+    "generation": 1
+  },
+  {
+    "id": "feedback-0-4",
+    "role": "math",
+    "text": "Perform multiplication and subtraction to obtain the number.",
+    "generation": 1
+  },
+  {
+    "id": "feedback-0-5",
+    "role": "math",
+    "text": "Find the value of the unknown variable.",
+    "generation": 1
+  },
+  {
+    "id": "feedback-1-0",
+    "role": "coding",
+    "text": "Write Python source code for the requested function.",
+    "generation": 1
+  },
+  {
+    "id": "feedback-1-1",
+    "role": "coding",
+    "text": "Generate a programming expression in Python.",
+    "generation": 1
+  },
+  {
+    "id": "feedback-1-2",
+    "role": "coding",
+    "text": "Implement this algorithm in a computer program.",
+    "generation": 1
+  },
+  {
+    "id": "feedback-1-3",
+    "role": "coding",
+    "text": "Return a code snippet for this software task.",
+    "generation": 1
+  },
+  {
+    "id": "feedback-1-4",
+    "role": "coding",
+    "text": "Produce a Python function that performs the operation.",
+    "generation": 1
+  },
+  {
+    "id": "feedback-1-5",
+    "role": "coding",
+    "text": "Write executable syntax for a programming problem.",
+    "generation": 1
+  },
+  {
+    "id": "feedback-2-0",
+    "role": "reasoning",
+    "text": "Answer a question using the supplied document as evidence.",
+    "generation": 1
+  },
+  {
+    "id": "feedback-2-1",
+    "role": "reasoning",
+    "text": "Extract the answer span from the provided context.",
+    "generation": 1
+  },
+  {
+    "id": "feedback-2-2",
+    "role": "reasoning",
+    "text": "Read the reference passage and answer the question about its contents.",
+    "generation": 1
+  },
+  {
+    "id": "feedback-2-3",
+    "role": "reasoning",
+    "text": "Find the factual answer in the accompanying document.",
+    "generation": 1
+  },
+  {
+    "id": "feedback-2-4",
+    "role": "reasoning",
+    "text": "Use the supplied text to answer the specific question.",
+    "generation": 1
+  },
+  {
+    "id": "feedback-2-5",
+    "role": "reasoning",
+    "text": "Locate the relevant answer in the context paragraph.",
+    "generation": 1
+  },
+  {
+    "id": "feedback-3-0",
+    "role": "translation",
+    "text": "Translate this Spanish sentence into English.",
+    "generation": 2
+  },
+  {
+    "id": "feedback-3-1",
+    "role": "translation",
+    "text": "Convert the Spanish text to its English equivalent.",
+    "generation": 2
+  },
+  {
+    "id": "feedback-3-2",
+    "role": "translation",
+    "text": "Provide an English translation of the Spanish passage.",
+    "generation": 2
+  },
+  {
+    "id": "feedback-3-3",
+    "role": "translation",
+    "text": "Render these Spanish words in English.",
+    "generation": 2
+  },
+  {
+    "id": "feedback-3-4",
+    "role": "translation",
+    "text": "Translate the supplied Spanish document into English.",
+    "generation": 2
+  },
+  {
+    "id": "feedback-3-5",
+    "role": "translation",
+    "text": "Express the Spanish phrase in the English language.",
+    "generation": 2
+  },
+  {
+    "id": "feedback-4-0",
+    "role": "audio",
+    "text": "Transcribe the spoken words from this audio recording.",
+    "generation": 2
+  },
+  {
+    "id": "feedback-4-1",
+    "role": "audio",
+    "text": "Convert recorded speech into written text.",
+    "generation": 2
+  },
+  {
+    "id": "feedback-4-2",
+    "role": "audio",
+    "text": "Recognize the words in the sound clip.",
+    "generation": 2
+  },
+  {
+    "id": "feedback-4-3",
+    "role": "audio",
+    "text": "Produce a transcript of the supplied voice recording.",
+    "generation": 2
+  },
+  {
+    "id": "feedback-4-4",
+    "role": "audio",
+    "text": "Use speech recognition to transcribe the audio file.",
+    "generation": 2
+  },
+  {
+    "id": "feedback-4-5",
+    "role": "audio",
+    "text": "Turn the spoken conversation into a text transcript.",
+    "generation": 2
+  }
+]
