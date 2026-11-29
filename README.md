@@ -7,6 +7,10 @@
 
 An experimental distributed neural mesh built on GitHub Actions.
 
+## Stage 8 — dynamic cognitive routing (verified)
+
+[Routing protocol and results](docs/STAGE8_COGNITIVE_ROUTING.md): 30/30 correct specialist selections, 20/20 exact task routes, twenty overlapping workers, 80% fewer worker inference calls and 70% fewer worker model loads versus analytical exhaustive baselines. Stage 9 addresses persistent experiential memory.
+
 ## Stage 7 — shared semantic representation (verified)
 
 [Semantic bus protocol and results](docs/STAGE7_SEMANTIC_BUS.md): twenty pinned-model producers, four independent readers, 80 validated packet deliveries, normalized 384-dimensional shared MiniLM space, 20/20 top-1 retrieval and 20-way measured concurrency on the fixed integration benchmark. Stage 8 addresses dynamic cognitive routing.
