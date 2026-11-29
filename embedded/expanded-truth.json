@@ -1,0 +1,51 @@
+{
+  "expand-00": 85,
+  "expand-01": 84,
+  "expand-02": 50,
+  "expand-03": 7,
+  "expand-04": "\\ba\\s*\\+\\s*b\\b|\\bb\\s*\\+\\s*a\\b",
+  "expand-05": "\\blen\\s*\\(\\s*items\\s*\\)",
+  "expand-06": "\\babs\\s*\\(\\s*x\\s*\\)",
+  "expand-07": "\\bx\\s*\\*\\*\\s*2\\b|\\bx\\s*\\*\\s*x\\b|\\bpow\\s*\\(\\s*x\\s*,\\s*2\\s*\\)",
+  "expand-08": "Paris",
+  "expand-09": "2031",
+  "expand-10": "blue",
+  "expand-11": "Maya",
+  "expand-12": [
+    "cat",
+    "sleep",
+    "chair"
+  ],
+  "expand-13": [
+    "girl",
+    "read",
+    "book"
+  ],
+  "expand-14": [
+    "train",
+    "arriv|reach",
+    "station"
+  ],
+  "expand-15": [
+    "need",
+    "glass",
+    "water"
+  ],
+  "expand-16": [
+    "blue",
+    "sky",
+    "clear"
+  ],
+  "expand-17": [
+    "open",
+    "window"
+  ],
+  "expand-18": [
+    "dog",
+    "park"
+  ],
+  "expand-19": [
+    "train",
+    "noon"
+  ]
+}
