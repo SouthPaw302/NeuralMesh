@@ -37,6 +37,13 @@ function validateContent(c){
   assert.equal(c.id,'episode:'+p.run+':'+p.task);assert.equal(c.text,p.goal);
   assert(Array.isArray(p.outputs)&&p.outputs.length>0&&p.outputs.length<=2);
   for(const o of p.outputs){const n=unwrap(o.packet);assert(typeof n.request==='string'&&typeof n.text==='string');assert(n.role==='recall'||Object.hasOwn(lock,n.role));}
+ }else if(c.kind==='runtime-episode'){
+  const p=unwrap(c.receipt);
+  assert.equal(p.schema,'neuralmesh-runtime-receipt-v1');assert.equal(c.id,'runtime:'+p.task.id);
+  assert.equal(c.prior_root,p.prior_root);assert.deepEqual(c.vector,p.vector);
+  assert.equal(c.text,p.task.clauses.map(q=>q.instruction??q.query).join('; '));
+  assert(Array.isArray(p.outputs)&&p.outputs.length===p.task.clauses.length&&p.outputs.length>=1&&p.outputs.length<=4);
+  for(const o of p.outputs){const n=unwrap(o.packet);assert(typeof n.text==='string'&&unit(o.vector));assert(n.role==='recall'||Object.hasOwn(lock,n.role));}
  }else throw Error('unknown record kind');
 }
 function validate(s){
