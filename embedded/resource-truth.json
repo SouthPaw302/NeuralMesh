@@ -1,0 +1,102 @@
+{
+  "resource-00": {
+    "role": "embedding",
+    "expected": null
+  },
+  "resource-01": {
+    "role": "embedding",
+    "expected": null
+  },
+  "resource-02": {
+    "role": "sentiment",
+    "expected": "POSITIVE"
+  },
+  "resource-03": {
+    "role": "sentiment",
+    "expected": "NEGATIVE"
+  },
+  "resource-04": {
+    "role": "entities",
+    "expected": [
+      "Alice",
+      "Paris"
+    ]
+  },
+  "resource-05": {
+    "role": "entities",
+    "expected": [
+      "David",
+      "Rome"
+    ]
+  },
+  "resource-06": {
+    "role": "generation",
+    "expected": null
+  },
+  "resource-07": {
+    "role": "generation",
+    "expected": null
+  },
+  "resource-08": {
+    "role": "vision",
+    "expected": "cat|tabby"
+  },
+  "resource-09": {
+    "role": "vision",
+    "expected": "coffee|cup|espresso"
+  },
+  "resource-10": {
+    "role": "math",
+    "expected": 45
+  },
+  "resource-11": {
+    "role": "math",
+    "expected": 7
+  },
+  "resource-12": {
+    "role": "coding",
+    "expected": "\\ba\\s*\\*\\s*b\\b|\\bb\\s*\\*\\s*a\\b"
+  },
+  "resource-13": {
+    "role": "coding",
+    "expected": "\\bmax\\s*\\(\\s*(x\\s*,\\s*y|y\\s*,\\s*x)\\s*\\)"
+  },
+  "resource-14": {
+    "role": "reasoning",
+    "expected": "Berlin"
+  },
+  "resource-15": {
+    "role": "reasoning",
+    "expected": "Maya"
+  },
+  "resource-16": {
+    "role": "translation",
+    "expected": [
+      "dog",
+      "run",
+      "park"
+    ]
+  },
+  "resource-17": {
+    "role": "translation",
+    "expected": [
+      "woman",
+      "drink",
+      "water"
+    ]
+  },
+  "resource-18": {
+    "role": "audio",
+    "expected": [
+      "close",
+      "door"
+    ]
+  },
+  "resource-19": {
+    "role": "audio",
+    "expected": [
+      "blue",
+      "sky"
+    ]
+  }
+}

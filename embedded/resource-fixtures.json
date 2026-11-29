@@ -1,0 +1,124 @@
+[
+  {
+    "id": "resource-00",
+    "instruction": "Compute a dense semantic vector for this passage.",
+    "text": "The lighthouse shines across the harbor.",
+    "priority": "urgent"
+  },
+  {
+    "id": "resource-01",
+    "instruction": "Encode this text as an embedding for similarity search.",
+    "text": "Clouds gather above the mountains.",
+    "priority": "normal"
+  },
+  {
+    "id": "resource-02",
+    "instruction": "Determine the positive or negative sentiment of this review.",
+    "text": "I absolutely loved the excellent meal.",
+    "priority": "urgent"
+  },
+  {
+    "id": "resource-03",
+    "instruction": "Classify the emotional polarity of the customer feedback.",
+    "text": "The broken appliance was a terrible disappointment.",
+    "priority": "normal"
+  },
+  {
+    "id": "resource-04",
+    "instruction": "Identify named people and geographical locations in the passage.",
+    "text": "Alice visited Paris.",
+    "priority": "normal"
+  },
+  {
+    "id": "resource-05",
+    "instruction": "Extract named persons and cities from this sentence.",
+    "text": "David lives in Rome.",
+    "priority": "normal"
+  },
+  {
+    "id": "resource-06",
+    "instruction": "Continue the unfinished sentence with a few new words.",
+    "text": "The ocean waves roll toward",
+    "priority": "normal"
+  },
+  {
+    "id": "resource-07",
+    "instruction": "Write a short continuation of this incomplete paragraph.",
+    "text": "The library was filled with",
+    "priority": "normal"
+  },
+  {
+    "id": "resource-08",
+    "instruction": "Classify the main object shown in the photograph.",
+    "priority": "normal",
+    "image": "cat"
+  },
+  {
+    "id": "resource-09",
+    "instruction": "Recognize the visible object in the supplied image.",
+    "priority": "normal",
+    "image": "coffee"
+  },
+  {
+    "id": "resource-10",
+    "instruction": "Calculate the numerical answer to this arithmetic problem.",
+    "text": "What is 16 plus 29? Give the final answer.",
+    "priority": "normal"
+  },
+  {
+    "id": "resource-11",
+    "instruction": "Solve the algebraic equation and give the numerical result.",
+    "text": "Solve for x: 2x + 3 = 17. Give the final value of x.",
+    "priority": "normal"
+  },
+  {
+    "id": "resource-12",
+    "instruction": "Return the requested Python programming expression.",
+    "text": "Write a Python expression that multiplies a by b. Return only the expression.",
+    "priority": "normal"
+  },
+  {
+    "id": "resource-13",
+    "instruction": "Write a Python code snippet for the requested operation.",
+    "text": "Write a Python expression giving the maximum of x and y. Return only the expression.",
+    "priority": "normal"
+  },
+  {
+    "id": "resource-14",
+    "instruction": "Answer the question using the supplied document context.",
+    "text": "Where is the conference being held?",
+    "priority": "normal",
+    "context": "The conference will be held in Berlin. A previous meeting took place in Madrid."
+  },
+  {
+    "id": "resource-15",
+    "instruction": "Extract the answer to the question from the reference document.",
+    "text": "Who painted the fence?",
+    "priority": "normal",
+    "context": "Maya painted the fence. Daniel repaired the gate."
+  },
+  {
+    "id": "resource-16",
+    "instruction": "Translate this Spanish phrase into English.",
+    "text": "El perro corre en el parque.",
+    "priority": "normal"
+  },
+  {
+    "id": "resource-17",
+    "instruction": "Provide an English translation of the Spanish sentence.",
+    "text": "La mujer bebe agua.",
+    "priority": "normal"
+  },
+  {
+    "id": "resource-18",
+    "instruction": "Transcribe the spoken words from this audio recording.",
+    "priority": "normal",
+    "speech": "Please close the door."
+  },
+  {
+    "id": "resource-19",
+    "instruction": "Convert the recorded speech into a written transcript.",
+    "priority": "normal",
+    "speech": "The blue sky is bright."
+  }
+]
