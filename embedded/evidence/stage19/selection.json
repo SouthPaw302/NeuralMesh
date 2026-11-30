@@ -1,0 +1,300 @@
+{
+  "payload": {
+    "schema": "neuralmesh-improvement-selection-v1",
+    "source": {
+      "run": "46354995731",
+      "commit": "b27f760b5676cdc404f5ef8e713cd65dc6f8d10b"
+    },
+    "proposal_sha": "8955dba278d05c449d76973df241e903d10cd05c8f44093db32ebf6ba3c7d750",
+    "selected": "focus",
+    "stats": {
+      "baseline": {
+        "correct": 9,
+        "chars": 766,
+        "calls": 15,
+        "regressions": 0,
+        "eligible": false
+      },
+      "focus": {
+        "correct": 9,
+        "chars": 466,
+        "calls": 15,
+        "regressions": 0,
+        "eligible": true
+      },
+      "bypass": {
+        "correct": 5,
+        "chars": 776,
+        "calls": 10,
+        "regressions": 4,
+        "eligible": false
+      }
+    },
+    "details": [
+      {
+        "id": "improve-00",
+        "language": "es",
+        "actual_calls": 4,
+        "answers": {
+          "baseline": {
+            "answer": "coffee",
+            "correct": false,
+            "chars": 72,
+            "calls": 2
+          },
+          "focus": {
+            "answer": "coffee",
+            "correct": false,
+            "chars": 72,
+            "calls": 2
+          },
+          "bypass": {
+            "answer": "La bolsa contiene pan",
+            "correct": false,
+            "chars": 70,
+            "calls": 1
+          }
+        }
+      },
+      {
+        "id": "improve-01",
+        "language": "es",
+        "actual_calls": 4,
+        "answers": {
+          "baseline": {
+            "answer": "gray",
+            "correct": true,
+            "chars": 72,
+            "calls": 2
+          },
+          "focus": {
+            "answer": "gray",
+            "correct": true,
+            "chars": 72,
+            "calls": 2
+          },
+          "bypass": {
+            "answer": "La ventana es blanca",
+            "correct": false,
+            "chars": 84,
+            "calls": 1
+          }
+        }
+      },
+      {
+        "id": "improve-02",
+        "language": "es",
+        "actual_calls": 4,
+        "answers": {
+          "baseline": {
+            "answer": "Friday",
+            "correct": true,
+            "chars": 84,
+            "calls": 2
+          },
+          "focus": {
+            "answer": "Friday",
+            "correct": true,
+            "chars": 84,
+            "calls": 2
+          },
+          "bypass": {
+            "answer": "La biblioteca abre el martes",
+            "correct": false,
+            "chars": 80,
+            "calls": 1
+          }
+        }
+      },
+      {
+        "id": "improve-03",
+        "language": "es",
+        "actual_calls": 4,
+        "answers": {
+          "baseline": {
+            "answer": "an apple",
+            "correct": true,
+            "chars": 65,
+            "calls": 2
+          },
+          "focus": {
+            "answer": "an apple",
+            "correct": true,
+            "chars": 22,
+            "calls": 2
+          },
+          "bypass": {
+            "answer": "Elena compró una manzana",
+            "correct": false,
+            "chars": 71,
+            "calls": 1
+          }
+        }
+      },
+      {
+        "id": "improve-04",
+        "language": "es",
+        "actual_calls": 4,
+        "answers": {
+          "baseline": {
+            "answer": "in the garden",
+            "correct": true,
+            "chars": 84,
+            "calls": 2
+          },
+          "focus": {
+            "answer": "in the garden",
+            "correct": true,
+            "chars": 84,
+            "calls": 2
+          },
+          "bypass": {
+            "answer": "El gato duerme en el sofá",
+            "correct": false,
+            "chars": 82,
+            "calls": 1
+          }
+        }
+      },
+      {
+        "id": "improve-05",
+        "language": "en",
+        "actual_calls": 3,
+        "answers": {
+          "baseline": {
+            "answer": "peaches",
+            "correct": true,
+            "chars": 78,
+            "calls": 1
+          },
+          "focus": {
+            "answer": "peaches",
+            "correct": true,
+            "chars": 28,
+            "calls": 1
+          },
+          "bypass": {
+            "answer": "peaches",
+            "correct": true,
+            "chars": 78,
+            "calls": 1
+          }
+        }
+      },
+      {
+        "id": "improve-06",
+        "language": "en",
+        "actual_calls": 3,
+        "answers": {
+          "baseline": {
+            "answer": "blue",
+            "correct": true,
+            "chars": 73,
+            "calls": 1
+          },
+          "focus": {
+            "answer": "blue",
+            "correct": true,
+            "chars": 25,
+            "calls": 1
+          },
+          "bypass": {
+            "answer": "blue",
+            "correct": true,
+            "chars": 73,
+            "calls": 1
+          }
+        }
+      },
+      {
+        "id": "improve-07",
+        "language": "en",
+        "actual_calls": 3,
+        "answers": {
+          "baseline": {
+            "answer": "Wednesday",
+            "correct": true,
+            "chars": 84,
+            "calls": 1
+          },
+          "focus": {
+            "answer": "Wednesday",
+            "correct": true,
+            "chars": 30,
+            "calls": 1
+          },
+          "bypass": {
+            "answer": "Wednesday",
+            "correct": true,
+            "chars": 84,
+            "calls": 1
+          }
+        }
+      },
+      {
+        "id": "improve-08",
+        "language": "en",
+        "actual_calls": 3,
+        "answers": {
+          "baseline": {
+            "answer": "a pencil",
+            "correct": true,
+            "chars": 69,
+            "calls": 1
+          },
+          "focus": {
+            "answer": "pencil",
+            "correct": true,
+            "chars": 21,
+            "calls": 1
+          },
+          "bypass": {
+            "answer": "a pencil",
+            "correct": true,
+            "chars": 69,
+            "calls": 1
+          }
+        }
+      },
+      {
+        "id": "improve-09",
+        "language": "en",
+        "actual_calls": 3,
+        "answers": {
+          "baseline": {
+            "answer": "on the chair",
+            "correct": true,
+            "chars": 85,
+            "calls": 1
+          },
+          "focus": {
+            "answer": "on the chair",
+            "correct": true,
+            "chars": 28,
+            "calls": 1
+          },
+          "bypass": {
+            "answer": "on the chair",
+            "correct": true,
+            "chars": 85,
+            "calls": 1
+          }
+        }
+      }
+    ],
+    "actual_calls": 35,
+    "receipts": {
+      "improve-00": "7dd28e1fbdcadc339ebdd41fa30b065e9814a035bb45e7cb7fccb91ed5d6e0d7",
+      "improve-01": "95e2b58b889e3eec59eb1e2bbe185df8c545577888509291b988da99b5e7655f",
+      "improve-02": "866b217cd1cdafb4eb94ab31d0f54e5afe4fa4565918e025cb1eafba1af7e515",
+      "improve-03": "6513d4e6458d2f1932935a29b7180b96ef07e288dda9186f62f1c4e24ba638d3",
+      "improve-04": "29ae30094f3c2058a6df2e32bbaed58133e1396a8f17a7760558bef767a8b1a6",
+      "improve-05": "f22de8352a15fffb00a1ed6639168d6cc258e4b92fd56316ab76c07aa46c076b",
+      "improve-06": "3017460fd31afc45da91ffa19d280c9f2e3d8cd38904cf3f2c121bd2c76f489d",
+      "improve-07": "b4a90b22eaa1224583d5566c07c8957597b47986b6d2c54e2b2b04a1ce6c1604",
+      "improve-08": "00ec255da97f184418334e9756157835d87e6b68726b8a6ed8803d573e40ab45",
+      "improve-09": "1969e90c98bd9813748eec1aee38b5b6d7f83be62a812445b966e8e2250206c6"
+    }
+  },
+  "sha256": "467beef5f20dfd1c11e4b036034043e64dae6d57bce913e2717de4426b16f7de"
+}

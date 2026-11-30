@@ -7,6 +7,10 @@
 
 An experimental distributed neural mesh built on GitHub Actions.
 
+## Stage 19 — controlled self-improvement (verified)
+
+[Bounded improvement lifecycle](docs/STAGE19_CONTROLLED_IMPROVEMENT.md): two candidates proposed from prior evidence, one rejected, sentence focusing selected and independently accepted. 10/10 holdout accuracy retained, 41.27% fewer QA context characters, zero per-case regressions, trusted decision integrity and rollback pointer verified, 24/24 jobs and 76 legacy tests passed. Default runtime unchanged. Stage 20 addresses operational integration.
+
 ## Stage 18 — external tools (verified)
 
 [Controlled external tool gateway](docs/STAGE18_EXTERNAL_TOOLS.md): five opt-in capabilities, live GitHub and Crossref requests, bundled MCP stdio, read-only SQLite and fixed Python statistics. 20/20 tool checks (12 permitted and eight denied), eleven API/audit checks, 12/12 workflow jobs and 76 regression tests passed. Explicit caller selection only. Stage 19 addresses controlled self-improvement.

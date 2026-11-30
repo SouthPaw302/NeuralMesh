@@ -1,0 +1,142 @@
+[
+  {
+    "id": "improve-00",
+    "split": "select",
+    "language": "es",
+    "context": "El plato contiene arroz. La taza contiene café. La bolsa contiene pan.",
+    "question": "What does the plate contain?"
+  },
+  {
+    "id": "improve-01",
+    "split": "select",
+    "language": "es",
+    "context": "La puerta de la cocina es verde. La puerta del garaje es gris. La ventana es blanca.",
+    "question": "What color is the garage door?"
+  },
+  {
+    "id": "improve-02",
+    "split": "select",
+    "language": "es",
+    "context": "La biblioteca abre el martes. El museo abre el viernes. La tienda abre el lunes.",
+    "question": "When does the museum open?"
+  },
+  {
+    "id": "improve-03",
+    "split": "select",
+    "language": "es",
+    "context": "Marta compró una pera. Elena compró una manzana. Pedro compró un limón.",
+    "question": "What did Elena buy?"
+  },
+  {
+    "id": "improve-04",
+    "split": "select",
+    "language": "es",
+    "context": "El gato duerme en el sofá. El perro duerme en el jardín. El libro está en la mesa.",
+    "question": "Where does the dog sleep?"
+  },
+  {
+    "id": "improve-05",
+    "split": "select",
+    "language": "en",
+    "context": "The basket contains peaches. The bowl contains rice. The bottle contains milk.",
+    "question": "What does the basket contain?"
+  },
+  {
+    "id": "improve-06",
+    "split": "select",
+    "language": "en",
+    "context": "The bedroom door is blue. The garage door is yellow. The window is white.",
+    "question": "What color is the bedroom door?"
+  },
+  {
+    "id": "improve-07",
+    "split": "select",
+    "language": "en",
+    "context": "The museum opens on Wednesday. The shop opens on Monday. The school opens on Friday.",
+    "question": "When does the museum open?"
+  },
+  {
+    "id": "improve-08",
+    "split": "select",
+    "language": "en",
+    "context": "Sarah bought a notebook. Emma bought a pencil. David bought an apple.",
+    "question": "What did Emma buy?"
+  },
+  {
+    "id": "improve-09",
+    "split": "select",
+    "language": "en",
+    "context": "The dog sleeps on the carpet. The cat sleeps on the chair. The keys are on the table.",
+    "question": "Where does the cat sleep?"
+  },
+  {
+    "id": "improve-10",
+    "split": "test",
+    "language": "es",
+    "context": "La caja contiene naranjas. La cesta contiene tomates. El vaso contiene leche.",
+    "question": "What does the basket contain?"
+  },
+  {
+    "id": "improve-11",
+    "split": "test",
+    "language": "es",
+    "context": "El coche de Ana es azul. El coche de Luis es negro. La bicicleta es roja.",
+    "question": "What color is Luis's car?"
+  },
+  {
+    "id": "improve-12",
+    "split": "test",
+    "language": "es",
+    "context": "El teatro abre el jueves. La farmacia abre el sábado. El banco abre el lunes.",
+    "question": "When does the pharmacy open?"
+  },
+  {
+    "id": "improve-13",
+    "split": "test",
+    "language": "es",
+    "context": "Julia compró queso. Carlos compró pan. Sofía compró uvas.",
+    "question": "What did Julia buy?"
+  },
+  {
+    "id": "improve-14",
+    "split": "test",
+    "language": "es",
+    "context": "El teléfono está en el escritorio. El reloj está en el cajón. El libro está en la mochila.",
+    "question": "Where is the clock?"
+  },
+  {
+    "id": "improve-15",
+    "split": "test",
+    "language": "en",
+    "context": "The plate contains beans. The cup contains tea. The bag contains sugar.",
+    "question": "What does the cup contain?"
+  },
+  {
+    "id": "improve-16",
+    "split": "test",
+    "language": "en",
+    "context": "The kitchen wall is white. The bedroom wall is pink. The roof is brown.",
+    "question": "What color is the bedroom wall?"
+  },
+  {
+    "id": "improve-17",
+    "split": "test",
+    "language": "en",
+    "context": "The gallery opens on Sunday. The bank opens on Thursday. The library opens on Tuesday.",
+    "question": "When does the bank open?"
+  },
+  {
+    "id": "improve-18",
+    "split": "test",
+    "language": "en",
+    "context": "Olivia bought a peach. James bought a banana. Noah bought a lemon.",
+    "question": "What did James buy?"
+  },
+  {
+    "id": "improve-19",
+    "split": "test",
+    "language": "en",
+    "context": "The wallet is in the drawer. The phone is on the shelf. The key is in the pocket.",
+    "question": "Where is the phone?"
+  }
+]
