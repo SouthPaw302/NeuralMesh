@@ -1,0 +1,1462 @@
+{
+  "improve-00": {
+    "payload": {
+      "schema": "neuralmesh-improvement-receipt-v1",
+      "run": "46354995731",
+      "commit": "b27f760b5676cdc404f5ef8e713cd65dc6f8d10b",
+      "id": "improve-00",
+      "case_sha": "7e2c122c83bf21bec27d5cfad148d5528eac91e7302051d4a6cd4f2ec85f9fbc",
+      "proposal_sha": "8955dba278d05c449d76973df241e903d10cd05c8f44093db32ebf6ba3c7d750",
+      "models": {
+        "translation": {
+          "repo": "Xenova/opus-mt-es-en",
+          "task": "translation",
+          "dtype": "q8",
+          "files": [
+            "onnx/encoder_model_quantized.onnx",
+            "onnx/decoder_model_merged_quantized.onnx"
+          ],
+          "revision": "eadfd7c658a9d8929ac3b8e996b68a68e2c7d480",
+          "artifacts": {
+            "config.json": {
+              "sha256": "fab3a7f93185bc5aa7b419f6a1e6e74d98c8f2a506c94493d3019bf46da3478d",
+              "bytes": 1433
+            },
+            "generation_config.json": {
+              "sha256": "b743baabb7da4c1a2f19fe558bd6b4c0c7c3b0762fcb5ca7a48fe5a2c2219803",
+              "bytes": 293
+            },
+            "onnx/decoder_model_merged_quantized.onnx": {
+              "sha256": "4cd91ab30240d295ce907b5100826031838c672005e57e524d711122d75605fa",
+              "bytes": 60212804
+            },
+            "onnx/encoder_model_quantized.onnx": {
+              "sha256": "c01e70f8455efc350831aa2af7ed187b16829241f0018ba07d1ba643a391bc18",
+              "bytes": 52899742
+            },
+            "quantize_config.json": {
+              "sha256": "32efb50846460e87751a4633d7045ec354da0234b02d8bce8960ba6a69b00ea5",
+              "bytes": 3124
+            },
+            "source.spm": {
+              "sha256": "e236ee6d866b635c0142114f8647f39831f9d92534aa2aad75c942f6a78ad0e3",
+              "bytes": 825924
+            },
+            "special_tokens_map.json": {
+              "sha256": "5e4d1f5e759d74cb1c2fe1d165cfc62b5237aa904de759380cd6f43042eec723",
+              "bytes": 74
+            },
+            "target.spm": {
+              "sha256": "4dd547c24816a335e7b0b2e63376a8f1b3cbfc671eda5ab808dd44fdadaa8791",
+              "bytes": 801636
+            },
+            "tokenizer.json": {
+              "sha256": "285eb29e7155ee48851a77960797813f86a125f70d2c1a124f613f1fbd2b19c3",
+              "bytes": 6262682
+            },
+            "tokenizer_config.json": {
+              "sha256": "e1fac15a910169d5b5ec07a13b0374273626a239b5142db10be229ca66cc52a9",
+              "bytes": 282
+            },
+            "vocab.json": {
+              "sha256": "b074b4cca0036ade5a39ea97faabd534e1015482c480fc2cb02c6481983eb163",
+              "bytes": 1720044
+            }
+          }
+        },
+        "reasoning": {
+          "repo": "Xenova/distilbert-base-cased-distilled-squad",
+          "task": "question-answering",
+          "dtype": "q8",
+          "files": [
+            "onnx/model_quantized.onnx"
+          ],
+          "revision": "bdbb0a5e9c617c3c7ea9f3cbaf2be3ad871bcd7d",
+          "artifacts": {
+            "config.json": {
+              "sha256": "7fb86e3e72b743b46c4aae43933e0e8cd5b5691e2a4884c795a68845f56f2e99",
+              "bytes": 569
+            },
+            "onnx/model_quantized.onnx": {
+              "sha256": "fb134f63a53c22ce070ccaedd3a299b57ed546e71ab391579e418e8d0bd69ee6",
+              "bytes": 65811627
+            },
+            "special_tokens_map.json": {
+              "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+              "bytes": 125
+            },
+            "tokenizer.json": {
+              "sha256": "343989712a36cd8b253efeaf8baf6a08b9d2583f78e395e83832e8ee9f8d8ee1",
+              "bytes": 668923
+            },
+            "tokenizer_config.json": {
+              "sha256": "90f2948be0167107e7663ad93ad5b83066bb4eb8431e1bfcbef4921f5fdd039e",
+              "bytes": 321
+            },
+            "vocab.txt": {
+              "sha256": "eeaa9875b23b04b4c54ef759d03db9d1ba1554838f8fb26c5d96fa551df93d02",
+              "bytes": 213450
+            }
+          }
+        }
+      },
+      "order": [
+        "baseline",
+        "focus",
+        "bypass"
+      ],
+      "translation": [
+        {
+          "translation_text": "The dish contains rice. The cup contains coffee. The bag contains bread."
+        }
+      ],
+      "translation_sha": "6c6cbbed9689ab5b1cf86c01dbaef93f03442b92c260e08a51bfe8736c9a9b48",
+      "actual_calls": 4,
+      "outputs": {
+        "baseline": {
+          "route": "translated",
+          "context": "The dish contains rice. The cup contains coffee. The bag contains bread.",
+          "calls": 2,
+          "input_sha": "c5e0866b1ae6e227c02ff9e274828aaf1315f0d454342123b1cde51ca26a37f9",
+          "native": {
+            "answer": "coffee",
+            "score": 0.3726143806591062
+          }
+        },
+        "focus": {
+          "route": "translated",
+          "context": "The dish contains rice. The cup contains coffee. The bag contains bread.",
+          "calls": 2,
+          "input_sha": "c5e0866b1ae6e227c02ff9e274828aaf1315f0d454342123b1cde51ca26a37f9",
+          "native": {
+            "answer": "coffee",
+            "score": 0.3726143806591062
+          }
+        },
+        "bypass": {
+          "route": "direct",
+          "context": "El plato contiene arroz. La taza contiene café. La bolsa contiene pan.",
+          "calls": 1,
+          "input_sha": "65d25bfd458903f46a935ffbff54e881b3ebacc9a6bfc2aec5cea752e865c379",
+          "native": {
+            "answer": "La bolsa contiene pan",
+            "score": 0.363754571023847
+          }
+        }
+      }
+    },
+    "sha256": "7dd28e1fbdcadc339ebdd41fa30b065e9814a035bb45e7cb7fccb91ed5d6e0d7"
+  },
+  "improve-01": {
+    "payload": {
+      "schema": "neuralmesh-improvement-receipt-v1",
+      "run": "46354995731",
+      "commit": "b27f760b5676cdc404f5ef8e713cd65dc6f8d10b",
+      "id": "improve-01",
+      "case_sha": "091db127aa0211460c7c5ed09e52e0bd319bd86cad02d573bc1a0e2573be3285",
+      "proposal_sha": "8955dba278d05c449d76973df241e903d10cd05c8f44093db32ebf6ba3c7d750",
+      "models": {
+        "translation": {
+          "repo": "Xenova/opus-mt-es-en",
+          "task": "translation",
+          "dtype": "q8",
+          "files": [
+            "onnx/encoder_model_quantized.onnx",
+            "onnx/decoder_model_merged_quantized.onnx"
+          ],
+          "revision": "eadfd7c658a9d8929ac3b8e996b68a68e2c7d480",
+          "artifacts": {
+            "config.json": {
+              "sha256": "fab3a7f93185bc5aa7b419f6a1e6e74d98c8f2a506c94493d3019bf46da3478d",
+              "bytes": 1433
+            },
+            "generation_config.json": {
+              "sha256": "b743baabb7da4c1a2f19fe558bd6b4c0c7c3b0762fcb5ca7a48fe5a2c2219803",
+              "bytes": 293
+            },
+            "onnx/decoder_model_merged_quantized.onnx": {
+              "sha256": "4cd91ab30240d295ce907b5100826031838c672005e57e524d711122d75605fa",
+              "bytes": 60212804
+            },
+            "onnx/encoder_model_quantized.onnx": {
+              "sha256": "c01e70f8455efc350831aa2af7ed187b16829241f0018ba07d1ba643a391bc18",
+              "bytes": 52899742
+            },
+            "quantize_config.json": {
+              "sha256": "32efb50846460e87751a4633d7045ec354da0234b02d8bce8960ba6a69b00ea5",
+              "bytes": 3124
+            },
+            "source.spm": {
+              "sha256": "e236ee6d866b635c0142114f8647f39831f9d92534aa2aad75c942f6a78ad0e3",
+              "bytes": 825924
+            },
+            "special_tokens_map.json": {
+              "sha256": "5e4d1f5e759d74cb1c2fe1d165cfc62b5237aa904de759380cd6f43042eec723",
+              "bytes": 74
+            },
+            "target.spm": {
+              "sha256": "4dd547c24816a335e7b0b2e63376a8f1b3cbfc671eda5ab808dd44fdadaa8791",
+              "bytes": 801636
+            },
+            "tokenizer.json": {
+              "sha256": "285eb29e7155ee48851a77960797813f86a125f70d2c1a124f613f1fbd2b19c3",
+              "bytes": 6262682
+            },
+            "tokenizer_config.json": {
+              "sha256": "e1fac15a910169d5b5ec07a13b0374273626a239b5142db10be229ca66cc52a9",
+              "bytes": 282
+            },
+            "vocab.json": {
+              "sha256": "b074b4cca0036ade5a39ea97faabd534e1015482c480fc2cb02c6481983eb163",
+              "bytes": 1720044
+            }
+          }
+        },
+        "reasoning": {
+          "repo": "Xenova/distilbert-base-cased-distilled-squad",
+          "task": "question-answering",
+          "dtype": "q8",
+          "files": [
+            "onnx/model_quantized.onnx"
+          ],
+          "revision": "bdbb0a5e9c617c3c7ea9f3cbaf2be3ad871bcd7d",
+          "artifacts": {
+            "config.json": {
+              "sha256": "7fb86e3e72b743b46c4aae43933e0e8cd5b5691e2a4884c795a68845f56f2e99",
+              "bytes": 569
+            },
+            "onnx/model_quantized.onnx": {
+              "sha256": "fb134f63a53c22ce070ccaedd3a299b57ed546e71ab391579e418e8d0bd69ee6",
+              "bytes": 65811627
+            },
+            "special_tokens_map.json": {
+              "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+              "bytes": 125
+            },
+            "tokenizer.json": {
+              "sha256": "343989712a36cd8b253efeaf8baf6a08b9d2583f78e395e83832e8ee9f8d8ee1",
+              "bytes": 668923
+            },
+            "tokenizer_config.json": {
+              "sha256": "90f2948be0167107e7663ad93ad5b83066bb4eb8431e1bfcbef4921f5fdd039e",
+              "bytes": 321
+            },
+            "vocab.txt": {
+              "sha256": "eeaa9875b23b04b4c54ef759d03db9d1ba1554838f8fb26c5d96fa551df93d02",
+              "bytes": 213450
+            }
+          }
+        }
+      },
+      "order": [
+        "baseline",
+        "focus",
+        "bypass"
+      ],
+      "translation": [
+        {
+          "translation_text": "The kitchen door is green, the garage door is gray, the window is white."
+        }
+      ],
+      "translation_sha": "7c9ded34684fac970a5df3171601b67d7ba23d9f53bdfa2cb3b57234730300cb",
+      "actual_calls": 4,
+      "outputs": {
+        "baseline": {
+          "route": "translated",
+          "context": "The kitchen door is green, the garage door is gray, the window is white.",
+          "calls": 2,
+          "input_sha": "c858b47e00c21cf711a4a31e3cac7d2f4aea763edcab2426cc249cb84c54734b",
+          "native": {
+            "answer": "gray",
+            "score": 0.9503608852188608
+          }
+        },
+        "focus": {
+          "route": "translated",
+          "context": "The kitchen door is green, the garage door is gray, the window is white.",
+          "calls": 2,
+          "input_sha": "c858b47e00c21cf711a4a31e3cac7d2f4aea763edcab2426cc249cb84c54734b",
+          "native": {
+            "answer": "gray",
+            "score": 0.9503608852188608
+          }
+        },
+        "bypass": {
+          "route": "direct",
+          "context": "La puerta de la cocina es verde. La puerta del garaje es gris. La ventana es blanca.",
+          "calls": 1,
+          "input_sha": "83fbe4d753d56cf344ab8da77c5f6a3e1372f36bac9e3f1a4ed94f10d9a49b4f",
+          "native": {
+            "answer": "La ventana es blanca",
+            "score": 0.12383461762626397
+          }
+        }
+      }
+    },
+    "sha256": "95e2b58b889e3eec59eb1e2bbe185df8c545577888509291b988da99b5e7655f"
+  },
+  "improve-02": {
+    "payload": {
+      "schema": "neuralmesh-improvement-receipt-v1",
+      "run": "46354995731",
+      "commit": "b27f760b5676cdc404f5ef8e713cd65dc6f8d10b",
+      "id": "improve-02",
+      "case_sha": "d59767c8342f65282526671f3967086c6d03fe3b29491fb02626f7dc753de992",
+      "proposal_sha": "8955dba278d05c449d76973df241e903d10cd05c8f44093db32ebf6ba3c7d750",
+      "models": {
+        "translation": {
+          "repo": "Xenova/opus-mt-es-en",
+          "task": "translation",
+          "dtype": "q8",
+          "files": [
+            "onnx/encoder_model_quantized.onnx",
+            "onnx/decoder_model_merged_quantized.onnx"
+          ],
+          "revision": "eadfd7c658a9d8929ac3b8e996b68a68e2c7d480",
+          "artifacts": {
+            "config.json": {
+              "sha256": "fab3a7f93185bc5aa7b419f6a1e6e74d98c8f2a506c94493d3019bf46da3478d",
+              "bytes": 1433
+            },
+            "generation_config.json": {
+              "sha256": "b743baabb7da4c1a2f19fe558bd6b4c0c7c3b0762fcb5ca7a48fe5a2c2219803",
+              "bytes": 293
+            },
+            "onnx/decoder_model_merged_quantized.onnx": {
+              "sha256": "4cd91ab30240d295ce907b5100826031838c672005e57e524d711122d75605fa",
+              "bytes": 60212804
+            },
+            "onnx/encoder_model_quantized.onnx": {
+              "sha256": "c01e70f8455efc350831aa2af7ed187b16829241f0018ba07d1ba643a391bc18",
+              "bytes": 52899742
+            },
+            "quantize_config.json": {
+              "sha256": "32efb50846460e87751a4633d7045ec354da0234b02d8bce8960ba6a69b00ea5",
+              "bytes": 3124
+            },
+            "source.spm": {
+              "sha256": "e236ee6d866b635c0142114f8647f39831f9d92534aa2aad75c942f6a78ad0e3",
+              "bytes": 825924
+            },
+            "special_tokens_map.json": {
+              "sha256": "5e4d1f5e759d74cb1c2fe1d165cfc62b5237aa904de759380cd6f43042eec723",
+              "bytes": 74
+            },
+            "target.spm": {
+              "sha256": "4dd547c24816a335e7b0b2e63376a8f1b3cbfc671eda5ab808dd44fdadaa8791",
+              "bytes": 801636
+            },
+            "tokenizer.json": {
+              "sha256": "285eb29e7155ee48851a77960797813f86a125f70d2c1a124f613f1fbd2b19c3",
+              "bytes": 6262682
+            },
+            "tokenizer_config.json": {
+              "sha256": "e1fac15a910169d5b5ec07a13b0374273626a239b5142db10be229ca66cc52a9",
+              "bytes": 282
+            },
+            "vocab.json": {
+              "sha256": "b074b4cca0036ade5a39ea97faabd534e1015482c480fc2cb02c6481983eb163",
+              "bytes": 1720044
+            }
+          }
+        },
+        "reasoning": {
+          "repo": "Xenova/distilbert-base-cased-distilled-squad",
+          "task": "question-answering",
+          "dtype": "q8",
+          "files": [
+            "onnx/model_quantized.onnx"
+          ],
+          "revision": "bdbb0a5e9c617c3c7ea9f3cbaf2be3ad871bcd7d",
+          "artifacts": {
+            "config.json": {
+              "sha256": "7fb86e3e72b743b46c4aae43933e0e8cd5b5691e2a4884c795a68845f56f2e99",
+              "bytes": 569
+            },
+            "onnx/model_quantized.onnx": {
+              "sha256": "fb134f63a53c22ce070ccaedd3a299b57ed546e71ab391579e418e8d0bd69ee6",
+              "bytes": 65811627
+            },
+            "special_tokens_map.json": {
+              "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+              "bytes": 125
+            },
+            "tokenizer.json": {
+              "sha256": "343989712a36cd8b253efeaf8baf6a08b9d2583f78e395e83832e8ee9f8d8ee1",
+              "bytes": 668923
+            },
+            "tokenizer_config.json": {
+              "sha256": "90f2948be0167107e7663ad93ad5b83066bb4eb8431e1bfcbef4921f5fdd039e",
+              "bytes": 321
+            },
+            "vocab.txt": {
+              "sha256": "eeaa9875b23b04b4c54ef759d03db9d1ba1554838f8fb26c5d96fa551df93d02",
+              "bytes": 213450
+            }
+          }
+        }
+      },
+      "order": [
+        "baseline",
+        "focus",
+        "bypass"
+      ],
+      "translation": [
+        {
+          "translation_text": "The library opens on Tuesday, the museum opens on Friday, the store opens on Monday."
+        }
+      ],
+      "translation_sha": "1e0aa80e56921e0ad8d87be5a25cc1d4705865667e93259ff1038b9c462e0549",
+      "actual_calls": 4,
+      "outputs": {
+        "baseline": {
+          "route": "translated",
+          "context": "The library opens on Tuesday, the museum opens on Friday, the store opens on Monday.",
+          "calls": 2,
+          "input_sha": "b7e8d0fe4d24578927da4dace16090ee39ee338bcfcefd7df8cf1b7daf9dc925",
+          "native": {
+            "answer": "Friday",
+            "score": 0.786463597292109
+          }
+        },
+        "focus": {
+          "route": "translated",
+          "context": "The library opens on Tuesday, the museum opens on Friday, the store opens on Monday.",
+          "calls": 2,
+          "input_sha": "b7e8d0fe4d24578927da4dace16090ee39ee338bcfcefd7df8cf1b7daf9dc925",
+          "native": {
+            "answer": "Friday",
+            "score": 0.786463597292109
+          }
+        },
+        "bypass": {
+          "route": "direct",
+          "context": "La biblioteca abre el martes. El museo abre el viernes. La tienda abre el lunes.",
+          "calls": 1,
+          "input_sha": "35c806924b4f2ef0fc9502f6f468f6db04c7349047fd524736c7cf35d40e1de5",
+          "native": {
+            "answer": "La biblioteca abre el martes",
+            "score": 0.37299846808237674
+          }
+        }
+      }
+    },
+    "sha256": "866b217cd1cdafb4eb94ab31d0f54e5afe4fa4565918e025cb1eafba1af7e515"
+  },
+  "improve-03": {
+    "payload": {
+      "schema": "neuralmesh-improvement-receipt-v1",
+      "run": "46354995731",
+      "commit": "b27f760b5676cdc404f5ef8e713cd65dc6f8d10b",
+      "id": "improve-03",
+      "case_sha": "92949544afd20b1275aed3b4e01908378b9e77e0d6e5846a5eb5bb66f2a31e6f",
+      "proposal_sha": "8955dba278d05c449d76973df241e903d10cd05c8f44093db32ebf6ba3c7d750",
+      "models": {
+        "translation": {
+          "repo": "Xenova/opus-mt-es-en",
+          "task": "translation",
+          "dtype": "q8",
+          "files": [
+            "onnx/encoder_model_quantized.onnx",
+            "onnx/decoder_model_merged_quantized.onnx"
+          ],
+          "revision": "eadfd7c658a9d8929ac3b8e996b68a68e2c7d480",
+          "artifacts": {
+            "config.json": {
+              "sha256": "fab3a7f93185bc5aa7b419f6a1e6e74d98c8f2a506c94493d3019bf46da3478d",
+              "bytes": 1433
+            },
+            "generation_config.json": {
+              "sha256": "b743baabb7da4c1a2f19fe558bd6b4c0c7c3b0762fcb5ca7a48fe5a2c2219803",
+              "bytes": 293
+            },
+            "onnx/decoder_model_merged_quantized.onnx": {
+              "sha256": "4cd91ab30240d295ce907b5100826031838c672005e57e524d711122d75605fa",
+              "bytes": 60212804
+            },
+            "onnx/encoder_model_quantized.onnx": {
+              "sha256": "c01e70f8455efc350831aa2af7ed187b16829241f0018ba07d1ba643a391bc18",
+              "bytes": 52899742
+            },
+            "quantize_config.json": {
+              "sha256": "32efb50846460e87751a4633d7045ec354da0234b02d8bce8960ba6a69b00ea5",
+              "bytes": 3124
+            },
+            "source.spm": {
+              "sha256": "e236ee6d866b635c0142114f8647f39831f9d92534aa2aad75c942f6a78ad0e3",
+              "bytes": 825924
+            },
+            "special_tokens_map.json": {
+              "sha256": "5e4d1f5e759d74cb1c2fe1d165cfc62b5237aa904de759380cd6f43042eec723",
+              "bytes": 74
+            },
+            "target.spm": {
+              "sha256": "4dd547c24816a335e7b0b2e63376a8f1b3cbfc671eda5ab808dd44fdadaa8791",
+              "bytes": 801636
+            },
+            "tokenizer.json": {
+              "sha256": "285eb29e7155ee48851a77960797813f86a125f70d2c1a124f613f1fbd2b19c3",
+              "bytes": 6262682
+            },
+            "tokenizer_config.json": {
+              "sha256": "e1fac15a910169d5b5ec07a13b0374273626a239b5142db10be229ca66cc52a9",
+              "bytes": 282
+            },
+            "vocab.json": {
+              "sha256": "b074b4cca0036ade5a39ea97faabd534e1015482c480fc2cb02c6481983eb163",
+              "bytes": 1720044
+            }
+          }
+        },
+        "reasoning": {
+          "repo": "Xenova/distilbert-base-cased-distilled-squad",
+          "task": "question-answering",
+          "dtype": "q8",
+          "files": [
+            "onnx/model_quantized.onnx"
+          ],
+          "revision": "bdbb0a5e9c617c3c7ea9f3cbaf2be3ad871bcd7d",
+          "artifacts": {
+            "config.json": {
+              "sha256": "7fb86e3e72b743b46c4aae43933e0e8cd5b5691e2a4884c795a68845f56f2e99",
+              "bytes": 569
+            },
+            "onnx/model_quantized.onnx": {
+              "sha256": "fb134f63a53c22ce070ccaedd3a299b57ed546e71ab391579e418e8d0bd69ee6",
+              "bytes": 65811627
+            },
+            "special_tokens_map.json": {
+              "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+              "bytes": 125
+            },
+            "tokenizer.json": {
+              "sha256": "343989712a36cd8b253efeaf8baf6a08b9d2583f78e395e83832e8ee9f8d8ee1",
+              "bytes": 668923
+            },
+            "tokenizer_config.json": {
+              "sha256": "90f2948be0167107e7663ad93ad5b83066bb4eb8431e1bfcbef4921f5fdd039e",
+              "bytes": 321
+            },
+            "vocab.txt": {
+              "sha256": "eeaa9875b23b04b4c54ef759d03db9d1ba1554838f8fb26c5d96fa551df93d02",
+              "bytes": 213450
+            }
+          }
+        }
+      },
+      "order": [
+        "baseline",
+        "focus",
+        "bypass"
+      ],
+      "translation": [
+        {
+          "translation_text": "Marta bought a pear. Elena bought an apple. Pedro bought a lemon."
+        }
+      ],
+      "translation_sha": "7c164c34245b95e3c08bee6e454a58b388bb0bac0becac87f13685040ba50b9c",
+      "actual_calls": 4,
+      "outputs": {
+        "baseline": {
+          "route": "translated",
+          "context": "Marta bought a pear. Elena bought an apple. Pedro bought a lemon.",
+          "calls": 2,
+          "input_sha": "b42a6681c4a60d8b5552c66c33be6ed9eed90c0f41cc0c9fd2e039f955f74177",
+          "native": {
+            "answer": "an apple",
+            "score": 0.5758287946023718
+          }
+        },
+        "focus": {
+          "route": "translated",
+          "context": "Elena bought an apple.",
+          "calls": 2,
+          "input_sha": "5cfd8b51555aaf5d3407b8c4b26ca78ba6c331e67ca6c80f423a1abe01c58d0f",
+          "native": {
+            "answer": "an apple",
+            "score": 0.6654357329481139
+          }
+        },
+        "bypass": {
+          "route": "direct",
+          "context": "Marta compró una pera. Elena compró una manzana. Pedro compró un limón.",
+          "calls": 1,
+          "input_sha": "92ea91cd00d623305f816fea220d18cb0c8a3245ec8087807eeaf1ee69bd3d49",
+          "native": {
+            "answer": "Elena compró una manzana",
+            "score": 0.1272231266117053
+          }
+        }
+      }
+    },
+    "sha256": "6513d4e6458d2f1932935a29b7180b96ef07e288dda9186f62f1c4e24ba638d3"
+  },
+  "improve-04": {
+    "payload": {
+      "schema": "neuralmesh-improvement-receipt-v1",
+      "run": "46354995731",
+      "commit": "b27f760b5676cdc404f5ef8e713cd65dc6f8d10b",
+      "id": "improve-04",
+      "case_sha": "261859c7f88be7515c727360c6eb3522fa557cff970608d836a1dd33b615e4b4",
+      "proposal_sha": "8955dba278d05c449d76973df241e903d10cd05c8f44093db32ebf6ba3c7d750",
+      "models": {
+        "translation": {
+          "repo": "Xenova/opus-mt-es-en",
+          "task": "translation",
+          "dtype": "q8",
+          "files": [
+            "onnx/encoder_model_quantized.onnx",
+            "onnx/decoder_model_merged_quantized.onnx"
+          ],
+          "revision": "eadfd7c658a9d8929ac3b8e996b68a68e2c7d480",
+          "artifacts": {
+            "config.json": {
+              "sha256": "fab3a7f93185bc5aa7b419f6a1e6e74d98c8f2a506c94493d3019bf46da3478d",
+              "bytes": 1433
+            },
+            "generation_config.json": {
+              "sha256": "b743baabb7da4c1a2f19fe558bd6b4c0c7c3b0762fcb5ca7a48fe5a2c2219803",
+              "bytes": 293
+            },
+            "onnx/decoder_model_merged_quantized.onnx": {
+              "sha256": "4cd91ab30240d295ce907b5100826031838c672005e57e524d711122d75605fa",
+              "bytes": 60212804
+            },
+            "onnx/encoder_model_quantized.onnx": {
+              "sha256": "c01e70f8455efc350831aa2af7ed187b16829241f0018ba07d1ba643a391bc18",
+              "bytes": 52899742
+            },
+            "quantize_config.json": {
+              "sha256": "32efb50846460e87751a4633d7045ec354da0234b02d8bce8960ba6a69b00ea5",
+              "bytes": 3124
+            },
+            "source.spm": {
+              "sha256": "e236ee6d866b635c0142114f8647f39831f9d92534aa2aad75c942f6a78ad0e3",
+              "bytes": 825924
+            },
+            "special_tokens_map.json": {
+              "sha256": "5e4d1f5e759d74cb1c2fe1d165cfc62b5237aa904de759380cd6f43042eec723",
+              "bytes": 74
+            },
+            "target.spm": {
+              "sha256": "4dd547c24816a335e7b0b2e63376a8f1b3cbfc671eda5ab808dd44fdadaa8791",
+              "bytes": 801636
+            },
+            "tokenizer.json": {
+              "sha256": "285eb29e7155ee48851a77960797813f86a125f70d2c1a124f613f1fbd2b19c3",
+              "bytes": 6262682
+            },
+            "tokenizer_config.json": {
+              "sha256": "e1fac15a910169d5b5ec07a13b0374273626a239b5142db10be229ca66cc52a9",
+              "bytes": 282
+            },
+            "vocab.json": {
+              "sha256": "b074b4cca0036ade5a39ea97faabd534e1015482c480fc2cb02c6481983eb163",
+              "bytes": 1720044
+            }
+          }
+        },
+        "reasoning": {
+          "repo": "Xenova/distilbert-base-cased-distilled-squad",
+          "task": "question-answering",
+          "dtype": "q8",
+          "files": [
+            "onnx/model_quantized.onnx"
+          ],
+          "revision": "bdbb0a5e9c617c3c7ea9f3cbaf2be3ad871bcd7d",
+          "artifacts": {
+            "config.json": {
+              "sha256": "7fb86e3e72b743b46c4aae43933e0e8cd5b5691e2a4884c795a68845f56f2e99",
+              "bytes": 569
+            },
+            "onnx/model_quantized.onnx": {
+              "sha256": "fb134f63a53c22ce070ccaedd3a299b57ed546e71ab391579e418e8d0bd69ee6",
+              "bytes": 65811627
+            },
+            "special_tokens_map.json": {
+              "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+              "bytes": 125
+            },
+            "tokenizer.json": {
+              "sha256": "343989712a36cd8b253efeaf8baf6a08b9d2583f78e395e83832e8ee9f8d8ee1",
+              "bytes": 668923
+            },
+            "tokenizer_config.json": {
+              "sha256": "90f2948be0167107e7663ad93ad5b83066bb4eb8431e1bfcbef4921f5fdd039e",
+              "bytes": 321
+            },
+            "vocab.txt": {
+              "sha256": "eeaa9875b23b04b4c54ef759d03db9d1ba1554838f8fb26c5d96fa551df93d02",
+              "bytes": 213450
+            }
+          }
+        }
+      },
+      "order": [
+        "baseline",
+        "focus",
+        "bypass"
+      ],
+      "translation": [
+        {
+          "translation_text": "The cat sleeps on the couch, the dog sleeps in the garden, the book is on the table."
+        }
+      ],
+      "translation_sha": "0708fe1ad59c96b75dd1e6dd7398be3803b428b266e02aac16b02d7a3c68c9d8",
+      "actual_calls": 4,
+      "outputs": {
+        "baseline": {
+          "route": "translated",
+          "context": "The cat sleeps on the couch, the dog sleeps in the garden, the book is on the table.",
+          "calls": 2,
+          "input_sha": "56a4a4ad43bc21ded6b212dc6292befeabe0058e8982caf1f724b35fba0af0e4",
+          "native": {
+            "answer": "in the garden",
+            "score": 0.4727507734527675
+          }
+        },
+        "focus": {
+          "route": "translated",
+          "context": "The cat sleeps on the couch, the dog sleeps in the garden, the book is on the table.",
+          "calls": 2,
+          "input_sha": "56a4a4ad43bc21ded6b212dc6292befeabe0058e8982caf1f724b35fba0af0e4",
+          "native": {
+            "answer": "in the garden",
+            "score": 0.4727507734527675
+          }
+        },
+        "bypass": {
+          "route": "direct",
+          "context": "El gato duerme en el sofá. El perro duerme en el jardín. El libro está en la mesa.",
+          "calls": 1,
+          "input_sha": "6f5a2618694e53b8f9bdba96a9842ed0ead045fe19edfa3b33e0cb6bee7a72f1",
+          "native": {
+            "answer": "El gato duerme en el sofá",
+            "score": 0.29392092275324655
+          }
+        }
+      }
+    },
+    "sha256": "29ae30094f3c2058a6df2e32bbaed58133e1396a8f17a7760558bef767a8b1a6"
+  },
+  "improve-05": {
+    "payload": {
+      "schema": "neuralmesh-improvement-receipt-v1",
+      "run": "46354995731",
+      "commit": "b27f760b5676cdc404f5ef8e713cd65dc6f8d10b",
+      "id": "improve-05",
+      "case_sha": "855e49350e1ccab642816f2faee42a8358fdbbab044bd8bfdcb700b53e320a4f",
+      "proposal_sha": "8955dba278d05c449d76973df241e903d10cd05c8f44093db32ebf6ba3c7d750",
+      "models": {
+        "translation": {
+          "repo": "Xenova/opus-mt-es-en",
+          "task": "translation",
+          "dtype": "q8",
+          "files": [
+            "onnx/encoder_model_quantized.onnx",
+            "onnx/decoder_model_merged_quantized.onnx"
+          ],
+          "revision": "eadfd7c658a9d8929ac3b8e996b68a68e2c7d480",
+          "artifacts": {
+            "config.json": {
+              "sha256": "fab3a7f93185bc5aa7b419f6a1e6e74d98c8f2a506c94493d3019bf46da3478d",
+              "bytes": 1433
+            },
+            "generation_config.json": {
+              "sha256": "b743baabb7da4c1a2f19fe558bd6b4c0c7c3b0762fcb5ca7a48fe5a2c2219803",
+              "bytes": 293
+            },
+            "onnx/decoder_model_merged_quantized.onnx": {
+              "sha256": "4cd91ab30240d295ce907b5100826031838c672005e57e524d711122d75605fa",
+              "bytes": 60212804
+            },
+            "onnx/encoder_model_quantized.onnx": {
+              "sha256": "c01e70f8455efc350831aa2af7ed187b16829241f0018ba07d1ba643a391bc18",
+              "bytes": 52899742
+            },
+            "quantize_config.json": {
+              "sha256": "32efb50846460e87751a4633d7045ec354da0234b02d8bce8960ba6a69b00ea5",
+              "bytes": 3124
+            },
+            "source.spm": {
+              "sha256": "e236ee6d866b635c0142114f8647f39831f9d92534aa2aad75c942f6a78ad0e3",
+              "bytes": 825924
+            },
+            "special_tokens_map.json": {
+              "sha256": "5e4d1f5e759d74cb1c2fe1d165cfc62b5237aa904de759380cd6f43042eec723",
+              "bytes": 74
+            },
+            "target.spm": {
+              "sha256": "4dd547c24816a335e7b0b2e63376a8f1b3cbfc671eda5ab808dd44fdadaa8791",
+              "bytes": 801636
+            },
+            "tokenizer.json": {
+              "sha256": "285eb29e7155ee48851a77960797813f86a125f70d2c1a124f613f1fbd2b19c3",
+              "bytes": 6262682
+            },
+            "tokenizer_config.json": {
+              "sha256": "e1fac15a910169d5b5ec07a13b0374273626a239b5142db10be229ca66cc52a9",
+              "bytes": 282
+            },
+            "vocab.json": {
+              "sha256": "b074b4cca0036ade5a39ea97faabd534e1015482c480fc2cb02c6481983eb163",
+              "bytes": 1720044
+            }
+          }
+        },
+        "reasoning": {
+          "repo": "Xenova/distilbert-base-cased-distilled-squad",
+          "task": "question-answering",
+          "dtype": "q8",
+          "files": [
+            "onnx/model_quantized.onnx"
+          ],
+          "revision": "bdbb0a5e9c617c3c7ea9f3cbaf2be3ad871bcd7d",
+          "artifacts": {
+            "config.json": {
+              "sha256": "7fb86e3e72b743b46c4aae43933e0e8cd5b5691e2a4884c795a68845f56f2e99",
+              "bytes": 569
+            },
+            "onnx/model_quantized.onnx": {
+              "sha256": "fb134f63a53c22ce070ccaedd3a299b57ed546e71ab391579e418e8d0bd69ee6",
+              "bytes": 65811627
+            },
+            "special_tokens_map.json": {
+              "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+              "bytes": 125
+            },
+            "tokenizer.json": {
+              "sha256": "343989712a36cd8b253efeaf8baf6a08b9d2583f78e395e83832e8ee9f8d8ee1",
+              "bytes": 668923
+            },
+            "tokenizer_config.json": {
+              "sha256": "90f2948be0167107e7663ad93ad5b83066bb4eb8431e1bfcbef4921f5fdd039e",
+              "bytes": 321
+            },
+            "vocab.txt": {
+              "sha256": "eeaa9875b23b04b4c54ef759d03db9d1ba1554838f8fb26c5d96fa551df93d02",
+              "bytes": 213450
+            }
+          }
+        }
+      },
+      "order": [
+        "baseline",
+        "focus",
+        "bypass"
+      ],
+      "translation": null,
+      "translation_sha": null,
+      "actual_calls": 3,
+      "outputs": {
+        "baseline": {
+          "route": "direct",
+          "context": "The basket contains peaches. The bowl contains rice. The bottle contains milk.",
+          "calls": 1,
+          "input_sha": "034bdf1460df1114b2dc6d780e3104248eb42e9255acd539b437bec4e521ed50",
+          "native": {
+            "answer": "peaches",
+            "score": 0.9868034447068488
+          }
+        },
+        "focus": {
+          "route": "direct",
+          "context": "The basket contains peaches.",
+          "calls": 1,
+          "input_sha": "28e90c1ecfa3f249956cf1c5b819a4a20c5a2474cd20506c5769669f66d773ba",
+          "native": {
+            "answer": "peaches",
+            "score": 0.9755702445648358
+          }
+        },
+        "bypass": {
+          "route": "direct",
+          "context": "The basket contains peaches. The bowl contains rice. The bottle contains milk.",
+          "calls": 1,
+          "input_sha": "034bdf1460df1114b2dc6d780e3104248eb42e9255acd539b437bec4e521ed50",
+          "native": {
+            "answer": "peaches",
+            "score": 0.9868034447068488
+          }
+        }
+      }
+    },
+    "sha256": "f22de8352a15fffb00a1ed6639168d6cc258e4b92fd56316ab76c07aa46c076b"
+  },
+  "improve-06": {
+    "payload": {
+      "schema": "neuralmesh-improvement-receipt-v1",
+      "run": "46354995731",
+      "commit": "b27f760b5676cdc404f5ef8e713cd65dc6f8d10b",
+      "id": "improve-06",
+      "case_sha": "8b11648cc8d0b027f5e17eb38596875578bbeedba26e0de2180a5bbebbe8b0d7",
+      "proposal_sha": "8955dba278d05c449d76973df241e903d10cd05c8f44093db32ebf6ba3c7d750",
+      "models": {
+        "translation": {
+          "repo": "Xenova/opus-mt-es-en",
+          "task": "translation",
+          "dtype": "q8",
+          "files": [
+            "onnx/encoder_model_quantized.onnx",
+            "onnx/decoder_model_merged_quantized.onnx"
+          ],
+          "revision": "eadfd7c658a9d8929ac3b8e996b68a68e2c7d480",
+          "artifacts": {
+            "config.json": {
+              "sha256": "fab3a7f93185bc5aa7b419f6a1e6e74d98c8f2a506c94493d3019bf46da3478d",
+              "bytes": 1433
+            },
+            "generation_config.json": {
+              "sha256": "b743baabb7da4c1a2f19fe558bd6b4c0c7c3b0762fcb5ca7a48fe5a2c2219803",
+              "bytes": 293
+            },
+            "onnx/decoder_model_merged_quantized.onnx": {
+              "sha256": "4cd91ab30240d295ce907b5100826031838c672005e57e524d711122d75605fa",
+              "bytes": 60212804
+            },
+            "onnx/encoder_model_quantized.onnx": {
+              "sha256": "c01e70f8455efc350831aa2af7ed187b16829241f0018ba07d1ba643a391bc18",
+              "bytes": 52899742
+            },
+            "quantize_config.json": {
+              "sha256": "32efb50846460e87751a4633d7045ec354da0234b02d8bce8960ba6a69b00ea5",
+              "bytes": 3124
+            },
+            "source.spm": {
+              "sha256": "e236ee6d866b635c0142114f8647f39831f9d92534aa2aad75c942f6a78ad0e3",
+              "bytes": 825924
+            },
+            "special_tokens_map.json": {
+              "sha256": "5e4d1f5e759d74cb1c2fe1d165cfc62b5237aa904de759380cd6f43042eec723",
+              "bytes": 74
+            },
+            "target.spm": {
+              "sha256": "4dd547c24816a335e7b0b2e63376a8f1b3cbfc671eda5ab808dd44fdadaa8791",
+              "bytes": 801636
+            },
+            "tokenizer.json": {
+              "sha256": "285eb29e7155ee48851a77960797813f86a125f70d2c1a124f613f1fbd2b19c3",
+              "bytes": 6262682
+            },
+            "tokenizer_config.json": {
+              "sha256": "e1fac15a910169d5b5ec07a13b0374273626a239b5142db10be229ca66cc52a9",
+              "bytes": 282
+            },
+            "vocab.json": {
+              "sha256": "b074b4cca0036ade5a39ea97faabd534e1015482c480fc2cb02c6481983eb163",
+              "bytes": 1720044
+            }
+          }
+        },
+        "reasoning": {
+          "repo": "Xenova/distilbert-base-cased-distilled-squad",
+          "task": "question-answering",
+          "dtype": "q8",
+          "files": [
+            "onnx/model_quantized.onnx"
+          ],
+          "revision": "bdbb0a5e9c617c3c7ea9f3cbaf2be3ad871bcd7d",
+          "artifacts": {
+            "config.json": {
+              "sha256": "7fb86e3e72b743b46c4aae43933e0e8cd5b5691e2a4884c795a68845f56f2e99",
+              "bytes": 569
+            },
+            "onnx/model_quantized.onnx": {
+              "sha256": "fb134f63a53c22ce070ccaedd3a299b57ed546e71ab391579e418e8d0bd69ee6",
+              "bytes": 65811627
+            },
+            "special_tokens_map.json": {
+              "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+              "bytes": 125
+            },
+            "tokenizer.json": {
+              "sha256": "343989712a36cd8b253efeaf8baf6a08b9d2583f78e395e83832e8ee9f8d8ee1",
+              "bytes": 668923
+            },
+            "tokenizer_config.json": {
+              "sha256": "90f2948be0167107e7663ad93ad5b83066bb4eb8431e1bfcbef4921f5fdd039e",
+              "bytes": 321
+            },
+            "vocab.txt": {
+              "sha256": "eeaa9875b23b04b4c54ef759d03db9d1ba1554838f8fb26c5d96fa551df93d02",
+              "bytes": 213450
+            }
+          }
+        }
+      },
+      "order": [
+        "baseline",
+        "focus",
+        "bypass"
+      ],
+      "translation": null,
+      "translation_sha": null,
+      "actual_calls": 3,
+      "outputs": {
+        "baseline": {
+          "route": "direct",
+          "context": "The bedroom door is blue. The garage door is yellow. The window is white.",
+          "calls": 1,
+          "input_sha": "7980528d5e50181c4844e27b543c6cf28bdbc9748b97930b81a62ccc91f76a53",
+          "native": {
+            "answer": "blue",
+            "score": 0.985618009968472
+          }
+        },
+        "focus": {
+          "route": "direct",
+          "context": "The bedroom door is blue.",
+          "calls": 1,
+          "input_sha": "1856144e5b0b178ef9e39b55ba58bbf1b109d36562d6cbb709fa8abc49c1a29c",
+          "native": {
+            "answer": "blue",
+            "score": 0.9948503084764941
+          }
+        },
+        "bypass": {
+          "route": "direct",
+          "context": "The bedroom door is blue. The garage door is yellow. The window is white.",
+          "calls": 1,
+          "input_sha": "7980528d5e50181c4844e27b543c6cf28bdbc9748b97930b81a62ccc91f76a53",
+          "native": {
+            "answer": "blue",
+            "score": 0.985618009968472
+          }
+        }
+      }
+    },
+    "sha256": "3017460fd31afc45da91ffa19d280c9f2e3d8cd38904cf3f2c121bd2c76f489d"
+  },
+  "improve-07": {
+    "payload": {
+      "schema": "neuralmesh-improvement-receipt-v1",
+      "run": "46354995731",
+      "commit": "b27f760b5676cdc404f5ef8e713cd65dc6f8d10b",
+      "id": "improve-07",
+      "case_sha": "12adeb6b508988a224817b48f323160a273a4fb04dece59ba8d7c0afdf1cdc28",
+      "proposal_sha": "8955dba278d05c449d76973df241e903d10cd05c8f44093db32ebf6ba3c7d750",
+      "models": {
+        "translation": {
+          "repo": "Xenova/opus-mt-es-en",
+          "task": "translation",
+          "dtype": "q8",
+          "files": [
+            "onnx/encoder_model_quantized.onnx",
+            "onnx/decoder_model_merged_quantized.onnx"
+          ],
+          "revision": "eadfd7c658a9d8929ac3b8e996b68a68e2c7d480",
+          "artifacts": {
+            "config.json": {
+              "sha256": "fab3a7f93185bc5aa7b419f6a1e6e74d98c8f2a506c94493d3019bf46da3478d",
+              "bytes": 1433
+            },
+            "generation_config.json": {
+              "sha256": "b743baabb7da4c1a2f19fe558bd6b4c0c7c3b0762fcb5ca7a48fe5a2c2219803",
+              "bytes": 293
+            },
+            "onnx/decoder_model_merged_quantized.onnx": {
+              "sha256": "4cd91ab30240d295ce907b5100826031838c672005e57e524d711122d75605fa",
+              "bytes": 60212804
+            },
+            "onnx/encoder_model_quantized.onnx": {
+              "sha256": "c01e70f8455efc350831aa2af7ed187b16829241f0018ba07d1ba643a391bc18",
+              "bytes": 52899742
+            },
+            "quantize_config.json": {
+              "sha256": "32efb50846460e87751a4633d7045ec354da0234b02d8bce8960ba6a69b00ea5",
+              "bytes": 3124
+            },
+            "source.spm": {
+              "sha256": "e236ee6d866b635c0142114f8647f39831f9d92534aa2aad75c942f6a78ad0e3",
+              "bytes": 825924
+            },
+            "special_tokens_map.json": {
+              "sha256": "5e4d1f5e759d74cb1c2fe1d165cfc62b5237aa904de759380cd6f43042eec723",
+              "bytes": 74
+            },
+            "target.spm": {
+              "sha256": "4dd547c24816a335e7b0b2e63376a8f1b3cbfc671eda5ab808dd44fdadaa8791",
+              "bytes": 801636
+            },
+            "tokenizer.json": {
+              "sha256": "285eb29e7155ee48851a77960797813f86a125f70d2c1a124f613f1fbd2b19c3",
+              "bytes": 6262682
+            },
+            "tokenizer_config.json": {
+              "sha256": "e1fac15a910169d5b5ec07a13b0374273626a239b5142db10be229ca66cc52a9",
+              "bytes": 282
+            },
+            "vocab.json": {
+              "sha256": "b074b4cca0036ade5a39ea97faabd534e1015482c480fc2cb02c6481983eb163",
+              "bytes": 1720044
+            }
+          }
+        },
+        "reasoning": {
+          "repo": "Xenova/distilbert-base-cased-distilled-squad",
+          "task": "question-answering",
+          "dtype": "q8",
+          "files": [
+            "onnx/model_quantized.onnx"
+          ],
+          "revision": "bdbb0a5e9c617c3c7ea9f3cbaf2be3ad871bcd7d",
+          "artifacts": {
+            "config.json": {
+              "sha256": "7fb86e3e72b743b46c4aae43933e0e8cd5b5691e2a4884c795a68845f56f2e99",
+              "bytes": 569
+            },
+            "onnx/model_quantized.onnx": {
+              "sha256": "fb134f63a53c22ce070ccaedd3a299b57ed546e71ab391579e418e8d0bd69ee6",
+              "bytes": 65811627
+            },
+            "special_tokens_map.json": {
+              "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+              "bytes": 125
+            },
+            "tokenizer.json": {
+              "sha256": "343989712a36cd8b253efeaf8baf6a08b9d2583f78e395e83832e8ee9f8d8ee1",
+              "bytes": 668923
+            },
+            "tokenizer_config.json": {
+              "sha256": "90f2948be0167107e7663ad93ad5b83066bb4eb8431e1bfcbef4921f5fdd039e",
+              "bytes": 321
+            },
+            "vocab.txt": {
+              "sha256": "eeaa9875b23b04b4c54ef759d03db9d1ba1554838f8fb26c5d96fa551df93d02",
+              "bytes": 213450
+            }
+          }
+        }
+      },
+      "order": [
+        "baseline",
+        "focus",
+        "bypass"
+      ],
+      "translation": null,
+      "translation_sha": null,
+      "actual_calls": 3,
+      "outputs": {
+        "baseline": {
+          "route": "direct",
+          "context": "The museum opens on Wednesday. The shop opens on Monday. The school opens on Friday.",
+          "calls": 1,
+          "input_sha": "a2e94520d51b7aa1cfd1a168ae5593f6254b72f0dfda332357fca3ab1cbb6385",
+          "native": {
+            "answer": "Wednesday",
+            "score": 0.9241169336580217
+          }
+        },
+        "focus": {
+          "route": "direct",
+          "context": "The museum opens on Wednesday.",
+          "calls": 1,
+          "input_sha": "35baebbe3c6e64ebc3ac87b13b8c3557ef25a4591f1d792e40015c70db64c358",
+          "native": {
+            "answer": "Wednesday",
+            "score": 0.9578901994017699
+          }
+        },
+        "bypass": {
+          "route": "direct",
+          "context": "The museum opens on Wednesday. The shop opens on Monday. The school opens on Friday.",
+          "calls": 1,
+          "input_sha": "a2e94520d51b7aa1cfd1a168ae5593f6254b72f0dfda332357fca3ab1cbb6385",
+          "native": {
+            "answer": "Wednesday",
+            "score": 0.9241169336580217
+          }
+        }
+      }
+    },
+    "sha256": "b4a90b22eaa1224583d5566c07c8957597b47986b6d2c54e2b2b04a1ce6c1604"
+  },
+  "improve-08": {
+    "payload": {
+      "schema": "neuralmesh-improvement-receipt-v1",
+      "run": "46354995731",
+      "commit": "b27f760b5676cdc404f5ef8e713cd65dc6f8d10b",
+      "id": "improve-08",
+      "case_sha": "0d0c898e366f31047a2dcd4bf2bfe2e11f9ac92cd4dffc6a2c35aeb970ba0e9b",
+      "proposal_sha": "8955dba278d05c449d76973df241e903d10cd05c8f44093db32ebf6ba3c7d750",
+      "models": {
+        "translation": {
+          "repo": "Xenova/opus-mt-es-en",
+          "task": "translation",
+          "dtype": "q8",
+          "files": [
+            "onnx/encoder_model_quantized.onnx",
+            "onnx/decoder_model_merged_quantized.onnx"
+          ],
+          "revision": "eadfd7c658a9d8929ac3b8e996b68a68e2c7d480",
+          "artifacts": {
+            "config.json": {
+              "sha256": "fab3a7f93185bc5aa7b419f6a1e6e74d98c8f2a506c94493d3019bf46da3478d",
+              "bytes": 1433
+            },
+            "generation_config.json": {
+              "sha256": "b743baabb7da4c1a2f19fe558bd6b4c0c7c3b0762fcb5ca7a48fe5a2c2219803",
+              "bytes": 293
+            },
+            "onnx/decoder_model_merged_quantized.onnx": {
+              "sha256": "4cd91ab30240d295ce907b5100826031838c672005e57e524d711122d75605fa",
+              "bytes": 60212804
+            },
+            "onnx/encoder_model_quantized.onnx": {
+              "sha256": "c01e70f8455efc350831aa2af7ed187b16829241f0018ba07d1ba643a391bc18",
+              "bytes": 52899742
+            },
+            "quantize_config.json": {
+              "sha256": "32efb50846460e87751a4633d7045ec354da0234b02d8bce8960ba6a69b00ea5",
+              "bytes": 3124
+            },
+            "source.spm": {
+              "sha256": "e236ee6d866b635c0142114f8647f39831f9d92534aa2aad75c942f6a78ad0e3",
+              "bytes": 825924
+            },
+            "special_tokens_map.json": {
+              "sha256": "5e4d1f5e759d74cb1c2fe1d165cfc62b5237aa904de759380cd6f43042eec723",
+              "bytes": 74
+            },
+            "target.spm": {
+              "sha256": "4dd547c24816a335e7b0b2e63376a8f1b3cbfc671eda5ab808dd44fdadaa8791",
+              "bytes": 801636
+            },
+            "tokenizer.json": {
+              "sha256": "285eb29e7155ee48851a77960797813f86a125f70d2c1a124f613f1fbd2b19c3",
+              "bytes": 6262682
+            },
+            "tokenizer_config.json": {
+              "sha256": "e1fac15a910169d5b5ec07a13b0374273626a239b5142db10be229ca66cc52a9",
+              "bytes": 282
+            },
+            "vocab.json": {
+              "sha256": "b074b4cca0036ade5a39ea97faabd534e1015482c480fc2cb02c6481983eb163",
+              "bytes": 1720044
+            }
+          }
+        },
+        "reasoning": {
+          "repo": "Xenova/distilbert-base-cased-distilled-squad",
+          "task": "question-answering",
+          "dtype": "q8",
+          "files": [
+            "onnx/model_quantized.onnx"
+          ],
+          "revision": "bdbb0a5e9c617c3c7ea9f3cbaf2be3ad871bcd7d",
+          "artifacts": {
+            "config.json": {
+              "sha256": "7fb86e3e72b743b46c4aae43933e0e8cd5b5691e2a4884c795a68845f56f2e99",
+              "bytes": 569
+            },
+            "onnx/model_quantized.onnx": {
+              "sha256": "fb134f63a53c22ce070ccaedd3a299b57ed546e71ab391579e418e8d0bd69ee6",
+              "bytes": 65811627
+            },
+            "special_tokens_map.json": {
+              "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+              "bytes": 125
+            },
+            "tokenizer.json": {
+              "sha256": "343989712a36cd8b253efeaf8baf6a08b9d2583f78e395e83832e8ee9f8d8ee1",
+              "bytes": 668923
+            },
+            "tokenizer_config.json": {
+              "sha256": "90f2948be0167107e7663ad93ad5b83066bb4eb8431e1bfcbef4921f5fdd039e",
+              "bytes": 321
+            },
+            "vocab.txt": {
+              "sha256": "eeaa9875b23b04b4c54ef759d03db9d1ba1554838f8fb26c5d96fa551df93d02",
+              "bytes": 213450
+            }
+          }
+        }
+      },
+      "order": [
+        "baseline",
+        "focus",
+        "bypass"
+      ],
+      "translation": null,
+      "translation_sha": null,
+      "actual_calls": 3,
+      "outputs": {
+        "baseline": {
+          "route": "direct",
+          "context": "Sarah bought a notebook. Emma bought a pencil. David bought an apple.",
+          "calls": 1,
+          "input_sha": "116cd667377c304c9ad88c6b6a395cdb0acccab374ddc1571dc96b7034d83553",
+          "native": {
+            "answer": "a pencil",
+            "score": 0.48904603441822464
+          }
+        },
+        "focus": {
+          "route": "direct",
+          "context": "Emma bought a pencil.",
+          "calls": 1,
+          "input_sha": "03972866d337a0ff795d1da6ad32718c86b0324715cfc2fd58eafb090593fd54",
+          "native": {
+            "answer": "pencil",
+            "score": 0.5169347307990554
+          }
+        },
+        "bypass": {
+          "route": "direct",
+          "context": "Sarah bought a notebook. Emma bought a pencil. David bought an apple.",
+          "calls": 1,
+          "input_sha": "116cd667377c304c9ad88c6b6a395cdb0acccab374ddc1571dc96b7034d83553",
+          "native": {
+            "answer": "a pencil",
+            "score": 0.48904603441822464
+          }
+        }
+      }
+    },
+    "sha256": "00ec255da97f184418334e9756157835d87e6b68726b8a6ed8803d573e40ab45"
+  },
+  "improve-09": {
+    "payload": {
+      "schema": "neuralmesh-improvement-receipt-v1",
+      "run": "46354995731",
+      "commit": "b27f760b5676cdc404f5ef8e713cd65dc6f8d10b",
+      "id": "improve-09",
+      "case_sha": "0d8153ea07a0f6ab807dd4c2e9827b4d35474aedd0a5fa89ae86f9a34765664a",
+      "proposal_sha": "8955dba278d05c449d76973df241e903d10cd05c8f44093db32ebf6ba3c7d750",
+      "models": {
+        "translation": {
+          "repo": "Xenova/opus-mt-es-en",
+          "task": "translation",
+          "dtype": "q8",
+          "files": [
+            "onnx/encoder_model_quantized.onnx",
+            "onnx/decoder_model_merged_quantized.onnx"
+          ],
+          "revision": "eadfd7c658a9d8929ac3b8e996b68a68e2c7d480",
+          "artifacts": {
+            "config.json": {
+              "sha256": "fab3a7f93185bc5aa7b419f6a1e6e74d98c8f2a506c94493d3019bf46da3478d",
+              "bytes": 1433
+            },
+            "generation_config.json": {
+              "sha256": "b743baabb7da4c1a2f19fe558bd6b4c0c7c3b0762fcb5ca7a48fe5a2c2219803",
+              "bytes": 293
+            },
+            "onnx/decoder_model_merged_quantized.onnx": {
+              "sha256": "4cd91ab30240d295ce907b5100826031838c672005e57e524d711122d75605fa",
+              "bytes": 60212804
+            },
+            "onnx/encoder_model_quantized.onnx": {
+              "sha256": "c01e70f8455efc350831aa2af7ed187b16829241f0018ba07d1ba643a391bc18",
+              "bytes": 52899742
+            },
+            "quantize_config.json": {
+              "sha256": "32efb50846460e87751a4633d7045ec354da0234b02d8bce8960ba6a69b00ea5",
+              "bytes": 3124
+            },
+            "source.spm": {
+              "sha256": "e236ee6d866b635c0142114f8647f39831f9d92534aa2aad75c942f6a78ad0e3",
+              "bytes": 825924
+            },
+            "special_tokens_map.json": {
+              "sha256": "5e4d1f5e759d74cb1c2fe1d165cfc62b5237aa904de759380cd6f43042eec723",
+              "bytes": 74
+            },
+            "target.spm": {
+              "sha256": "4dd547c24816a335e7b0b2e63376a8f1b3cbfc671eda5ab808dd44fdadaa8791",
+              "bytes": 801636
+            },
+            "tokenizer.json": {
+              "sha256": "285eb29e7155ee48851a77960797813f86a125f70d2c1a124f613f1fbd2b19c3",
+              "bytes": 6262682
+            },
+            "tokenizer_config.json": {
+              "sha256": "e1fac15a910169d5b5ec07a13b0374273626a239b5142db10be229ca66cc52a9",
+              "bytes": 282
+            },
+            "vocab.json": {
+              "sha256": "b074b4cca0036ade5a39ea97faabd534e1015482c480fc2cb02c6481983eb163",
+              "bytes": 1720044
+            }
+          }
+        },
+        "reasoning": {
+          "repo": "Xenova/distilbert-base-cased-distilled-squad",
+          "task": "question-answering",
+          "dtype": "q8",
+          "files": [
+            "onnx/model_quantized.onnx"
+          ],
+          "revision": "bdbb0a5e9c617c3c7ea9f3cbaf2be3ad871bcd7d",
+          "artifacts": {
+            "config.json": {
+              "sha256": "7fb86e3e72b743b46c4aae43933e0e8cd5b5691e2a4884c795a68845f56f2e99",
+              "bytes": 569
+            },
+            "onnx/model_quantized.onnx": {
+              "sha256": "fb134f63a53c22ce070ccaedd3a299b57ed546e71ab391579e418e8d0bd69ee6",
+              "bytes": 65811627
+            },
+            "special_tokens_map.json": {
+              "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+              "bytes": 125
+            },
+            "tokenizer.json": {
+              "sha256": "343989712a36cd8b253efeaf8baf6a08b9d2583f78e395e83832e8ee9f8d8ee1",
+              "bytes": 668923
+            },
+            "tokenizer_config.json": {
+              "sha256": "90f2948be0167107e7663ad93ad5b83066bb4eb8431e1bfcbef4921f5fdd039e",
+              "bytes": 321
+            },
+            "vocab.txt": {
+              "sha256": "eeaa9875b23b04b4c54ef759d03db9d1ba1554838f8fb26c5d96fa551df93d02",
+              "bytes": 213450
+            }
+          }
+        }
+      },
+      "order": [
+        "baseline",
+        "focus",
+        "bypass"
+      ],
+      "translation": null,
+      "translation_sha": null,
+      "actual_calls": 3,
+      "outputs": {
+        "baseline": {
+          "route": "direct",
+          "context": "The dog sleeps on the carpet. The cat sleeps on the chair. The keys are on the table.",
+          "calls": 1,
+          "input_sha": "e0cb89129f146bc38266178cf4ae3dab87de3241b01989843fa2a31310590e9b",
+          "native": {
+            "answer": "on the chair",
+            "score": 0.624373934886172
+          }
+        },
+        "focus": {
+          "route": "direct",
+          "context": "The cat sleeps on the chair.",
+          "calls": 1,
+          "input_sha": "62c2c3657110d8598619a8284fd2a08e7ec1f1494db3811d977d3f4d499839f5",
+          "native": {
+            "answer": "on the chair",
+            "score": 0.6504889266753752
+          }
+        },
+        "bypass": {
+          "route": "direct",
+          "context": "The dog sleeps on the carpet. The cat sleeps on the chair. The keys are on the table.",
+          "calls": 1,
+          "input_sha": "e0cb89129f146bc38266178cf4ae3dab87de3241b01989843fa2a31310590e9b",
+          "native": {
+            "answer": "on the chair",
+            "score": 0.624373934886172
+          }
+        }
+      }
+    },
+    "sha256": "1969e90c98bd9813748eec1aee38b5b6d7f83be62a812445b966e8e2250206c6"
+  }
+}
