@@ -1,9 +1,19 @@
 import assert from 'node:assert/strict';
-import {choose,logic,quality,answerFlags} from './cloud-executive.mjs';
-export function meshRequest(q){
- const role=choose(q,null).role;
- return q.mode==='auto'&&(['generation','reasoning','coding','math'].includes(role)||(role==='logic'&&!logic(q.message)));
+import {choose,logic,quality,answerFlags,wantsExample} from './cloud-executive.mjs';
+// Capacity is selected by intent, not by the mere existence of 20 slots.
+export function meshTier(q){
+ if(q.mode!=='auto')return 0;
+ const role=choose(q,null).role,s=q.message.trim();
+ if(role==='logic'&&logic(s))return 0;
+ if(!['generation','reasoning','logic'].includes(role))return 0;
+ if(role==='reasoning'||role==='logic'||q.context?.trim())return 20;
+ if(wantsExample(s)||/\b(?:compare|evaluate|analyze|analyse|tradeoffs?|counterarguments?|step.by.step|pros and cons|multiple|in depth)\b/i.test(s)||((s.match(/\?/g)??[]).length>1)||s.length>220)return 20;
+ if(/^(?:hi|hello|hey|good (?:morning|evening|afternoon)|thanks|thank you|how are you|how's it going|nice to meet you|goodbye|bye|hola|gracias|buenos d[ií]as)[!.?\s]*$/i.test(s))return 0;
+ if(/^(?:what (?:is|are)|define)\b/i.test(s)&&!/\b(?:difference|relationship|cause|effect|between|versus|why|how)\b/i.test(s)&&s.length<110)return 0;
+ if(/^(?:yes|no|ok(?:ay)?|sure|great|continue|go on|tell me more|really|interesting)[!.?\s]*$/i.test(s)&&!q.history?.length)return 0;
+ return 8;
 }
+export const meshRequest=q=>meshTier(q)>0;
 const groups=[
  ['intent','Identify the exact question and deliverable.','Identify ambiguities and assumptions.','Identify the relevant definition and scope.','Identify constraints and requested level of detail.'],
  ['reason','Work out the causal mechanism or logical relationship.','Derive the answer independently from first principles.','Identify conditions under which the conclusion changes.','Offer a distinct mechanism or explanatory perspective.'],
@@ -13,6 +23,7 @@ const groups=[
 ];
 const roles=['coding','generation','math','generation','math','coding','math','coding','coding','generation','math','reasoning','coding','generation','generation','math','coding','math','coding','generation'];
 export const slots=groups.flatMap(([group,...instructions],i)=>instructions.map((instruction,j)=>({id:String(i*4+j).padStart(2,'0'),group,role:roles[i*4+j],instruction})));
+export function slotsFor(q){const tier=meshTier(q);return tier===20?slots:tier===8?slots.filter(s=>['00','04','05','08','10','12','16','18'].includes(s.id)):[];}
 export const reviewers=[
  {id:'0',role:'coding',focus:'Resolve the main question and identify the strongest reasoning.'},
  {id:'1',role:'math',focus:'Check factual and causal accuracy, contradictions and unsupported claims.'},
@@ -23,11 +34,11 @@ export const syntheticQuestion='Can a system composed of individually unintellig
 export const syntheticGate=t=>/\b(?:yes|emerg\w+|can)\b/i.test(t)&&/\b(?:ant[s]?|bee[s]?|neuron[s]?|flock|swarm|termite[s]?|colony|bird[s]?|school of fish)\b/i.test(t)&&/\b(?:interact\w*|coordinat\w*|communicat\w*|local|collectiv\w*|cooperat\w*)\b/i.test(t)&&!/\b(?:cannot conclude|no explicit information|let me know)\b/i.test(t);
 export function completeText(raw){
  let text=String(raw??'').trim().replace(/^(?:answer|response)\s*:\s*/i,'');
- if(!text||/\b(?:let me know|glad I could|happy to help|you've provided|provided reference data|as an AI|any more questions)\b/i.test(text))return '';
+ if(!text||/\b(?:let me know|glad I could|happy to help|you've provided|provided reference data|as an AI|any more questions|I agree with you|I see what you mean|your excellent explanation)\b/i.test(text))return '';
  if(!/[.!?。]["”')\]]?$/.test(text)&&!text.endsWith(String.fromCharCode(96))){
   const end=[...text.matchAll(/[.!?。](?=\s|$)/g)].at(-1);if(end)text=text.slice(0,end.index+1);
  }
- return quality(text,'generation').length?'':text.slice(0,1800);
+ return quality(text,'generation').length||!/[.!?。]["”')\]]?$/.test(text)?'':text.slice(0,1800);
 }
 export function packetCheck(p,{run,commit,id,planHash,phase,slot,role,model}){
  assert.equal(p.schema,'neuralmesh-chat-packet-v1');assert.equal(p.run,run);assert.equal(p.commit,commit);assert.equal(p.request,id);assert.equal(p.planHash,planHash);assert.equal(p.phase,phase);assert.equal(p.slot,slot);assert.equal(p.role,role);assert.equal(p.model,model);assert(typeof p.text==='string'&&p.text.length<=1800);assert(typeof p.accepted==='boolean');assert(Number.isFinite(p.ms)&&p.ms>=0);return p;
@@ -42,4 +53,25 @@ export function selectPeers(rows,vector,limit=8){
 export function finalFlags(q,text){
  const role=choose(q,null).role;
  return [...new Set([...answerFlags(q.message,text,role==='coding'?'coding':'generation'),...(!text||!completeText(text)?['empty-or-incomplete']:[])])];
+}
+
+const words=s=>new Set((s.toLowerCase().match(/[\p{L}\p{N}]{3,}/gu)??[]).filter(w=>!['the','and','that','this','with','from','for','example','instance','can','are','was','were','have','has','will','into'].includes(w)));
+export function exampleText(raw,core='',question=''){
+ let text=completeText(raw);if(!text)return '';
+ if(words(text).size<8||/^(?:for example,?\s*)?(?:thank|yes,? i|i think|i agree|i see|that's|you are|you have)/i.test(text))return '';
+ if(/^(?:for example,?\s*)?(?:a|an|the)\s+.{0,70}\b(?:is a type of|refers to|is defined as)\b/i.test(text)&&!/\b(?:when|such as|recogniz\w*|detect\w*|predict\w*|classif\w*)\b/i.test(text))return '';
+ const a=words(text),b=words(core+' '+question),overlap=[...a].filter(x=>b.has(x)).length;
+ if(overlap/Math.max(1,a.size)>.83)return '';
+ if(!/^(?:for example|for instance|imagine|suppose|consider|por ejemplo)\b/i.test(text)){
+  text=(/\b(?:ejemplo|explica|explique)\b/i.test(question)?'Por ejemplo, ':'For example, ')+text.charAt(0).toLowerCase()+text.slice(1);
+ }
+ return text;
+}
+export const exampleRequested=q=>wantsExample(q.message)||/\b(?:ejemplo|ejemplos)\b/i.test(q.message);
+export function rankCandidates(rows,queryVector,peers=[]){
+ return rows.filter(x=>x.text&&x.vector).map(x=>{
+  const similarities=peers.filter(p=>p.accepted&&p.vector).map(p=>dot(x.vector,p.vector)).sort((a,b)=>b-a).slice(0,3);
+  const support=similarities.length?similarities.reduce((s,v)=>s+v,0)/similarities.length:0;
+  return {...x,score:.6*dot(queryVector,x.vector)+.4*support};
+ }).sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id));
 }

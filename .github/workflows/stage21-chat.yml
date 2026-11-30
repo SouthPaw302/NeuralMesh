@@ -133,7 +133,7 @@ jobs:
           retention-days: 1
 
   synthetic-inference:
-    if: github.event_name == 'push' && needs.protocol-test.outputs.mesh != 'true'
+    if: github.event_name == 'push'
     needs: protocol-test
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -159,6 +159,8 @@ jobs:
           if-no-files-found: error
 
   mesh-plan:
+    outputs:
+      slots: ${{ steps.plan.outputs.slots }}
     if: needs.protocol-test.outputs.mesh == 'true'
     needs: protocol-test
     runs-on: ubuntu-24.04
@@ -190,6 +192,7 @@ jobs:
           NEURALMESH_BRAIN_FILE_ID: ${{ secrets.NEURALMESH_BRAIN_FILE_ID }}
         run: python -m neural_mesh.second_brain.live_verify "$RUNNER_TEMP/second-brain.sqlite3"
       - name: Decompose, retrieve, encode and route existing mesh
+        id: plan
         working-directory: embedded
         env:
           MESH_ENVELOPE: ${{ inputs.envelope }}
@@ -211,7 +214,7 @@ jobs:
       fail-fast: false
       max-parallel: 20
       matrix:
-        slot: ['00', '01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19']
+        slot: ${{ fromJSON(needs.mesh-plan.outputs.slots) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:

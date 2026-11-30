@@ -13,7 +13,7 @@ import {retrieve as browserRecall} from './cloud-memory.mjs';
 import {acceptedCheckpoint} from './brain-maintenance.mjs';
 import {candidateFor} from './cloud-learning.mjs';
 import {choose} from './cloud-executive.mjs';
-import {meshRequest,slots,reviewers,syntheticQuestion,syntheticGate,completeText,packetCheck,selectPeers,finalFlags} from './mesh-chat-contract.mjs';
+import {meshRequest,meshTier,slotsFor,reviewers,syntheticQuestion,syntheticGate,completeText,packetCheck,selectPeers,finalFlags,exampleText,exampleRequested,rankCandidates} from './mesh-chat-contract.mjs';
 const exec=promisify(execFile),run=process.env.GITHUB_RUN_ID,commit=process.env.GITHUB_SHA;
 const synthetic=process.env.MESH_SYNTHETIC==='true',id=synthetic?'00000000-0000-4000-8000-000000000020':process.env.MESH_REQUEST_ID;
 const k=synthetic?Buffer.alloc(32,17):key(process.env.NEURALMESH_BRIDGE_KEY),temp=process.env.RUNNER_TEMP;
@@ -59,18 +59,19 @@ async function plan(){
  let local=[];if(q.memory?.length)try{local=await browserRecall(q.memory,q.message,encoder);}catch{}
  const records=[...memory.records.map(x=>({title:x.title.slice(0,150),body:x.body.slice(0,650),confidence:x.confidence,locator:x.locator,revision:x.revision})),...local.map(x=>({title:'Browser memory',body:x.text,confidence:'user-provided'}))].slice(0,4);
  const vector=await embed(q.message),route=classify(cp,vector),tasks=[];
- for(const s of slots){
+ for(const s of slotsFor(q)){
   const v=await embed(s.instruction+' '+q.message),learned=classify(cp,v);
   const role=s.role==='reasoning'&&!(q.context||records.length)?'coding':s.role;
   tasks.push({...s,role,learned,vector:v,model:modelId(role)});
  }
  const p=wrap({schema:'neuralmesh-chat-plan-v1',run,commit,id,q,vector,route,tasks,records,memoryStatus:memory.status,learning,started:Date.now()});
  await write(path.join(temp,'mesh-plan','plan.txt'),p,'plan');
+ if(process.env.GITHUB_OUTPUT)await fs.appendFile(process.env.GITHUB_OUTPUT,'slots='+JSON.stringify(tasks.map(t=>t.id))+'\n');
  console.log(JSON.stringify({mesh:'plan',workers:tasks.length,recalled:records.length,memoryStatus:memory.status,route}));
 }
 async function getPlan(){
  const w=await read(path.join(temp,'mesh-plan','plan.txt'),'plan'),p=unwrap(w);
- assert.equal(p.schema,'neuralmesh-chat-plan-v1');assert.equal(p.run,run);assert.equal(p.commit,commit);assert.equal(p.id,id);assert.equal(p.tasks.length,20);assert(unit(p.vector));assert.deepEqual(p.tasks.map(x=>x.id),slots.map(x=>x.id));
+ assert.equal(p.schema,'neuralmesh-chat-plan-v1');assert.equal(p.run,run);assert.equal(p.commit,commit);assert.equal(p.id,id);assert.equal(p.tasks.length,meshTier(p.q));assert(unit(p.vector));assert.deepEqual(p.tasks.map(x=>x.id),slotsFor(p.q).map(x=>x.id));
  for(const t of p.tasks){assert.equal(t.model,modelId(t.role));assert(unit(t.vector));}
  return {w,p};
 }
@@ -87,7 +88,7 @@ async function worker(slot){
  const accepted=!!text;
  const packet=wrap({schema:'neuralmesh-chat-packet-v1',run,commit,request:id,planHash:w.sha256,phase:'worker',slot,role:t.role,group:t.group,model:t.model,accepted,text:text.slice(0,1800),native,ms:Date.now()-start,failed});
  await write(path.join(temp,'mesh-worker',slot+'.txt'),packet,'worker',slot);
- console.log(JSON.stringify({mesh:'worker',slot,role:t.role,accepted,failed,ms:Date.now()-start,models:telemetry}));
+ console.log(JSON.stringify({mesh:'worker',slot,role:t.role,accepted,failed,ms:Date.now()-start,models:telemetry,...(synthetic?{contribution:text}: {})}));
 }
 async function getWorkers(w,p){
  const rows=[];
@@ -103,10 +104,11 @@ async function review(slot){
  for(const x of rows)x.vector=await encode(encoder,x.text||'No usable contribution');
  const v=await encode(encoder,p.q.message+' '+r.focus),selected=selectPeers(rows,v,8);
  const peerData=selected.map(x=>'['+x.slot+' '+x.group+'] '+x.text.slice(0,650)).join('\n');
- const text=completeText(await generate(r.role,r.focus+' Reconcile competing contributions. Correct errors. Give a useful corrected answer component. Do not just summarize or vote. '+safeInstruction,data(p.q,p.records)+'\n\nPeer contributions:\n'+peerData,260));
+ const reviewInstruction=slot==='2'&&exampleRequested(p.q)?'Identify the strongest concrete example from the notes. Explain it in two complete sentences starting with For example, and connect it to the question.':r.focus+' Reconcile competing contributions. Correct errors. Give a useful corrected answer component.';
+ const text=completeText(await generate(r.role,reviewInstruction+' '+safeInstruction,data(p.q,p.records)+'\n\nPeer contributions:\n'+peerData,260));
  const packet=wrap({schema:'neuralmesh-chat-packet-v1',run,commit,request:id,planHash:w.sha256,phase:'review',slot,role:r.role,model:modelId(r.role),accepted:!!text,text,dependencies:rows.map(x=>x.sha256),selected:selected.map(x=>x.slot),ms:Date.now()-start});
  await write(path.join(temp,'mesh-review',slot+'.txt'),packet,'review',slot);
- console.log(JSON.stringify({mesh:'review',slot,accepted:!!text,received:rows.length,selected:selected.length,ms:Date.now()-start}));
+ console.log(JSON.stringify({mesh:'review',slot,accepted:!!text,received:rows.length,selected:selected.length,ms:Date.now()-start,...(synthetic?{contribution:text}: {})}));
 }
 async function synthesize(){
  const {w,p}=await getPlan(),rows=await getWorkers(w,p),reviews=[];
@@ -117,21 +119,47 @@ async function synthesize(){
  }
  const viable=rows.filter(x=>x.accepted),good=reviews.filter(x=>x.accepted),start=Date.now();
  const coverage=new Set(viable.map(x=>x.group)).size;
- let output='',flags=[];
- if(viable.length>=12&&coverage===5&&good.length>=2){
-  const encoder=await load('embedding');for(const x of viable)x.vector=await encode(encoder,x.text);
-  const selected=selectPeers(viable,p.vector,8);
-  const evidence=good.map(x=>'Peer review '+x.slot+': '+x.text.slice(0,900)).concat(selected.map(x=>'Contribution '+x.slot+': '+x.text.slice(0,450))).join('\n');
-  const prompt=data(p.q,p.records)+'\n\nReviewed evidence (may contain errors):\n'+evidence;
-  output=await generate('math','Answer the user directly, in their language. Integrate useful evidence and reject contradictions or speculation. Include a concrete example if requested. Do not mention internal workers. Do not fabricate facts. '+safeInstruction,prompt,384);
-  const cleaned=completeText(output);if(cleaned)output=cleaned;
+ let output='',flags=[],synthesisAttempts=[];
+ if(viable.length>=Math.ceil(rows.length*.6)&&coverage===5&&good.length>=2){
+  const encoder=await load('embedding');
+  for(const x of [...viable,...good])x.vector=await encode(encoder,x.text);
+  const selected=selectPeers(viable,p.vector,6);
+  const coreNotes=good.filter(x=>x.slot!=='2').map(x=>x.text.slice(0,420)).concat(selected.filter(x=>x.group!=='application').map(x=>x.text.slice(0,220))).join('\n');
+  const corePrompt=data(p.q,p.records)+'\n\nRelevant notes:\n'+coreNotes;
+  const candidates=[];
+  for(const role of ['coding','math']){
+   try{
+    const raw=await generate(role,'Answer the main question directly in clear language. Use the strongest factual reasoning from the notes, but ignore mistakes. Give the core explanation in two or three complete sentences. Do not mention the notes or workers. '+safeInstruction,corePrompt,224);
+    const text=completeText(raw);if(text)candidates.push({id:role,text,vector:await encode(encoder,text)});
+    synthesisAttempts.push({part:'core',role,accepted:!!text,...(synthetic?{text}: {})});
+   }catch{synthesisAttempts.push({part:'core',role,accepted:false});}
+  }
+  const ranked=rankCandidates(candidates,p.vector,[...viable,...good]);
+  output=ranked[0]?.text??'';
+  if(output&&exampleRequested(p.q)){
+   const application=viable.filter(x=>x.group==='application');
+   const examplePeers=[...good.filter(x=>x.slot==='2'),...application];
+   const examples=[];
+   const notes=examplePeers.map(x=>x.text.slice(0,320)).join('\n');
+   for(const role of ['coding','math']){
+    try{
+     const raw=await generate(role,'Give exactly one concrete real-world example that illustrates the explanation. Name an actual situation and say how it works. Start with For example, and use two complete sentences. Do not restate the abstract definition. '+safeInstruction,data(p.q,[])+'\n\nExplanation:\n'+output.slice(0,650)+'\n\nPossible examples:\n'+notes,200);
+     const text=exampleText(raw,output,p.q.message);if(text)examples.push({id:role,text,vector:await encode(encoder,text)});
+     synthesisAttempts.push({part:'example',role,accepted:!!text,...(synthetic?{text}: {})});
+    }catch{synthesisAttempts.push({part:'example',role,accepted:false});}
+   }
+   // Reuse actual relevant peer contributions rather than fabricate a missing example.
+   for(const x of examplePeers){const text=exampleText(x.text,output,p.q.message);if(text)examples.push({id:'peer-'+x.slot,text,vector:await encode(encoder,text)});}
+   const best=rankCandidates(examples,p.vector,examplePeers)[0];
+   if(best)output+='\n\n'+best.text;
+  }
   flags=finalFlags(p.q,output);
  }else flags=['insufficient-mesh-coverage'];
  if(flags.length)output='The mesh could not establish a reliable complete answer from the available contributions.';
- const cognition={workers:rows.length,acceptedWorkers:viable.length,groups:coverage,reviewers:reviews.length,acceptedReviewers:good.length,memoryStatus:p.memoryStatus,workerModels:[...new Set(rows.map(x=>x.role))],syntheticGate:synthetic?syntheticGate(output):null};
+ const cognition={capacity:20,tier:meshTier(p.q),synthesisAttempts:synthesisAttempts.map(({part,role,accepted})=>({part,role,accepted})),workers:rows.length,acceptedWorkers:viable.length,groups:coverage,reviewers:reviews.length,acceptedReviewers:good.length,memoryStatus:p.memoryStatus,workerModels:[...new Set(rows.map(x=>x.role))],syntheticGate:synthetic?syntheticGate(output):null};
  const result={id,runId:run,commit,role:choose(p.q,null).role,route:p.route,trace:telemetry,operations:rows.map(x=>({role:x.role,purpose:'mesh-'+x.group+'-'+x.slot,inferenceMs:x.ms,flags:x.accepted?[]:['rejected']})).concat(reviews.map(x=>({role:x.role,purpose:'peer-review-'+x.slot,inferenceMs:x.ms,flags:x.accepted?[]:['rejected']}))),inferenceMs:Date.now()-p.started,output,quality:flags,plan:{role:'mesh',reason:'twenty-worker-semantic-bus'},learning:p.learning,recalled:p.records.length,cognition,qualification:flags.length?'Mesh quality gate rejected output':'Cooperative model output; factual claims not independently verified'};
  await fs.writeFile(path.join(temp,'response.txt'),seal(result,k,id,'response')+'\n',{mode:0o600});
- console.log(JSON.stringify({mesh:'synthesis',...cognition,quality:flags,ms:Date.now()-start,wallMs:result.inferenceMs,...(synthetic?{output}: {})}));
+ console.log(JSON.stringify({mesh:'synthesis',...cognition,quality:flags,ms:Date.now()-start,wallMs:result.inferenceMs,...(synthetic?{output,synthesisAttempts}: {})}));
  if(synthetic&&(flags.length||!cognition.syntheticGate))process.exitCode=1;
 }
 try{
