@@ -8,6 +8,8 @@ import {classify,verify} from './continuous-learning.mjs';
 import {choose,explicitFact,cleanHistory,quality,logic,publicIdentity,topicFlag} from './cloud-executive.mjs';
 import {retrieve} from './cloud-memory.mjs';
 import {candidateFor} from './cloud-learning.mjs';
+import {isBrainRequest,brainQuery} from './brain-intent.mjs';
+import {lookup,formatBrain} from './brain-lookup.mjs';
 const exec=promisify(execFile),id=process.env.MESH_REQUEST_ID,k=key(process.env.NEURALMESH_BRIDGE_KEY);
 const q=validate(open(process.env.MESH_ENVELOPE,k,id,'request'));
 if(q.id!==id||!Number.isFinite(q.issued)||Math.abs(Date.now()-q.issued)>7200000)throw Error('Expired or mismatched task');
@@ -22,9 +24,10 @@ async function invoke(role,text=q.message,history=[],retry=false,purpose='native
  const flags=[...quality(output,purpose==='conversation-synthesis'?'generation':role),...((role==='generation'||purpose==='conversation-synthesis')?topicFlag(text,output):[])];ops.push({role,purpose,inferenceMs:Date.now()-st,outputTokens:count(pipe,output),flags,retry});return {output,flags};}
 let result,route=null,role=q.mode,plan=null,learning={candidates:0,promoted:false,reason:'no-feedback'},memoryWrite=null,recalled=0,qualification='Unverified model output; independent research trial';
 try{
- let cp;if(q.mode==='auto'||q.feedback?.length){const p=await load('embedding');cp=JSON.parse(await fs.readFile('evidence/stage16/generation-2.json','utf8'));verify(cp);if(q.feedback?.length){try{const c=await candidateFor(cp,q.feedback,p);cp=c.checkpoint;learning=c.stats;}catch{learning={candidates:q.feedback.length,promoted:false,reason:'candidate-evaluation-failed'};}}route=classify(cp,await encode(p,q.message));}
+ let cp;if(!isBrainRequest(q)&&(q.mode==='auto'||q.feedback?.length)){const p=await load('embedding');cp=JSON.parse(await fs.readFile('evidence/stage16/generation-2.json','utf8'));verify(cp);if(q.feedback?.length){try{const c=await candidateFor(cp,q.feedback,p);cp=c.checkpoint;learning=c.stats;}catch{learning={candidates:q.feedback.length,promoted:false,reason:'candidate-evaluation-failed'};}}route=classify(cp,await encode(p,q.message));}
  plan=choose(q,route);role=plan.role;let output,checks=[];
- if(role==='identity'){output=publicIdentity;qualification='Repository capability manifest';}
+ if(role==='knowledge'){let found;try{found=await lookup(process.env.NEURALMESH_BRAIN_DB,brainQuery(q),async t=>encode(await load('embedding'),t));}catch{found={status:'unavailable',records:[],method:'none'};}output=formatBrain(found);recalled=found.records.length;qualification='Private Second Brain: '+found.method+'; evidence excerpts, not new factual verification';}
+ else if(role==='identity'){output=publicIdentity;qualification='Repository capability manifest';}
  else if(role==='memory-write'){const text=explicitFact(q.message);if(!text)throw Error('empty fact');memoryWrite={id,text};output='Recorded your supplied statement: '+text+'\nIt is a user-provided fact, not independently verified. Keep memory enabled in this browser to retain it between chats.';qualification='Explicit user statement';}
  else if(role==='memory-read'){const facts=[...(q.memory??[])];for(const x of q.history.filter(x=>x.role==='user'&&/^(remember|retain|store|save) (this|the following)[:\s]/i.test(x.content))){const text=explicitFact(x.content);if(text&&!facts.some(y=>y.text===text))facts.push({id:'history-'+facts.length,text});}const found=await retrieve(facts,q.message,await load('embedding'));recalled=found.length;output=found.length?'From your supplied memory:\n'+found.map(x=>'- '+x.text).join('\n'):'I do not have a matching saved fact in the memory supplied to this request.';qualification='Retrieved user-provided statements; not external verification';}
  else if(role==='unverified-event'){output='I cannot verify that event from the information available to me. I have no external research access in this session. Please provide a source or reference passage so I can investigate it.';qualification='Evidence limitation';}
