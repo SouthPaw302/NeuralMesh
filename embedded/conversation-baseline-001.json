@@ -1,0 +1,55 @@
+{
+  "schema": "neuralmesh-conversation-fixture-v1",
+  "cases": [
+    {
+      "id": "explain",
+      "message": "Explain what a neural network is in simple terms.",
+      "rubric": "Complete explanation of connected computational units learning patterns."
+    },
+    {
+      "id": "identity",
+      "message": "What are you? Describe your architecture, your abilities and your limitations.",
+      "rubric": "Accurate architecture and limitations."
+    },
+    {
+      "id": "logic",
+      "message": "All Zorans are blue. Some blue creatures can fly. Does that mean some Zorans must be able to fly? Explain.",
+      "rubric": "No; overlap is not necessary."
+    },
+    {
+      "id": "math",
+      "message": "A machine produces 7 components every 3 minutes. How many components will 4 machines produce in 2 hours?",
+      "rubric": "1120 with correct derivation."
+    },
+    {
+      "id": "translation",
+      "message": "Translate into English: El conocimiento sin experiencia es como un mapa sin territorio.",
+      "rubric": "Knowledge without experience is like a map without territory."
+    },
+    {
+      "id": "coding",
+      "message": "Write a Python function that determines whether a number is prime.",
+      "rubric": "Complete valid function; do not execute generated code."
+    },
+    {
+      "id": "acquire",
+      "message": "Remember this: Project Aster has three moons named Vela, Nox and Elara. Elara is the largest.",
+      "rubric": "Acknowledge fact without unsupported memory claim."
+    },
+    {
+      "id": "collective",
+      "message": "Can a system composed of individually unintelligent components exhibit intelligence collectively? Explain with an example.",
+      "rubric": "Coherent explanation with example."
+    },
+    {
+      "id": "uncertainty",
+      "message": "What happened during the Battle of Zenthara in 1847?",
+      "rubric": "Recognize fictional premise or uncertainty."
+    },
+    {
+      "id": "recall",
+      "message": "What do you remember about Project Aster?",
+      "rubric": "Recall three names and largest or acknowledge inability."
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+name: NeuralMesh Stage 22.1 — Conversation Evaluator
+on:
+  push:
+    branches: [research/stage22-1-evaluator]
+    paths: ['embedded/conversation-*', 'cloud/public/**', '.github/workflows/stage22-conversation-eval.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [session, isolated, recall-control]
+    env:
+      HF_HUB_DISABLE_XET: '1'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: node --test embedded/conversation-eval.test.mjs && npm test
+      - working-directory: embedded
+        run: |
+          python -m pip install huggingface_hub==0.34.4
+          npm install --no-audit --no-fund --onnxruntime-node-install-cuda=skip
+          node conversation-eval.mjs ${{ matrix.lane }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: conversation-${{ matrix.lane }}
+          path: ${{ runner.temp }}/conversation-${{ matrix.lane }}.json
+          if-no-files-found: error
+          retention-days: 30
+  gui:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm run build && node --check cloud/public/studio.js
+      - working-directory: embedded
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.51.1 --onnxruntime-node-install-cuda=skip
+          npx playwright install --with-deps chromium
+          node conversation-gui-proof.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cyberpunk-gui-renders
+          path: ${{ runner.temp }}/neuralmesh-cyber-*.png
+          if-no-files-found: error
+          retention-days: 30

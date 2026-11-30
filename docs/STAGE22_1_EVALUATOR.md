@@ -1,0 +1,5 @@
+# Stage 22.1 — evaluator and cyberpunk GUI
+
+Reuses Stage 21 cloud-chat.mjs, encrypted protocol, locked models, Stage 16 accepted router unchanged. Each synthetic request uses a disposable random key and authenticates its result. No production credentials or conversations are accessed. Ten baseline prompts run in conversation order with browser-equivalent context; four isolated controls and two independent recall controls run in parallel lanes. Outputs, actual roles, learned routes, model traces and timings are captured. Screening flags are not intelligence scores; evaluate with fixture rubrics. Generated code is never executed. Recall controls do not establish persistent memory. Models and live routing unchanged.
+
+Run Actions → NeuralMesh Stage 22.1 — Conversation Evaluator after merge; or rerun an existing run. New arbitrary experiments require a public synthetic fixture extension. Artifacts retained 30 days. GUI displays actual authenticated result metadata and execution status, conceptual topology clearly labeled. Desktop/mobile Playwright proof uses mock API, not live inference. Existing authentication and persistence are unchanged. No Drive export.
