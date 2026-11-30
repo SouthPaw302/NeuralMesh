@@ -1,7 +1,7 @@
 // Bounded, compositional conversation. The plan describes requested outputs, not an internal chain of thought.
 // No generated text is executed; evidence is treated as data, not instructions.
 const facets=[
- ['mechanism',/\b(?:mechanisms?|how (?:it|they|this|that|the system) works?|how it happens?|how (?:could|does|do|would|can))\b/i,'Explain the mechanism or causal process.'],
+ ['mechanism',/\b(?:mechanisms?|how (?:it|they|this|that|the system) works?|how it happens?|how (?:could|does|do|would|can)|how (?:an? |the )?[^.!?\n]{1,65} works?)\b/i,'Explain the mechanism or causal process.'],
  ['example',/\b(?:examples?|illustrat(?:e|ion)|analog(?:y|ies))\b/i,'Give one concrete example of the principle.'],
  ['limitations',/\b(?:limitations?|drawbacks?|weakness(?:es)?|risks?|constraints?|disadvantages?|caveats?)\b/i,'State one meaningful limitation or boundary.'],
  ['benefits',/\b(?:benefits?|advantages?|strengths?)\b/i,'State a benefit and why it matters.'],
