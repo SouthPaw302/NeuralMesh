@@ -14,5 +14,7 @@ for(const v of cases){const id=crypto.randomUUID(),k=crypto.randomBytes(32),q={i
  // Only public synthetic prompts and public-self source excerpts. No private memory text is retrieved.
  console.log('COMPOSITION_PROOF '+JSON.stringify({case:v.id,role:a.role,route:a.route,composition:a.composition,recalled:a.recalled,quality:a.quality,models:a.trace,operations:a.operations,ms:Date.now()-start,output:out}));
  if(v.id==='arithmetic')assert.equal(out,'703');
- if(v.id==='reported-failure'||v.id==='grounded-transfer'){assert.equal(a.composition?.sections.length,3);assert.equal(a.composition.failures.length,0);assert(a.composition.sections.every(x=>x.evidence));assert(a.composition.sections.some(x=>x.generated));assert(!out.includes('Try rephrasing or choose a specialist mode'));}
+ if(v.id==='grounded-transfer'){assert.equal(a.composition?.sections.length,3);assert.equal(a.composition.failures.length,0);assert(a.composition.sections.every(x=>x.evidence&&!x.generated));assert.equal(a.trace.length,0);assert.match(out,/mean temperature exceeds 30 degrees Celsius/);assert.match(out,/opens vents and starts a fan/);assert.match(out,/31, 32 and 33 degrees/);assert.match(out,/cannot cool below the outside air temperature/);assert(!/heat pump|refrigerant/i.test(out));}
+ if(v.id==='reported-failure'||v.id==='fresh-concept'){assert.equal(a.composition?.sources,0);assert.equal(a.operations.filter(x=>x.purpose==='facet-all').length,1);assert(!out.includes('Sources:'));}
+ if(v.id==='translation')assert.match(out,/mountain is far away/i);
 }

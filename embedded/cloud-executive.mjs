@@ -1,7 +1,7 @@
 // Stage 22 executive layer: intent constraints over the existing learned router.
 import {isBrainRequest,brainCommand} from './brain-intent.mjs';
 import {arithmetic} from './fast-arithmetic.mjs';
-import {decompose} from './compositional-chat.mjs';
+import {decompose,projectEvidenceRequested} from './compositional-chat.mjs';
 export const supported=['generation','translation','math','coding','reasoning','sentiment','entities','embedding'];
 export const publicIdentity='NeuralMesh is an experimental system of ten locked open-weight model families, with a MiniLM semantic encoder, learned specialist routing, and a small conversational model. A Vercel interface submits bounded research requests to GitHub Actions. Ordinary chat uses one on-demand runner; a separate distributed benchmark coordinates twenty worker jobs across waves. I can translate, calculate, generate code and text, and answer from supplied documents. User-approved facts and accepted routing updates can be stored in the permanent, private Second Brain. Browser memory is separately opt-in. I do not have independent web access, human consciousness, unlimited memory, or automatic model-weight training. My generated answers can be wrong.';
 export function choose(q,learned){
@@ -38,8 +38,8 @@ export function logic(s){const m=s.match(/^all\s+(.+?)\s+are\s+(.+?)[.!]\s+some\
 export function topicFlag(question,answer){const m=question.match(/^\s*(?:explain|define|describe)\s+(?:what\s+)?(?:an?\s+|the\s+)?(.+?)(?:\s+(?:is|are)\b|\s+in (?:simple|plain|brief) terms\b|[.!?]|$)/i);if(!m)return [];const terms=m[1].toLowerCase().match(/[\p{L}\p{N}]{3,}/gu)??[];const significant=terms.filter(x=>!['what','how','why','please','about','this','that'].includes(x));if(!significant.length)return [];const t=(typeof answer==='string'?answer:answer?.[0]?.generated_text??'').toLowerCase();return significant.some(x=>t.includes(x))?[]:['topic-not-addressed'];}
 
 export function needsLearnedRoute(q){return q.mode==='auto'&&choose(q,null).reason==='conversation-default';}
-export function needsModels(q){if(q.feedback?.length&&!isBrainRequest(q))return true;const r=choose(q,null).role;if(r==='arithmetic'||r==='identity'||r==='memory-write'||r==='unverified-event')return false;if(r==='logic'&&logic(q.message))return false;if(r==='knowledge'&&brainCommand(q)==='graph')return false;return true;}
-export function needsBrain(q){return isBrainRequest(q)||needsLearnedRoute(q)||!!q.feedback?.length||(q.mode==='auto'&&choose(q,null).reason==='compositional-intent'&&!q.context);}
+export function needsModels(q){if(q.feedback?.length&&!isBrainRequest(q))return true;if(q.context&&choose(q,null).reason==='compositional-intent')return false;const r=choose(q,null).role;if(r==='arithmetic'||r==='identity'||r==='memory-write'||r==='unverified-event')return false;if(r==='logic'&&logic(q.message))return false;if(r==='knowledge'&&brainCommand(q)==='graph')return false;return true;}
+export function needsBrain(q){return isBrainRequest(q)||needsLearnedRoute(q)||!!q.feedback?.length||(q.mode==='auto'&&choose(q,null).reason==='compositional-intent'&&!q.context&&projectEvidenceRequested(q.message));}
 export const wantsExample=q=>/\b(?:example|illustrat(?:e|ion)|analogy)\b/i.test(q);
 export function conversationRole(q){return !definitionQuestion(q)&&q.mode==='auto'&&(/^(?:please\s+)?(?:explain|describe|define|compare|why|how (?:does|do|can|would)|can a)\b/i.test(q.message)||wantsExample(q.message))?'coding':'generation';}
 // Keep the established budget on ordinary definition questions; shortening it caused truncation.
