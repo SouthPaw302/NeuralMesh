@@ -39,7 +39,7 @@ export function needsLearnedRoute(q){return q.mode==='auto'&&choose(q,null).reas
 export function needsModels(q){if(q.feedback?.length&&!isBrainRequest(q))return true;const r=choose(q,null).role;if(r==='arithmetic'||r==='identity'||r==='memory-write'||r==='unverified-event')return false;if(r==='logic'&&logic(q.message))return false;if(r==='knowledge'&&brainCommand(q)==='graph')return false;return true;}
 export function needsBrain(q){return isBrainRequest(q)||needsLearnedRoute(q)||!!q.feedback?.length;}
 export const wantsExample=q=>/\b(?:example|illustrat(?:e|ion)|analogy)\b/i.test(q);
-export function conversationRole(q){return q.mode==='auto'&&(/^(?:please\s+)?(?:explain|describe|define|compare|why|how (?:does|do|can|would)|can a)\b/i.test(q.message)||wantsExample(q.message))?'coding':'generation';}
+export function conversationRole(q){return !definitionQuestion(q)&&q.mode==='auto'&&(/^(?:please\s+)?(?:explain|describe|define|compare|why|how (?:does|do|can|would)|can a)\b/i.test(q.message)||wantsExample(q.message))?'coding':'generation';}
 // Keep the established budget on ordinary definition questions; shortening it caused truncation.
 export const definitionQuestion=q=>/^(?:what (?:is|are)|define)\b/i.test(q.message.trim())&&!wantsExample(q.message);
 export const generationBudget=(q,retry)=>definitionQuestion(q)||q.mode==='generation'?(retry?192:160):(retry?160:128);

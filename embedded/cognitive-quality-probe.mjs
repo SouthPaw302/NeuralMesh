@@ -3,6 +3,7 @@ import crypto from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 import {seal,open} from '../cloud/lib/protocol.mjs';
 const cases={
+ definition:[['fresh-concept','What is the difference between a map and a satellite photograph? Explain briefly.'],['definition-fresh','What is an ecosystem?']],
  conversation:[
  ['explain','Explain what a neural network is in simple terms. Give one concrete example.'],
  ['collective','Can a system composed of individually unintelligent components exhibit intelligence collectively? Explain with an example.'],

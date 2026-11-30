@@ -35,3 +35,5 @@ test('preserve multiple code blocks and definition token budget',()=>{
  assert.deepEqual(normalizeOutput('coding','Write two snippets',v),v);
  assert.equal(generationBudget(q('What is the difference between a map and a photograph?'),false),160);
 });
+
+test('ordinary definitions retain the original conversational model',()=>{assert.equal(conversationRole(q('Define an ecosystem.')),'generation');});
