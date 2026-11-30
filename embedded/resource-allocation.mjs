@@ -53,7 +53,7 @@ export function schedule(rows,limits=standard){
  for(const g of groups){if(jobs.length>=limits.workers||total+g.bytes>limits.totalBytes){for(const id of g.tasks)deferred.push({id,reason:'global budget'});continue;}jobs.push({id:'worker-'+String(jobs.length).padStart(2,'0'),...g});total+=g.bytes;}
  return {jobs,deferred,totalBytes:total,workerCount:jobs.length};
 }
-function verifyPlan(w,cp){
+export function verifyPlan(w,cp){
  const p=unwrap(w);assert.equal(p.schema,'neuralmesh-resource-plan-v1');assert.equal(p.run,run);assert.equal(p.commit,commit);assert.equal(p.checkpoint,cp.sha256);assert.deepEqual(p.models,models);
  for(const r of p.rows){assert.equal(r.role,classify(cp,r.vector));assert.deepEqual(r.task,input(r.task,r.role));}
  assert.deepEqual(p.allocation,schedule(p.rows,p.limits));
@@ -104,6 +104,8 @@ function behavior(r,n,e){
  if(r==='translation'||r==='audio')return e.every(x=>new RegExp(x,'i').test(r==='audio'?n.text:n[0].translation_text));
  return false;
 }
+export function makePlan(rows,cp,limits=standard){const w=wrap({schema:'neuralmesh-resource-plan-v1',run,commit,checkpoint:cp.sha256,models,limits,rows,allocation:schedule(rows,limits),constrained:schedule(rows,constrained)});verifyPlan(w,cp);return w;}
+export function normalizeResourceTask(q,role){return input(q,role);}
 async function main(){const [mode,a,b,c]=process.argv.slice(2),cp=await checkpoint();
  if(mode==='plan'){
   const fixtures=await read('resource-fixtures.json'),pipe=await loadModel('embedding'),rows=[];

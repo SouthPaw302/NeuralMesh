@@ -31,7 +31,7 @@ export function taskInput(t){
  require(Array.isArray(t.clauses)&&t.clauses.length>=1&&t.clauses.length<=4,400,'invalid clause count');
  const clauses=t.clauses.map(q=>{
   require(q&&typeof q==='object',400,'invalid clause');
-  if(Object.hasOwn(q,'specialist')){require(!Object.hasOwn(q,'recall'),400,'conflicting specialist and recall');return expandedInput(q);}
+  if(Object.hasOwn(q,'specialist')){require(!Object.hasOwn(q,'recall'),400,'conflicting specialist and recall');if(expandedRoles.includes(q.specialist))return expandedInput(q);require(roles.includes(q.specialist),400,'unknown specialist');const {specialist,...rest}=q;require((specialist==='vision')===Object.hasOwn(rest,'image'),400,'specialist modality mismatch');return {...taskInput({id:t.id,clauses:[rest]}).clauses[0],specialist};}
   if(Object.hasOwn(q,'recall')){require([...roles,...expandedRoles].includes(q.recall)&&clean(q.query,1000),400,'invalid recall');return {recall:q.recall,query:q.query};}
   require(clean(q.instruction,500),400,'invalid instruction');
   require(Object.hasOwn(q,'text')!==Object.hasOwn(q,'image'),400,'supply exactly one input');
