@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {arithmetic} from './fast-arithmetic.mjs';
-import {choose,needsModels,needsBrain,needsLearnedRoute,normalizeOutput,answerFlags,conversationRole} from './cloud-executive.mjs';
+import {choose,needsModels,needsBrain,needsLearnedRoute,normalizeOutput,answerFlags,conversationRole,generationBudget} from './cloud-executive.mjs';
 const q=message=>({mode:'auto',context:'',message});
 test('bounded exact arithmetic never evaluates code or word problems',()=>{
  for(const [x,y] of [['Calculate 19 times 37. Give only the numerical result.','703'],['What is -12 plus 5?','-7'],['42 divided by 6','7'],['1 divided by 8','0.125'],['-1 / 3','-1/3'],['15% of 80','12'],['999999999999 times 999999999999','999999999998000000000001']])assert.equal(arithmetic(x)?.answer,y,x);
@@ -28,4 +28,10 @@ test('output cleanup is constrained and example requests are screened',()=>{
  assert.equal(normalizeOutput('translation','Translate',[{translation_text:'Translated by: Hello.'}])[0].translation_text,'Hello.');
  assert(answerFlags('Explain a neural network with an example.','A neural network learns patterns.','generation').includes('missing-example'));
  assert(!answerFlags('Explain a neural network with an example.','A neural network learns patterns. For example, it can recognize handwritten numbers.','generation').includes('missing-example'));
+});
+
+test('preserve multiple code blocks and definition token budget',()=>{
+ const f=String.fromCharCode(96).repeat(3),v=[{generated_text:f+'python\nx=1\n'+f+'\n'+f+'python\ny=2\n'+f}];
+ assert.deepEqual(normalizeOutput('coding','Write two snippets',v),v);
+ assert.equal(generationBudget(q('What is the difference between a map and a photograph?'),false),160);
 });

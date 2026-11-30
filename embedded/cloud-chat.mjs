@@ -5,7 +5,7 @@ import {key,open,seal,validate} from '../cloud/lib/protocol.mjs';
 import {lock,loadModel,encode} from './cognitive-router.mjs';
 import {expandedLock,loadExpanded,inferExpanded} from './expanded-specialists.mjs';
 import {classify,verify} from './continuous-learning.mjs';
-import {choose,explicitFact,cleanHistory,quality,logic,publicIdentity,topicFlag,needsLearnedRoute,conversationRole,conversationInstruction,normalizeOutput,answerFlags} from './cloud-executive.mjs';
+import {choose,explicitFact,cleanHistory,quality,logic,publicIdentity,topicFlag,needsLearnedRoute,conversationRole,conversationInstruction,normalizeOutput,answerFlags,generationBudget} from './cloud-executive.mjs';
 import {retrieve} from './cloud-memory.mjs';
 import {arithmetic} from './fast-arithmetic.mjs';
 import {candidateFor} from './cloud-learning.mjs';
@@ -19,7 +19,7 @@ const models={},trace=[],ops=[],start=Date.now();
 async function load(role){if(models[role])return models[role];const st=Date.now();if(expandedLock[role])models[role]=await loadExpanded(role);else{await exec('python',['models.py','download','--role',role,'--lock','verified-model-lock.json'],{timeout:180000,maxBuffer:2000000});models[role]=await loadModel(role);}trace.push({role,model:(lock[role]??expandedLock[role]).repo,loadMs:Date.now()-st});return models[role];}
 function count(pipe,output){try{const t=typeof output==='string'?output:output?.[0]?.generated_text??output?.[0]?.translation_text;if(typeof t!=='string')return null;return pipe.tokenizer.encode(t).length;}catch{return null;}}
 async function invoke(role,text=q.message,history=[],retry=false,purpose='native'){const pipe=await load(role),st=Date.now();let output;
- if(role==='generation'||purpose==='conversation-synthesis'){const messages=[{role:'system',content:conversationInstruction(q)},...history,{role:'user',content:text}];const prompt=pipe.tokenizer.apply_chat_template(messages,{tokenize:false,add_generation_prompt:true});output=(await pipe(prompt,{max_new_tokens:purpose==='conversation-synthesis'?192:retry?160:128,do_sample:false,repetition_penalty:1.13,no_repeat_ngram_size:4,return_full_text:false}))[0].generated_text.trim();}
+ if(role==='generation'||purpose==='conversation-synthesis'){const messages=[{role:'system',content:conversationInstruction(q)},...history,{role:'user',content:text}];const prompt=pipe.tokenizer.apply_chat_template(messages,{tokenize:false,add_generation_prompt:true});output=(await pipe(prompt,{max_new_tokens:purpose==='conversation-synthesis'?192:generationBudget(q,retry),do_sample:false,repetition_penalty:1.13,no_repeat_ngram_size:4,return_full_text:false}))[0].generated_text.trim();}
  else if(role==='embedding')output={dimensions:384,vector:await encode(pipe,text)};
  else if(expandedLock[role])output=await inferExpanded(role,{specialist:role,instruction:text.slice(0,500),text,context:q.context},pipe,{maxNewTokens:role==='coding'?(retry?320:256):undefined,repetitionPenalty:role==='coding'?1.08:undefined});
  else output=await pipe(text);
@@ -44,7 +44,7 @@ try{
   const purpose=role==='generation'&&primary==='coding'?'conversation-synthesis':'native';
   let a=await invoke(primary,q.message,h,false,purpose);output=a.output;checks=a.flags;
   if(role==='generation'&&checks.length){
-    const alternate=primary==='coding'?'generation':'coding';
+    const alternate=q.mode==='generation'?'generation':primary==='coding'?'generation':'coding';
     const b=await invoke(alternate,q.message,h,true,alternate==='coding'?'conversation-synthesis':'native');
     if(b.flags.length<checks.length){output=b.output;checks=b.flags;qualification='Unverified alternative instruction-model answer';}
   }else if(role==='coding'&&checks.length){const b=await invoke(role,q.message,[],true);if(b.flags.length<checks.length){output=b.output;checks=b.flags;}}

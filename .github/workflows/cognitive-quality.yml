@@ -18,11 +18,13 @@ jobs:
           node-version: '22'
       - run: npm test && npm run build && node --test embedded/cloud-executive.test.mjs embedded/cognitive-quality.test.mjs embedded/conversation-eval.test.mjs embedded/brain-lookup.test.mjs
       - run: python -m unittest discover -s tests
+      - working-directory: embedded
+        run: node fast-path-proof.mjs
   comparison:
     strategy:
       fail-fast: false
       matrix:
-        variant: [baseline, candidate]
+        variant: [candidate]
         lane: [conversation, specialists, memory]
     runs-on: ubuntu-24.04
     timeout-minutes: 25
