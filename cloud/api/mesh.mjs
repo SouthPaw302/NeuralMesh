@@ -1,4 +1,5 @@
 import crypto from 'node:crypto';
+import {isBrainWrite} from '../lib/brain-intent.mjs';
 import {auth,key,seal,open,validate,validId,readZip} from '../lib/protocol.mjs';
 const repo='https://api.github.com/repos/SouthPaw302/NeuralMesh',wf='stage21-chat.yml',ref='main';
 const send=(res,status,data)=>{res.status(status).json(data);};
@@ -7,7 +8,7 @@ export default async function handler(req,res){res.setHeader('Cache-Control','no
  if(!process.env.NEURALMESH_GITHUB_TOKEN)return send(res,503,{error:'GitHub bridge credentials are not configured'});
  const k=key(process.env.NEURALMESH_BRIDGE_KEY);
  if(req.method==='POST'){const body=typeof req.body==='string'?JSON.parse(req.body):req.body;if(body?.kind==='distributed-benchmark'){const id=crypto.randomUUID();await gh('/actions/workflows/stage13-reasoning.yml/dispatches',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ref,inputs:{research_id:id}})});return send(res,202,{id,status:'submitted',kind:'distributed-benchmark'});}if(!body||typeof body!=='object')return send(res,400,{error:'Invalid request'});if(JSON.stringify(body).length>9000)return send(res,400,{error:'Request too large'});let q;try{q=validate({...body,id:crypto.randomUUID()});}catch{return send(res,400,{error:'Invalid task or context'});}
- const payload=seal({...q,issued:Date.now()},k,q.id,'request');await gh('/actions/workflows/'+wf+'/dispatches',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ref,inputs:{request_id:q.id,envelope:payload}})});return send(res,202,{id:q.id,status:'submitted'});}
+ const payload=seal({...q,issued:Date.now()},k,q.id,'request');await gh('/actions/workflows/'+wf+'/dispatches',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ref,inputs:{request_id:q.id,envelope:payload,brain_write:isBrainWrite(q)?'true':'false'}})});return send(res,202,{id:q.id,status:'submitted'});}
  if(req.method!=='GET'){res.setHeader('Allow','GET, POST');return send(res,405,{error:'Method not allowed'});}
  if(req.query.health==='1'){const workflow=await gh('/actions/workflows/'+wf);if(workflow.state!=='active')return send(res,503,{error:'Research workflow is not active'});return send(res,200,{status:'configured',mode:'research',workflow:wf,ref});}
  if(req.query.research){const rid=req.query.research;if(!validId(rid))return send(res,400,{error:'Invalid research id'});const list=await gh('/actions/workflows/stage13-reasoning.yml/runs?event=workflow_dispatch&branch='+ref+'&per_page=100');const run=list.workflow_runs.find(x=>x.display_title==='NeuralMesh research '+rid);if(!run)return send(res,200,{id:rid,status:'awaiting-run'});return send(res,200,{id:rid,runId:run.id,status:run.status,conclusion:run.conclusion,url:run.html_url,kind:'distributed-benchmark'});}

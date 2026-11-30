@@ -1,0 +1,14 @@
+'use strict';
+(()=>{const $=id=>document.getElementById(id),c=$('brainGraphCanvas'),ctx=c.getContext('2d');let graph=null,angle=.35,tilt=.3,drag=null,points=[];
+const colors={model:'#38bdf8',procedure:'#34d399',architecture:'#a78bfa'};
+function draw(){ctx.clearRect(0,0,c.width,c.height);points=[];if(!graph)return;const n=graph.nodes.length,scale=Math.min(c.width,c.height)*.37;const map=new Map();
+ for(let i=0;i<n;i++){const a=graph.nodes[i],z=1-2*(i+.5)/n,r=Math.sqrt(1-z*z),theta=i*2.399963,xx=r*Math.cos(theta),yy=r*Math.sin(theta),x=xx*Math.cos(angle)+z*Math.sin(angle),zz=-xx*Math.sin(angle)+z*Math.cos(angle),y=yy*Math.cos(tilt)-zz*Math.sin(tilt),depth=yy*Math.sin(tilt)+zz*Math.cos(tilt),p=1/(1.7-depth*.5);const node={...a,x:c.width/2+x*scale*p*1.7,y:c.height/2+y*scale*p*1.7,depth,r:4+3*p};points.push(node);map.set(a.id,node);}
+ ctx.strokeStyle='#547b99';ctx.globalAlpha=.45;for(const e of graph.edges){const a=map.get(e.a),b=map.get(e.b);if(a&&b){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}}ctx.globalAlpha=1;
+ points.sort((a,b)=>a.depth-b.depth);for(const p of points){ctx.fillStyle=colors[p.kind]??'#cbd5e1';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();if(p.kind==='model'){ctx.font='10px sans-serif';ctx.fillText(p.title.split(' — ')[1]??p.title.slice(0,22),p.x+8,p.y);}}
+}
+window.meshGraph={load(g){if(!Array.isArray(g?.nodes)||!Array.isArray(g?.edges)||g.nodes.length>100)return;graph=g;$('brainGraphPanel').open=true;$('brainGraphStatus').textContent=g.nodes.length+' nodes · '+g.edges.length+' relationships · '+g.coverage;draw();},clear(){graph=null;$('brainGraphStatus').textContent='No graph loaded.';$('brainGraphDetail').textContent='';draw();}};
+$('brainGraphLoad').onclick=()=>{$('mode').value='knowledge';$('prompt').value='Second Brain: graph';$('send').click();};$('brainGraphReset').onclick=()=>{angle=.35;tilt=.3;draw();};
+c.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,moved:false};c.setPointerCapture(e.pointerId);};
+c.onpointermove=e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>2)drag.moved=true;angle+=dx*.009;tilt+=dy*.009;drag.x=e.clientX;drag.y=e.clientY;draw();};
+c.onpointerup=e=>{if(drag&&!drag.moved){const b=c.getBoundingClientRect(),x=(e.clientX-b.left)*c.width/b.width,y=(e.clientY-b.top)*c.height/b.height;const p=[...points].reverse().find(p=>Math.hypot(x-p.x,y-p.y)<p.r+8);if(p)$('brainGraphDetail').textContent=p.title+'\n'+p.kind+'\nConnections: '+graph.edges.filter(e=>e.a===p.id||e.b===p.id).length;}drag=null;};c.onpointercancel=()=>{drag=null;};
+})();
