@@ -37,10 +37,30 @@ def seed(path,root=ROOT):
         p=project(db)
         db.execute("UPDATE projects SET head_sha=?,reviewed_at=?,status='self-knowledge-reviewed' WHERE id=?",(sha,now(),p))
         stages={}
+        old=db.execute("SELECT value FROM metadata WHERE key='self_source_revision'").fetchone()
+        previous=old[0] if old else None
+        def pinned(title,rel):
+            raw=(root/rel).read_bytes(); digest=hashlib.sha256(raw).hexdigest()
+            key="self-file:"+rel
+            row=db.execute("SELECT value FROM metadata WHERE key=?",(key,)).fetchone()
+            if row:
+                m=json.loads(row[0])
+                if m["digest"]==digest and db.execute("SELECT 1 FROM sources WHERE id=?",(m["source"],)).fetchone(): return m["source"]
+            revision=sha
+            if previous and not row:
+                # Adopt the first ingestion's existing pinned reference when bytes are unchanged.
+                try:
+                    prior=subprocess.check_output(["git","show",previous+":"+rel],cwd=root,stderr=subprocess.DEVNULL)
+                    oldid=ident(p,"https://github.com/SouthPaw302/NeuralMesh/blob/"+previous+"/"+rel,previous)
+                    if prior==raw and db.execute("SELECT 1 FROM sources WHERE id=?",(oldid,)).fetchone(): revision=previous
+                except subprocess.CalledProcessError: pass
+            sid=source(db,p,title,"https://github.com/SouthPaw302/NeuralMesh/blob/"+revision+"/"+rel,revision)
+            db.execute("INSERT OR REPLACE INTO metadata VALUES(?,?)",(key,json.dumps({"digest":digest,"source":sid})))
+            return sid
         for f in sorted((root/"docs").glob("*.md"))+[root/"README.md"]:
             rel=str(f.relative_to(root)); data=f.read_text(encoding="utf8")
             title=next((x.lstrip("# ").strip() for x in data.splitlines() if x.startswith("# ")),f.stem)
-            s=source(db,p,title,base+rel,sha)
+            s=pinned(title,rel)
             # Bound excerpts, retain original source and separate reported results.
             head=data.split("## Verified results",1)[0][:1800]
             kid=knowledge(db,p,s,"architecture",title,head,"documented")
@@ -54,7 +74,7 @@ def seed(path,root=ROOT):
                 db.execute("INSERT OR IGNORE INTO evidence VALUES(?,?,?,?,?,?,?)",(ident(s,"reported"),s,p,"reported-experiment",result[:700],"documented source; not rerun in Stage 23",now()))
         for a,b in zip(sorted(stages),sorted(stages)[1:]): relation(db,stages[a],stages[b],"chronological-successor","Stage numbering; not causal proof")
         for rel in ["embedded/verified-model-lock.json","embedded/expanded-model-lock.json"]:
-            models=json.loads((root/rel).read_text());s=source(db,p,"Pinned model registry",base+rel,sha)
+            models=json.loads((root/rel).read_text());s=pinned("Pinned model registry",rel)
             for role,m in models.items():
                 title=m["repo"]+" — "+role
                 body=json.dumps({k:m[k] for k in ("repo","task","dtype","revision")},sort_keys=True)
@@ -69,12 +89,12 @@ def seed(path,root=ROOT):
           ("Private semantic retrieval","embedded/brain-lookup.mjs","lookup",23),
           ("Cloud chat","embedded/cloud-chat.mjs","authenticated research envelope",21)]:
             if not (root/rel).is_file(): raise ValueError("Missing capability source")
-            s=source(db,p,name,base+rel,sha)
+            s=pinned(name,rel)
             k=knowledge(db,p,s,"procedure",name,entry+" — descriptive reference; not execution permission","source-present")
             db.execute("INSERT OR IGNORE INTO capabilities VALUES(?,?,?,?,?,?,?)",(ident("cap",s),p,s,name,entry,"Source present","Existing bounded interface only"))
             memory(db,p,ident("procedure",s),"procedural",name+": "+entry,s,"imported-approved")
             if stage in stages: relation(db,stages[stage],k,"documents-capability","Pinned executable source")
-        rel="embedded/memory/snapshot-v2.json"; snap=json.loads((root/rel).read_text());s=source(db,p,"Stage 9 persisted experiences",base+rel,sha)
+        rel="embedded/memory/snapshot-v2.json"; snap=json.loads((root/rel).read_text());s=pinned("Stage 9 persisted experiences",rel)
         for record in snap["records"]:
             c=record["content"]; body=json.dumps({k:v for k,v in c.items() if k not in ("vector","native","output","packet","query_vector")},ensure_ascii=False)[:1800]
             memory(db,p,ident("stage9",c["id"]),"episodic",body,s,"imported-approved")
@@ -109,6 +129,13 @@ def remember(path,rid,text,kind="semantic",proof=False):
     if not re.fullmatch(r"[A-Za-z0-9_-]{1,80}",rid) or not 1<=len(text)<=1000 or kind not in ("semantic","episodic","procedural"): raise ValueError("Invalid memory")
     with contextlib.closing(writer(path)) as db, db:
         p=project(db); run=os.environ.get("GITHUB_RUN_ID","local")
+        i=ident("owner-memory",rid)
+        existing=db.execute("SELECT kind,content,source_ref,consent FROM memories WHERE id=?",(i,)).fetchone()
+        if existing:
+            if existing[0]!=kind or existing[1]!=text or existing[3]!=("imported-approved" if proof else "explicit"): raise ValueError("Conflicting memory identity")
+            k=db.execute("SELECT id FROM knowledge WHERE source_id=? AND body=? AND kind=?",(existing[2],text,"memory-"+kind)).fetchone()
+            if not k: raise ValueError("Missing linked knowledge")
+            return k[0]
         loc="https://github.com/SouthPaw302/NeuralMesh/actions/runs/"+run
         s=source(db,p,"Private owner memory receipt",loc,rid,"workflow","private")
         i=ident("owner-memory",rid)
