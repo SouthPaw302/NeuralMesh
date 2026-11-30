@@ -1,0 +1,25 @@
+name: NeuralMesh Stage 22 — Cognitive Integration
+on:
+  push:
+    branches: [research/stage22-integration]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  conversation:
+    uses: ./.github/workflows/stage22-conversation-eval.yml
+  distributed:
+    uses: ./.github/workflows/stage13-reasoning.yml
+  regression:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm test && npm run build && node --test embedded/cloud-executive.test.mjs embedded/conversation-eval.test.mjs
+      - run: node --check embedded/cloud-chat.mjs && node --check embedded/cloud-learning.mjs && node --check cloud/public/studio.js
+      - run: python -m unittest discover -s tests

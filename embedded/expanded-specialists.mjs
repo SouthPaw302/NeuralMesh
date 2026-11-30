@@ -66,11 +66,11 @@ export async function loadExpanded(role){
  env.allowRemoteModels=false;env.allowLocalModels=true;env.localModelPath=path.resolve('models')+'/';
  return pipeline(m.task,m.repo,{device:'cpu',dtype:m.dtype,local_files_only:true});
 }
-export async function inferExpanded(role,q,pipe){
+export async function inferExpanded(role,q,pipe,options={}){
  let n;
  if(role==='math'||role==='coding'){
   const prompt=pipe.tokenizer.apply_chat_template([{role:'system',content:role==='math'?'Solve the arithmetic problem. Give the final numerical answer clearly.':'Answer the Python programming request. Return the requested code or expression, without explanation.'},{role:'user',content:q.text}],{tokenize:false,add_generation_prompt:true});
-  n=await pipe(prompt,{max_new_tokens:role==='math'?512:64,do_sample:false,return_full_text:false});
+  n=await pipe(prompt,{max_new_tokens:options.maxNewTokens??(role==='math'?512:64),do_sample:false,return_full_text:false,...(options.repetitionPenalty?{repetition_penalty:options.repetitionPenalty}:{})});
  }else if(role==='reasoning')n=await pipe(q.text,q.context);
  else if(role==='translation')n=await pipe(q.text,{max_new_tokens:128});
  else if(role==='audio'){

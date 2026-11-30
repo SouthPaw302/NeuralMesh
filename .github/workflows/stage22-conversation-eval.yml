@@ -4,6 +4,7 @@ on:
     branches: [research/stage22-1-evaluator]
     paths: ['embedded/conversation-*', 'cloud/public/**', '.github/workflows/stage22-conversation-eval.yml']
   workflow_dispatch:
+  workflow_call:
 permissions:
   contents: read
 jobs:
@@ -13,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        lane: [session, isolated, recall-control]
+        lane: [session, isolated, recall-control, memory-retained, feedback]
     env:
       HF_HUB_DISABLE_XET: '1'
       HF_HUB_DISABLE_TELEMETRY: '1'
@@ -25,7 +26,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
-      - run: node --test embedded/conversation-eval.test.mjs && npm test
+      - run: node --test embedded/conversation-eval.test.mjs embedded/cloud-executive.test.mjs && npm test
       - working-directory: embedded
         run: |
           python -m pip install huggingface_hub==0.34.4

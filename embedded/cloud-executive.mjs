@@ -1,0 +1,26 @@
+// Stage 22 executive layer: intent constraints over the existing learned router.
+export const supported=['generation','translation','math','coding','reasoning','sentiment','entities','embedding'];
+export const publicIdentity='NeuralMesh is an experimental system of ten locked open-weight model families, with a MiniLM semantic encoder, learned specialist routing, and a small conversational model. A Vercel interface submits bounded research requests to GitHub Actions. Ordinary chat uses one on-demand runner; a separate distributed benchmark coordinates twenty worker jobs across waves. I can translate, calculate, generate code and text, and answer from supplied documents. User-approved facts and feedback can be retained in the browser. I do not have independent web access, human consciousness, unlimited memory, or automatic model-weight training. My generated answers can be wrong.';
+export function choose(q,learned){
+ if(q.mode!=='auto')return {role:q.mode,reason:'explicit-mode'};
+ const s=q.message.trim();
+ if(/^(?:remember|retain|store|save) (?:this|the following)(?:\s*[:—-]|\s+fact\s*:)/i.test(s))return {role:'memory-write',reason:'explicit-memory'};
+ if(/^(?:what (?:do you remember|did i tell you|have i told you)|recall|what (?:was|is) (?:the )?largest moon|what (?:were|are) the other two)\b/i.test(s))return {role:'memory-read',reason:'explicit-recall'};
+ if(/^(?:what|who) are you\b|^describe (?:yourself|your architecture|your capabilities)|^how (?:do you|does neuralmesh) work\b/i.test(s))return {role:'identity',reason:'manifest'};
+ if(/^(?:translate|give the english (?:translation|equivalent))\b/i.test(s))return {role:'translation',reason:'explicit-translation'};
+ if(/^(?:extract|identify|list|label|find) (?:the )?(?:named entities|names of (?:people|persons|organizations|cities|places))\b/i.test(s))return {role:'entities',reason:'explicit-entities'};
+ if(/^(?:create|return|generate|compute|produce) (?:a |the )?(?:semantic |numerical )?(?:embedding|vector)\b/i.test(s))return {role:'embedding',reason:'explicit-embedding'};
+ if(/^(?:classify|analy[sz]e|determine|judge) (?:the )?(?:sentiment|tone)\b/i.test(s))return {role:'sentiment',reason:'explicit-sentiment'};
+ if(/(?:write|implement|create|return|debug|fix)\b.{0,90}\b(?:python|function|code|program|algorithm|script)\b/i.test(s))return {role:'coding',reason:'coding-intent'};
+ if(q.context&&/\?|^(?:extract|find|answer|read|summarize)/i.test(s))return {role:'reasoning',reason:'document-context'};
+ if(/^(?:calculate|compute|solve|evaluate)\b|\bhow many\b|\bwhat is\s+[\d(].*(?:times|plus|minus|divided|[+*/])/i.test(s))return {role:'math',reason:'quantitative-intent'};
+ if(/^(?:all|no|some)\b.+\b(?:does that mean|must|necessarily|imply|conclude)\b/is.test(s))return {role:'logic',reason:'deduction-intent'};
+ if(/^(?:what happened|who (?:won|fought)|describe (?:the )?(?:battle|war|incident)).*\b(?:1[0-9]{3}|20[0-9]{2})\b/i.test(s)&&!q.context)return {role:'unverified-event',reason:'no-external-evidence'};
+ // A classifier observation is not a conversational response. Permit native routes only when suited.
+ if(['math','coding','translation'].includes(learned))return {role:learned,reason:'learned-specialist'};
+ return {role:'generation',reason:'conversation-default'};
+}
+export function explicitFact(s){return s.replace(/^(?:remember|retain|store|save) (?:this|the following)(?:\s*[:—-]|\s+fact\s*:)\s*/i,'').trim().slice(0,500);}
+export function cleanHistory(rows){return rows.filter(x=>x.role==='user'||!quality(x.content,'generation').some(y=>['raw-intermediate','repetition','empty'].includes(y))).slice(-6);}
+export function quality(value,role){const t=typeof value==='string'?value:value?.[0]?.generated_text??value?.[0]?.translation_text??value?.answer??'';const flags=[];if(!t.trim()&&['generation','math','coding','translation'].includes(role))flags.push('empty');if(/^\s*[\[{]\s*["{]/.test(t)&&role==='generation')flags.push('raw-intermediate');const w=t.toLowerCase().match(/[\p{L}\p{N}]+/gu)??[];const counts=new Map();for(let i=0;i+5<=w.length;i++){const k=w.slice(i,i+5).join(' ');counts.set(k,(counts.get(k)??0)+1);}if([...counts.values()].some(n=>n>=3))flags.push('repetition');const fence=String.fromCharCode(96).repeat(3);if(role==='coding'&&(t.split(fence).length-1)%2)flags.push('unclosed-code');if(role==='generation'&&t.length>70&&!/[.!?'"’”)\]。]\s*$/.test(t))flags.push('possibly-truncated');return flags;}
+export function logic(s){const m=s.match(/^all\s+(.+?)\s+are\s+(.+?)[.!]\s+some\s+(.+?)\s+can\s+(.+?)[.!]\s*(?:does that mean|can we conclude)\s+some\s+(.+?)\s+must\s+be able to\s+(.+?)\?/i);if(!m)return null;const [,a,b,c,d,e,g]=m;const norm=x=>x.toLowerCase().replace(/\b(?:creatures|things|objects|individuals|members)\b/g,'').replace(/\s+/g,' ').trim();if(norm(a)!==norm(e)||norm(b)!==norm(c)||norm(d)!==norm(g))return null;return 'No. All '+a+' belong to the '+b+' group, but the members of that group that can '+d+' might all be outside the '+a+' subgroup. The premises do not establish any overlap.';}

@@ -1,9 +1,16 @@
 name: NeuralMesh Stage 13 - Distributed Reasoning
+run-name: ${{ inputs.research_id && format('NeuralMesh research {0}', inputs.research_id) || 'NeuralMesh distributed reasoning benchmark' }}
 on:
   push:
     branches: [feat/stage13-distributed-reasoning]
     paths: [.github/workflows/stage13-reasoning.yml, embedded/distributed-reasoning.mjs]
   workflow_dispatch:
+    inputs:
+      research_id:
+        description: Optional opaque research ID
+        required: false
+        type: string
+  workflow_call:
 permissions:
   contents: read
   actions: read
