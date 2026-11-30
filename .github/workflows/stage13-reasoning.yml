@@ -1,9 +1,16 @@
 name: NeuralMesh Stage 13 - Distributed Reasoning
+run-name: ${{ inputs.research_id && format('NeuralMesh research {0}', inputs.research_id) || 'NeuralMesh distributed reasoning benchmark' }}
 on:
   push:
     branches: [feat/stage13-distributed-reasoning]
     paths: [.github/workflows/stage13-reasoning.yml, embedded/distributed-reasoning.mjs]
   workflow_dispatch:
+    inputs:
+      research_id:
+        description: Optional opaque research ID
+        required: false
+        type: string
+  workflow_call:
 permissions:
   contents: read
   actions: read
@@ -121,11 +128,11 @@ jobs:
           python - <<'PY'
           import json
           from datetime import datetime
-          jobs=[j for j in json.load(open("jobs.json"))["jobs"] if j["name"].startswith("mesh-")]
+          jobs=[j for j in json.load(open("jobs.json"))["jobs"] if j["name"].rsplit(" / ",1)[-1].startswith("mesh-")]
           assert len(jobs)==20 and all(j["conclusion"]=="success" for j in jobs)
           result={}
           for wave,roles in [('translate',['translation']),('extract',['reasoning']),('solve',['math','coding'])]:
-              ts=[(datetime.fromisoformat(j["started_at"].replace("Z","+00:00")),datetime.fromisoformat(j["completed_at"].replace("Z","+00:00"))) for j in jobs if j["name"].split("-")[1] in roles]
+              ts=[(datetime.fromisoformat(j["started_at"].replace("Z","+00:00")),datetime.fromisoformat(j["completed_at"].replace("Z","+00:00"))) for j in jobs if j["name"].rsplit(" / ",1)[-1].split("-")[1] in roles]
               result[wave]={"jobs":len(ts),"peak":max(sum(a<=t<b for a,b in ts) for t,_ in ts)}
           print(json.dumps(result))
           json.dump(result,open("embedded/distributed-results/concurrency.json","w"),indent=2)
