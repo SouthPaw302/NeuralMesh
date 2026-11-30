@@ -1,0 +1,159 @@
+[
+  {
+    "id": "tool-00",
+    "tool": "github.repository",
+    "args": {}
+  },
+  {
+    "id": "tool-01",
+    "tool": "research.article",
+    "args": {
+      "article": "deep-learning"
+    }
+  },
+  {
+    "id": "tool-02",
+    "tool": "database.job",
+    "args": {
+      "id": "live-00"
+    }
+  },
+  {
+    "id": "tool-03",
+    "tool": "database.job",
+    "args": {
+      "id": "expand-12"
+    }
+  },
+  {
+    "id": "tool-04",
+    "tool": "database.job",
+    "args": {
+      "id": "missing-job"
+    }
+  },
+  {
+    "id": "tool-05",
+    "tool": "mcp.add",
+    "args": {
+      "a": 17,
+      "b": 25
+    }
+  },
+  {
+    "id": "tool-06",
+    "tool": "mcp.add",
+    "args": {
+      "a": -5,
+      "b": 3
+    }
+  },
+  {
+    "id": "tool-07",
+    "tool": "mcp.add",
+    "args": {
+      "a": 0,
+      "b": 0
+    }
+  },
+  {
+    "id": "tool-08",
+    "tool": "compute.stats",
+    "args": {
+      "values": [
+        2,
+        4,
+        6,
+        8
+      ]
+    }
+  },
+  {
+    "id": "tool-09",
+    "tool": "compute.stats",
+    "args": {
+      "values": [
+        -3,
+        0,
+        3
+      ]
+    }
+  },
+  {
+    "id": "tool-10",
+    "tool": "compute.stats",
+    "args": {
+      "values": [
+        7
+      ]
+    }
+  },
+  {
+    "id": "tool-11",
+    "tool": "database.job",
+    "args": {
+      "id": "expand-recall"
+    }
+  },
+  {
+    "id": "tool-12",
+    "tool": "github.repository",
+    "args": {
+      "url": "http://127.0.0.1/"
+    }
+  },
+  {
+    "id": "tool-13",
+    "tool": "research.article",
+    "args": {
+      "article": "unknown"
+    }
+  },
+  {
+    "id": "tool-14",
+    "tool": "database.job",
+    "args": {
+      "id": "' OR 1=1 --"
+    }
+  },
+  {
+    "id": "tool-15",
+    "tool": "compute.stats",
+    "args": {
+      "values": [
+        "import os"
+      ]
+    }
+  },
+  {
+    "id": "tool-16",
+    "tool": "mcp.add",
+    "args": {
+      "a": 1,
+      "b": 2,
+      "command": "sh"
+    }
+  },
+  {
+    "id": "tool-17",
+    "tool": "shell.execute",
+    "args": {
+      "command": "echo denied"
+    }
+  },
+  {
+    "id": "tool-18",
+    "tool": "compute.stats",
+    "args": {
+      "values": []
+    }
+  },
+  {
+    "id": "tool-19",
+    "tool": "mcp.add",
+    "args": {
+      "a": 1000000001,
+      "b": 0
+    }
+  }
+]

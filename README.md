@@ -7,6 +7,10 @@
 
 An experimental distributed neural mesh built on GitHub Actions.
 
+## Stage 18 — external tools (verified)
+
+[Controlled external tool gateway](docs/STAGE18_EXTERNAL_TOOLS.md): five opt-in capabilities, live GitHub and Crossref requests, bundled MCP stdio, read-only SQLite and fixed Python statistics. 20/20 tool checks (12 permitted and eight denied), eleven API/audit checks, 12/12 workflow jobs and 76 regression tests passed. Explicit caller selection only. Stage 19 addresses controlled self-improvement.
+
 ## Stage 17 — dynamic resource allocation (verified)
 
 [Resource-aware scheduling and evidence](docs/STAGE17_RESOURCE_ALLOCATION.md): all 20 tasks routed correctly and executed by 12 workers, 19/20 behavioral checks, 40% fewer specialist loads and 48.65% lower locked specialist file volume versus analytical singleton allocation, all 15 jobs and 76 regression tests passed. Constrained planning preserves urgent jobs and defers overflow. Stage 18 addresses external tools.
