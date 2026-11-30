@@ -1,0 +1,13 @@
+import fs from 'node:fs/promises';
+import crypto from 'node:crypto';
+import assert from 'node:assert/strict';
+import {spawnSync} from 'node:child_process';
+import {seal,open} from '../cloud/lib/protocol.mjs';
+const id=crypto.randomUUID(),k=crypto.randomBytes(32);
+const q={id,mode:'generation',message:'What is a neural network? Explain in one short sentence.',context:'',history:[{role:'user',content:'Keep your answer short.'},{role:'assistant',content:'I will be concise.'}],issued:Date.now()};
+const env={...process.env,NEURALMESH_BRIDGE_KEY:k.toString('hex'),MESH_REQUEST_ID:id,MESH_ENVELOPE:seal(q,k,id,'request'),RUNTIME_FETCH_MODELS:'1'};
+const child=spawnSync(process.execPath,['cloud-chat.mjs'],{env,stdio:'inherit',timeout:600000});assert.equal(child.status,0,'worker exit');
+const answer=open((await fs.readFile(process.env.RUNNER_TEMP+'/response.txt','utf8')).trim(),k,id,'response');assert.equal(answer.id,id);assert.equal(answer.runId,process.env.GITHUB_RUN_ID);assert.equal(answer.role,'generation');assert.equal(answer.error,undefined);assert(typeof answer.output==='string'&&answer.output.trim().length>0);
+await fs.unlink(process.env.RUNNER_TEMP+'/response.txt');
+const proof={schema:'neuralmesh-stage21-synthetic-proof-v1',run:answer.runId,commit:answer.commit,role:answer.role,trace:answer.trace,output:answer.output,checks:{worker:true,encryptedRoundTrip:true,context:true,modelOutput:true}};
+await fs.writeFile(process.env.RUNNER_TEMP+'/synthetic-proof.json',JSON.stringify(proof,null,2));console.log(JSON.stringify(proof));

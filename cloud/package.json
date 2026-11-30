@@ -1,0 +1,11 @@
+{
+  "name": "neuralmesh-cloud",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "test": "node --test lib/protocol.test.mjs"
+  }
+}
