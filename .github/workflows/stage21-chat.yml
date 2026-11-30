@@ -49,6 +49,25 @@ jobs:
         run: |
           python -m pip install huggingface_hub==0.34.4
           npm install --no-audit --no-fund --onnxruntime-node-install-cuda=skip
+
+      - name: Check whether the authenticated request requires private knowledge
+        id: brain_gate
+        env:
+          NEURALMESH_BRIDGE_KEY: ${{ secrets.NEURALMESH_BRIDGE_KEY }}
+          MESH_REQUEST_ID: ${{ inputs.request_id }}
+          MESH_ENVELOPE: ${{ inputs.envelope }}
+        run: node embedded/brain-restore-gate.mjs
+      - name: Install Drive authentication tooling
+        if: steps.brain_gate.outputs.requested == 'true'
+        run: python -m pip install --quiet google-auth==2.40.3 requests==2.32.5
+      - name: Restore authorized Second Brain snapshot
+        if: steps.brain_gate.outputs.requested == 'true'
+        id: brain_restore
+        continue-on-error: true
+        env:
+          NEURALMESH_DRIVE_SA_JSON: ${{ secrets.NEURALMESH_DRIVE_SA_JSON }}
+          NEURALMESH_BRAIN_FILE_ID: ${{ secrets.NEURALMESH_BRAIN_FILE_ID }}
+        run: python -m neural_mesh.second_brain.live_verify "$RUNNER_TEMP/second-brain.sqlite3"
       - name: Execute private research request
         working-directory: embedded
         env:
@@ -56,7 +75,11 @@ jobs:
           MESH_REQUEST_ID: ${{ inputs.request_id }}
           MESH_ENVELOPE: ${{ inputs.envelope }}
           RUNTIME_FETCH_MODELS: '1'
+          NEURALMESH_BRAIN_DB: ${{ steps.brain_restore.outcome == 'success' && format('{0}/second-brain.sqlite3', runner.temp) || '' }}
         run: node cloud-chat.mjs
+      - name: Remove private snapshot
+        if: always()
+        run: rm -f "$RUNNER_TEMP/second-brain.sqlite3"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: mesh-chat-${{ inputs.request_id }}

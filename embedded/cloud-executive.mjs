@@ -1,7 +1,9 @@
 // Stage 22 executive layer: intent constraints over the existing learned router.
+import {isBrainRequest} from './brain-intent.mjs';
 export const supported=['generation','translation','math','coding','reasoning','sentiment','entities','embedding'];
 export const publicIdentity='NeuralMesh is an experimental system of ten locked open-weight model families, with a MiniLM semantic encoder, learned specialist routing, and a small conversational model. A Vercel interface submits bounded research requests to GitHub Actions. Ordinary chat uses one on-demand runner; a separate distributed benchmark coordinates twenty worker jobs across waves. I can translate, calculate, generate code and text, and answer from supplied documents. User-approved facts and feedback can be retained in the browser. I do not have independent web access, human consciousness, unlimited memory, or automatic model-weight training. My generated answers can be wrong.';
 export function choose(q,learned){
+ if(isBrainRequest(q))return {role:'knowledge',reason:'explicit-second-brain'};
  if(q.mode!=='auto')return {role:q.mode,reason:'explicit-mode'};
  const s=q.message.trim();
  if(/^(?:remember|retain|store|save) (?:this|the following)(?:\s*[:—-]|\s+fact\s*:)/i.test(s))return {role:'memory-write',reason:'explicit-memory'};

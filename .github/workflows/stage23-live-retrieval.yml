@@ -1,0 +1,54 @@
+name: Stage 23 authenticated retrieval
+on:
+  push:
+    branches: [research/stage23-live-retrieval]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm test && npm run build && node --test embedded/brain-lookup.test.mjs
+      - run: node --check embedded/cloud-chat.mjs && python -m unittest discover -s tests
+  live:
+    if: github.ref == 'refs/heads/research/stage23-live-retrieval' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install Drive authentication tooling
+        run: python -m pip install --quiet google-auth==2.40.3 requests==2.32.5
+      - name: Authenticate and validate the real private database
+        env:
+          NEURALMESH_DRIVE_SA_JSON: ${{ secrets.NEURALMESH_DRIVE_SA_JSON }}
+          NEURALMESH_BRAIN_FILE_ID: ${{ secrets.NEURALMESH_BRAIN_FILE_ID }}
+        run: python -m neural_mesh.second_brain.live_verify "$RUNNER_TEMP/second-brain.sqlite3"
+      - name: Install existing pinned model tooling
+        working-directory: embedded
+        run: |
+          python -m pip install huggingface_hub==0.34.4
+          npm install --no-audit --no-fund --onnxruntime-node-install-cuda=skip
+          python models.py download --role embedding --lock verified-model-lock.json
+        env:
+          RUNTIME_FETCH_MODELS: '1'
+      - name: Verify real semantic retrieval without disclosing records
+        working-directory: embedded
+        env:
+          NEURALMESH_BRAIN_DB: ${{ runner.temp }}/second-brain.sqlite3
+        run: node brain-live-proof.mjs
+      - name: Remove private snapshot
+        if: always()
+        run: rm -f "$RUNNER_TEMP/second-brain.sqlite3"
