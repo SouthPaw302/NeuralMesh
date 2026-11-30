@@ -1,0 +1,25 @@
+{
+  "schema": "neuralmesh-studio-proof-v1",
+  "accepted": true,
+  "checks": {
+    "defaultDisabled": true,
+    "browserInference": true,
+    "rendered": true,
+    "expandedRouting": true,
+    "catalog": true,
+    "liveRecall": true,
+    "candidate": true,
+    "grouped": true,
+    "policy": true,
+    "graph": true,
+    "tools": true,
+    "restart": true,
+    "originalPreserved": true
+  },
+  "records": 115,
+  "catalogEntries": 214,
+  "learningEvents": 71,
+  "models": 10,
+  "run": "46356173737",
+  "commit": "5732f1267bdc3bae9e29b6d1186bf0593fe0485a"
+}
