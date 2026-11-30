@@ -1,0 +1,45 @@
+import fs from 'node:fs/promises';
+import crypto from 'node:crypto';
+import {spawnSync} from 'node:child_process';
+import {seal,open} from '../cloud/lib/protocol.mjs';
+const cases={
+ definition:[['fresh-concept','What is the difference between a map and a satellite photograph? Explain briefly.'],['definition-fresh','What is an ecosystem?']],
+ conversation:[
+ ['explain','Explain what a neural network is in simple terms. Give one concrete example.'],
+ ['collective','Can a system composed of individually unintelligent components exhibit intelligence collectively? Explain with an example.'],
+ ['fresh-explain','Why does a metal spoon feel colder than a wooden spoon at the same temperature? Give an example.'],
+ ['fresh-chat','Hello. Can you help me plan my day?'],
+ ['fresh-concept','What is the difference between a map and a satellite photograph? Explain briefly.']],
+ specialists:[
+ ['arithmetic','Calculate 19 times 37. Give only the numerical result.'],
+ ['logic','All ravens are birds. Some birds can swim. Does that mean some ravens must be able to swim?'],
+ ['unknown','What happened at the Battle of Zorvandel in 1847?'],
+ ['translate','Translate into English: El conocimiento sin experiencia es como un mapa sin territorio.'],
+ ['code','Write a Python function that returns True if a positive integer is prime and False otherwise.'],
+ ['word-math','A machine produces 7 components every 3 minutes. How many components will 4 machines produce in 2 hours?'],
+ ['fresh-arithmetic','Calculate 87 plus 46.'],
+ ['fresh-code','Write a Python function that returns the largest number in a nonempty list.']],
+ memory:[
+ ['memory-acquire','Remember this: Project Aster has three moons named Vela, Nox and Elara. Elara is the largest.'],
+ ['memory-recall','What do you remember about Project Aster?'],
+ ['brain-graph','Second Brain: graph'],
+ ['brain-recall','Second Brain: durable storage restoration sentinel']]
+};
+const lane=process.argv[2],variant=process.argv[3],memory=[];
+let errors=0;
+for(const [name,message] of cases[lane]){
+ const id=crypto.randomUUID(),k=crypto.randomBytes(32),q={id,mode:'auto',message,context:'',history:[],memory,issued:Date.now()};
+ const env={...process.env,NEURALMESH_BRIDGE_KEY:k.toString('hex'),MESH_REQUEST_ID:id,MESH_ENVELOPE:seal(q,k,id,'request'),RUNTIME_FETCH_MODELS:'1'};
+ const t=Date.now(),child=spawnSync(process.execPath,['cloud-chat.mjs'],{env,encoding:'utf8',timeout:360000,maxBuffer:4000000});
+ if(child.status!==0){errors++;console.log('PROBE '+JSON.stringify({variant,case:name,workerFailed:true}));continue;}
+ const a=open((await fs.readFile(process.env.RUNNER_TEMP+'/response.txt','utf8')).trim(),k,id,'response');await fs.unlink(process.env.RUNNER_TEMP+'/response.txt');
+ if(a.id!==id||a.error)errors++;
+ if(a.memoryWrite)memory.push(a.memoryWrite);
+ const output=typeof a.output==='string'?a.output:a.output?.[0]?.translation_text??a.output?.[0]?.generated_text??JSON.stringify(a.output);
+ const p={variant,case:name,role:a.role,route:a.route,plan:a.plan,quality:a.quality,qualification:a.qualification,models:a.trace,operations:a.operations,wallMs:Date.now()-t,modelError:!!a.error};
+ if(name==='brain-graph')p.graph={nodes:a.brainGraph?.nodes?.length,edges:a.brainGraph?.edges?.length};
+ else if(name==='brain-recall')p.sentinel=output?.includes('restoration sentinel');
+ else p.output=output?.slice(0,1800);
+ console.log('PROBE '+JSON.stringify(p));
+}
+if(errors)process.exitCode=1;

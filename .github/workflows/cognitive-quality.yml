@@ -1,0 +1,63 @@
+name: Cognitive quality and latency comparison
+on:
+  push:
+    branches: [research/cognitive-quality]
+    paths: ['embedded/**','.github/workflows/cognitive-quality.yml','.github/workflows/stage21-chat.yml']
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm test && npm run build && node --test embedded/cloud-executive.test.mjs embedded/cognitive-quality.test.mjs embedded/conversation-eval.test.mjs embedded/brain-lookup.test.mjs
+      - run: python -m unittest discover -s tests
+      - working-directory: embedded
+        run: node fast-path-proof.mjs
+  comparison:
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [candidate]
+        lane: [definition]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Select fixed baseline or candidate without changing models
+        if: matrix.variant == 'baseline'
+        run: |
+          cp embedded/cognitive-quality-probe.mjs "$RUNNER_TEMP/probe.mjs"
+          git checkout --detach f3b72855133da79ba97995eda9fc3260d74a13ba
+          cp "$RUNNER_TEMP/probe.mjs" embedded/cognitive-quality-probe.mjs
+      - run: python -m pip install --quiet huggingface_hub==0.34.4
+      - working-directory: embedded
+        run: npm install --no-audit --no-fund --onnxruntime-node-install-cuda=skip
+      - name: Restore Second Brain for memory lane only
+        if: matrix.lane == 'memory'
+        env:
+          NEURALMESH_DRIVE_SA_JSON: ${{ secrets.NEURALMESH_DRIVE_SA_JSON }}
+          NEURALMESH_BRAIN_FILE_ID: ${{ secrets.NEURALMESH_BRAIN_FILE_ID }}
+        run: |
+          python -m pip install --quiet google-auth==2.40.3 requests==2.32.5
+          python -m neural_mesh.second_brain.live_verify "$RUNNER_TEMP/second-brain.sqlite3"
+      - name: Run identical synthetic questions against selected worker
+        working-directory: embedded
+        env:
+          NEURALMESH_BRAIN_DB: ${{ matrix.lane == 'memory' && format('{0}/second-brain.sqlite3', runner.temp) || '' }}
+          RUNTIME_FETCH_MODELS: '1'
+        run: node cognitive-quality-probe.mjs ${{ matrix.lane }} ${{ matrix.variant }}
+      - if: always()
+        run: rm -f "$RUNNER_TEMP/second-brain.sqlite3" "$RUNNER_TEMP/response.txt"
