@@ -1,6 +1,6 @@
 # Stage 21 — Vercel cloud research console
 
-Deploy `cloud/` as a Vercel Other project connected to SouthPaw302/NeuralMesh. No inference takes place in Vercel; its function dispatches a fixed GitHub workflow and polls the actual run/artifact. The workflow must be on main before dispatch. Use only for project research/development experiments in compliance with GitHub Actions terms.
+Deploy the repository root (default `./`) as a Vercel Other project connected to SouthPaw302/NeuralMesh. Root `vercel.json` serves `cloud/public` and the root `api/mesh.js` forwards to the existing cloud implementation. An existing `cloud/` root configuration is also supported. No inference takes place in Vercel; its function dispatches a fixed GitHub workflow and polls the actual run/artifact. The workflow must be on main before dispatch. Use only for project research/development experiments in compliance with GitHub Actions terms.
 
 ## Owner setup (required)
 - Vercel project Environment Variables, Production and Preview: NEURALMESH_ACCESS_TOKEN (random 24+ characters), NEURALMESH_GITHUB_TOKEN (fine-grained GitHub PAT restricted to NeuralMesh, Actions read/write, Metadata read), NEURALMESH_BRIDGE_KEY (random 32 bytes as 64 hex characters).
