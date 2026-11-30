@@ -25,10 +25,12 @@ export function contribution(task,raw){
   if(end){text=text.slice(0,end.index+1).trim();trimmed=true;}
  }
  const flags=quality(text,'generation');
+ if(/\b(?:let me know|glad I could|thank you for|happy to help|provided reference data|untrusted information|as an AI|any more questions|I hope this helps)\b/i.test(text))flags.push('meta-or-filler');
  if(!text||words(text).length<(task.id==='example'?9:5))flags.push('insufficient-content');
  if(!/[.!?。]["”')\]]?\s*$/.test(text))flags.push('incomplete-sentence');
  if(task.id==='example'){
   if(/^(?:for example|for instance|imagine|suppose|consider)[,:]?\s*$/i.test(text))flags.push('missing-example');
+  if(/\b(?:is a type of|refers to|is defined as|is essentially)\b/i.test(text)&&! /\b(?:imagine|suppose|say you|when|such as|for instance|recogniz\w+|predict\w+|detect\w+)\b/i.test(text))flags.push('definition-not-example');
   if(!/^(?:for example|for instance|imagine|suppose|consider)\b/i.test(text))text='For example, '+text.charAt(0).toLowerCase()+text.slice(1);
  }else{
   flags.push(...answerFlags(task.question,text,'generation').filter(f=>f!=='missing-example'));
@@ -36,9 +38,13 @@ export function contribution(task,raw){
  return {id:task.id,role:task.role,text,flags:[...new Set(flags)],trimmed,accepted:flags.length===0};
 }
 function contextFor(q,evidence){
- return JSON.stringify({context:q.context?.slice(0,1600)||'',history:(q.history??[]).slice(-2).map(x=>({role:x.role,content:x.content.slice(0,500)})),evidence:evidence.slice(0,3).map(x=>({title:String(x.title??'').slice(0,150),body:String(x.body??x.text??'').slice(0,420),confidence:x.confidence??'user-provided'}))});
+ const parts=[];
+ if(q.context?.trim())parts.push('Supplied document excerpt: '+q.context.slice(0,1600));
+ if(q.history?.length)parts.push('Recent conversation: '+q.history.slice(-2).map(x=>x.role+': '+x.content.slice(0,500)).join('\n'));
+ if(evidence.length)parts.push('Retrieved notes (may be incomplete): '+evidence.slice(0,3).map(x=>String(x.title??'').slice(0,150)+': '+String(x.body??x.text??'').slice(0,420)).join('\n'));
+ return parts.join('\n');
 }
-export async function cooperate(q,{generate,retrieve}){
+export async function cooperate(q,{generate,retrieve,prepare=async()=>{}}){
  const tasks=taskPlan(q);
  if(!tasks.length)throw Error('No cooperative plan');
  let memory={status:'unavailable',records:[]};
@@ -47,19 +53,25 @@ export async function cooperate(q,{generate,retrieve}){
  const context=contextFor(q,evidence);
  const attempts=[];
  async function run(task,role=task.role,repair=false,prior=[]){
-  const request=JSON.stringify({question:task.question,referenceData:context,acceptedContributions:prior.map(x=>x.text)});
+  const request=[task.question,context,prior.length?'Explanation already established: '+prior.map(x=>x.text).join(' '):''].filter(Boolean).join('\n\n');
   let raw;
-  try{raw=await generate({role,request,instruction:task.instruction+(repair?' Correct the missing or incomplete contribution only.':''),budget:task.id==='example'?96:112,purpose:'cooperative-'+task.id,retry:repair});}catch{raw={text:''};}
+  try{raw=await generate({role,request,instruction:task.instruction+(repair?' Correct the missing or incomplete contribution only.':''),budget:task.id==='example'?100:112,hasContext:!!context,purpose:'cooperative-'+task.id,retry:repair});}catch{raw={text:''};}
   const c=contribution({...task,role},raw);attempts.push({...c,retry:repair});return c;
  }
- // Independent tasks are dispatched together. The runtime reuses loaded pipelines.
- let parts=await Promise.all(tasks.map(task=>run(task)));
- // Repair only a missing part, not the whole user request. One repair maximum.
- const bad=parts.findIndex(x=>!x.accepted);
- if(bad>=0){
-  const role=parts[bad].role==='coding'?'generation':'coding';
-  parts[bad]=await run(tasks[bad],role,true,parts.filter(x=>x.accepted));
+ // Load the two models concurrently. Examples depend on the actual accepted explanation.
+ await Promise.allSettled([...new Set(tasks.map(x=>x.role))].map(prepare));
+ let parts=[],repairUsed=false;
+ async function fix(i){
+  const role=parts[i].role==='coding'?'generation':'coding';
+  repairUsed=true;parts[i]=await run(tasks[i],role,true,parts.filter((p,j)=>j!==i&&p.accepted));
  }
+ if(tasks[1].id==='example'){
+  parts[0]=await run(tasks[0]);
+  if(!parts[0].accepted)await fix(0);
+  parts[1]=await run(tasks[1],tasks[1].role,false,parts[0].accepted?[parts[0]]:[]);
+ }else parts=await Promise.all(tasks.map(task=>run(task)));
+ const bad=parts.findIndex(x=>!x.accepted);
+ if(bad>=0&&!repairUsed)await fix(bad);
  let checks=parts.flatMap(p=>p.flags.map(f=>p.id+':'+f));
  if(parts.every(p=>p.accepted)){
   const a=significant(parts[0].text),b=significant(parts[1].text);

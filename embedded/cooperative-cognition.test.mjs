@@ -14,7 +14,7 @@ test('plan disjoint contributions instead of duplicate full answers',()=>{
  assert.equal(taskPlan(q('What is a map? How does a compass work?')).length,2);
 });
 test('retrieval precedes model calls and accepted contributions are composed',async()=>{
- const seen=[];const out=await cooperate(input,{retrieve:async()=>{seen.push('memory');return {status:'matched',records:[{title:'Swarm',body:'Ant colonies coordinate via pheromones.'}]};},generate:async x=>{seen.push(x.purpose);assert.equal(seen[0],'memory');assert.match(x.request,/pheromones/);return {text:x.purpose.endsWith('core')?'Yes. Local interactions between simple agents can create complex collective behavior.':'For example, ants follow scent trails and collectively find efficient paths to food.'};}});
+ const seen=[];const out=await cooperate(input,{retrieve:async()=>{seen.push('memory');return {status:'matched',records:[{title:'Swarm',body:'Ant colonies coordinate via pheromones.'}]};},generate:async x=>{seen.push(x.purpose);assert.equal(seen[0],'memory');assert.match(x.request,/pheromones/);if(x.purpose.endsWith('example'))assert.match(x.request,/local interactions/i);return {text:x.purpose.endsWith('core')?'Yes. Local interactions between simple agents can create complex collective behavior.':'For example, ants follow scent trails and collectively find efficient paths to food.'};}});
  assert.equal(out.accepted,true);assert.equal(out.recalled,1);assert.equal(out.attempts.length,2);assert.match(out.output,/ants/);
 });
 test('repair only missing subtask, reject if repair also fails',async()=>{
@@ -26,4 +26,5 @@ test('discard incomplete tail without fabricating punctuation',()=>{
  const task=taskPlan(input)[0];const c=contribution(task,{text:'Yes, simple agents can coordinate to produce intelligent behavior. Another thing is that'});
  assert.equal(c.accepted,true);assert.equal(c.trimmed,true);assert.doesNotMatch(c.text,/Another/);
  assert.equal(contribution(task,{text:'Simple agents could possibly'}).accepted,false);
+ assert.equal(contribution(taskPlan(input)[1],{text:'For example, I am glad I could provide useful insights. Let me know if you have more questions.'}).accepted,false);
 });

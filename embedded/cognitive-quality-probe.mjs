@@ -38,7 +38,16 @@ for(const [name,message] of cases[lane]){
  if(a.memoryWrite)memory.push(a.memoryWrite);
  const output=typeof a.output==='string'?a.output:a.output?.[0]?.translation_text??a.output?.[0]?.generated_text??JSON.stringify(a.output);
  if(lane==='cooperative'&&(!a.cognition?.accepted||a.cognition.parts?.length!==2||!a.cognition.parts.every(x=>x.accepted)||a.quality?.length||!a.operations?.some(x=>x.purpose==='cooperative-core')||!a.operations?.some(x=>x.purpose==='cooperative-example')))errors++;
- const p={variant,case:name,cognition:a.cognition,role:a.role,route:a.route,plan:a.plan,quality:a.quality,qualification:a.qualification,models:a.trace,operations:a.operations,wallMs:Date.now()-t,modelError:!!a.error};
+ // These assertions evaluate factual coverage of synthetic cases, not mere completion.
+ let factualGate=null;
+ if(lane==='cooperative'){
+  const s=output??'';
+  if(name==='collective')factualGate=/\b(?:yes|can|emerg\w+)\b/i.test(s)&&/\b(?:ant[s]?|bee[s]?|neuron[s]?|flock|swarm|termite[s]?|colony|bird[s]?|school of fish)\b/i.test(s)&&! /\b(?:cannot conclude|no explicit information|let me know)\b/i.test(s);
+  if(name==='fresh-explain')factualGate=/\b(?:conduct\w+|transfer\w+)\b/i.test(s)&&/\bheat\b/i.test(s)&&/\b(?:hand|skin|body|finger|touch)\b/i.test(s)&&! /\b(?:melting point|electrical resistance|friction)\b/i.test(s);
+  if(name==='explain')factualGate=/\b(?:learn\w+|train\w+)\b/i.test(s)&&/\b(?:pattern[s]?|weight[s]?|data)\b/i.test(s)&&/\b(?:recogniz\w+|classif\w+|predict\w+|detect\w+)\b/i.test(s)&&/\b(?:digit[s]?|handwrit\w+|cat[s]?|dog[s]?|spam|email[s]?|photograph[s]?|image[s]?|voice|speech|weather|price[s]?|face[s]?)\b/i.test(s.split(/\n\n/).at(-1));
+  if(factualGate!==true)errors++;
+ }
+ const p={variant,case:name,factualGate,cognition:a.cognition,role:a.role,route:a.route,plan:a.plan,quality:a.quality,qualification:a.qualification,models:a.trace,operations:a.operations,wallMs:Date.now()-t,modelError:!!a.error};
  if(name==='brain-graph')p.graph={nodes:a.brainGraph?.nodes?.length,edges:a.brainGraph?.edges?.length};
  else if(name==='brain-recall')p.sentinel=output?.includes('restoration sentinel');
  else p.output=output?.slice(0,1800);
