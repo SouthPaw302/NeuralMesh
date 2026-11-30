@@ -1,0 +1,18 @@
+name: Second Brain foundation
+on:
+  push:
+    branches: [research/stage23-second-brain]
+  pull_request:
+    paths: ['neural_mesh/second_brain/**','tests/test_second_brain.py','.github/workflows/stage23-second-brain.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  schema:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python -m unittest discover -s tests -p 'test_second_brain.py' -v
+      - run: python -m unittest discover -s tests
