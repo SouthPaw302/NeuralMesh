@@ -1,0 +1,92 @@
+name: NeuralMesh Stage 18 - External Tool Gateway
+on:
+  push:
+    branches: [feat/stage18-external-tools]
+    paths: [.github/workflows/stage18-tools.yml, embedded/tool-gateway.mjs, embedded/bundled-mcp-server.mjs, embedded/tool-proof.mjs]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  workers:
+    runs-on: ubuntu-24.04
+    name: tool-worker-${{ matrix.worker }}
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        worker: [0,1,2,3,4,5,6,7,8,9]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - working-directory: embedded
+        env:
+          WORKER: ${{ matrix.worker }}
+        run: node tool-proof.mjs worker "$WORKER" tool-local
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: tool-worker-${{ matrix.worker }}
+          path: embedded/tool-out/
+          if-no-files-found: error
+          retention-days: 30
+  evaluate:
+    needs: workers
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: tool-worker-*
+          merge-multiple: true
+          path: embedded/tool-receipts
+      - working-directory: embedded
+        run: node tool-proof.mjs evaluate tool-receipts tool-proof
+      - run: python -m unittest discover -s tests
+      - run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?per_page=100" > jobs.json
+          python - <<'PY'
+          import json
+          from datetime import datetime
+          jobs=[j for j in json.load(open('jobs.json'))['jobs'] if j['name'].startswith('tool-worker-')]
+          assert len(jobs)==10 and all(j['conclusion']=='success' for j in jobs)
+          ts=[(datetime.fromisoformat(j['started_at'].replace('Z','+00:00')),datetime.fromisoformat(j['completed_at'].replace('Z','+00:00'))) for j in jobs]
+          peak=max(sum(a<=t<b for a,b in ts) for t,_ in ts)
+          print("Observed peak concurrent tool workers:",peak)
+          json.dump({'workers':10,'peak':peak},open('embedded/tool-proof/concurrency.json','w'))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: tool-proof-${{ github.run_id }}
+          path: |
+            embedded/tool-proof/metrics.json
+            embedded/tool-proof/receipts.json
+            embedded/tool-proof/concurrency.json
+          if-no-files-found: error
+          retention-days: 30
+      - run: python -c 'import json; assert json.load(open("embedded/tool-proof/metrics.json"))["accepted"], "Tool acceptance failed"'
+  persist:
+    needs: evaluate
+    if: github.ref == 'refs/heads/feat/stage18-external-tools'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: tool-proof-${{ github.run_id }}
+          path: embedded/evidence/stage18
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add embedded/evidence/stage18/
+          git commit -m "Persist accepted external tool proof and public receipts"
+          git push origin HEAD:refs/heads/feat/stage18-external-tools
