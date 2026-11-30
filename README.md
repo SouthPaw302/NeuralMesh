@@ -7,6 +7,10 @@
 
 An experimental distributed neural mesh built on GitHub Actions.
 
+## Stage 21 — cloud research chat (integration candidate)
+
+[Cloud setup and limitations](docs/STAGE21_CLOUD.md). Vercel API, private owner chat, encrypted GitHub Actions dispatch, actual runner status and opt-in browser history. Requires Vercel project provisioning and secret setup; no production deployment claim.
+
 ## Stage 20 — operational Studio (verified)
 
 [Run NeuralMesh Studio locally](docs/STAGE20_OPERATIONAL_INTERFACE.md). Seven functional workspaces, real Chromium renders, 13/13 end-to-end integration checks, 76/76 legacy tests. Automatic ten-role routing, durable task execution, catalog and live recall, candidate feedback, grouped scheduling, cooperative reasoning, policy QA and opt-in tools. [Rendered interface and proof](embedded/evidence/stage20/). Local loopback only; no cloud deployment or automatic runner dispatch.

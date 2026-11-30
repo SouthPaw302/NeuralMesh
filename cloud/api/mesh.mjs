@@ -9,7 +9,7 @@ export default async function handler(req,res){res.setHeader('Cache-Control','no
  if(req.method==='POST'){const body=typeof req.body==='string'?JSON.parse(req.body):req.body;if(!body||typeof body!=='object')return send(res,400,{error:'Invalid request'});if(JSON.stringify(body).length>9000)return send(res,400,{error:'Request too large'});let q;try{q=validate({...body,id:crypto.randomUUID()});}catch{return send(res,400,{error:'Invalid task or context'});}
  const payload=seal({...q,issued:Date.now()},k,q.id,'request');await gh('/actions/workflows/'+wf+'/dispatches',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ref,inputs:{request_id:q.id,envelope:payload}})});return send(res,202,{id:q.id,status:'submitted'});}
  if(req.method!=='GET'){res.setHeader('Allow','GET, POST');return send(res,405,{error:'Method not allowed'});}
- if(req.query.health==='1')return send(res,200,{status:'configured',mode:'research',workflow:wf,ref});
+ if(req.query.health==='1'){const workflow=await gh('/actions/workflows/'+wf);if(workflow.state!=='active')return send(res,503,{error:'Research workflow is not active'});return send(res,200,{status:'configured',mode:'research',workflow:wf,ref});}
  const id=req.query.id;if(!validId(id))return send(res,400,{error:'Invalid request id'});
  const list=await gh('/actions/workflows/'+wf+'/runs?event=workflow_dispatch&branch='+ref+'&per_page=100');const run=list.workflow_runs.find(x=>x.display_title==='NeuralMesh chat '+id);if(!run)return send(res,200,{id,status:'awaiting-run'});
  const info={id,runId:run.id,status:run.status,conclusion:run.conclusion,url:run.html_url};
