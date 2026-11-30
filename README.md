@@ -7,6 +7,10 @@
 
 An experimental distributed neural mesh built on GitHub Actions.
 
+## Stage 20 — operational Studio (verified)
+
+[Run NeuralMesh Studio locally](docs/STAGE20_OPERATIONAL_INTERFACE.md). Seven functional workspaces, real Chromium renders, 13/13 end-to-end integration checks, 76/76 legacy tests. Automatic ten-role routing, durable task execution, catalog and live recall, candidate feedback, grouped scheduling, cooperative reasoning, policy QA and opt-in tools. [Rendered interface and proof](embedded/evidence/stage20/). Local loopback only; no cloud deployment or automatic runner dispatch.
+
 ## Stage 19 — controlled self-improvement (verified)
 
 [Bounded improvement lifecycle](docs/STAGE19_CONTROLLED_IMPROVEMENT.md): two candidates proposed from prior evidence, one rejected, sentence focusing selected and independently accepted. 10/10 holdout accuracy retained, 41.27% fewer QA context characters, zero per-case regressions, trusted decision integrity and rollback pointer verified, 24/24 jobs and 76 legacy tests passed. Default runtime unchanged. Stage 20 addresses operational integration.

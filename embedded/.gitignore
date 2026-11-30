@@ -1,0 +1,11 @@
+node_modules/
+models/
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.learning.json
+*.batch.json
+*.tmp
+studio-proof/
+resource-input/
