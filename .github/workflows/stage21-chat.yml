@@ -52,12 +52,6 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
-      - name: Install pinned model tooling
-        working-directory: embedded
-        run: |
-          python -m pip install huggingface_hub==0.34.4
-          npm install --no-audit --no-fund --onnxruntime-node-install-cuda=skip
-
       - name: Check whether the authenticated request requires private knowledge
         id: brain_gate
         env:
@@ -66,6 +60,12 @@ jobs:
           MESH_ENVELOPE: ${{ inputs.envelope }}
           BRAIN_WRITE: ${{ inputs.brain_write }}
         run: node embedded/brain-restore-gate.mjs
+      - name: Install pinned model tooling
+        if: steps.brain_gate.outputs.models == 'true'
+        working-directory: embedded
+        run: |
+          python -m pip install huggingface_hub==0.34.4
+          npm install --no-audit --no-fund --onnxruntime-node-install-cuda=skip
       - name: Install Drive authentication tooling
         if: steps.brain_gate.outputs.requested == 'true'
         run: python -m pip install --quiet google-auth==2.40.3 requests==2.32.5
