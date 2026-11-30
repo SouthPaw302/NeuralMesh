@@ -1,0 +1,237 @@
+{
+  "payload": {
+    "schema": "neuralmesh-improvement-decision-v1",
+    "source": {
+      "run": "46355154158",
+      "commit": "ca7e5f44da2794954316615756076a338b7defb1"
+    },
+    "proposal_sha": "8955dba278d05c449d76973df241e903d10cd05c8f44093db32ebf6ba3c7d750",
+    "selection_sha": "467beef5f20dfd1c11e4b036034043e64dae6d57bce913e2717de4426b16f7de",
+    "active": "focus",
+    "promoted": true,
+    "parent": "c67e3a573c4b44ec02668c056a2ea4cc7191abcd16c9e35b2186ef569f066f3f",
+    "rollback": "baseline",
+    "stats": {
+      "baseline": {
+        "correct": 10,
+        "chars": 739,
+        "calls": 15,
+        "regressions": 0,
+        "eligible": false
+      },
+      "focus": {
+        "correct": 10,
+        "chars": 434,
+        "calls": 15,
+        "regressions": 0,
+        "eligible": true
+      }
+    },
+    "details": [
+      {
+        "id": "improve-10",
+        "language": "es",
+        "actual_calls": 3,
+        "answers": {
+          "baseline": {
+            "answer": "tomatoes",
+            "correct": true,
+            "chars": 80,
+            "calls": 2
+          },
+          "focus": {
+            "answer": "tomatoes",
+            "correct": true,
+            "chars": 29,
+            "calls": 2
+          }
+        }
+      },
+      {
+        "id": "improve-11",
+        "language": "es",
+        "actual_calls": 3,
+        "answers": {
+          "baseline": {
+            "answer": "black",
+            "correct": true,
+            "chars": 55,
+            "calls": 2
+          },
+          "focus": {
+            "answer": "black",
+            "correct": true,
+            "chars": 55,
+            "calls": 2
+          }
+        }
+      },
+      {
+        "id": "improve-12",
+        "language": "es",
+        "actual_calls": 3,
+        "answers": {
+          "baseline": {
+            "answer": "Saturday",
+            "correct": true,
+            "chars": 88,
+            "calls": 2
+          },
+          "focus": {
+            "answer": "Saturday",
+            "correct": true,
+            "chars": 88,
+            "calls": 2
+          }
+        }
+      },
+      {
+        "id": "improve-13",
+        "language": "es",
+        "actual_calls": 3,
+        "answers": {
+          "baseline": {
+            "answer": "cheese",
+            "correct": true,
+            "chars": 62,
+            "calls": 2
+          },
+          "focus": {
+            "answer": "cheese",
+            "correct": true,
+            "chars": 62,
+            "calls": 2
+          }
+        }
+      },
+      {
+        "id": "improve-14",
+        "language": "es",
+        "actual_calls": 3,
+        "answers": {
+          "baseline": {
+            "answer": "the drawer",
+            "correct": true,
+            "chars": 79,
+            "calls": 2
+          },
+          "focus": {
+            "answer": "the drawer",
+            "correct": true,
+            "chars": 79,
+            "calls": 2
+          }
+        }
+      },
+      {
+        "id": "improve-15",
+        "language": "en",
+        "actual_calls": 2,
+        "answers": {
+          "baseline": {
+            "answer": "tea",
+            "correct": true,
+            "chars": 71,
+            "calls": 1
+          },
+          "focus": {
+            "answer": "tea",
+            "correct": true,
+            "chars": 21,
+            "calls": 1
+          }
+        }
+      },
+      {
+        "id": "improve-16",
+        "language": "en",
+        "actual_calls": 2,
+        "answers": {
+          "baseline": {
+            "answer": "pink",
+            "correct": true,
+            "chars": 71,
+            "calls": 1
+          },
+          "focus": {
+            "answer": "pink",
+            "correct": true,
+            "chars": 25,
+            "calls": 1
+          }
+        }
+      },
+      {
+        "id": "improve-17",
+        "language": "en",
+        "actual_calls": 2,
+        "answers": {
+          "baseline": {
+            "answer": "Thursday",
+            "correct": true,
+            "chars": 86,
+            "calls": 1
+          },
+          "focus": {
+            "answer": "Thursday",
+            "correct": true,
+            "chars": 27,
+            "calls": 1
+          }
+        }
+      },
+      {
+        "id": "improve-18",
+        "language": "en",
+        "actual_calls": 2,
+        "answers": {
+          "baseline": {
+            "answer": "banana",
+            "correct": true,
+            "chars": 66,
+            "calls": 1
+          },
+          "focus": {
+            "answer": "banana",
+            "correct": true,
+            "chars": 22,
+            "calls": 1
+          }
+        }
+      },
+      {
+        "id": "improve-19",
+        "language": "en",
+        "actual_calls": 2,
+        "answers": {
+          "baseline": {
+            "answer": "on the shelf",
+            "correct": true,
+            "chars": 81,
+            "calls": 1
+          },
+          "focus": {
+            "answer": "on the shelf",
+            "correct": true,
+            "chars": 26,
+            "calls": 1
+          }
+        }
+      }
+    ],
+    "actual_calls": 25,
+    "receipts": {
+      "improve-10": "86434d0449ce145000430a8c6973011654b76620ee1f8b9576351f0633b7036d",
+      "improve-11": "8b6b2b9eb739ab290226e2424bd4bc5393e647a5d914380f1d2886fe62e32789",
+      "improve-12": "e7f63379d2c97261133d3e54364ffb51e5f303422c4a263f3f1af23796799548",
+      "improve-13": "c949494f8987e9822aa76119d536fcd47f32a96461aa896227047b002102ed6b",
+      "improve-14": "be68ebb8ae8666f9a775617f5928a52bdee905b31e9add9c3a72ba74ce89dcc6",
+      "improve-15": "3b15ce962f5f1feb35ea41f8d91a93c8c95684801bbe533fb93c7e969be6b11c",
+      "improve-16": "9bb1fe4e549feb8d3314189b7b044b59dedf4d0328c9a35d1da03c3876c6eaed",
+      "improve-17": "eff7c768542bb9e09539c0fae2c489bfd0e3edcc73a0927c6d5d076c44aaa5e3",
+      "improve-18": "c751f60372da254d079eecc1b76f884ad66ff131539c951537caa55502af1f0f",
+      "improve-19": "a1d9ef31cb234b2ac454f53d9ba3c004ef02e50c31f014b104512b2adc555043"
+    }
+  },
+  "sha256": "99265f9212837f9f95240e5cf4acf831632b937534c0c9ed045506d12c17a493"
+}

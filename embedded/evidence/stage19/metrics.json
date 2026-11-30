@@ -1,0 +1,55 @@
+{
+  "schema": "neuralmesh-improvement-proof-v1",
+  "accepted": true,
+  "promoted": true,
+  "active": "focus",
+  "selection": {
+    "baseline": {
+      "correct": 9,
+      "chars": 766,
+      "calls": 15,
+      "regressions": 0,
+      "eligible": false
+    },
+    "focus": {
+      "correct": 9,
+      "chars": 466,
+      "calls": 15,
+      "regressions": 0,
+      "eligible": true
+    },
+    "bypass": {
+      "correct": 5,
+      "chars": 776,
+      "calls": 10,
+      "regressions": 4,
+      "eligible": false
+    }
+  },
+  "holdout": {
+    "baseline": {
+      "correct": 10,
+      "chars": 739,
+      "calls": 15,
+      "regressions": 0,
+      "eligible": false
+    },
+    "focus": {
+      "correct": 10,
+      "chars": 434,
+      "calls": 15,
+      "regressions": 0,
+      "eligible": true
+    }
+  },
+  "selection_calls": 35,
+  "holdout_calls": 25,
+  "decision_sha": "99265f9212837f9f95240e5cf4acf831632b937534c0c9ed045506d12c17a493",
+  "rollback_verified": true,
+  "integrity_verified": true,
+  "workers": 20,
+  "source": {
+    "run": "46355154158",
+    "commit": "ca7e5f44da2794954316615756076a338b7defb1"
+  }
+}
