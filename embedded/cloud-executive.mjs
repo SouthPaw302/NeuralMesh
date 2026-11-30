@@ -5,7 +5,7 @@ export function choose(q,learned){
  if(q.mode!=='auto')return {role:q.mode,reason:'explicit-mode'};
  const s=q.message.trim();
  if(/^(?:remember|retain|store|save) (?:this|the following)(?:\s*[:—-]|\s+fact\s*:)/i.test(s))return {role:'memory-write',reason:'explicit-memory'};
- if(/^(?:what (?:do you remember|did i tell you|have i told you)|recall|what (?:was|is) (?:the )?largest moon|what (?:were|are) the other two)\b/i.test(s))return {role:'memory-read',reason:'explicit-recall'};
+ if(/^(?:what (?:do you remember|did i tell you|have i told you)|recall)\b/i.test(s))return {role:'memory-read',reason:'explicit-recall'};
  if(/^(?:what|who) are you\b|^describe (?:yourself|your architecture|your capabilities)|^how (?:do you|does neuralmesh) work\b/i.test(s))return {role:'identity',reason:'manifest'};
  if(/^(?:translate|give the english (?:translation|equivalent))\b/i.test(s))return {role:'translation',reason:'explicit-translation'};
  if(/^(?:extract|identify|list|label|find) (?:the )?(?:named entities|names of (?:people|persons|organizations|cities|places))\b/i.test(s))return {role:'entities',reason:'explicit-entities'};

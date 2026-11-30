@@ -10,6 +10,9 @@ jobs:
   conversation:
     uses: ./.github/workflows/stage22-conversation-eval.yml
   distributed:
+    permissions:
+      contents: write
+      actions: read
     uses: ./.github/workflows/stage13-reasoning.yml
   regression:
     runs-on: ubuntu-24.04
