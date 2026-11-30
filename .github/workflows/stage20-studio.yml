@@ -1,0 +1,55 @@
+name: NeuralMesh Stage 20 - Operational Studio
+on:
+  push:
+    branches: [feat/stage20-operational-interface]
+    paths: [.github/workflows/stage20-studio.yml, embedded/studio-server.mjs, embedded/studio-proof.mjs, embedded/studio/**, embedded/operational-runtime.mjs, embedded/resource-allocation.mjs]
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  HF_HUB_DISABLE_XET: '1'
+  HF_HUB_DISABLE_TELEMETRY: '1'
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  RUNTIME_FETCH_MODELS: '1'
+jobs:
+  studio:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python -m pip install huggingface_hub==0.34.4
+      - run: npm install --prefix embedded --no-audit --no-fund --onnxruntime-node-install-cuda=skip
+      - run: npm install --prefix embedded --no-save --no-audit --no-fund playwright@1.51.1 --onnxruntime-node-install-cuda=skip
+      - working-directory: embedded
+        run: npx playwright install --with-deps chromium
+      - working-directory: embedded
+        run: node studio-proof.mjs
+      - run: python -m unittest discover -s tests
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: neuralmesh-studio-render-${{ github.run_id }}
+          path: embedded/studio-proof/
+          if-no-files-found: warn
+          retention-days: 30
+  persist:
+    needs: studio
+    if: github.ref == 'refs/heads/feat/stage20-operational-interface'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: neuralmesh-studio-render-${{ github.run_id }}
+          path: embedded/evidence/stage20
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add embedded/evidence/stage20/
+          git commit -m "Persist rendered operational interface and end-to-end proof"
+          git push origin HEAD:refs/heads/feat/stage20-operational-interface
