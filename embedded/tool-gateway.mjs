@@ -22,7 +22,8 @@ export function listTools(){return Object.entries(tools).map(([name,t])=>({name,
 const error=code=>Object.assign(new Error(code),{code});
 function request(q){if(!keys(q,['id','tool','args'])||!validId(q.id)||typeof q.tool!=='string'||q.tool.length>80||!q.args||typeof q.args!=='object'||Array.isArray(q.args)||JSON.stringify(q).length>16384)throw error('invalid_request');return structuredClone(q);}
 async function publicGet(url){
- const r=await fetch(url,{method:'GET',redirect:'error',signal:AbortSignal.timeout(15000),headers:{accept:'application/json','user-agent':'NeuralMesh-Stage18/1.0'}});
+ const token=url==='https://api.github.com/repos/SouthPaw302/NeuralMesh'?process.env.NEURALMESH_GITHUB_READ_TOKEN:null;
+ const r=await fetch(url,{method:'GET',redirect:'error',signal:AbortSignal.timeout(15000),headers:{accept:'application/json','user-agent':'NeuralMesh-Stage18/1.0',...(token?{authorization:'Bearer '+token}:{})}});
  if(!r.ok)throw error('external_unavailable');
  const reader=r.body.getReader(),chunks=[];let bytes=0;
  try{for(;;){const {done,value}=await reader.read();if(done)break;bytes+=value.byteLength;if(bytes>262144)throw error('response_limit');chunks.push(Buffer.from(value));}}
@@ -88,7 +89,7 @@ export class ToolGateway{
  entries(){return this.db.prepare('SELECT receipt FROM audit ORDER BY seq').all().map(x=>JSON.parse(x.receipt));}
  async call(raw){
   if(!this.enabled)throw error('tools_disabled');const q=request(raw),digest=hash(q);
-  const duplicate=this.tx(()=>{const old=this.db.prepare('SELECT digest,receipt FROM requests WHERE id=?').get(q.id);if(old){if(old.digest!==digest)throw error('conflicting_id');if(!old.receipt)throw error('pending_id');const r=JSON.parse(old.receipt);verifyAudit(this.entries());return r;}
+  const duplicate=this.tx(()=>{const old=this.db.prepare('SELECT digest,receipt FROM requests WHERE id=?').get(q.id);if(old){if(old.digest!==digest)throw error('conflicting_id');if(!old.receipt)throw error('pending_id');const r=JSON.parse(old.receipt),entries=this.entries();verifyAudit(entries);assert.deepEqual(entries.find(x=>x.payload.request.id===q.id),r);return r;}
    if(this.db.prepare('SELECT count(*) n FROM requests').get().n>=this.cap)throw error('call_cap');this.db.prepare('INSERT INTO requests(id,digest) VALUES (?,?)').run(q.id,digest);return null;});
   if(duplicate)return duplicate;
   let status='ok',result=null,source=null,err=null;
