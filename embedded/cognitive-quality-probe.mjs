@@ -3,6 +3,7 @@ import crypto from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 import {seal,open} from '../cloud/lib/protocol.mjs';
 const cases={
+ cooperative:[['collective','Can a system composed of individually unintelligent components exhibit intelligence collectively? Explain with an example.'],['fresh-explain','Why does a metal spoon feel colder than a wooden spoon at the same temperature? Give an example.'],['explain','Explain what a neural network is in simple terms. Give one concrete example.']],
  definition:[['fresh-concept','What is the difference between a map and a satellite photograph? Explain briefly.'],['definition-fresh','What is an ecosystem?']],
  conversation:[
  ['explain','Explain what a neural network is in simple terms. Give one concrete example.'],
@@ -36,7 +37,8 @@ for(const [name,message] of cases[lane]){
  if(a.id!==id||a.error)errors++;
  if(a.memoryWrite)memory.push(a.memoryWrite);
  const output=typeof a.output==='string'?a.output:a.output?.[0]?.translation_text??a.output?.[0]?.generated_text??JSON.stringify(a.output);
- const p={variant,case:name,role:a.role,route:a.route,plan:a.plan,quality:a.quality,qualification:a.qualification,models:a.trace,operations:a.operations,wallMs:Date.now()-t,modelError:!!a.error};
+ if(lane==='cooperative'&&(!a.cognition?.accepted||a.cognition.parts?.length!==2||!a.cognition.parts.every(x=>x.accepted)||a.quality?.length||!a.operations?.some(x=>x.purpose==='cooperative-core')||!a.operations?.some(x=>x.purpose==='cooperative-example')))errors++;
+ const p={variant,case:name,cognition:a.cognition,role:a.role,route:a.route,plan:a.plan,quality:a.quality,qualification:a.qualification,models:a.trace,operations:a.operations,wallMs:Date.now()-t,modelError:!!a.error};
  if(name==='brain-graph')p.graph={nodes:a.brainGraph?.nodes?.length,edges:a.brainGraph?.edges?.length};
  else if(name==='brain-recall')p.sentinel=output?.includes('restoration sentinel');
  else p.output=output?.slice(0,1800);

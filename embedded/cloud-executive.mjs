@@ -35,9 +35,9 @@ export function logic(s){const m=s.match(/^all\s+(.+?)\s+are\s+(.+?)[.!]\s+some\
 
 export function topicFlag(question,answer){const m=question.match(/^\s*(?:explain|define|describe)\s+(?:what\s+)?(?:an?\s+|the\s+)?(.+?)(?:\s+(?:is|are)\b|\s+in (?:simple|plain|brief) terms\b|[.!?]|$)/i);if(!m)return [];const terms=m[1].toLowerCase().match(/[\p{L}\p{N}]{3,}/gu)??[];const significant=terms.filter(x=>!['what','how','why','please','about','this','that'].includes(x));if(!significant.length)return [];const t=(typeof answer==='string'?answer:answer?.[0]?.generated_text??'').toLowerCase();return significant.some(x=>t.includes(x))?[]:['topic-not-addressed'];}
 
-export function needsLearnedRoute(q){return q.mode==='auto'&&choose(q,null).reason==='conversation-default';}
+export function needsLearnedRoute(q){return q.mode==='auto'&&choose(q,null).reason==='conversation-default'&&!wantsExample(q.message)&&((q.message.match(/\?/g)??[]).length!==2);}
 export function needsModels(q){if(q.feedback?.length&&!isBrainRequest(q))return true;const r=choose(q,null).role;if(r==='arithmetic'||r==='identity'||r==='memory-write'||r==='unverified-event')return false;if(r==='logic'&&logic(q.message))return false;if(r==='knowledge'&&brainCommand(q)==='graph')return false;return true;}
-export function needsBrain(q){return isBrainRequest(q)||needsLearnedRoute(q)||!!q.feedback?.length;}
+export function needsBrain(q){return isBrainRequest(q)||needsLearnedRoute(q)||!!q.feedback?.length||(q.mode==='auto'&&choose(q,null).role==='generation'&&(wantsExample(q.message)||((q.message.match(/\?/g)??[]).length===2)));}
 export const wantsExample=q=>/\b(?:example|illustrat(?:e|ion)|analogy)\b/i.test(q);
 export function conversationRole(q){return !definitionQuestion(q)&&q.mode==='auto'&&(/^(?:please\s+)?(?:explain|describe|define|compare|why|how (?:does|do|can|would)|can a)\b/i.test(q.message)||wantsExample(q.message))?'coding':'generation';}
 // Keep the established budget on ordinary definition questions; shortening it caused truncation.
