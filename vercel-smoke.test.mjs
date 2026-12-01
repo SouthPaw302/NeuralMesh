@@ -1,6 +1,57 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import handler from './api/mesh.js';
-function request(headers={}){const res={code:null,body:null,setHeader(){},status(code){this.code=code;return this;},json(body){this.body=body;return this;}};return handler({method:'GET',headers,query:{health:'1'}},res).then(()=>res);}
+import {seal} from './cloud/lib/protocol.mjs';
+function request(headers={},query={health:'1'}){const res={code:null,body:null,setHeader(){},status(code){this.code=code;return this;},json(body){this.body=body;return this;}};return handler({method:'GET',headers,query},res).then(()=>res);}
 test('root Vercel API fails closed without credentials',async()=>{delete process.env.NEURALMESH_ACCESS_TOKEN;const r=await request();assert.equal(r.code,503);assert.match(r.body.error,/not configured/);});
 test('root Vercel API rejects unauthenticated calls',async()=>{process.env.NEURALMESH_ACCESS_TOKEN='test-token-not-for-production-123';const r=await request();assert.equal(r.code,401);delete process.env.NEURALMESH_ACCESS_TOKEN;});
+
+function zipResult(answer,key,kind){
+ const name=Buffer.from('response.txt'),data=Buffer.from(seal(answer,key,answer.id,kind));
+ const local=Buffer.alloc(30),central=Buffer.alloc(46),end=Buffer.alloc(22);
+ local.writeUInt32LE(0x04034b50);local.writeUInt16LE(name.length,26);
+ central.writeUInt32LE(0x02014b50);central.writeUInt32LE(data.length,20);central.writeUInt32LE(data.length,24);central.writeUInt16LE(name.length,28);
+ end.writeUInt32LE(0x06054b50);end.writeUInt16LE(1,10);end.writeUInt32LE(30+name.length+data.length,16);
+ return Buffer.concat([local,name,data,central,name,end]);
+}
+
+test('poll matched runs directly, show the independent result early, and prefer the final result',async t=>{
+ const id='01234567-0123-4123-8123-0123456789ab',sha='a'.repeat(40),key=Buffer.alloc(32,11);
+ const password='offline-test-owner-token-123';
+ const env={NEURALMESH_ACCESS_TOKEN:password,NEURALMESH_BRIDGE_KEY:key.toString('hex'),NEURALMESH_GITHUB_TOKEN:'mock-only'};
+ const saved=Object.fromEntries(Object.keys(env).map(k=>[k,process.env[k]]));
+ Object.assign(process.env,env);
+ t.after(()=>{for(const [k,v] of Object.entries(saved)){if(v===undefined)delete process.env[k];else process.env[k]=v;}});
+ const headers={authorization:'Bearer '+password};
+ const run={id:101,display_title:'NeuralMesh chat '+id,head_sha:sha,head_branch:'main',event:'workflow_dispatch',path:'.github/workflows/stage21-chat.yml',status:'in_progress'};
+ const identity={id,runId:'101',commit:sha,quality:[]};
+ const preview={...identity,origin:'independent-cortex',output:'Independent result'};
+ const final={...identity,origin:'assisted-cortex',output:'Final result'};
+ const artifacts=[{id:201,name:'mesh-preview-'+id},{id:202,name:'mesh-chat-'+id}];
+ const calls=[];
+ t.mock.method(globalThis,'fetch',async url=>{
+  const u=new URL(url);calls.push(u.pathname+u.search);
+  if(u.pathname.endsWith('/stage21-chat.yml/runs'))return Response.json({workflow_runs:u.searchParams.get('page')==='1'?Array.from({length:100},()=>({display_title:'other'})):[run]});
+  if(u.pathname.endsWith('/runs/101'))return Response.json(run);
+  if(u.pathname.endsWith('/runs/101/artifacts'))return Response.json({artifacts:run.conclusion==='success'?artifacts:artifacts.slice(0,1)});
+  if(u.pathname.endsWith('/artifacts/201/zip'))return Response.redirect('https://example.invalid/preview',302);
+  if(u.pathname.endsWith('/artifacts/202/zip'))return Response.redirect('https://example.invalid/final',302);
+  if(u.pathname==='/preview')return new Response(zipResult(preview,key,'response-preview'));
+  if(u.pathname==='/final')return new Response(zipResult(final,key,'response'));
+  throw Error('Unexpected request');
+ });
+ const early=await request(headers,{id});
+ assert.deepEqual(early.body.preview,preview);
+ assert(!early.body.answer);
+ assert(calls.some(x=>x.includes('page=2')));
+ calls.length=0;
+ await request(headers,{id,runId:'101',skipPreview:'1'});
+ assert.equal(calls.length,1);
+ assert.match(calls[0],/\/actions\/runs\/101$/);
+ run.status='completed';run.conclusion='success';
+ assert.deepEqual((await request(headers,{id,runId:'101',skipPreview:'1'})).body.answer,final);
+ run.conclusion='failure';
+ assert.deepEqual((await request(headers,{id,runId:'101',skipPreview:'1'})).body.answer,preview);
+ run.path='.github/workflows/something-else.yml';
+ assert.equal((await request(headers,{id,runId:'101'})).body.status,'awaiting-run');
+});

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
 import {wholeAnswerFlags,stanceSignals} from './mesh-chat-synthesis.mjs';
 import {unitVector} from './mesh-chat-bus.mjs';
+import {exactReference,referenceHit} from './mesh-chat-plasticity.mjs';
 const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
 const meta=/\b(?:the user asked|the question is asking|can you provide an example|here(?:'s| is) a general response)\b/i;
 export function cortexNotes(q,rows,reviews,vector,activation={}){
@@ -34,15 +35,30 @@ export function assessCortex(q,result,vector,queryVector){
  if(!unitVector(vector)||dot(vector,queryVector)<.15)flags.push('low-topic-relevance');
  return [...new Set(flags)];
 }
-export function chooseCortex(q,independent,assisted){
+export function synthesisSources(q,records){
+ return [q.context??'',...records.map(r=>r.body)].map(s=>s.trim()).filter(Boolean);
+}
+
+function claims(text){
+ return text.split(/(?<=[.!?])\s+|\n+/).map(s=>s.trim().replace(/^(?:#{1,6}|[-*>])\s+/,'').replace(/[.!?]+$/,'').replace(/\*\*/g,'').replace(/\s+/g,' ').toLowerCase()).filter(Boolean);
+}
+
+function supportedRevision(q,independent,assisted,sources){
+ const reference=exactReference(q);
+ if(reference&&referenceHit(assisted,reference)===true)return referenceHit(independent,reference)!==true;
+ const before=new Set(claims(independent)),after=new Set(claims(assisted));
+ const evidence=new Set(sources.flatMap(claims));
+ const additions=[...after].filter(claim=>!before.has(claim));
+ return additions.length>0&&additions.every(claim=>evidence.has(claim))&&[...before].every(claim=>after.has(claim));
+}
+
+export function chooseCortex(q,independent,assisted,{sources=[],synthetic=false}={}){
  const a=independent&&!independent.flags.length,b=assisted&&!assisted.flags.length;
  if(a&&b){
   const directions=new Set([...stanceSignals(q,independent.text),...stanceSignals(q,assisted.text)]);
-  if(directions.size>1)return {winner:null,reason:'cortex-disagreement'};
-  // Assisted answer is a candidate, not automatically a factual improvement.
-  return {winner:assisted,reason:'coherent-assisted'};
+  if(directions.size>1)return {winner:independent,reason:'cortex-disagreement'};
  }
- if(b)return {winner:assisted,reason:'assisted-only'};
+ if(b&&(synthetic||supportedRevision(q,a?independent.text:'',assisted.text,sources)))return {winner:assisted,reason:'supported-assisted'};
  if(a)return {winner:independent,reason:'independent-fallback'};
  return {winner:null,reason:'no-coherent-cortex-answer'};
 }

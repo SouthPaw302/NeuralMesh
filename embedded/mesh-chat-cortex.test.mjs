@@ -8,7 +8,16 @@ test('Cortex retains distinct useful group provenance and filters meta replies',
  const x=cortexNotes(q,rows,[],v);assert.deepEqual(x.slots,['04','12']);assert.match(x.text,/application 12/);
 });
 test('Cortex does not silently choose conflicting complete candidates',()=>{
- assert.equal(chooseCortex(q,{text:'Yes, parts can work together.',flags:[]},{text:'No, parts cannot work together.',flags:[]}).reason,'cortex-disagreement');
- assert.equal(chooseCortex(q,{text:'Yes, parts can work together.',flags:[]},{text:'',flags:['empty']}).reason,'independent-fallback');
- assert.equal(chooseCortex(q,{text:'Yes, parts can work together.',flags:[]},{text:'Yes, parts can work together through local signals.',flags:[]}).reason,'coherent-assisted');
+ const independent={text:'Yes, parts can work together.',flags:[]};
+ assert.deepEqual(chooseCortex(q,independent,{text:'No, parts cannot work together.',flags:[]}),{winner:independent,reason:'cortex-disagreement'});
+ assert.equal(chooseCortex(q,independent,{text:'',flags:['empty']}).reason,'independent-fallback');
+ assert.equal(chooseCortex(q,independent,{text:'Yes, parts can work together through local signals.',flags:[]}).winner,independent);
+});
+test('assistance can add sourced statements while unsupported changes keep the independent result',()=>{
+ const independent={text:'Yes, parts can work together.',flags:[]};
+ const assisted={text:independent.text+' Each component exchanges one signal.',flags:[]};
+ assert.deepEqual(chooseCortex(q,independent,assisted,{sources:['Each component exchanges one signal.']}),{winner:assisted,reason:'supported-assisted'});
+ assert.equal(chooseCortex(q,independent,assisted,{sources:['Each component never exchanges one signal.']}).winner,independent);
+ assert.equal(chooseCortex(q,independent,{...assisted,text:assisted.text+' All ants are blind.'},{sources:['Each component exchanges one signal.']}).winner,independent);
+ assert.equal(chooseCortex(q,independent,{...assisted,text:'Yes. The reading was 2.'},{sources:['The reading was -2.']}).winner,independent);
 });

@@ -19,6 +19,8 @@ on:
   push:
     branches: [deploy/stage21-cloud, fix/connect-mesh-chat, optimize/mesh-cognition]
     paths: ['cloud/**', 'embedded/cloud-chat.mjs', 'embedded/mesh-chat-*.mjs', '.github/workflows/stage21-chat.yml']
+  pull_request:
+    branches: [main]
 permissions:
   contents: read
 concurrency:
@@ -37,7 +39,8 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
-      - run: node --test cloud/lib/protocol.test.mjs embedded/cloud-executive.test.mjs embedded/mesh-chat-contract.test.mjs embedded/optimization-routing-test.mjs embedded/mesh-chat-decomposition.test.mjs embedded/mesh-chat-bus.test.mjs embedded/mesh-chat-synthesis.test.mjs embedded/mesh-chat-cortex.test.mjs embedded/mesh-chat-signals.test.mjs embedded/mesh-chat-plasticity.test.mjs
+      - if: github.event_name != 'workflow_dispatch'
+        run: npm test && node --test embedded/cloud-executive.test.mjs embedded/brain-lookup.test.mjs embedded/optimization-routing-test.mjs embedded/mesh-chat-*.test.mjs
       - name: Select existing mesh or explicit specialist
         id: mesh_gate
         env:
@@ -47,7 +50,8 @@ jobs:
           BRAIN_WRITE: ${{ inputs.brain_write }}
           MESH_SYNTHETIC: ${{ github.event_name == 'push' && (github.ref == 'refs/heads/fix/connect-mesh-chat' || github.ref == 'refs/heads/optimize/mesh-cognition') && 'true' || 'false' }}
         run: node embedded/mesh-chat-gate.mjs
-      - run: node --check cloud/api/mesh.mjs && node --check embedded/cloud-chat.mjs && node --check cloud/public/studio.js
+      - if: github.event_name != 'workflow_dispatch'
+        run: node --check cloud/api/mesh.mjs && node --check embedded/cloud-chat.mjs && node --check cloud/public/studio.js
   inference:
     if: github.event_name == 'workflow_dispatch' && needs.protocol-test.outputs.mesh != 'true'
     needs: protocol-test
@@ -170,6 +174,7 @@ jobs:
     outputs:
       slots: ${{ steps.plan.outputs.slots }}
       review_slots: ${{ steps.plan.outputs.review_slots }}
+      assist: ${{ steps.plan.outputs.assist }}
     if: needs.protocol-test.outputs.mesh == 'true'
     needs: protocol-test
     runs-on: ubuntu-24.04
@@ -217,6 +222,7 @@ jobs:
           retention-days: 1
           if-no-files-found: error
   mesh-workers:
+    if: needs.mesh-plan.outputs.assist == 'true'
     needs: mesh-plan
     name: "Mesh worker / ${{ matrix.slot }}"
     strategy:
@@ -309,6 +315,7 @@ jobs:
       MESH_SYNTHETIC: ${{ github.event_name == 'push' && 'true' || 'false' }}
       NEURALMESH_BRIDGE_KEY: ${{ github.event_name == 'workflow_dispatch' && secrets.NEURALMESH_BRIDGE_KEY || '' }}
       MESH_REQUEST_ID: ${{ inputs.request_id }}
+      MESH_ASSISTED_ENABLED: ${{ needs.mesh-plan.outputs.assist }}
       RUNTIME_FETCH_MODELS: '1'
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -326,12 +333,36 @@ jobs:
           python -m pip install --quiet huggingface_hub==0.34.4
           npm install --no-audit --no-fund --onnxruntime-node-install-cuda=skip
           node mesh-chat-runtime.mjs cortex-baseline
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - if: github.event_name == 'workflow_dispatch' && needs.mesh-plan.outputs.assist == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        continue-on-error: true
+        with:
+          name: mesh-preview-${{ inputs.request_id }}
+          path: ${{ runner.temp }}/cortex-preview/response.txt
+          retention-days: 1
+          if-no-files-found: ignore
+      - if: needs.mesh-plan.outputs.assist == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: cortex-baseline
           path: ${{ runner.temp }}/cortex-baseline/
           retention-days: 1
           if-no-files-found: error
+      - if: github.event_name == 'workflow_dispatch' && needs.mesh-plan.outputs.assist == 'false'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mesh-chat-${{ inputs.request_id }}
+          path: ${{ runner.temp }}/response.txt
+          retention-days: 1
+          if-no-files-found: error
+      - if: github.event_name == 'workflow_dispatch' && needs.mesh-plan.outputs.assist == 'false'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        continue-on-error: true
+        with:
+          name: neuralmesh-experience-v1
+          path: ${{ runner.temp }}/experience-journal/response.txt
+          retention-days: 90
+          if-no-files-found: ignore
   mesh-synthesis:
     needs: [mesh-review, cortex-baseline]
     runs-on: ubuntu-24.04
