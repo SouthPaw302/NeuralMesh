@@ -1,0 +1,35 @@
+import {chromium} from 'playwright';
+import http from 'node:http';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+const root=path.resolve('cloud/public'),csp=JSON.parse(await fs.readFile('vercel.json','utf8')).headers[0].headers.find(x=>x.key==='Content-Security-Policy').value;
+const types={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.wasm':'application/wasm','.css':'text/css'};
+let dispatches=0;
+const server=http.createServer(async(req,res)=>{
+ try{
+  if(req.url.startsWith('/api/mesh')){res.setHeader('Content-Type','application/json');if(req.method==='POST'){dispatches++;res.end(JSON.stringify({id:'test',status:'submitted'}));}else res.end(JSON.stringify({status:'configured'}));return;}
+  const pathname=new URL(req.url,'http://localhost').pathname,filename=path.resolve(root,'.'+(pathname==='/'?'/index.html':pathname));assert(filename.startsWith(root+'/'));
+  const data=await fs.readFile(filename);res.setHeader('Content-Type',types[path.extname(filename)]??'application/octet-stream');res.setHeader('Content-Security-Policy',csp);res.end(data);
+ }catch{res.statusCode=404;res.end('not found');}
+});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const browser=await chromium.launch({headless:true});const page=await browser.newPage(),url='http://127.0.0.1:'+server.address().port;let external=0;
+await page.route('**/*',r=>{if(!r.request().url().startsWith(url)){external++;return r.abort();}return r.continue();});
+try{
+ await page.goto(url);await page.locator('#token').fill('synthetic-browser-proof-token');await page.locator('#unlock').click();await page.locator('#chat').waitFor({state:'visible'});
+ await page.locator('#localEnabled').check();
+ await page.locator('#prompt').fill('What is 18 times 24?');await page.locator('#send').click();
+ await page.waitForFunction(()=>document.getElementById('messages').textContent.includes('432'));assert.equal(dispatches,0);
+ await page.locator('#localLoad').click();
+ await page.waitForFunction(()=>/MiniLM ready|Local model unavailable/.test(document.getElementById('localStatus').textContent),{},{timeout:120000});
+ assert.match(await page.locator('#localStatus').textContent(),/MiniLM ready/);
+ await page.locator('#mode').selectOption('embedding');await page.locator('#prompt').fill('A distributed neural network.');await page.locator('#send').click();
+ await page.waitForFunction(()=>document.getElementById('lastRole').textContent==='embedding',{},{timeout:45000});
+ const trace=JSON.parse(await page.locator('#trace').textContent()),v=JSON.parse(trace.output);
+ assert.equal(v.length,384);assert(Math.abs(v.reduce((s,x)=>s+x*x,0)-1)<.005);assert.equal(dispatches,0);assert.equal(external,0);
+ await page.screenshot({path:process.env.RUNNER_TEMP+'/browser-local.png',fullPage:true});
+ await page.locator('#mode').selectOption('auto');await page.locator('#prompt').fill('Explain collective intelligence with an example.');await page.locator('#send').click();
+ await page.waitForFunction(()=>document.getElementById('trace').textContent.includes('Request test'));assert.equal(dispatches,1);
+ console.log(JSON.stringify({browser:'chromium',exact:'432',dimensions:v.length,norm:Math.sqrt(v.reduce((s,x)=>s+x*x,0)),inferenceMs:trace.inferenceMs,model:trace.model,checkpoint:trace.checkpoint,localDispatches:0,remoteDispatches:dispatches,externalRequests:external}));
+}finally{await browser.close();server.close();}

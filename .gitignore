@@ -5,3 +5,9 @@ __pycache__/
 mesh-state/
 mesh-evidence/
 outputs/
+
+# Generated, pinned browser assets (build-cloud.mjs)
+node_modules/
+cloud/public/vendor/
+cloud/public/local-models/
+cloud/public/local-arithmetic.mjs

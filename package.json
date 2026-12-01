@@ -7,6 +7,10 @@
   },
   "scripts": {
     "build": "node build-cloud.mjs",
-    "test": "node --test cloud/lib/protocol.test.mjs vercel-smoke.test.mjs"
+    "test": "node --test cloud/lib/protocol.test.mjs vercel-smoke.test.mjs cloud/browser-local.test.mjs",
+    "test:browser": "node --test cloud/browser-local.test.mjs"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "3.5.2"
   }
 }
