@@ -1,4 +1,5 @@
 import fs from 'node:fs/promises';
+import {captureExperience} from './experience-journal.mjs';
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import {key,open,seal,validate} from '../cloud/lib/protocol.mjs';
@@ -53,6 +54,7 @@ try{
  result={id,runId:process.env.GITHUB_RUN_ID,commit:process.env.GITHUB_SHA,role,route,trace,operations:ops,inferenceMs:Date.now()-start,output,quality:checks,plan,learning,memoryWrite,recalled,qualification,brainGraph};
 }catch{result={id,runId:process.env.GITHUB_RUN_ID,commit:process.env.GITHUB_SHA,error:'Model inference failed or requested context was missing',role,route,trace,operations:ops,learning};}
 finally{for(const p of Object.values(models)){try{await p.dispose();}catch{}}}
+result.experienceJournal=await captureExperience(q,result,'runner',k,process.env.RUNNER_TEMP);
 await fs.writeFile(process.env.RUNNER_TEMP+'/response.txt',seal(result,k,id,'response')+'\n',{mode:0o600});
 // Public repository: only allowlisted operational metadata, never text, embeddings, answers or feedback labels.
 console.log(JSON.stringify({schema:'neuralmesh-live-telemetry-v1',role:result.role,learnedRoute:result.route,models:trace,operations:ops,wallMs:Date.now()-start,quality:result.quality??[],modelError:!!result.error,learning:{candidates:learning.candidates,promoted:learning.promoted},recalled}));

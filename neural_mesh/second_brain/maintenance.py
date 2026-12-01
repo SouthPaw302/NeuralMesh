@@ -195,6 +195,9 @@ def main():
             elif action=="set-checkpoint": set_checkpoint(path,q["payload"],q["metrics"]);out=True
             elif action=="remember": out=remember(path,**q)
             elif action=="graph": out=graph(path)
+            elif action in ("experience-ids","experience-append","experience-rows"):
+                from .experience import known_artifacts,append_batch,missing_vectors
+                out=known_artifacts(path) if action=="experience-ids" else append_batch(path,q) if action=="experience-append" else missing_vectors(path)
             else: raise ValueError("Unknown action")
             print(json.dumps(out,ensure_ascii=False))
     except Exception as e:

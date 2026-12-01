@@ -1,4 +1,5 @@
 import crypto from 'node:crypto';
+import {makeExperience,journalName,uuid} from '../lib/experience.mjs';
 import {isBrainWrite} from '../lib/brain-intent.mjs';
 import {auth,key,seal,open,validate,validId,readZip} from '../lib/protocol.mjs';
 const repo='https://api.github.com/repos/SouthPaw302/NeuralMesh',wf='stage21-chat.yml',ref='main';
@@ -7,7 +8,15 @@ async function gh(path,options={}){const r=await fetch(repo+path,{...options,hea
 export default async function handler(req,res){res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');const password=process.env.NEURALMESH_ACCESS_TOKEN;if(!password||password.length<24)return send(res,503,{error:'Owner access is not configured'});if(!auth(req.headers.authorization,password))return send(res,401,{error:'Access denied'});try{
  if(!process.env.NEURALMESH_GITHUB_TOKEN)return send(res,503,{error:'GitHub bridge credentials are not configured'});
  const k=key(process.env.NEURALMESH_BRIDGE_KEY);
- if(req.method==='POST'){const body=typeof req.body==='string'?JSON.parse(req.body):req.body;if(body?.kind==='distributed-benchmark'){const id=crypto.randomUUID();await gh('/actions/workflows/stage13-reasoning.yml/dispatches',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ref,inputs:{research_id:id}})});return send(res,202,{id,status:'submitted',kind:'distributed-benchmark'});}if(!body||typeof body!=='object')return send(res,400,{error:'Invalid request'});if(JSON.stringify(body).length>9000)return send(res,400,{error:'Request too large'});let q;try{q=validate({...body,id:crypto.randomUUID()});}catch{return send(res,400,{error:'Invalid task or context'});}
+ if(req.method==='POST'){const body=typeof req.body==='string'?JSON.parse(req.body):req.body;if(body?.kind==='experience'){
+  let x;try{
+   if(JSON.stringify(body).length>9000||!uuid(body.id)||!['arithmetic','local-greeting','embedding'].includes(body.role)||typeof body.message!=='string'||body.message.length>2000||!body.message.trim()||typeof body.answer!=='string'||body.answer.length>5000)throw Error();
+   x=makeExperience({id:body.id,message:body.message,issued:body.occurredAt},{role:body.role,output:body.answer},'browser');
+  }catch{return send(res,400,{error:'Invalid local experience'});}
+  const packet=JSON.stringify({id:x.id,envelope:seal(x,k,x.id,'experience')});
+  await gh('/actions/workflows/experience-intake.yml/dispatches',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ref,inputs:{packet}})});
+  return send(res,202,{id:x.id,status:'queued',kind:'experience'});
+ }if(body?.kind==='distributed-benchmark'){const id=crypto.randomUUID();await gh('/actions/workflows/stage13-reasoning.yml/dispatches',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ref,inputs:{research_id:id}})});return send(res,202,{id,status:'submitted',kind:'distributed-benchmark'});}if(!body||typeof body!=='object')return send(res,400,{error:'Invalid request'});if(JSON.stringify(body).length>9000)return send(res,400,{error:'Request too large'});let q;try{q=validate({...body,id:crypto.randomUUID()});}catch{return send(res,400,{error:'Invalid task or context'});}
  const payload=seal({...q,issued:Date.now()},k,q.id,'request');await gh('/actions/workflows/'+wf+'/dispatches',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ref,inputs:{request_id:q.id,envelope:payload,brain_write:isBrainWrite(q)?'true':'false'}})});return send(res,202,{id:q.id,status:'submitted'});}
  if(req.method!=='GET'){res.setHeader('Allow','GET, POST');return send(res,405,{error:'Method not allowed'});}
  if(req.query.health==='1'){const workflow=await gh('/actions/workflows/'+wf);if(workflow.state!=='active')return send(res,503,{error:'Research workflow is not active'});return send(res,200,{status:'configured',mode:'research',workflow:wf,ref});}
@@ -23,5 +32,5 @@ export default async function handler(req,res){res.setHeader('Cache-Control','no
  if(dl.status!==302)throw Error('Artifact download unavailable');const loc=new URL(dl.headers.get('location'));if(loc.protocol!=='https:')throw Error('Invalid artifact URL');
  const zip=await fetch(loc,{signal:AbortSignal.timeout(20000)});if(!zip.ok||Number(zip.headers.get('content-length')||0)>2000000)throw Error('Artifact unavailable');
  const reader=zip.body.getReader();const chunks=[];let bytes=0;while(true){const {done,value}=await reader.read();if(done)break;bytes+=value.length;if(bytes>2000000){await reader.cancel();throw Error('Artifact too large');}chunks.push(Buffer.from(value));}
- const answer=open(readZip(Buffer.concat(chunks)),k,id,'response');if(answer.id!==id||answer.runId!==String(run.id))throw Error('Result provenance mismatch');return send(res,200,{...info,answer});
+ const answer=open(readZip(Buffer.concat(chunks)),k,id,'response');if(answer.id!==id||answer.runId!==String(run.id))throw Error('Result provenance mismatch');return send(res,200,{...info,answer,journalStatus:answer.experienceJournal==='disabled'?'disabled':listA.artifacts.some(a=>a.name===journalName&&!a.expired)?'queued-for-drive':'unavailable'});
  }catch(e){return send(res,e.upstream===403||e.upstream===404?502:503,{error:e.upstream?'GitHub bridge rejected the request ('+e.upstream+')':'Bridge unavailable or misconfigured'});}}

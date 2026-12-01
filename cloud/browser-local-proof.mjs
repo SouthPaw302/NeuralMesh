@@ -5,10 +5,10 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 const root=path.resolve('cloud/public'),csp=JSON.parse(await fs.readFile('vercel.json','utf8')).headers[0].headers.find(x=>x.key==='Content-Security-Policy').value;
 const types={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.wasm':'application/wasm','.css':'text/css'};
-let dispatches=0;
+let dispatches=0,journals=[];
 const server=http.createServer(async(req,res)=>{
  try{
-  if(req.url.startsWith('/api/mesh')){res.setHeader('Content-Type','application/json');if(req.method==='POST'){dispatches++;res.end(JSON.stringify({id:'test',status:'submitted'}));}else res.end(JSON.stringify({status:'configured'}));return;}
+  if(req.url.startsWith('/api/mesh')){res.setHeader('Content-Type','application/json');if(req.method==='POST'){let raw='';for await(const b of req)raw+=b;const p=JSON.parse(raw);if(p.kind==='experience'){journals.push(p);res.end(JSON.stringify({id:p.id,status:'queued'}));}else{dispatches++;res.end(JSON.stringify({id:'test',status:'submitted'}));}}else res.end(JSON.stringify({status:'configured'}));return;}
   const pathname=new URL(req.url,'http://localhost').pathname,filename=path.resolve(root,'.'+(pathname==='/'?'/index.html':pathname));assert(filename.startsWith(root+'/'));
   const data=await fs.readFile(filename);res.setHeader('Content-Type',types[path.extname(filename)]??'application/octet-stream');res.setHeader('Content-Security-Policy',csp);res.end(data);
  }catch{res.statusCode=404;res.end('not found');}
@@ -33,8 +33,9 @@ try{
  await waitText('#lastRole',s=>s==='embedding',45000);
  const trace=JSON.parse(await page.locator('#trace').textContent()),v=JSON.parse(trace.output);
  assert.equal(v.length,384);assert(Math.abs(v.reduce((s,x)=>s+x*x,0)-1)<.005);assert.equal(dispatches,0);assert.equal(external,0);
+ await waitText('#experienceStatus',s=>s.includes('Queued for Drive'));assert.equal(journals.length,2);assert.equal(journals[0].answer,'432');assert.match(journals[1].answer,/raw vector omitted/);
  await page.screenshot({path:process.env.RUNNER_TEMP+'/browser-local.png',fullPage:true});
  await page.locator('#mode').selectOption('auto');await page.locator('#prompt').fill('Explain collective intelligence with an example.');await page.locator('#send').click();
  await waitText('#trace',s=>s.includes('Request test'));assert.equal(dispatches,1);
- console.log(JSON.stringify({browser:'chromium',exact:'432',dimensions:v.length,norm:Math.sqrt(v.reduce((s,x)=>s+x*x,0)),inferenceMs:trace.inferenceMs,model:trace.model,checkpoint:trace.checkpoint,localDispatches:0,remoteDispatches:dispatches,externalRequests:external}));
+ console.log(JSON.stringify({browser:'chromium',exact:'432',dimensions:v.length,norm:Math.sqrt(v.reduce((s,x)=>s+x*x,0)),inferenceMs:trace.inferenceMs,model:trace.model,checkpoint:trace.checkpoint,localDispatches:0,localJournals:journals.length,remoteDispatches:dispatches,externalRequests:external}));
 }finally{await browser.close();server.close();}

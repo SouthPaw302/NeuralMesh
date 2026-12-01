@@ -131,6 +131,14 @@ jobs:
           path: ${{ runner.temp }}/response.txt
           if-no-files-found: error
           retention-days: 1
+      - if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        continue-on-error: true
+        with:
+          name: neuralmesh-experience-v1
+          path: ${{ runner.temp }}/experience-journal/response.txt
+          retention-days: 90
+          if-no-files-found: ignore
 
   synthetic-inference:
     if: github.event_name == 'push'
@@ -370,3 +378,11 @@ jobs:
           path: ${{ runner.temp }}/response.txt
           retention-days: 1
           if-no-files-found: error
+      - if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        continue-on-error: true
+        with:
+          name: neuralmesh-experience-v1
+          path: ${{ runner.temp }}/experience-journal/response.txt
+          retention-days: 90
+          if-no-files-found: ignore
