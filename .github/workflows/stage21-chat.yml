@@ -37,7 +37,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
-      - run: node --test cloud/lib/protocol.test.mjs embedded/cloud-executive.test.mjs embedded/mesh-chat-contract.test.mjs embedded/optimization-routing-test.mjs embedded/mesh-chat-decomposition.test.mjs embedded/mesh-chat-bus.test.mjs embedded/mesh-chat-synthesis.test.mjs
+      - run: node --test cloud/lib/protocol.test.mjs embedded/cloud-executive.test.mjs embedded/mesh-chat-contract.test.mjs embedded/optimization-routing-test.mjs embedded/mesh-chat-decomposition.test.mjs embedded/mesh-chat-bus.test.mjs embedded/mesh-chat-synthesis.test.mjs embedded/mesh-chat-cortex.test.mjs
       - name: Select existing mesh or explicit specialist
         id: mesh_gate
         env:
@@ -293,8 +293,39 @@ jobs:
           path: ${{ runner.temp }}/mesh-review/
           retention-days: 1
           if-no-files-found: error
+  cortex-baseline:
+    needs: mesh-plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      MESH_SYNTHETIC: ${{ github.event_name == 'push' && 'true' || 'false' }}
+      NEURALMESH_BRIDGE_KEY: ${{ github.event_name == 'workflow_dispatch' && secrets.NEURALMESH_BRIDGE_KEY || '' }}
+      MESH_REQUEST_ID: ${{ inputs.request_id }}
+      RUNTIME_FETCH_MODELS: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: mesh-plan
+          path: ${{ runner.temp }}/mesh-plan
+      - working-directory: embedded
+        run: |
+          python -m pip install --quiet huggingface_hub==0.34.4
+          npm install --no-audit --no-fund --onnxruntime-node-install-cuda=skip
+          node mesh-chat-runtime.mjs cortex-baseline
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cortex-baseline
+          path: ${{ runner.temp }}/cortex-baseline/
+          retention-days: 1
+          if-no-files-found: error
   mesh-synthesis:
-    needs: [mesh-review]
+    needs: [mesh-review, cortex-baseline]
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
@@ -327,6 +358,10 @@ jobs:
         run: |
           python -m pip install --quiet huggingface_hub==0.34.4
           npm install --no-audit --no-fund --onnxruntime-node-install-cuda=skip
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: cortex-baseline
+          path: ${{ runner.temp }}/cortex-baseline
       - working-directory: embedded
         run: node mesh-chat-runtime.mjs synthesize
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

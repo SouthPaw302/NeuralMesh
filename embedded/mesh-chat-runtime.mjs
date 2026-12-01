@@ -15,7 +15,8 @@ import {candidateFor} from './cloud-learning.mjs';
 import {choose,mathIntent} from './cloud-executive.mjs';
 import {decompose,taskData,scopedEvidence} from './mesh-chat-decomposition.mjs';
 import {checkSemanticPacket,initialReviewers,quorumDecision,workerCoverage} from './mesh-chat-bus.mjs';
-import {wholeAnswerFlags,selectWholeAnswer,answerInstruction,compactNotes,concurrentCandidates,answerDemos,focusedNotes} from './mesh-chat-synthesis.mjs';
+import {wholeAnswerFlags} from './mesh-chat-synthesis.mjs';
+import {cortexNotes,invokeCortex,assessCortex,chooseCortex} from './mesh-chat-cortex.mjs';
 import {meshRequest,meshTier,slotsFor,reviewersFor,synthesisRoles,syntheticQuestion,syntheticGate,completeText,packetCheck,selectPeers,finalFlags,exampleText,exampleRequested,rankCandidates} from './mesh-chat-contract.mjs';
 const exec=promisify(execFile),run=process.env.GITHUB_RUN_ID,commit=process.env.GITHUB_SHA;
 const synthetic=process.env.MESH_SYNTHETIC==='true',id=synthetic?'00000000-0000-4000-8000-000000000020':process.env.MESH_REQUEST_ID;
@@ -137,6 +138,15 @@ async function review(slot){
  const rows=await getWorkers(w,p),packet=await reviewContribution(w,p,rows,r);
  await write(path.join(temp,'mesh-review',slot+'.txt'),packet,'review',slot);
 }
+async function independentCortex(){
+ const {w,p}=await getPlan();
+ const result=await invokeCortex({question:data(p.q,p.records),notes:'',mode:'independent'});
+ const encoder=await load('embedding'),vector=result.text?await encode(encoder,result.text):null;
+ const flags=assessCortex(p.q,result,vector,p.vector);
+ const packet=wrap({schema:'neuralmesh-cortex-baseline-v1',run,commit,request:id,planHash:w.sha256,...result,vector,flags});
+ await write(path.join(temp,'cortex-baseline','baseline.txt'),packet,'cortex-baseline');
+ console.log(JSON.stringify({mesh:'cortex-baseline',model:result.model,flags,loadMs:result.loadMs,inferenceMs:result.inferenceMs,...(synthetic?{text:result.text}: {})}));
+}
 async function synthesize(){
  const {w,p}=await getPlan(),rows=await getWorkers(w,p),reviews=[],start=Date.now();
  for(const slot of p.reviewSlots){
@@ -154,49 +164,27 @@ async function synthesize(){
  }
  const viable=rows.filter(x=>x.accepted),good=reviews.filter(x=>x.accepted);
  const coverage=workerCoverage(rows).groups;
- let output='',flags=[],synthesisAttempts=[],parallel={wallMs:0,overlapMs:0},selection='insufficient-mesh-coverage';
+ let output='',flags=[],synthesisAttempts=[],selection='insufficient-mesh-coverage',selectedSlots=[],baseline=null,assisted=null;
  if(quorum.coverage.adequate&&good.length>=2){
-  const encoder=await load('embedding'),roles=synthesisRoles(p.q);
-  const chosen=selectPeers(viable,p.vector,6);
-  const focus=focusedNotes(p.q,viable,good,p.vector);
-  const base=p.q.message+(p.q.context?'\n\nSource material:\n'+p.q.context.slice(0,2500):'')+(p.q.history.length?'\n\nPrior conversation:\n'+p.q.history.slice(-2).map(x=>x.role+': '+x.content.slice(0,400)).join('\n'):'')+(p.records.length?'\n\nRetrieved source notes (unverified):\n'+p.records.map(x=>x.title+': '+x.body.slice(0,350)).join('\n'):'');
-  const notes=[focus.core,focus.examples].filter(Boolean).join('\n');
-  const batch=await concurrentCandidates(roles,async role=>{
-   const independent=role===roles[0],style=independent?'independent':'peer';
-   const prompt=independent?base:base+'\n\nPossible contributions (unverified):\n'+notes;
-   const text=completeText(await generate(role,answerInstruction(p.q,style)+' '+safeInstruction,prompt,exampleRequested(p.q)?180:160,answerDemos(p.q)));
-   return {text,vector:null,flags:wholeAnswerFlags(p.q,text),style};
-  });
-  parallel={wallMs:batch.wallMs,overlapMs:batch.overlapMs};
-  const candidates=[];
-  // Embed candidate text serially on the shared encoder, after concurrent model inference.
-  for(const a of batch.attempts){
-   const accepted=!!a.text&&!a.flags.length;
-   synthesisAttempts.push({part:'whole',role:a.role,accepted,flags:a.flags,startedMs:a.startedMs,endedMs:a.endedMs,...(synthetic?{text:a.text}: {})});
-   if(accepted)candidates.push({id:a.role,text:a.text,vector:await encode(encoder,a.text)});
-  }
-  let decision=selectWholeAnswer(p.q,candidates,p.vector,[...viable,...good]);
-  selection=decision.reason;
-  if(!decision.winner){
-   // One bounded repair. Do not blindly splice an explanation onto a conflicting example.
-   const role=roles[0],defects=[...new Set(batch.attempts.flatMap(a=>a.flags).concat(decision.reason))];
-   try{
-    const text=completeText(await generate(role,answerInstruction(p.q,'repair')+' '+safeInstruction,base+'\n\nPossible examples (unverified; use only if applicable):\n'+focus.examples+'\n\nAnswer the original question directly, then give one concrete example. Avoid: '+defects.join(', ')+'.',200,answerDemos(p.q)));
-    const repairFlags=wholeAnswerFlags(p.q,text),accepted=!!text&&!repairFlags.length;
-    synthesisAttempts.push({part:'repair',role,accepted,flags:repairFlags,...(synthetic?{text}: {})});
-    if(accepted){
-     const repair={id:'repair-'+role,text,vector:await encode(encoder,text)};
-     // An unresolved opposed pair must not be resolved by a single model's unsupported vote.
-     decision=selectWholeAnswer(p.q,[...candidates,repair],p.vector,[...viable,...good]);
-     selection=decision.reason;
-    }
-   }catch{synthesisAttempts.push({part:'repair',role,accepted:false,flags:['inference-failed']});}
-  }
-  output=decision.winner?.text??'';
-  flags=output?wholeAnswerFlags(p.q,output):[selection];
+  const encoder=await load('embedding');
+  const focus=cortexNotes(p.q,viable,good,p.vector);selectedSlots=focus.slots;
+  try{
+   const x=await read(path.join(temp,'cortex-baseline','baseline.txt'),'cortex-baseline');
+   const a=unwrap(x);assert.equal(a.schema,'neuralmesh-cortex-baseline-v1');assert.equal(a.run,run);assert.equal(a.commit,commit);assert.equal(a.request,id);assert.equal(a.planHash,w.sha256);
+   assert.deepEqual(a.flags,assessCortex(p.q,a,a.vector,p.vector));baseline=a;
+   synthesisAttempts.push({part:'independent',role:'cortex',accepted:!a.flags.length,flags:a.flags,ms:a.inferenceMs,...(synthetic?{text:a.text}: {})});
+  }catch{synthesisAttempts.push({part:'independent',role:'cortex',accepted:false,flags:['baseline-unavailable']});}
+  try{
+   const a=await invokeCortex({question:data(p.q,p.records),notes:focus.text,mode:'assisted'});
+   const vector=a.text?await encode(encoder,a.text):null;
+   assisted={...a,flags:assessCortex(p.q,a,vector,p.vector)};
+   synthesisAttempts.push({part:'assisted',role:'cortex',accepted:!assisted.flags.length,flags:assisted.flags,ms:a.inferenceMs,...(synthetic?{text:a.text}: {})});
+  }catch{synthesisAttempts.push({part:'assisted',role:'cortex',accepted:false,flags:['cortex-inference-failed']});}
+  const decision=chooseCortex(p.q,baseline,assisted);selection=decision.reason;output=decision.winner?.text??'';flags=output?wholeAnswerFlags(p.q,output):[selection];
+  if(synthetic&&(!assisted||assisted.flags.length||!syntheticGate(assisted.text)))flags.push('swarm-assisted-regression');
  }else flags=['insufficient-mesh-coverage'];
  if(flags.length)output='The mesh could not establish a reliable complete answer from the available contributions.';
- const cognition={synthesis:{mode:'parallel-whole-answer',selection,...parallel,repairAttempts:synthesisAttempts.filter(x=>x.part==='repair').length},communication:{encoder:modelId('embedding'),workerVectors:viable.length,reviewVectors:good.length,initialReviewers:p.reviewSlots.length,escalations,quorum:{accepted:quorum.accepted,core:quorum.core,agreement:quorum.agreement,minRelevance:quorum.minRelevance,reasons:quorum.reasons,exhausted:quorum.exhausted},reencodedOriginalContributions:0},decomposition:{facets:new Set(p.tasks.map(t=>t.facetIndex)).size,profiles:[...new Set(p.tasks.map(t=>t.profile))],roles:p.tasks.reduce((a,t)=>(a[t.role]=(a[t.role]??0)+1,a),{})},mathAllowed,learnedRoute:p.learnedRoute,effectiveRoute:p.route,capacity:20,tier:meshTier(p.q),synthesisAttempts:synthesisAttempts.map(({part,role,accepted,flags,startedMs,endedMs})=>({part,role,accepted,flags,startedMs,endedMs})),workers:rows.length,acceptedWorkers:viable.length,groups:coverage,reviewers:reviews.length,acceptedReviewers:good.length,memoryStatus:p.memoryStatus,workerModels:[...new Set(rows.map(x=>x.role))],syntheticGate:synthetic?syntheticGate(output):null};
+ const cognition={synthesis:{mode:'cortex-parallel-baseline-and-swarm',selection,selectedSlots,independentMs:baseline?.inferenceMs??null,assistedMs:assisted?.inferenceMs??null,independentGate:synthetic&&baseline?syntheticGate(baseline.text):null,assistedGate:synthetic&&assisted?syntheticGate(assisted.text):null},communication:{encoder:modelId('embedding'),workerVectors:viable.length,reviewVectors:good.length,initialReviewers:p.reviewSlots.length,escalations,quorum:{accepted:quorum.accepted,core:quorum.core,agreement:quorum.agreement,minRelevance:quorum.minRelevance,reasons:quorum.reasons,exhausted:quorum.exhausted},reencodedOriginalContributions:0},decomposition:{facets:new Set(p.tasks.map(t=>t.facetIndex)).size,profiles:[...new Set(p.tasks.map(t=>t.profile))],roles:p.tasks.reduce((a,t)=>(a[t.role]=(a[t.role]??0)+1,a),{})},mathAllowed,learnedRoute:p.learnedRoute,effectiveRoute:p.route,capacity:20,tier:meshTier(p.q),synthesisAttempts:synthesisAttempts.map(({part,role,accepted,flags,ms})=>({part,role,accepted,flags,ms})),workers:rows.length,acceptedWorkers:viable.length,groups:coverage,reviewers:reviews.length,acceptedReviewers:good.length,memoryStatus:p.memoryStatus,workerModels:[...new Set(rows.map(x=>x.role))],syntheticGate:synthetic?syntheticGate(output):null};
  const result={id,runId:run,commit,role:choose(p.q,null).role,route:p.route,trace:telemetry,operations:rows.map(x=>({role:x.role,purpose:'mesh-'+x.group+'-'+x.slot,inferenceMs:x.ms,flags:x.accepted?[]:['rejected']})).concat(reviews.map(x=>({role:x.role,purpose:'peer-review-'+x.slot,inferenceMs:x.ms,flags:x.accepted?[]:['rejected']}))),inferenceMs:Date.now()-p.started,output,quality:flags,plan:{role:'mesh',reason:'twenty-worker-semantic-bus'},learning:p.learning,recalled:p.records.length,cognition,qualification:flags.length?'Mesh quality gate rejected output':'Cooperative model output; factual claims not independently verified'};
  await fs.writeFile(path.join(temp,'response.txt'),seal(result,k,id,'response')+'\n',{mode:0o600});
  console.log(JSON.stringify({mesh:'synthesis',...cognition,quality:flags,ms:Date.now()-start,wallMs:result.inferenceMs,...(synthetic?{output,synthesisAttempts}: {})}));
@@ -204,6 +192,6 @@ async function synthesize(){
 }
 try{
  const [phase,slot]=process.argv.slice(2);
- if(phase==='plan')await plan();else if(phase==='worker')await worker(slot);else if(phase==='review')await review(slot);else if(phase==='synthesize')await synthesize();else throw Error('unknown mesh phase');
+ if(phase==='plan')await plan();else if(phase==='worker')await worker(slot);else if(phase==='review')await review(slot);else if(phase==='cortex-baseline')await independentCortex();else if(phase==='synthesize')await synthesize();else throw Error('unknown mesh phase');
 }catch{console.error('Mesh execution failed; private input and model output suppressed.');process.exitCode=1;}
 finally{for(const pipe of models.values())try{await pipe.dispose();}catch{}}

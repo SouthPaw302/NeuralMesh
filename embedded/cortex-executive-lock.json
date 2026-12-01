@@ -1,0 +1,12 @@
+{
+  "repo": "ggml-org/Qwen3.5-4B-GGUF",
+  "revision": "8d43d974efc48399cb58957ad49c8b26bf5a109c",
+  "file": "Qwen3.5-4B-Q4_K_M.gguf",
+  "sha256": "217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14",
+  "bytes": 3032091584,
+  "engine": {
+    "release": "b12887",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12887/llama-b12887-bin-ubuntu-x64.tar.gz",
+    "sha256": "f4c45856f2afe0505333cd04893526c506ba76b90a98a32ce56319cfb517b620"
+  }
+}
