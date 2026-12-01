@@ -13,6 +13,7 @@ import {retrieve as browserRecall} from './cloud-memory.mjs';
 import {acceptedCheckpoint} from './brain-maintenance.mjs';
 import {candidateFor} from './cloud-learning.mjs';
 import {choose,mathIntent} from './cloud-executive.mjs';
+import {decompose,taskData,scopedEvidence} from './mesh-chat-decomposition.mjs';
 import {meshRequest,meshTier,slotsFor,reviewersFor,synthesisRoles,syntheticQuestion,syntheticGate,completeText,packetCheck,selectPeers,finalFlags,exampleText,exampleRequested,rankCandidates} from './mesh-chat-contract.mjs';
 const exec=promisify(execFile),run=process.env.GITHUB_RUN_ID,commit=process.env.GITHUB_SHA;
 const synthetic=process.env.MESH_SYNTHETIC==='true',id=synthetic?'00000000-0000-4000-8000-000000000020':process.env.MESH_REQUEST_ID;
@@ -62,21 +63,21 @@ async function plan(){
  let local=[];if(q.memory?.length)try{local=await browserRecall(q.memory,q.message,encoder);}catch{}
  const records=[...memory.records.map(x=>({title:x.title.slice(0,150),body:x.body.slice(0,650),confidence:x.confidence,locator:x.locator,revision:x.revision})),...local.map(x=>({title:'Browser memory',body:x.text,confidence:'user-provided'}))].slice(0,4);
  const vector=await embed(q.message),learnedRoute=classify(cp,vector),route=choose(q,learnedRoute).role,tasks=[];
- for(const s of slotsFor(q)){
-  const v=await embed(s.instruction+' '+q.message),learned=classify(cp,v);
-  const role=s.role==='reasoning'&&!(q.context||records.length)?'coding':s.role;
-  tasks.push({...s,role,learned,vector:v,model:modelId(role)});
+ for(const s of decompose(q,records)){
+  const v=await embed(s.instruction+' '+s.focus),learned=classify(cp,v);
+  tasks.push({...s,learned,vector:v,model:modelId(s.role)});
  }
  const p=wrap({schema:'neuralmesh-chat-plan-v1',run,commit,id,q,vector,route,learnedRoute,tasks,records,memoryStatus:memory.status,learning,started:Date.now()});
  await write(path.join(temp,'mesh-plan','plan.txt'),p,'plan');
  if(process.env.GITHUB_OUTPUT)await fs.appendFile(process.env.GITHUB_OUTPUT,'slots='+JSON.stringify(tasks.map(t=>t.id))+'\n');
- console.log(JSON.stringify({mesh:'plan',workers:tasks.length,recalled:records.length,memoryStatus:memory.status,route,learnedRoute,mathAllowed}));
+ console.log(JSON.stringify({mesh:'plan',workers:tasks.length,recalled:records.length,memoryStatus:memory.status,route,learnedRoute,mathAllowed,profiles:[...new Set(tasks.map(t=>t.profile))],facets:new Set(tasks.map(t=>t.facetIndex)).size,roles:tasks.reduce((a,t)=>(a[t.role]=(a[t.role]??0)+1,a),{})}));
 }
 async function getPlan(){
  const w=await read(path.join(temp,'mesh-plan','plan.txt'),'plan'),p=unwrap(w);
  assert.equal(p.schema,'neuralmesh-chat-plan-v1');assert.equal(p.run,run);assert.equal(p.commit,commit);assert.equal(p.id,id);assert.equal(p.tasks.length,meshTier(p.q));assert(unit(p.vector));assert.deepEqual(p.tasks.map(x=>x.id),slotsFor(p.q).map(x=>x.id));
  mathAllowed=mathIntent(p.q);
- for(const t of p.tasks){const expected=slotsFor(p.q).find(s=>s.id===t.id);assert.equal(t.role,expected.role==='reasoning'&&!(p.q.context||p.records.length)?'coding':expected.role);assert.equal(t.model,modelId(t.role));assert(unit(t.vector));}
+ const expected=decompose(p.q,p.records);
+ for(const t of p.tasks){const {learned,vector,model,...assignment}=t;assert.deepEqual(assignment,expected.find(s=>s.id===t.id));assert.equal(model,modelId(t.role));assert(unit(vector));if(t.role==='reasoning')assert(scopedEvidence(p.q,p.records,t));}
  return {w,p};
 }
 async function worker(slot){
@@ -84,15 +85,16 @@ async function worker(slot){
  const start=Date.now();let text='',native=null,failed=false;
  try{
   if(t.role==='reasoning'){
-   const context=[p.q.context,...p.records.map(x=>x.body)].filter(Boolean).join('\n').slice(0,4000);
-   native=await inferExpanded('reasoning',{specialist:'reasoning',text:p.q.message,context},await load('reasoning'));
-   text=String(native.answer??'').trim();
-  }else text=completeText(await generate(t.role,t.instruction+' Provide one specific useful contribution, not a greeting. '+safeInstruction,data(p.q,p.records),180));
+   const context=scopedEvidence(p.q,p.records,t);
+   native=await inferExpanded('reasoning',{specialist:'reasoning',instruction:t.instruction,text:t.question,context},await load('reasoning'));
+   const answer=String(native.answer??'').trim();
+   if(answer&&context.includes(answer)&&native.score>=.15)text=answer;
+  }else text=completeText(await generate(t.role,t.instruction+' Provide one specific useful contribution, not a greeting. '+safeInstruction,taskData(p.q,p.records,t),t.budget));
  }catch{failed=true;}
  const accepted=!!text;
  const packet=wrap({schema:'neuralmesh-chat-packet-v1',run,commit,request:id,planHash:w.sha256,phase:'worker',slot,role:t.role,group:t.group,model:t.model,accepted,text:text.slice(0,1800),native,ms:Date.now()-start,failed});
  await write(path.join(temp,'mesh-worker',slot+'.txt'),packet,'worker',slot);
- console.log(JSON.stringify({mesh:'worker',slot,role:t.role,accepted,failed,ms:Date.now()-start,models:telemetry,...(synthetic?{contribution:text}: {})}));
+ console.log(JSON.stringify({mesh:'worker',slot,role:t.role,profile:t.profile,facetIndex:t.facetIndex,scope:t.scope,budget:t.budget,accepted,failed,ms:Date.now()-start,models:telemetry,...(synthetic?{contribution:text}: {})}));
 }
 async function getWorkers(w,p){
  const rows=[];
@@ -160,7 +162,7 @@ async function synthesize(){
   flags=finalFlags(p.q,output);
  }else flags=['insufficient-mesh-coverage'];
  if(flags.length)output='The mesh could not establish a reliable complete answer from the available contributions.';
- const cognition={mathAllowed,learnedRoute:p.learnedRoute,effectiveRoute:p.route,capacity:20,tier:meshTier(p.q),synthesisAttempts:synthesisAttempts.map(({part,role,accepted})=>({part,role,accepted})),workers:rows.length,acceptedWorkers:viable.length,groups:coverage,reviewers:reviews.length,acceptedReviewers:good.length,memoryStatus:p.memoryStatus,workerModels:[...new Set(rows.map(x=>x.role))],syntheticGate:synthetic?syntheticGate(output):null};
+ const cognition={decomposition:{facets:new Set(p.tasks.map(t=>t.facetIndex)).size,profiles:[...new Set(p.tasks.map(t=>t.profile))],roles:p.tasks.reduce((a,t)=>(a[t.role]=(a[t.role]??0)+1,a),{})},mathAllowed,learnedRoute:p.learnedRoute,effectiveRoute:p.route,capacity:20,tier:meshTier(p.q),synthesisAttempts:synthesisAttempts.map(({part,role,accepted})=>({part,role,accepted})),workers:rows.length,acceptedWorkers:viable.length,groups:coverage,reviewers:reviews.length,acceptedReviewers:good.length,memoryStatus:p.memoryStatus,workerModels:[...new Set(rows.map(x=>x.role))],syntheticGate:synthetic?syntheticGate(output):null};
  const result={id,runId:run,commit,role:choose(p.q,null).role,route:p.route,trace:telemetry,operations:rows.map(x=>({role:x.role,purpose:'mesh-'+x.group+'-'+x.slot,inferenceMs:x.ms,flags:x.accepted?[]:['rejected']})).concat(reviews.map(x=>({role:x.role,purpose:'peer-review-'+x.slot,inferenceMs:x.ms,flags:x.accepted?[]:['rejected']}))),inferenceMs:Date.now()-p.started,output,quality:flags,plan:{role:'mesh',reason:'twenty-worker-semantic-bus'},learning:p.learning,recalled:p.records.length,cognition,qualification:flags.length?'Mesh quality gate rejected output':'Cooperative model output; factual claims not independently verified'};
  await fs.writeFile(path.join(temp,'response.txt'),seal(result,k,id,'response')+'\n',{mode:0o600});
  console.log(JSON.stringify({mesh:'synthesis',...cognition,quality:flags,ms:Date.now()-start,wallMs:result.inferenceMs,...(synthetic?{output,synthesisAttempts}: {})}));
