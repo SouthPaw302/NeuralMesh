@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {choose,logic,quality,answerFlags,wantsExample} from './cloud-executive.mjs';
+import {choose,logic,quality,answerFlags,wantsExample,mathIntent} from './cloud-executive.mjs';
 // Capacity is selected by intent, not by the mere existence of 20 slots.
 export function meshTier(q){
  if(q.mode!=='auto')return 0;
@@ -23,13 +23,15 @@ const groups=[
 ];
 const roles=['coding','generation','math','generation','math','coding','math','coding','coding','generation','math','reasoning','coding','generation','generation','math','coding','math','coding','generation'];
 export const slots=groups.flatMap(([group,...instructions],i)=>instructions.map((instruction,j)=>({id:String(i*4+j).padStart(2,'0'),group,role:roles[i*4+j],instruction})));
-export function slotsFor(q){const tier=meshTier(q);return tier===20?slots:tier===8?slots.filter(s=>['00','04','05','08','10','12','16','18'].includes(s.id)):[];}
+export function slotsFor(q){const tier=meshTier(q),selected=tier===20?slots:tier===8?slots.filter(s=>['00','04','05','08','10','12','16','18'].includes(s.id)):[];return selected.map(s=>({...s,role:s.role==='math'&&!mathIntent(q)?(['02','04','10','17'].includes(s.id)?'generation':'coding'):s.role}));}
 export const reviewers=[
  {id:'0',role:'coding',focus:'Resolve the main question and identify the strongest reasoning.'},
  {id:'1',role:'math',focus:'Check factual and causal accuracy, contradictions and unsupported claims.'},
  {id:'2',role:'coding',focus:'Check examples, applications, exceptions and concrete evidence.'},
  {id:'3',role:'generation',focus:'Check whether the answer addresses the request completely and clearly.'}
 ];
+export const reviewersFor=q=>reviewers.map(r=>({...r,role:r.role==='math'&&!mathIntent(q)?'generation':r.role}));
+export const synthesisRoles=q=>mathIntent(q)?['coding','math']:['coding','generation'];
 export const syntheticQuestion='Can a system composed of individually unintelligent components exhibit intelligence collectively? Explain with an example.';
 export const syntheticGate=t=>/\b(?:yes|emerg\w+|can)\b/i.test(t)&&/\b(?:ant[s]?|bee[s]?|neuron[s]?|flock|swarm|termite[s]?|colony|bird[s]?|school of fish)\b/i.test(t)&&/\b(?:interact\w*|coordinat\w*|communicat\w*|local|collectiv\w*|cooperat\w*)\b/i.test(t)&&!/\b(?:cannot conclude|no explicit information|let me know)\b/i.test(t);
 export function completeText(raw){

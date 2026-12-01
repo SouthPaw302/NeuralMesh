@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {meshRequest,meshTier,slots,slotsFor,reviewers,packetCheck,selectPeers,completeText,syntheticGate,exampleText,rankCandidates} from './mesh-chat-contract.mjs';
+import {meshRequest,meshTier,slots,slotsFor,reviewers,reviewersFor,synthesisRoles,packetCheck,selectPeers,completeText,syntheticGate,exampleText,rankCandidates} from './mesh-chat-contract.mjs';
 const q=message=>({mode:'auto',message,context:'',history:[]});
 test('existing entry point uses twenty different cognitive tasks',()=>{
  assert.equal(meshRequest(q('Can simple components exhibit collective intelligence?')),true);
@@ -44,4 +44,14 @@ test('examples must be separate substantive contributions',()=>{
 test('candidate ranking uses peer and query similarity',()=>{
  const a={id:'a',text:'Relevant.',vector:[1,0]},b={id:'b',text:'Unrelated.',vector:[0,1]};
  assert.equal(rankCandidates([b,a],[1,0],[{accepted:true,vector:[1,0]}])[0].id,'a');
+});
+
+test('no mathematics model anywhere in a non-mathematical mesh',()=>{
+ for(const prompt of ['Explain the history of mathematics with an example.','Why is the sky blue?','Evaluate the performance of our 20 runners.','Compare 2 AI architectures.','How does a neural network learn?']){
+  const request=q(prompt);
+  assert(!slotsFor(request).some(s=>s.role==='math'),prompt);
+  assert(!reviewersFor(request).some(s=>s.role==='math'),prompt);
+  assert(!synthesisRoles(request).includes('math'),prompt);
+ }
+ assert(synthesisRoles({...q('Solve x^2 = 49'),mode:'math'}).includes('math'));
 });

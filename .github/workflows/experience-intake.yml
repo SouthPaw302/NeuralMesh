@@ -1,0 +1,32 @@
+name: NeuralMesh Experience Intake
+on:
+  workflow_dispatch:
+    inputs:
+      packet:
+        description: Owner-authorized private experience packet
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  journal:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - env:
+          EXPERIENCE_PACKET: ${{ inputs.packet }}
+          NEURALMESH_BRIDGE_KEY: ${{ secrets.NEURALMESH_BRIDGE_KEY }}
+        run: node embedded/experience-journal.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: neuralmesh-experience-v1
+          path: ${{ runner.temp }}/experience-journal/response.txt
+          retention-days: 90
+          if-no-files-found: error

@@ -1,0 +1,29 @@
+name: Browser local intelligence
+on:
+  push:
+    branches: [optimize/mesh-cognition]
+    paths: ['cloud/public/**', 'cloud/browser-*', 'build-browser.mjs', 'build-cloud.mjs', 'package.json', 'vercel.json', '.github/workflows/browser-local.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --ignore-scripts --no-audit --no-fund
+      - run: npm test && npm run build
+      - run: npm install --no-save --ignore-scripts --no-audit --no-fund playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: node cloud/browser-local-proof.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: browser-local-proof
+          path: ${{ runner.temp }}/browser-local.png
+          if-no-files-found: error

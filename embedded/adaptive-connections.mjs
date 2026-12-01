@@ -5,13 +5,14 @@ import {pathToFileURL} from 'node:url';
 import {expandedLock,loadExpanded,inferExpanded,validateExpanded,expandedDigest} from './expanded-specialists.mjs';
 import {wrap,unwrap,hash} from './experiential-memory.mjs';
 const run=process.env.GITHUB_RUN_ID??'local',commit=process.env.GITHUB_SHA??'local';
+import {posteriorReliability} from './adaptive-reliability.mjs';
 const paths=['direct','translated'],languages=['en','es'],cost={direct:1,translated:2};
 const read=async f=>JSON.parse(await fs.readFile(f,'utf8'));
 async function save(f,p){await fs.mkdir(path.dirname(f),{recursive:true});await fs.writeFile(f,JSON.stringify(p,null,2)+'\n');}
 function validateCase(c){assert(c&&/^[a-zA-Z0-9_-]{1,64}$/.test(c.id));assert(languages.includes(c.language));for(const k of ['context','question'])assert(typeof c[k]==='string'&&c[k].trim()&&c[k].length<=2000);return c;}
 const norm=s=>s.toLowerCase().trim().replace(/[.!?]+$/,'').replace(/^(the|a|an)\s+/,'').replace(/\s+/g,' ');
 const success=(answer,aliases)=>aliases.some(x=>norm(answer)===norm(x));
-function score(p){return (p.wins+1)/(p.trials+2);}
+const score=posteriorReliability;
 function best(stats){return [...paths].sort((a,b)=>(score(stats[b])-.05*cost[b])-(score(stats[a])-.05*cost[a])||cost[a]-cost[b])[0];}
 function checkPolicy(w){const p=unwrap(w);assert.equal(p.schema,'neuralmesh-adaptive-policy-v1');assert.deepEqual(p.models,{reasoning:expandedLock.reasoning,translation:expandedLock.translation});for(const l of languages){for(const r of paths){const v=p.stats[l][r];assert(Number.isInteger(v.trials)&&v.trials>=0&&Number.isInteger(v.wins)&&v.wins>=0&&v.wins<=v.trials);assert.equal(v.weight,score(v));}assert.equal(p.routes[l],best(p.stats[l]));}return p;}
 export function selectPath(policy,language){assert(languages.includes(language));return checkPolicy(policy).routes[language];}

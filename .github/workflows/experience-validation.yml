@@ -1,0 +1,54 @@
+name: Experience journal validation
+on:
+  push:
+    branches: [optimize/mesh-cognition]
+    paths: ['cloud/**','embedded/experience-*','neural_mesh/second_brain/**','tests/test_second_brain_experience.py','.github/workflows/experience-*.yml','package.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm test && node --check embedded/experience-drain.mjs && node --check embedded/cloud-chat.mjs && node --check embedded/mesh-chat-runtime.mjs
+      - run: python -m unittest discover -s tests
+  restore-readonly:
+    needs: contracts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python -m pip install --quiet google-auth==2.40.3 requests==2.32.5
+      - name: Restore actual owner snapshot without publishing
+        env:
+          NEURALMESH_DRIVE_SA_JSON: ${{ secrets.NEURALMESH_DRIVE_SA_JSON }}
+          NEURALMESH_BRAIN_FILE_ID: ${{ secrets.NEURALMESH_BRAIN_FILE_ID }}
+        run: python -m neural_mesh.second_brain.live_verify "$RUNNER_TEMP/experience-proof.sqlite3"
+      - name: Exercise actual schema on temporary copy
+        run: |
+          python - <<'PY'
+          import os,time,uuid
+          from neural_mesh.second_brain import check,search
+          from neural_mesh.second_brain.experience import append_batch,known_artifacts
+          p=os.environ['RUNNER_TEMP']+'/experience-proof.sqlite3'
+          before=check(p);i=str(uuid.uuid4())
+          x={'schema':'neuralmesh-experience-v1','id':i,'occurredAt':int(time.time()*1000),'origin':'mesh','role':'generation','status':'completed','question':'Synthetic experience validation sentinel '+i,'answer':'Temporary copy only'}
+          a={'artifact':str(time.time_ns()),'experience':x}
+          assert append_batch(p,[a])['inserted']==1
+          assert append_batch(p,[a])['duplicate']==1
+          assert check(p)['memories']==before['memories']+1
+          assert any(i in r['body'] for r in search(p,i))
+          assert a['artifact'] in known_artifacts(p)
+          print('ACTUAL_SCHEMA_RESTORE=true EPISODIC_APPEND=true IDEMPOTENT_REPLAY=true PRIVATE_RETRIEVAL=true PUBLISH=false')
+          PY
+      - if: always()
+        run: rm -f "$RUNNER_TEMP/experience-proof.sqlite3"

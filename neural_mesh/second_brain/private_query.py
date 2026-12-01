@@ -12,6 +12,11 @@ def candidates(path,query):
           FROM knowledge k JOIN sources s ON s.id=k.source_id LEFT JOIN vectors v ON v.record_id=k.id AND v.model_id=?
           ORDER BY k.id LIMIT 513""",(MODEL,)).fetchall()
     pool=[dict(r) for r in rows] if len(rows)<=512 else lexical
+    if len(rows)>512 and pool:
+        with connect(path) as db:
+            for r in pool:
+                v=db.execute("SELECT vector_f32 FROM vectors WHERE record_id=? AND model_id=?",(r["id"],MODEL)).fetchone()
+                r["vector_f32"]=v[0] if v else None
     out=[]
     for r in pool:
         raw=r.pop("vector_f32",None)
