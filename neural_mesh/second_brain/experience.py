@@ -63,4 +63,4 @@ def missing_vectors(path):
         if not db.execute("SELECT 1 FROM sqlite_master WHERE name='experience_receipts'").fetchone():return []
         return [dict(r) for r in db.execute("""SELECT k.id,k.title,k.body FROM experience_receipts e
             JOIN knowledge k ON k.id=e.knowledge_id LEFT JOIN vectors v ON v.record_id=k.id AND v.model_id=?
-            WHERE v.record_id IS NULL ORDER BY e.recorded_at,e.request_id LIMIT 100""",(MODEL,))]
+             WHERE v.record_id IS NULL AND e.status='completed' ORDER BY e.recorded_at,e.request_id LIMIT 100""",(MODEL,))]

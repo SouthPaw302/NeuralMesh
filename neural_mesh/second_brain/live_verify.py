@@ -1,7 +1,6 @@
 """Restore and verify actual private data; only public-safe boolean results are emitted."""
 import sys
-from . import authorized_restore, connect
-from .private_query import candidates
+from . import authorized_restore, connect, search
 
 def main():
     try:
@@ -10,7 +9,7 @@ def main():
             raise ValueError("Empty knowledge store")
         with connect(sys.argv[1]) as db:
             titles=[r[0] for r in db.execute("SELECT title FROM knowledge ORDER BY id LIMIT 10")]
-        found=any(any(r["lexical"] for r in candidates(sys.argv[1],t)["records"]) for t in titles)
+        found=any(search(sys.argv[1],title[:500],limit=1) for title in titles if title)
         if not found: raise ValueError("FTS index has no matching records")
         print("DRIVE_AUTHENTICATED=true SQLITE_INTEGRITY=true SOURCE_RELATIONS=true PRIVATE_SEARCH=true")
     except Exception as e:

@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {rankRecords,formatBrain} from './brain-lookup.mjs';
-import {isBrainRequest,brainQuery} from './brain-intent.mjs';
+import {isBrainRequest,brainQuery,brainSearch} from './brain-intent.mjs';
 const v=(a,b)=>[a,b,...Array(382).fill(0)];
 const rows=[{id:'a',title:'Harness',body:'Agent runtime',confidence:'documented',locator:'https://example.invalid/a',revision:'abc',lexical:false},{id:'b',title:'Unrelated',body:'Other',lexical:false}];
 test('semantic match, provenance, negative control and explicit route',async()=>{
@@ -19,4 +19,10 @@ test('safe fallback, no match and no invented answer',async()=>{
  assert.equal(out.method,'lexical-fallback');assert.equal(out.records.length,1);
  assert.match(formatBrain({status:'no-match',records:[]}),/No matching evidence/);
  assert.match(formatBrain({status:'unavailable',records:[]}),/unavailable/);
+});
+test('private search commands opt into history, general knowledge, or a different project',()=>{
+ assert.deepEqual(brainSearch({message:'Second Brain: calibration'}),{query:'calibration'});
+ assert.deepEqual(brainSearch({message:'Second Brain: history: calibration'}),{query:'calibration',purpose:'history'});
+ assert.deepEqual(brainSearch({message:'Second Brain: general: calibration'}),{query:'calibration',purpose:'general'});
+ assert.deepEqual(brainSearch({message:'Second Brain: project Other Project: calibration'}),{query:'calibration',projectName:'Other Project'});
 });

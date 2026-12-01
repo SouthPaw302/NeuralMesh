@@ -1,12 +1,14 @@
-import tempfile,unittest
+import json,tempfile,unittest
+from contextlib import closing
 from pathlib import Path
 from neural_mesh.second_brain import initialize,check,search
-from neural_mesh.second_brain.maintenance import writer,store_vectors
+from neural_mesh.second_brain.maintenance import knowledge,remember,source,writer,store_vectors
 from neural_mesh.second_brain.experience import append_batch,known_artifacts,missing_vectors
+from neural_mesh.second_brain.private_query import SELF_SOURCE,candidates
 class ExperienceTest(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory();self.db=str(Path(self.tmp.name)/"brain.sqlite3");initialize(self.db)
-        with writer(self.db) as d:
+        with closing(writer(self.db)) as d, d:
             d.execute("INSERT INTO projects VALUES(?,?,?,?,?,?,?,?,?,?)",("nm","123","NeuralMesh","public","main",None,0,"https://example.invalid","test","now"))
     def tearDown(self):self.tmp.cleanup()
     def experience(self,id='01234567-0123-4123-8123-0123456789ab',answer='432'):
@@ -27,3 +29,41 @@ class ExperienceTest(unittest.TestCase):
         good={'artifact':'104','experience':self.experience('01234567-0123-4123-8123-0123456789ad','another answer')}
         stats=append_batch(self.db,[conflict,bad,good]);self.assertEqual((stats['rejected'],stats['inserted']),(2,1))
         self.assertEqual(known_artifacts(self.db),['101','104']);self.assertEqual(check(self.db)['memories'],2)
+
+    def test_factual_retrieval_resolves_scope_authority_and_revision_first(self):
+        episode=dict(self.experience(), question='Calibration', status='rejected')
+        append_batch(self.db,[{'artifact':'101','experience':episode}])
+        owner=remember(self.db,'calibration-owner','Owner calibration rule')
+        with closing(writer(self.db)) as db, db:
+            db.execute("INSERT INTO projects VALUES(?,?,?,?,?,?,?,?,?,?)",('other','456','Other Project','private','main',None,0,'https://example.invalid','test','now'))
+            other=source(db,'other','Other source','private:other','one','drive','private')
+            other_id=knowledge(db,'other',other,'architecture','Calibration other project','Other calibration','manual-review')
+            old=source(db,'nm','Old source',SELF_SOURCE+'old/docs/calibration.md','old')
+            current=source(db,'nm','Current source',SELF_SOURCE+'new/docs/calibration.md','new')
+            db.execute("INSERT INTO metadata VALUES(?,?)",('self-file:docs/calibration.md',json.dumps({'source':current})))
+            old_id=knowledge(db,'nm',old,'architecture','Calibration old','Older calibration','documented')
+            current_id=knowledge(db,'nm',current,'architecture','Calibration current','Current calibration','documented')
+            general=knowledge(db,'nm',current,'general','Calibration reference','Reviewed calibration','manual-review')
+            knowledge(db,'nm',current,'general','Calibration provisional','Provisional calibration','documented')
+            superseded=knowledge(db,'nm',current,'architecture','Calibration superseded','Old fact','manual-review')
+            db.execute('UPDATE knowledge SET supersedes=? WHERE id=?',(superseded,current_id))
+        store_vectors(self.db,[{'id':i,'vector':[1]+[0]*383} for i in (old_id,superseded,other_id)])
+        evidence=candidates(self.db,'calibration',vector=[1]+[0]*383)['records']
+        self.assertEqual({r['id'] for r in evidence},{owner,current_id,general})
+        self.assertEqual([r['id'] for r in candidates(self.db,'calibration',purpose='general')['records']],[general])
+        self.assertEqual([r['id'] for r in candidates(self.db,'calibration',project_name='Other Project')['records']],[other_id])
+        archived=candidates(self.db,'calibration',purpose='history')['records']
+        self.assertEqual(len(archived),1)
+        self.assertIn('rejected',archived[0]['body'])
+        self.assertEqual(missing_vectors(self.db),[])
+
+    def test_vector_retrieval_survives_the_previous_record_cutoff(self):
+        with closing(writer(self.db)) as db, db:
+            revision=source(db,'nm','Fixture source','private:fixture','one','drive','private')
+            target=knowledge(db,'nm',revision,'architecture','Automobile','A yellow automobile','documented')
+            for i in range(512):
+                knowledge(db,'nm',revision,'architecture',f'Inventory {i}','An inventory entry','documented')
+        store_vectors(self.db,[{'id':target,'vector':[1]+[0]*383}])
+        hit=candidates(self.db,'car colour',vector=[1]+[0]*383)['records']
+        self.assertEqual([r['id'] for r in hit],[target])
+        self.assertFalse(hit[0]['lexical'])
