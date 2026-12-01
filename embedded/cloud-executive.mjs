@@ -1,8 +1,35 @@
 // Stage 22 executive layer: intent constraints over the existing learned router.
+import {readFileSync} from 'node:fs';
 import {isBrainRequest,brainCommand} from './brain-intent.mjs';
 import {arithmetic} from './fast-arithmetic.mjs';
 export const supported=['generation','translation','math','coding','reasoning','sentiment','entities','embedding'];
-export const publicIdentity='NeuralMesh is an experimental system of ten locked open-weight model families, with a MiniLM semantic encoder, learned specialist routing, and a pinned Qwen3.5-4B Cortex executive. A Vercel interface submits bounded research requests to GitHub Actions. Ordinary social chat and simple definitions use Cortex; substantive questions activate eight or twenty cognitive workers with sparse adaptive semantic connections, peer review and Cortex synthesis. Explicit specialists and exact deterministic operations retain their existing paths. I can translate, calculate, generate code and text, and answer from supplied documents. The private Second Brain supports owner-approved facts, episodic journals and evaluated routing and synaptic checkpoints; journal commits are asynchronous. Browser memory is separately opt-in. I do not have independent web access, human consciousness, unlimited memory, or automatic model-weight training. My generated answers can be wrong.';
+const cortex=JSON.parse(readFileSync(new URL('./cortex-executive-lock.json',import.meta.url),'utf8'));
+const {embedding}=JSON.parse(readFileSync(new URL('./verified-model-lock.json',import.meta.url),'utf8'));
+export const publicIdentity=[
+ 'I am NeuralMesh, an experimental assistant. My conversation and synthesis model is '+cortex.repo+' (revision '+cortex.revision+').',
+ 'I use '+embedding.repo+' to find relevant material and prioritize specialist contributions. GitHub Actions runs the models, and Second Brain can supply private project knowledge and saved memories.',
+ 'I can calculate, generate code and text, translate, and answer from supplied documents. My answers can be wrong.'
+].join('\n\n');
+
+const identityQuestions=[
+ /^(?:(?:who|what) are you|(?:who|what) is NeuralMesh|what can you do)$/i,
+ /^(?:(?:describe|tell me about) (?:yourself|your (?:architecture|capabilities))|how (?:do you|does NeuralMesh) work)$/i,
+ /^(?:which|what) (?:(?:AI|base|chat|(?:large )?language) )?(?:models?|LLM) (?:are you(?: (?:using|running))?|do you (?:use|run)|powers? (?:you|NeuralMesh)|(?:is|are) (?:running|active))$/i
+];
+const translationRequest=/^(?:please\s+)?(?:translate|give the english (?:translation|equivalent)|traducir|traduce)\b/i;
+
+function asksRuntimeIdentity(message){
+ const question=message.replace(/^please\s+/i,'').replace(/[?.!\s]+$/,'').replace(/\s+(?:exactly|internally|please)$/i,'');
+ return identityQuestions.some(pattern=>pattern.test(question));
+}
+
+function supportsTranslation(s){
+ const instruction=s.split(/[:\n]/,1)[0];
+ const source=instruction.match(/\b(?:from|del)\s+(?:the\s+)?([\p{L}]+)/iu)?.[1];
+ const spanishRequest=/^(?:traducir|traduce)\b/i.test(instruction);
+ const target=instruction.match(spanishRequest?/\b(?:a|al)\s+([\p{L}]+)/iu:/\b(?:to|into)\s+(?:the\s+)?([\p{L}]+)/iu)?.[1];
+ return (!source||/^(?:spanish|espa[nñ]ol)$/i.test(source))&&(!target||/^(?:english|ingl[eé]s)$/i.test(target));
+}
 // A numerical fact or the word "evaluate" does not by itself require a math model.
 // Deterministic arithmetic remains a separate, faster path.
 export function mathIntent(q){
@@ -11,7 +38,7 @@ export function mathIntent(q){
  const s=q.message.trim();
  // Explicit non-math deliverables take precedence over math mentioned in their input.
  if(isBrainRequest(q)||/^(?:remember|retain|store|save|recall|what (?:do you remember|did i tell you|have i told you))\b/i.test(s))return false;
- if(/^(?:translate|give the english (?:translation|equivalent)|traducir|traduce)\b/i.test(s))return false;
+ if(translationRequest.test(s))return false;
  if(/(?:write|implement|create|return|debug|fix)\b.{0,90}\b(?:python|function|code|program|algorithm|script)\b/i.test(s))return false;
  if(/^(?:extract|identify|list|label|find)\s+(?:the )?(?:named entities|names of (?:people|persons|organizations|cities|places))\b/i.test(s)||/^(?:create|return|generate|compute|produce)\s+(?:a |an |the )?(?:semantic |numerical )?(?:embedding(?: vector)?|vector)\b/i.test(s)||/^(?:classify|analy[sz]e|determine|judge)\s+(?:the )?(?:sentiment|tone)\b/i.test(s))return false;
  if(arithmetic(s))return true;
@@ -35,12 +62,14 @@ export function mathIntent(q){
 export function choose(q,learned){
  if(isBrainRequest(q))return {role:'knowledge',reason:'explicit-second-brain'};
  if((q.mode==='auto'||q.mode==='math')&&arithmetic(q.message))return {role:'arithmetic',reason:'exact-arithmetic'};
- if(q.mode!=='auto')return {role:q.mode,reason:'explicit-mode'};
  const s=q.message.trim();
+ if((q.mode==='auto'||q.mode==='translation')&&translationRequest.test(s)){
+  return supportsTranslation(s)?{role:'translation',reason:'explicit-translation'}:{role:'generation',reason:'translation-language-pair'};
+ }
+ if(q.mode!=='auto')return {role:q.mode,reason:'explicit-mode'};
  if(/^(?:remember|retain|store|save) (?:this|the following)(?:\s*[:—-]|\s+fact\s*:)/i.test(s))return {role:'memory-write',reason:'explicit-memory'};
  if(/^(?:what (?:do you remember|did i tell you|have i told you)|recall)\b/i.test(s))return {role:'memory-read',reason:'explicit-recall'};
- if(/^(?:what|who) are you\b|^describe (?:yourself|your architecture|your capabilities)|^how (?:do you|does neuralmesh) work\b/i.test(s))return {role:'identity',reason:'manifest'};
- if(/^(?:translate|give the english (?:translation|equivalent))\b/i.test(s))return {role:'translation',reason:'explicit-translation'};
+ if(asksRuntimeIdentity(s))return {role:'identity',reason:'manifest'};
  if(/^(?:extract|identify|list|label|find) (?:the )?(?:named entities|names of (?:people|persons|organizations|cities|places))\b/i.test(s))return {role:'entities',reason:'explicit-entities'};
  if(/^(?:create|return|generate|compute|produce) (?:a |an |the )?(?:semantic |numerical )?(?:embedding(?: vector)?|vector)\b/i.test(s))return {role:'embedding',reason:'explicit-embedding'};
  if(/^(?:classify|analy[sz]e|determine|judge) (?:the )?(?:sentiment|tone)\b/i.test(s))return {role:'sentiment',reason:'explicit-sentiment'};
@@ -64,8 +93,8 @@ export function logic(s){const m=s.match(/^all\s+(.+?)\s+are\s+(.+?)[.!]\s+some\
 export function topicFlag(question,answer){const m=question.match(/^\s*(?:explain|define|describe)\s+(?:what\s+)?(?:an?\s+|the\s+)?(.+?)(?:\s+(?:is|are)\b|\s+in (?:simple|plain|brief) terms\b|[.!?]|$)/i);if(!m)return [];const terms=m[1].toLowerCase().match(/[\p{L}\p{N}]{3,}/gu)??[];const significant=terms.filter(x=>!['what','how','why','please','about','this','that'].includes(x));if(!significant.length)return [];const t=(typeof answer==='string'?answer:answer?.[0]?.generated_text??'').toLowerCase();return significant.some(x=>t.includes(x))?[]:['topic-not-addressed'];}
 
 export function needsLearnedRoute(q){return q.mode==='auto'&&choose(q,null).reason==='conversation-default';}
-export function needsModels(q){if(q.feedback?.length&&!isBrainRequest(q))return true;const r=choose(q,null).role;if(r==='arithmetic'||r==='identity'||r==='memory-write'||r==='unverified-event')return false;if(r==='logic'&&logic(q.message))return false;if(r==='knowledge'&&brainCommand(q)==='graph')return false;return true;}
-export function needsBrain(q){return isBrainRequest(q)||needsLearnedRoute(q)||!!q.feedback?.length||(choose(q,null).role==='generation'&&!/^(?:hi|hello|hey|thanks|thank you|bye)[.!?\s]*$/i.test(q.message.trim()));}
+export function needsModels(q){const r=choose(q,null).role;if(r==='identity')return false;if(q.feedback?.length&&!isBrainRequest(q))return true;if(r==='arithmetic'||r==='memory-write'||r==='unverified-event')return false;if(r==='logic'&&logic(q.message))return false;if(r==='knowledge'&&brainCommand(q)==='graph')return false;return true;}
+export function needsBrain(q){const {role,reason}=choose(q,null);if(role==='identity')return false;return isBrainRequest(q)||reason==='conversation-default'||!!q.feedback?.length||(role==='generation'&&reason!=='translation-language-pair'&&!/^(?:hi|hello|hey|thanks|thank you|bye)[.!?\s]*$/i.test(q.message.trim()));}
 export const wantsExample=q=>/\b(?:example|illustrat(?:e|ion)|analogy)\b/i.test(q);
 export function conversationRole(q){return !definitionQuestion(q)&&q.mode==='auto'&&(/^(?:please\s+)?(?:explain|describe|define|compare|why|how (?:does|do|can|would)|can a)\b/i.test(q.message)||wantsExample(q.message))?'coding':'generation';}
 // Keep the established budget on ordinary definition questions; shortening it caused truncation.

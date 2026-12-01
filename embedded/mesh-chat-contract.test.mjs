@@ -34,6 +34,15 @@ test('ordinary social chat and simple specialist tasks do not invoke the full me
  assert.equal(slotsFor(q('Can simple components exhibit collective intelligence? Explain with an example.')).length,20);
  assert.equal(meshTier({...q('Explain this document.'),context:'A source passage.'}),20);
 });
+test('phrasing and length alone do not increase mesh capacity',()=>{
+ for(const message of ['Which model are you running?','Explain what a checksum is.','What is an ecosystem? Please keep the definition suitable for a reader who is just starting to learn the topic.','Translate into French: Hola']){
+  assert.equal(meshTier(q(message)),0,message);
+ }
+ for(const message of ['Why is the sky blue?','Analyze why the sky is blue.','Explain why the sky is blue in depth.','Why is the sky blue? '+ 'Please explain the same question in plain language. '.repeat(5)]){
+  assert.equal(meshTier(q(message)),8,message);
+ }
+ assert.equal(meshTier(q('Why is the sky blue? Why are sunsets red?')),20);
+});
 test('examples must be separate substantive contributions',()=>{
  assert.equal(exampleText('For example, let me know if you have questions.'),'');
  assert.equal(exampleText('For example, I agree with you about collective intelligence.'),'');

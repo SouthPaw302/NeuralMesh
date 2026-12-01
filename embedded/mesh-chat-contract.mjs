@@ -3,13 +3,15 @@ import {choose,logic,quality,answerFlags,wantsExample,mathIntent} from './cloud-
 // Capacity is selected by intent, not by the mere existence of 20 slots.
 export function meshTier(q){
  if(q.mode!=='auto')return 0;
- const role=choose(q,null).role,s=q.message.trim();
+ const {role,reason}=choose(q,null);
+ const s=q.message.trim().replace(/^(?:please\s+)?(?:analy[sz]e|explain|describe|evaluate)\s+(?=(?:why|how|what|whether|which)\b)/i,'');
+ if(reason==='translation-language-pair')return 0;
  if(role==='logic'&&logic(s))return 0;
  if(!['generation','reasoning','logic'].includes(role))return 0;
  if(role==='reasoning'||role==='logic'||q.context?.trim())return 20;
- if(wantsExample(s)||/\b(?:compare|evaluate|analyze|analyse|tradeoffs?|counterarguments?|step.by.step|pros and cons|multiple|in depth)\b/i.test(s)||((s.match(/\?/g)??[]).length>1)||s.length>220)return 20;
+ if(wantsExample(s)||/\b(?:trade[- ]?offs?|counterarguments?|pros and cons)\b/i.test(s)||(s.match(/\?/g)??[]).length>1)return 20;
  if(/^(?:hi|hello|hey|good (?:morning|evening|afternoon)|thanks|thank you|how are you|how's it going|nice to meet you|goodbye|bye|hola|gracias|buenos d[ií]as)[!.?\s]*$/i.test(s))return 0;
- if(/^(?:what (?:is|are)|define)\b/i.test(s)&&!/\b(?:difference|relationship|cause|effect|between|versus|why|how)\b/i.test(s)&&s.length<110)return 0;
+ if(/^(?:what (?:is|are)\b|define\b|what [^?.!]+ (?:is|are)[?.!\s]*$)/i.test(s)&&!/\b(?:difference|relationship|cause|effect|between|versus|why|how)\b/i.test(s))return 0;
  if(/^(?:yes|no|ok(?:ay)?|sure|great|continue|go on|tell me more|really|interesting)[!.?\s]*$/i.test(s)&&!q.history?.length)return 0;
  return 8;
 }
