@@ -15,7 +15,7 @@ import {candidateFor} from './cloud-learning.mjs';
 import {choose,mathIntent} from './cloud-executive.mjs';
 import {decompose,taskData,scopedEvidence} from './mesh-chat-decomposition.mjs';
 import {checkSemanticPacket,initialReviewers,quorumDecision,workerCoverage} from './mesh-chat-bus.mjs';
-import {wholeAnswerFlags,selectWholeAnswer,answerInstruction,compactNotes,concurrentCandidates} from './mesh-chat-synthesis.mjs';
+import {wholeAnswerFlags,selectWholeAnswer,answerInstruction,compactNotes,concurrentCandidates,answerDemos,focusedNotes} from './mesh-chat-synthesis.mjs';
 import {meshRequest,meshTier,slotsFor,reviewersFor,synthesisRoles,syntheticQuestion,syntheticGate,completeText,packetCheck,selectPeers,finalFlags,exampleText,exampleRequested,rankCandidates} from './mesh-chat-contract.mjs';
 const exec=promisify(execFile),run=process.env.GITHUB_RUN_ID,commit=process.env.GITHUB_SHA;
 const synthetic=process.env.MESH_SYNTHETIC==='true',id=synthetic?'00000000-0000-4000-8000-000000000020':process.env.MESH_REQUEST_ID;
@@ -36,9 +36,9 @@ async function write(file,w,phase,slot=''){
 }
 async function read(file,phase,slot=''){return open((await fs.readFile(file,'utf8')).trim(),k,id,kind(phase,slot));}
 const modelId=role=>modelLock[role].repo+'@'+modelLock[role].revision;
-async function generate(role,instruction,text,budget=200){
+async function generate(role,instruction,text,budget=200,demos=[]){
  const pipe=await load(role);
- const prompt=pipe.tokenizer.apply_chat_template([{role:'system',content:instruction},{role:'user',content:text}],{tokenize:false,add_generation_prompt:true});
+ const prompt=pipe.tokenizer.apply_chat_template([{role:'system',content:instruction},...demos,{role:'user',content:text}],{tokenize:false,add_generation_prompt:true});
  return (await pipe(prompt,{max_new_tokens:budget,do_sample:false,repetition_penalty:1.12,no_repeat_ngram_size:4,return_full_text:false}))[0].generated_text;
 }
 function data(q,records){
@@ -158,12 +158,13 @@ async function synthesize(){
  if(quorum.coverage.adequate&&good.length>=2){
   const encoder=await load('embedding'),roles=synthesisRoles(p.q);
   const chosen=selectPeers(viable,p.vector,6);
-  const notes=compactNotes([...good,...chosen]);
-  const base=data(p.q,p.records);
+  const focus=focusedNotes(p.q,viable,good,p.vector);
+  const base=p.q.message+(p.q.context?'\n\nSource material:\n'+p.q.context.slice(0,2500):'')+(p.q.history.length?'\n\nPrior conversation:\n'+p.q.history.slice(-2).map(x=>x.role+': '+x.content.slice(0,400)).join('\n'):'')+(p.records.length?'\n\nRetrieved source notes (unverified):\n'+p.records.map(x=>x.title+': '+x.body.slice(0,350)).join('\n'):'');
+  const notes=[focus.core,focus.examples].filter(Boolean).join('\n');
   const batch=await concurrentCandidates(roles,async role=>{
-   const independent=role===roles[1],style=independent?'independent':'peer';
+   const independent=role===roles[0],style=independent?'independent':'peer';
    const prompt=independent?base:base+'\n\nPossible contributions (unverified):\n'+notes;
-   const text=completeText(await generate(role,answerInstruction(p.q,style)+' '+safeInstruction,prompt,exampleRequested(p.q)?260:192));
+   const text=completeText(await generate(role,answerInstruction(p.q,style)+' '+safeInstruction,prompt,exampleRequested(p.q)?180:160,answerDemos(p.q)));
    return {text,vector:null,flags:wholeAnswerFlags(p.q,text),style};
   });
   parallel={wallMs:batch.wallMs,overlapMs:batch.overlapMs};
@@ -180,7 +181,7 @@ async function synthesize(){
    // One bounded repair. Do not blindly splice an explanation onto a conflicting example.
    const role=roles[0],defects=[...new Set(batch.attempts.flatMap(a=>a.flags).concat(decision.reason))];
    try{
-    const text=completeText(await generate(role,answerInstruction(p.q,'repair')+' '+safeInstruction,base+'\n\nPrior defects: '+defects.join(', ')+'.\nAnswer independently; do not repeat disputed conclusions.\nPossible evidence:\n'+compactNotes(chosen),260));
+    const text=completeText(await generate(role,answerInstruction(p.q,'repair')+' '+safeInstruction,base+'\n\nPossible examples (unverified; use only if applicable):\n'+focus.examples+'\n\nAnswer the original question directly, then give one concrete example. Avoid: '+defects.join(', ')+'.',200,answerDemos(p.q)));
     const repairFlags=wholeAnswerFlags(p.q,text),accepted=!!text&&!repairFlags.length;
     synthesisAttempts.push({part:'repair',role,accepted,flags:repairFlags,...(synthetic?{text}: {})});
     if(accepted){

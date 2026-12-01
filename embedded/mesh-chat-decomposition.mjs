@@ -89,7 +89,8 @@ export function decompose(q,records=[]){
    if(source||memory.length)scope='context';
   }
   if(s.role==='math'&&mathIntent(q))role='math';
-  const instruction=goal+' '+s.instruction+(s.group==='application'&&exampleRequested(q)?' The user explicitly requested an example; give a specific, distinct example.':'');
+  const exampleAngles=['Find an actual biological or natural example if appropriate; name the system, its parts, and the outcome.','Find an actual engineered or technical example if appropriate; explain its mechanism.','Find an actual everyday example if appropriate; distinguish it from an analogy.','Find a real boundary case or counterexample; state exactly which claim it supports.'];
+  const instruction=s.group==='application'&&exampleRequested(q)?exampleAngles[i%4]+' Give one concise concrete example that answers the exact question. Do not invent a scenario or repeat the premise. The user explicitly requested an example.':goal+' '+s.instruction;
   return {id:s.id,group:s.group,role,instruction,focus,facetIndex,profile,scope,sourceIndex,question,budget:s.group==='intent'?96:s.group==='critique'?136:160};
  });
 }

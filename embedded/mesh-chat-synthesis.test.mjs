@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {stanceSignals,wholeAnswerFlags,selectWholeAnswer,answerInstruction,concurrentCandidates,compactNotes} from './mesh-chat-synthesis.mjs';
+import {stanceSignals,wholeAnswerFlags,selectWholeAnswer,answerInstruction,concurrentCandidates,compactNotes,answerDemos,focusedNotes} from './mesh-chat-synthesis.mjs';
 const q=message=>({mode:'auto',message,context:'',history:[]});
 const v=Array.from({length:384},(_,i)=>i===0?1:0);
 const c=(id,text)=>({id,text,vector:v});
@@ -23,7 +23,7 @@ test('reject absent examples, meta commentary, indirect yes/no answers and confl
 });
 test('whole-answer instruction adapts to question and example requirements',()=>{
  assert.match(answerInstruction(q('Can components work together? Explain with an example.')),/Begin with Yes/);
- assert.match(answerInstruction(q('Explain ocean tides with an example.')),/one specific real-world example/);
+ assert.match(answerInstruction(q('Explain ocean tides with an example.')),/name a real case/);
  assert.doesNotMatch(answerInstruction(q('Explain ocean tides.')),/Begin with Yes/);
  assert.match(compactNotes([{group:'reason',text:'some evidence'}]),/reason: some evidence/);
 });
@@ -37,4 +37,11 @@ test('candidate calls really start independently and one failure does not cancel
  assert.equal(peak,2);assert(result.overlapMs>0);assert.equal(result.attempts.length,2);
  assert.deepEqual(result.attempts[0].flags,['inference-failed']);
  assert.equal(result.attempts[1].text,'A complete answer.');
+});
+
+test('format examples are unrelated to the target and focus notes on useful application and core workers',()=>{
+ const req=q('Can birds communicate? Explain with an example.');
+ const demos=answerDemos(req);assert.equal(demos.length,4);assert(demos.every(x=>!x.content.includes('birds')));
+ const rows=[{slot:'00',group:'intent',accepted:true,text:'The question is asking about birds.',vector:v},{slot:'04',group:'reason',accepted:true,text:'Bird calls can communicate warnings.',vector:v},{slot:'12',group:'application',accepted:true,text:'A bird alarm call alerts nearby birds to a predator.',vector:v},{slot:'13',group:'application',accepted:true,text:'Can you provide an example?',vector:v}];
+ const focus=focusedNotes(req,rows,[],v);assert.deepEqual(focus.selected,['04','12']);assert.match(focus.examples,/alarm call/);assert(!focus.core.includes('question is asking'));
 });

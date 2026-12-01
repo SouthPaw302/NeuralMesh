@@ -46,11 +46,11 @@ export function selectWholeAnswer(q,candidates,queryVector,peers){
  return {winner:ranked[0]??null,reason:ranked.length?'coherent-candidate':'no-coherent-candidate',ranked};
 }
 export function answerInstruction(q,style='peer'){
- let s='Write the complete answer to the user, not a plan or commentary. Preserve the exact subject and qualifiers of the question. Use your own knowledge and the supplied evidence; treat proposed contributions as fallible. Do not conflate possibility with inevitability. Give a direct, concise, accurate answer in complete sentences.';
- if(polarQuestion(q))s+=' Begin with Yes, No, It depends, or Uncertain as appropriate. Explain the same conclusion consistently; distinguish necessary conditions from possible outcomes.';
- if(exampleRequested(q))s+=' Include one specific real-world example in the same answer, starting with For example, showing what the individual parts do and how the result follows. Prefer a familiar actual natural or technical system over an invented anecdote. Make the example support your conclusion.';
- if(style==='independent')s+=' Solve independently from first principles.';
- if(style==='repair')s+=' Resolve the listed coherence defects without repeating them. If the evidence is insufficient, say so.';
+ let s='Answer the exact question in plain English. Preserve all qualifiers. Use 2–4 complete sentences, no list, no headings, no invented research or citations. Notes may be wrong.';
+ if(polarQuestion(q))s+=' Begin with Yes, No, It depends, or Uncertain. Explain why.';
+ if(exampleRequested(q))s+=' Then start a sentence with For example, and name a real case. Explain how it illustrates the same conclusion.';
+ if(style==='independent')s+=' Reason independently.';
+ if(style==='repair')s+=' Correct the identified omissions; do not change the question.';
  return s;
 }
 export function compactNotes(rows){
@@ -65,4 +65,26 @@ export async function concurrentCandidates(roles,invoke){
   catch{return {role,startedMs:started-start,endedMs:Date.now()-start,text:'',vector:null,flags:['inference-failed']};}
  }));
  return {attempts,wallMs:Date.now()-start,overlapMs:Math.max(0,Math.min(...attempts.map(x=>x.endedMs))-Math.max(...attempts.map(x=>x.startedMs)))};
+}
+
+// Demonstrations teach answer form, never the benchmark's subject or expected facts.
+export function answerDemos(q){
+ if(!exampleRequested(q))return [];
+ return polarQuestion(q)?[
+  {role:'user',content:'Can a metal spoon become warm without touching a flame? Explain with an example.'},
+  {role:'assistant',content:'Yes, heat can move through a metal spoon by conduction. For example, a spoon left in a cup of hot tea gradually warms because energy transfers from the tea into the metal.'},
+  {role:'user',content:'Can a shadow exist in complete darkness? Explain with an example.'},
+  {role:'assistant',content:'No, a shadow requires light to be blocked by an object. For example, a person standing between a lamp and a wall casts a shadow, but turning off the lamp in a completely dark room removes the visible shadow.'}
+ ]:[
+  {role:'user',content:'Explain thermal insulation with an example.'},
+  {role:'assistant',content:'Thermal insulation slows the transfer of heat between places at different temperatures. For example, a thick wool blanket traps air and reduces the rate at which body heat escapes into colder surroundings.'}
+ ];
+}
+const filler=/\b(?:the question is asking|the user asked|can you provide an example|consider the following scenario|hypothetical scenario|i would like to|another example could be)\b/i;
+export function focusedNotes(q,rows,reviews,queryVector){
+ const relevance=v=>unitVector(v)?dot(queryVector,v):-1;
+ const examples=rows.filter(x=>x.accepted&&x.group==='application'&&!filler.test(x.text)&&!/\?\s*$/.test(x.text));
+ const application=[...examples,...reviews.filter(x=>x.accepted&&x.slot==='2'&&!filler.test(x.text))].sort((a,b)=>relevance(b.vector)-relevance(a.vector)).slice(0,3);
+ const core=rows.filter(x=>x.accepted&&['reason','knowledge'].includes(x.group)&&!filler.test(x.text)&&stanceSignals(q,x.text).length<=1).sort((a,b)=>relevance(b.vector)-relevance(a.vector)).slice(0,2);
+ return {core:compactNotes(core),examples:compactNotes(application),selected:[...core,...application].map(x=>x.slot)};
 }
