@@ -1,0 +1,40 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {stanceSignals,wholeAnswerFlags,selectWholeAnswer,answerInstruction,concurrentCandidates,compactNotes} from './mesh-chat-synthesis.mjs';
+const q=message=>({mode:'auto',message,context:'',history:[]});
+const v=Array.from({length:384},(_,i)=>i===0?1:0);
+const c=(id,text)=>({id,text,vector:v});
+test('detect explicit and predicate-level contradiction without treating qualified possibility as a denial',()=>{
+ const req=q('Can a system of individually unintelligent components exhibit intelligence collectively? Explain with an example.');
+ assert.deepEqual(stanceSignals(req,'Yes, components can exhibit intelligence collectively. The system cannot exhibit intelligence collectively.'),[-1,1]);
+ assert.deepEqual(stanceSignals(req,'Yes, such components can exhibit intelligence collectively. This does not necessarily happen in every system.'),[1]);
+ assert(wholeAnswerFlags(req,'Yes, components can exhibit intelligence collectively. The answer is no. For example, ants use scent trails to coordinate food collection.').includes('contradictory-stance'));
+ assert(!wholeAnswerFlags(req,'Yes, simple components can exhibit intelligence collectively through local interactions. For example, ants follow and reinforce scent trails, allowing a colony to find a short route to food.').length);
+});
+test('reject absent examples, meta commentary, indirect yes/no answers and conflicting candidates',()=>{
+ const req=q('Can simple components work collectively? Explain with an example.');
+ assert(wholeAnswerFlags(req,'Yes, components can work collectively.').includes('missing-substantive-example'));
+ assert(wholeAnswerFlags(req,'The user asked for a general response.').includes('meta-answer'));
+ assert(wholeAnswerFlags(req,'Components work collectively. For example, ants follow scent trails to coordinate food collection.').includes('missing-direct-stance'));
+ const a=c('a','Yes, simple components can work collectively. For example, ants follow and reinforce scent trails to find food.');
+ const b=c('b','No, isolated components cannot work collectively. For example, independent machines without communication cannot share tasks effectively.');
+ assert.equal(selectWholeAnswer(req,[a,b],v,[]).reason,'candidate-disagreement');
+ assert.equal(selectWholeAnswer(req,[a],v,[]).winner.id,'a');
+});
+test('whole-answer instruction adapts to question and example requirements',()=>{
+ assert.match(answerInstruction(q('Can components work together? Explain with an example.')),/Begin with Yes/);
+ assert.match(answerInstruction(q('Explain ocean tides with an example.')),/one specific real-world example/);
+ assert.doesNotMatch(answerInstruction(q('Explain ocean tides.')),/Begin with Yes/);
+ assert.match(compactNotes([{group:'reason',text:'some evidence'}]),/reason: some evidence/);
+});
+test('candidate calls really start independently and one failure does not cancel the other',async()=>{
+ let active=0,peak=0;
+ const result=await concurrentCandidates(['coding','generation'],async role=>{
+  active++;peak=Math.max(peak,active);await new Promise(r=>setTimeout(r,20));active--;
+  if(role==='coding')throw Error('fixture failure');
+  return {text:'A complete answer.',vector:v,flags:[]};
+ });
+ assert.equal(peak,2);assert(result.overlapMs>0);assert.equal(result.attempts.length,2);
+ assert.deepEqual(result.attempts[0].flags,['inference-failed']);
+ assert.equal(result.attempts[1].text,'A complete answer.');
+});
