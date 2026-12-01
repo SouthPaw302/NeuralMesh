@@ -14,6 +14,7 @@ import {acceptedCheckpoint} from './brain-maintenance.mjs';
 import {candidateFor} from './cloud-learning.mjs';
 import {choose,mathIntent} from './cloud-executive.mjs';
 import {decompose,taskData,scopedEvidence} from './mesh-chat-decomposition.mjs';
+import {checkSemanticPacket,initialReviewers,quorumDecision,workerCoverage} from './mesh-chat-bus.mjs';
 import {meshRequest,meshTier,slotsFor,reviewersFor,synthesisRoles,syntheticQuestion,syntheticGate,completeText,packetCheck,selectPeers,finalFlags,exampleText,exampleRequested,rankCandidates} from './mesh-chat-contract.mjs';
 const exec=promisify(execFile),run=process.env.GITHUB_RUN_ID,commit=process.env.GITHUB_SHA;
 const synthetic=process.env.MESH_SYNTHETIC==='true',id=synthetic?'00000000-0000-4000-8000-000000000020':process.env.MESH_REQUEST_ID;
@@ -67,15 +68,19 @@ async function plan(){
   const v=await embed(s.instruction+' '+s.focus),learned=classify(cp,v);
   tasks.push({...s,learned,vector:v,model:modelId(s.role)});
  }
- const p=wrap({schema:'neuralmesh-chat-plan-v1',run,commit,id,q,vector,route,learnedRoute,tasks,records,memoryStatus:memory.status,learning,started:Date.now()});
+ const reviewFocus={};for(const r of reviewersFor(q))reviewFocus[r.id]=await embed(q.message+' '+r.focus);
+ const reviewSlots=initialReviewers(q).map(r=>r.id);
+ const p=wrap({schema:'neuralmesh-chat-plan-v1',run,commit,id,q,vector,route,learnedRoute,tasks,reviewFocus,reviewSlots,records,memoryStatus:memory.status,learning,started:Date.now()});
  await write(path.join(temp,'mesh-plan','plan.txt'),p,'plan');
- if(process.env.GITHUB_OUTPUT)await fs.appendFile(process.env.GITHUB_OUTPUT,'slots='+JSON.stringify(tasks.map(t=>t.id))+'\n');
- console.log(JSON.stringify({mesh:'plan',workers:tasks.length,recalled:records.length,memoryStatus:memory.status,route,learnedRoute,mathAllowed,profiles:[...new Set(tasks.map(t=>t.profile))],facets:new Set(tasks.map(t=>t.facetIndex)).size,roles:tasks.reduce((a,t)=>(a[t.role]=(a[t.role]??0)+1,a),{})}));
+ if(process.env.GITHUB_OUTPUT)await fs.appendFile(process.env.GITHUB_OUTPUT,'slots='+JSON.stringify(tasks.map(t=>t.id))+'\nreview_slots='+JSON.stringify(reviewSlots)+'\n');
+ console.log(JSON.stringify({mesh:'plan',workers:tasks.length,initialReviewers:reviewSlots,recalled:records.length,memoryStatus:memory.status,route,learnedRoute,mathAllowed,profiles:[...new Set(tasks.map(t=>t.profile))],facets:new Set(tasks.map(t=>t.facetIndex)).size,roles:tasks.reduce((a,t)=>(a[t.role]=(a[t.role]??0)+1,a),{})}));
 }
 async function getPlan(){
  const w=await read(path.join(temp,'mesh-plan','plan.txt'),'plan'),p=unwrap(w);
  assert.equal(p.schema,'neuralmesh-chat-plan-v1');assert.equal(p.run,run);assert.equal(p.commit,commit);assert.equal(p.id,id);assert.equal(p.tasks.length,meshTier(p.q));assert(unit(p.vector));assert.deepEqual(p.tasks.map(x=>x.id),slotsFor(p.q).map(x=>x.id));
  mathAllowed=mathIntent(p.q);
+ assert.deepEqual(p.reviewSlots,initialReviewers(p.q).map(r=>r.id));
+ assert.deepEqual(Object.keys(p.reviewFocus).sort(),reviewersFor(p.q).map(r=>r.id).sort());assert(Object.values(p.reviewFocus).every(unit));
  const expected=decompose(p.q,p.records);
  for(const t of p.tasks){const {learned,vector,model,...assignment}=t;assert.deepEqual(assignment,expected.find(s=>s.id===t.id));assert.equal(model,modelId(t.role));assert(unit(vector));if(t.role==='reasoning')assert(scopedEvidence(p.q,p.records,t));}
  return {w,p};
@@ -91,44 +96,66 @@ async function worker(slot){
    if(answer&&context.includes(answer)&&native.score>=.15)text=answer;
   }else text=completeText(await generate(t.role,t.instruction+' Provide one specific useful contribution, not a greeting. '+safeInstruction,taskData(p.q,p.records,t),t.budget));
  }catch{failed=true;}
+ text=text.slice(0,1800);let vector=null;
+ if(text)try{vector=await encode(await load('embedding'),text);}catch{failed=true;text='';}
  const accepted=!!text;
- const packet=wrap({schema:'neuralmesh-chat-packet-v1',run,commit,request:id,planHash:w.sha256,phase:'worker',slot,role:t.role,group:t.group,model:t.model,accepted,text:text.slice(0,1800),native,ms:Date.now()-start,failed});
+ const packet=wrap({schema:'neuralmesh-chat-packet-v1',run,commit,request:id,planHash:w.sha256,phase:'worker',slot,role:t.role,group:t.group,model:t.model,accepted,text,encoder:modelId('embedding'),vector,native,ms:Date.now()-start,failed});
  await write(path.join(temp,'mesh-worker',slot+'.txt'),packet,'worker',slot);
- console.log(JSON.stringify({mesh:'worker',slot,role:t.role,profile:t.profile,facetIndex:t.facetIndex,scope:t.scope,budget:t.budget,accepted,failed,ms:Date.now()-start,models:telemetry,...(synthetic?{contribution:text}: {})}));
+ console.log(JSON.stringify({mesh:'worker',slot,role:t.role,profile:t.profile,facetIndex:t.facetIndex,scope:t.scope,budget:t.budget,accepted,failed,vectorProduced:!!vector,ms:Date.now()-start,models:telemetry,...(synthetic?{contribution:text}: {})}));
 }
 async function getWorkers(w,p){
  const rows=[];
  for(const t of p.tasks){
   const x=await read(path.join(temp,'mesh-workers',t.id+'.txt'),'worker',t.id);
-  rows.push({...packetCheck(unwrap(x),{run,commit,id,planHash:w.sha256,phase:'worker',slot:t.id,role:t.role,model:t.model}),sha256:x.sha256});
+  const row=checkSemanticPacket(packetCheck(unwrap(x),{run,commit,id,planHash:w.sha256,phase:'worker',slot:t.id,role:t.role,model:t.model}),modelId('embedding'));assert.equal(row.group,t.group);
+  rows.push({...row,sha256:x.sha256});
  }
  return rows;
 }
-async function review(slot){
- const {w,p}=await getPlan(),r=reviewersFor(p.q).find(x=>x.id===slot);assert(r);
- const rows=await getWorkers(w,p),start=Date.now(),encoder=await load('embedding');
- for(const x of rows)x.vector=await encode(encoder,x.text||'No usable contribution');
- const v=await encode(encoder,p.q.message+' '+r.focus),selected=selectPeers(rows,v,8);
- const peerData=selected.map(x=>'['+x.slot+' '+x.group+'] '+x.text.slice(0,650)).join('\n');
+async function reviewContribution(w,p,rows,r,escalation=false){
+ const start=Date.now(),slot=r.id;
+ const selected=selectPeers(rows,p.reviewFocus[slot],meshTier(p.q)===8?6:8);
+ const peerData=selected.map(x=>'['+x.slot+' '+x.group+'] '+x.text.slice(0,meshTier(p.q)===8?380:650)).join('\n');
  const reviewInstruction=slot==='2'&&exampleRequested(p.q)?'Identify the strongest concrete example from the notes. Explain it in two complete sentences starting with For example, and connect it to the question.':r.focus+' Reconcile competing contributions. Correct errors. Give a useful corrected answer component.';
- const text=completeText(await generate(r.role,reviewInstruction+' '+safeInstruction,data(p.q,p.records)+'\n\nPeer contributions:\n'+peerData,260));
- const packet=wrap({schema:'neuralmesh-chat-packet-v1',run,commit,request:id,planHash:w.sha256,phase:'review',slot,role:r.role,model:modelId(r.role),accepted:!!text,text,dependencies:rows.map(x=>x.sha256),selected:selected.map(x=>x.slot),ms:Date.now()-start});
+ let text='',vector=null,failed=false;
+ try{
+  text=completeText(await generate(r.role,reviewInstruction+' '+safeInstruction,data(p.q,p.records)+'\n\nPeer contributions:\n'+peerData,meshTier(p.q)===8?160:260));
+  if(text)vector=await encode(await load('embedding'),text);
+ }catch{failed=true;text='';vector=null;}
+ const packet=wrap({schema:'neuralmesh-chat-packet-v1',run,commit,request:id,planHash:w.sha256,phase:'review',slot,role:r.role,model:modelId(r.role),accepted:!!text,text,encoder:modelId('embedding'),vector,dependencies:rows.map(x=>x.sha256),selected:selected.map(x=>x.slot),ms:Date.now()-start,failed});
+ console.log(JSON.stringify({mesh:'review',slot,role:r.role,escalation,accepted:!!text,failed,received:rows.length,selected:selected.length,reusedWorkerVectors:rows.filter(x=>x.accepted).length,vectorProduced:!!vector,ms:Date.now()-start,...(synthetic?{contribution:text}: {})}));
+ return packet;
+}
+function validatedReview(x,w,p,rows,r){
+ const v=checkSemanticPacket(packetCheck(unwrap(x),{run,commit,id,planHash:w.sha256,phase:'review',slot:r.id,role:r.role,model:modelId(r.role)}),modelId('embedding'));
+ assert.deepEqual(v.dependencies,rows.map(x=>x.sha256));
+ assert.deepEqual(v.selected,selectPeers(rows,p.reviewFocus[r.id],meshTier(p.q)===8?6:8).map(x=>x.slot));return v;
+}
+async function review(slot){
+ const {w,p}=await getPlan(),r=reviewersFor(p.q).find(x=>x.id===slot);assert(r&&p.reviewSlots.includes(slot));
+ const rows=await getWorkers(w,p),packet=await reviewContribution(w,p,rows,r);
  await write(path.join(temp,'mesh-review',slot+'.txt'),packet,'review',slot);
- console.log(JSON.stringify({mesh:'review',slot,accepted:!!text,received:rows.length,selected:selected.length,ms:Date.now()-start,...(synthetic?{contribution:text}: {})}));
 }
 async function synthesize(){
- const {w,p}=await getPlan(),rows=await getWorkers(w,p),reviews=[];
- for(const r of reviewersFor(p.q)){
-  const x=await read(path.join(temp,'mesh-reviews',r.id+'.txt'),'review',r.id);
-  const v=packetCheck(unwrap(x),{run,commit,id,planHash:w.sha256,phase:'review',slot:r.id,role:r.role,model:modelId(r.role)});
-  assert.deepEqual(v.dependencies,rows.map(x=>x.sha256));assert(v.selected.every(s=>rows.some(x=>x.slot===s)));reviews.push(v);
+ const {w,p}=await getPlan(),rows=await getWorkers(w,p),reviews=[],start=Date.now();
+ for(const slot of p.reviewSlots){
+  const r=reviewersFor(p.q).find(x=>x.id===slot);
+  const x=await read(path.join(temp,'mesh-reviews',slot+'.txt'),'review',slot);
+  reviews.push(validatedReview(x,w,p,rows,r));
  }
- const viable=rows.filter(x=>x.accepted),good=reviews.filter(x=>x.accepted),start=Date.now();
- const coverage=new Set(viable.map(x=>x.group)).size;
+ const escalations=[];
+ let quorum=quorumDecision(p.q,rows,reviews,p.vector);
+ while(quorum.next!==null){
+  const r=reviewersFor(p.q).find(x=>x.id===quorum.next);assert(r);
+  const reasons=quorum.reasons.slice(),x=await reviewContribution(w,p,rows,r,true);
+  reviews.push(validatedReview(x,w,p,rows,r));escalations.push({slot:r.id,reasons});
+  quorum=quorumDecision(p.q,rows,reviews,p.vector);
+ }
+ const viable=rows.filter(x=>x.accepted),good=reviews.filter(x=>x.accepted);
+ const coverage=workerCoverage(rows).groups;
  let output='',flags=[],synthesisAttempts=[];
- if(viable.length>=Math.ceil(rows.length*.6)&&coverage===5&&good.length>=2){
+ if(quorum.coverage.adequate&&good.length>=2){
   const encoder=await load('embedding');
-  for(const x of [...viable,...good])x.vector=await encode(encoder,x.text);
   const selected=selectPeers(viable,p.vector,6);
   const coreNotes=good.filter(x=>x.slot!=='2').map(x=>x.text.slice(0,420)).concat(selected.filter(x=>x.group!=='application').map(x=>x.text.slice(0,220))).join('\n');
   const corePrompt=data(p.q,p.records)+'\n\nRelevant notes:\n'+coreNotes;
@@ -155,14 +182,14 @@ async function synthesize(){
     }catch{synthesisAttempts.push({part:'example',role,accepted:false});}
    }
    // Reuse actual relevant peer contributions rather than fabricate a missing example.
-   for(const x of examplePeers){const text=exampleText(x.text,output,p.q.message);if(text)examples.push({id:'peer-'+x.slot,text,vector:await encode(encoder,text)});}
+   for(const x of examplePeers){const text=exampleText(x.text,output,p.q.message);if(text)examples.push({id:'peer-'+x.slot,text,vector:text===x.text?x.vector:await encode(encoder,text)});}
    const best=rankCandidates(examples,p.vector,examplePeers)[0];
    if(best)output+='\n\n'+best.text;
   }
   flags=finalFlags(p.q,output);
  }else flags=['insufficient-mesh-coverage'];
  if(flags.length)output='The mesh could not establish a reliable complete answer from the available contributions.';
- const cognition={decomposition:{facets:new Set(p.tasks.map(t=>t.facetIndex)).size,profiles:[...new Set(p.tasks.map(t=>t.profile))],roles:p.tasks.reduce((a,t)=>(a[t.role]=(a[t.role]??0)+1,a),{})},mathAllowed,learnedRoute:p.learnedRoute,effectiveRoute:p.route,capacity:20,tier:meshTier(p.q),synthesisAttempts:synthesisAttempts.map(({part,role,accepted})=>({part,role,accepted})),workers:rows.length,acceptedWorkers:viable.length,groups:coverage,reviewers:reviews.length,acceptedReviewers:good.length,memoryStatus:p.memoryStatus,workerModels:[...new Set(rows.map(x=>x.role))],syntheticGate:synthetic?syntheticGate(output):null};
+ const cognition={communication:{encoder:modelId('embedding'),workerVectors:viable.length,reviewVectors:good.length,initialReviewers:p.reviewSlots.length,escalations,quorum:{accepted:quorum.accepted,core:quorum.core,agreement:quorum.agreement,minRelevance:quorum.minRelevance,reasons:quorum.reasons,exhausted:quorum.exhausted},reencodedOriginalContributions:0},decomposition:{facets:new Set(p.tasks.map(t=>t.facetIndex)).size,profiles:[...new Set(p.tasks.map(t=>t.profile))],roles:p.tasks.reduce((a,t)=>(a[t.role]=(a[t.role]??0)+1,a),{})},mathAllowed,learnedRoute:p.learnedRoute,effectiveRoute:p.route,capacity:20,tier:meshTier(p.q),synthesisAttempts:synthesisAttempts.map(({part,role,accepted})=>({part,role,accepted})),workers:rows.length,acceptedWorkers:viable.length,groups:coverage,reviewers:reviews.length,acceptedReviewers:good.length,memoryStatus:p.memoryStatus,workerModels:[...new Set(rows.map(x=>x.role))],syntheticGate:synthetic?syntheticGate(output):null};
  const result={id,runId:run,commit,role:choose(p.q,null).role,route:p.route,trace:telemetry,operations:rows.map(x=>({role:x.role,purpose:'mesh-'+x.group+'-'+x.slot,inferenceMs:x.ms,flags:x.accepted?[]:['rejected']})).concat(reviews.map(x=>({role:x.role,purpose:'peer-review-'+x.slot,inferenceMs:x.ms,flags:x.accepted?[]:['rejected']}))),inferenceMs:Date.now()-p.started,output,quality:flags,plan:{role:'mesh',reason:'twenty-worker-semantic-bus'},learning:p.learning,recalled:p.records.length,cognition,qualification:flags.length?'Mesh quality gate rejected output':'Cooperative model output; factual claims not independently verified'};
  await fs.writeFile(path.join(temp,'response.txt'),seal(result,k,id,'response')+'\n',{mode:0o600});
  console.log(JSON.stringify({mesh:'synthesis',...cognition,quality:flags,ms:Date.now()-start,wallMs:result.inferenceMs,...(synthetic?{output,synthesisAttempts}: {})}));

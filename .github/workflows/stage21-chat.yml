@@ -17,7 +17,7 @@ on:
         default: 'false'
         type: string
   push:
-    branches: [deploy/stage21-cloud, fix/connect-mesh-chat]
+    branches: [deploy/stage21-cloud, fix/connect-mesh-chat, optimize/mesh-cognition]
     paths: ['cloud/**', 'embedded/cloud-chat.mjs', 'embedded/mesh-chat-*.mjs', '.github/workflows/stage21-chat.yml']
 permissions:
   contents: read
@@ -45,7 +45,7 @@ jobs:
           MESH_REQUEST_ID: ${{ inputs.request_id }}
           MESH_ENVELOPE: ${{ inputs.envelope }}
           BRAIN_WRITE: ${{ inputs.brain_write }}
-          MESH_SYNTHETIC: ${{ github.event_name == 'push' && github.ref == 'refs/heads/fix/connect-mesh-chat' && 'true' || 'false' }}
+          MESH_SYNTHETIC: ${{ github.event_name == 'push' && (github.ref == 'refs/heads/fix/connect-mesh-chat' || github.ref == 'refs/heads/optimize/mesh-cognition') && 'true' || 'false' }}
         run: node embedded/mesh-chat-gate.mjs
       - run: node --check cloud/api/mesh.mjs && node --check embedded/cloud-chat.mjs && node --check cloud/public/studio.js
   inference:
@@ -161,6 +161,7 @@ jobs:
   mesh-plan:
     outputs:
       slots: ${{ steps.plan.outputs.slots }}
+      review_slots: ${{ steps.plan.outputs.review_slots }}
     if: needs.protocol-test.outputs.mesh == 'true'
     needs: protocol-test
     runs-on: ubuntu-24.04
@@ -248,13 +249,13 @@ jobs:
           retention-days: 1
           if-no-files-found: error
   mesh-review:
-    needs: [mesh-workers]
+    needs: [mesh-plan, mesh-workers]
     name: "Semantic peer review / ${{ matrix.slot }}"
     strategy:
       fail-fast: false
       max-parallel: 4
       matrix:
-        slot: ['0', '1', '2', '3']
+        slot: ${{ fromJSON(needs.mesh-plan.outputs.review_slots) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
