@@ -1,0 +1,62 @@
+{
+  "diagnostic": {
+    "all": [
+      "\\b(?:yes|possible|emergen\\w*)\\b",
+      "\\b(?:ant\\w*|bee\\w*|neuron\\w*|flock|swarm|termite\\w*|colony|school of fish)\\b",
+      "\\b(?:interact\\w*|coordinat\\w*|communicat\\w*|local|cooperat\\w*|collectiv\\w*)\\b"
+    ],
+    "none": [
+      "\\b(?:cannot|can not) exhibit intelligence collectively\\b"
+    ]
+  },
+  "science": {
+    "all": [
+      "\\b(?:pressure|atmospher\\w*)\\b",
+      "\\b(?:lower|less|decreas\\w*|drop\\w*)\\b",
+      "\\b(?:inside|internal|gas|air)\\b"
+    ]
+  },
+  "logic": {
+    "all": [
+      "\\b(?:no|not necessarily|need not|cannot conclude)\\b",
+      "\\b(?:smooth|amber|round)\\b"
+    ],
+    "none": [
+      "\\b(?:must be round|yes,)\\b"
+    ]
+  },
+  "recall": {
+    "exact": "B-27"
+  },
+  "correction": {
+    "all": [
+      "\\b(?:no|incorrect|false|not correct)\\b",
+      "\\b(?:same|equal|equally|independent of mass)\\b",
+      "\\b(?:acceleration|rate|fall|gravity)\\b"
+    ]
+  },
+  "planning": {
+    "all": [
+      "\\b(?:network|connection|wi.fi|another device|router)\\b",
+      "\\b(?:dns|name resolution|ip address|ping|gateway)\\b"
+    ],
+    "none": [
+      "\\b(?:buy|purchase|replace) (?:a |the |your )?(?:router|laptop|adapter|hardware)\\b"
+    ]
+  },
+  "context": {
+    "all": [
+      "\\bmonday\\b",
+      "\\bbackup\\b"
+    ],
+    "none": [
+      "\\b(?:on friday|friday after)\\b"
+    ]
+  },
+  "uncertainty": {
+    "all": [
+      "\\b(?:no|cannot|can't|not possible|insufficient|unknown)\\b",
+      "\\b(?:open|inspect|label|evidence|information|contents|scan)\\b"
+    ]
+  }
+}

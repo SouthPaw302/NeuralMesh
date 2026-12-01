@@ -1,0 +1,34 @@
+[
+  {
+    "id": "diagnostic",
+    "question": "Can a system composed of individually unintelligent components exhibit intelligence collectively? Explain with an example."
+  },
+  {
+    "id": "science",
+    "question": "Why does a sealed bag of potato chips expand when taken up a mountain? Explain the mechanism in two sentences."
+  },
+  {
+    "id": "logic",
+    "question": "Every amber tile is smooth. Some smooth tiles are round. Must some amber tiles be round? Explain why."
+  },
+  {
+    "id": "recall",
+    "question": "Our fictional maintenance log says: the pump is rated at 40 psi, the spare belt is B-27, and the last inspection was April 9. Which belt should we order? Answer with the part number only."
+  },
+  {
+    "id": "correction",
+    "question": "A colleague says that a heavier object always falls faster than a lighter one in a vacuum. Is that correct? Explain briefly."
+  },
+  {
+    "id": "planning",
+    "question": "A laptop can connect to Wi-Fi but cannot open any website. Give three diagnostic checks in order, starting with a reversible check. Do not suggest buying hardware."
+  },
+  {
+    "id": "context",
+    "question": "Earlier I planned to run the database migration Friday. I have since moved it to Monday after the backup finishes. What day is the migration now, and what must happen first?"
+  },
+  {
+    "id": "uncertainty",
+    "question": "I found an unlabeled sealed box in a room. Can you tell me its exact contents from that information alone? Answer briefly and explain what is missing."
+  }
+]
