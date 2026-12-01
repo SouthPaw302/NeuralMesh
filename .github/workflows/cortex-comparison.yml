@@ -2,7 +2,7 @@ name: Cortex executive comparison
 on:
   push:
     branches: [optimize/mesh-cognition]
-    paths: ['embedded/cortex-*', '.github/workflows/cortex-comparison.yml']
+    paths: ['embedded/cortex-comparison.py', 'embedded/cortex-control.mjs', 'embedded/cortex-cases.json', 'embedded/cortex-rubric.json', '.github/workflows/cortex-comparison.yml']
   workflow_dispatch:
 permissions:
   contents: read

@@ -37,7 +37,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
-      - run: node --test cloud/lib/protocol.test.mjs embedded/cloud-executive.test.mjs embedded/mesh-chat-contract.test.mjs embedded/optimization-routing-test.mjs embedded/mesh-chat-decomposition.test.mjs embedded/mesh-chat-bus.test.mjs embedded/mesh-chat-synthesis.test.mjs embedded/mesh-chat-cortex.test.mjs
+      - run: node --test cloud/lib/protocol.test.mjs embedded/cloud-executive.test.mjs embedded/mesh-chat-contract.test.mjs embedded/optimization-routing-test.mjs embedded/mesh-chat-decomposition.test.mjs embedded/mesh-chat-bus.test.mjs embedded/mesh-chat-synthesis.test.mjs embedded/mesh-chat-cortex.test.mjs embedded/mesh-chat-signals.test.mjs
       - name: Select existing mesh or explicit specialist
         id: mesh_gate
         env:

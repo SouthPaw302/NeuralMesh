@@ -45,3 +45,10 @@ test('format examples are unrelated to the target and focus notes on useful appl
  const rows=[{slot:'00',group:'intent',accepted:true,text:'The question is asking about birds.',vector:v},{slot:'04',group:'reason',accepted:true,text:'Bird calls can communicate warnings.',vector:v},{slot:'12',group:'application',accepted:true,text:'A bird alarm call alerts nearby birds to a predator.',vector:v},{slot:'13',group:'application',accepted:true,text:'Can you provide an example?',vector:v}];
  const focus=focusedNotes(req,rows,[],v);assert.deepEqual(focus.selected,['04','12']);assert.match(focus.examples,/alarm call/);assert(!focus.core.includes('question is asking'));
 });
+
+test('example heading is accepted only when it has substantive example content',()=>{
+ const req=q('Can simple components work collectively? Explain with an example.');
+ const valid='Yes, simple components can work collectively through local interactions.\n\n**Example:**\nAnts follow and reinforce scent trails until the colony discovers a shorter route to a food source.';
+ assert.deepEqual(wholeAnswerFlags(req,valid),[]);
+ assert(wholeAnswerFlags(req,'Yes, components can work collectively.\n\n**Example:**').includes('missing-substantive-example'));
+});

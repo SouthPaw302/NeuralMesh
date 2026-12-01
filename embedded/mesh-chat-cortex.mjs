@@ -4,10 +4,10 @@ import {wholeAnswerFlags,stanceSignals} from './mesh-chat-synthesis.mjs';
 import {unitVector} from './mesh-chat-bus.mjs';
 const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
 const meta=/\b(?:the user asked|the question is asking|can you provide an example|here(?:'s| is) a general response)\b/i;
-export function cortexNotes(q,rows,reviews,vector){
+export function cortexNotes(q,rows,reviews,vector,activation={}){
  // Keep distinct group contributions, prioritizing direct evidence and examples. No majority vote.
  const usable=[...rows,...reviews.map(x=>({...x,group:'review',slot:'r'+x.slot}))].filter(x=>x.accepted&&unitVector(x.vector)&&!meta.test(x.text)&&!/\?\s*$/.test(x.text)&&stanceSignals(q,x.text).length<=1);
- const ranked=usable.map(x=>({...x,relevance:dot(vector,x.vector)})).filter(x=>x.relevance>=.15).sort((a,b)=>b.relevance-a.relevance||a.slot.localeCompare(b.slot));
+ const ranked=usable.map(x=>({...x,relevance:dot(vector,x.vector),activation:activation[x.synapticTarget??x.slot]??0})).filter(x=>x.relevance>=.15).sort((a,b)=>(.8*b.relevance+.2*b.activation)-(.8*a.relevance+.2*a.activation)||a.slot.localeCompare(b.slot));
  const chosen=[];
  for(const group of ['knowledge','reason','application','critique','review']){
   const candidate=ranked.find(x=>x.group===group);if(candidate)chosen.push(candidate);

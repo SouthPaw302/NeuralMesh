@@ -24,6 +24,8 @@ function apply(s,f){
 export function verify(w){const s=unwrap(w),replay=blank();for(const e of s.events){const p=unwrap(e);assert.equal(p.previous,replay.root);assert.equal(p.prior_prediction,predict(replay,p.feedback.vector));assert(apply(replay,p.feedback));assert.deepEqual(replay.events.at(-1),e);}assert.deepEqual(s,replay);return s;}
 export function update(w,f){const s=structuredClone(verify(w));apply(s,f);return wrap(s);}
 export function classify(w,vector){return predict(verify(w),vector);}
+// Reuse accepted learned prototypes as contextual affinity, not a probability of factual correctness.
+export function contextualAffinities(verifiedState,vector){assert(unit(vector));return Object.fromEntries(Object.entries(verifiedState.stats).map(([role,x])=>[role,Math.max(-1,Math.min(1,dot(vector,normalized(x.sum))))]));}
 async function generation(n,prior){const s=n===0?blank():structuredClone(verify(prior)),model=await loadModel('embedding');try{
  const rows=n===0?old.flatMap(role=>train[role].map((text,i)=>({id:'seed-'+role+'-'+i,role,text,generation:0}))):(await read('continuous-feedback.json')).filter(x=>x.generation===n);
  for(const f of rows)assert(apply(s,{...f,vector:await encode(model,f.text)}));

@@ -24,15 +24,17 @@ export function stanceSignals(q,text){
  return [...signs].sort();
 }
 export function wholeAnswerFlags(q,text){
- const flags=[...finalFlags(q,text)];
+ // Accept a conventional example heading as an alternative presentation of the same content.
+ const normalized=String(text??'').replace(/^[ \t]*(?:#{1,6}[ \t]+)?(?:\*\*)?(?:example|ejemplo)[ \t]*:[ \t]*(?:\*\*)?/gim,'For example, ');
+ const flags=[...finalFlags(q,normalized)];
  if(!text)return [...new Set(flags)];
  if(/\b(?:the user (?:asked|wants)|here(?:'s| is) a (?:general )?response|the question is asking|i would like to add another example|provided reference data)\b/i.test(text))flags.push('meta-answer');
  if(/\n\s*(?:\d+[.)]|[-*])\s*$/.test(text))flags.push('dangling-list');
  if(stanceSignals(q,text).length>1)flags.push('contradictory-stance');
  if(polarQuestion(q)&&! /^(?:\*\*)?(?:yes|no|sí|it depends|not necessarily|uncertain|possibly)(?:\*\*)?(?=[,.!:\s]|$)/i.test(text.trim()))flags.push('missing-direct-stance');
  if(exampleRequested(q)){
-  const match=text.match(/\b(?:for example|for instance|consider|imagine|suppose|por ejemplo|e\.g\.)\b/i);
-  if(!match||match.index<12||!exampleText(text.slice(match.index),text.slice(0,match.index),q.message))flags.push('missing-substantive-example');
+  const match=normalized.match(/\b(?:for example|for instance|consider|imagine|suppose|por ejemplo|e\.g\.)\b/i);
+  if(!match||match.index<12||!exampleText(normalized.slice(match.index),normalized.slice(0,match.index),q.message))flags.push('missing-substantive-example');
  }
  return [...new Set(flags)];
 }
