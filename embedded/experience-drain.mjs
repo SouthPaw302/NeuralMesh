@@ -6,6 +6,7 @@ import {key,readZip} from '../cloud/lib/protocol.mjs';
 import {journalName} from '../cloud/lib/experience.mjs';
 import {unpackExperience} from './experience-journal.mjs';
 import {ipc} from './brain-maintenance.mjs';
+import {emptyCheckpoint,evaluatePlasticity} from './mesh-chat-plasticity.mjs';
 import {loadModel,encode} from './cognitive-router.mjs';
 const exec=promisify(execFile),repo='https://api.github.com/repos/SouthPaw302/NeuralMesh';
 export function selectPending(artifacts,known,repositoryId,limit=100){
@@ -47,9 +48,11 @@ async function main(){
    await ipc('vectors',db,values);indexed=values.length;
   }
  }catch{indexUnavailable=true;}finally{if(pipe)await pipe.dispose();}
- const changed=stats.receipts>0||indexed>0;
+ let plasticity={changed:false,reason:'unavailable'};
+ try{const base=await ipc('plasticity-active',db)??emptyCheckpoint();const result=evaluatePlasticity(base,await ipc('plasticity-pending',db));if(result.changed)await ipc('plasticity-promote',db,result.checkpoint);plasticity={changed:result.changed,reason:result.reason,metrics:result.changed?result.checkpoint.payload.metrics:null};}catch{}
+ const changed=stats.receipts>0||indexed>0||plasticity.changed;
  if(process.env.GITHUB_OUTPUT)await fs.appendFile(process.env.GITHUB_OUTPUT,'changed='+changed+'\n');
- console.log(JSON.stringify({journal:'consolidation',...stats,indexed,indexUnavailable,unavailable,truncated,scanned:all.length,changed}));
+ console.log(JSON.stringify({journal:'consolidation',...stats,indexed,indexUnavailable,unavailable,truncated,scanned:all.length,plasticity,changed}));
 }
 if(process.argv[1]===fileURLToPath(import.meta.url)){
  try{await main();}catch{console.error('Experience consolidation failed; private content suppressed.');process.exitCode=1;}

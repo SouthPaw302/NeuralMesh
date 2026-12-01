@@ -13,12 +13,16 @@ def schema(db):
     db.execute("""CREATE TABLE IF NOT EXISTS experience_artifacts(
         artifact_id TEXT PRIMARY KEY, request_id TEXT NOT NULL REFERENCES experience_receipts(request_id))""")
 def validate(x):
-    if not isinstance(x,dict) or set(x)!={'schema','id','occurredAt','origin','role','status','question','answer'} or x['schema']!='neuralmesh-experience-v1':raise ValueError("Invalid schema")
+    if not isinstance(x,dict) or set(x) not in ({'schema','id','occurredAt','origin','role','status','question','answer'},{'schema','id','occurredAt','origin','role','status','question','answer','reflection'}) or x['schema']!='neuralmesh-experience-v1':raise ValueError("Invalid schema")
     if not isinstance(x['id'],str) or not UUID.fullmatch(x['id']) or type(x['occurredAt']) is not int or not 946684800000<=x['occurredAt']<=int(datetime.now(timezone.utc).timestamp()*1000)+86400000:raise ValueError("Invalid identity")
     if x['origin'] not in ('browser','runner','mesh') or x['role'] not in ROLES or x['status'] not in ('completed','rejected','error','redacted'):raise ValueError("Invalid provenance")
     if not isinstance(x['question'],str) or not x['question'].strip() or len(x['question'])>2000 or not isinstance(x['answer'],str) or len(x['answer'])>5000:raise ValueError("Invalid text")
     if SECRET.search(x['question']) or SECRET.search(x['answer']):raise ValueError("Recognized credential material")
     if x['status']=='redacted' and (x['question']!='[Credential-like material omitted]' or x['answer']!=x['question']):raise ValueError("Invalid redaction")
+    if 'reflection' in x:
+        if x['origin']!='mesh':raise ValueError('Invalid reflection origin')
+        from .plasticity import validate_reflection
+        validate_reflection(x['reflection'])
     return x
 def known_artifacts(path):
     with connect(path) as db:
@@ -45,6 +49,9 @@ def append_batch(path,items):
                     memory(db,p,ident('experience',rid),'episodic',body,s,'explicit')
                     kid=knowledge(db,p,s,'memory-episodic','Conversation experience — '+x['role'],body,'unverified')
                     db.execute("INSERT INTO experience_receipts VALUES(?,?,?,?,?,?)",(rid,digest,kid,x['origin'],x['status'],now()))
+                if 'reflection' in x:
+                    from .plasticity import record
+                    record(db,x)
                 db.execute("INSERT OR IGNORE INTO experience_artifacts VALUES(?,?)",(artifact,rid))
                 db.execute("RELEASE journal_item")
                 result['inserted']+=int(not prior);result['duplicate']+=int(bool(prior));result['receipts']+=int(not seen)

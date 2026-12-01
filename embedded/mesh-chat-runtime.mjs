@@ -12,7 +12,8 @@ import {classify,verify,contextualAffinities} from './continuous-learning.mjs';
 import {buildSignals,validatePrior,reviewRoute,signalSummary} from './mesh-chat-signals.mjs';
 import {lookup} from './brain-lookup.mjs';
 import {retrieve as browserRecall} from './cloud-memory.mjs';
-import {acceptedCheckpoint} from './brain-maintenance.mjs';
+import {acceptedCheckpoint,ipc} from './brain-maintenance.mjs';
+import {verifyCheckpoint,makeReflection} from './mesh-chat-plasticity.mjs';
 import {candidateFor} from './cloud-learning.mjs';
 import {choose,mathIntent} from './cloud-executive.mjs';
 import {decompose,taskData,scopedEvidence} from './mesh-chat-decomposition.mjs';
@@ -76,6 +77,7 @@ async function plan(){
  const reviewSlots=initialReviewers(q).map(r=>r.id);
  const state=verify(cp),roles=[...new Set(tasks.map(t=>t.role))];
  const synapticPrior={checkpoint:cp.sha256,affinity:Object.fromEntries(tasks.map(t=>{const scores=contextualAffinities(state,t.vector);return [t.id,Object.fromEntries(roles.map(role=>[role,scores[role]??0]))];}))};
+ if(db)try{const w=await ipc('plasticity-active',db);if(w){synapticPrior.edgeStats=verifyCheckpoint(w).stats;synapticPrior.plasticityCheckpoint=w.sha256;}}catch{}
  validatePrior(tasks,synapticPrior);
  const p=wrap({schema:'neuralmesh-chat-plan-v1',run,commit,id,q,vector,route,learnedRoute,tasks,reviewFocus,reviewSlots,synapticPrior,records,memoryStatus:memory.status,learning,started:Date.now()});
  await write(path.join(temp,'mesh-plan','plan.txt'),p,'plan');
@@ -196,7 +198,7 @@ async function synthesize(){
  if(flags.length)output='The mesh could not establish a reliable complete answer from the available contributions.';
  const cognition={signaling:{...signalSummary(buildSignals(p.q,p.tasks,rows,p.vector,p.synapticPrior)),reactivated:reviews.map(r=>({review:r.slot,target:r.synapticTarget,incoming:r.synapticEdges.length}))},synthesis:{mode:'cortex-parallel-baseline-and-swarm',selection,selectedSlots,independentMs:baseline?.inferenceMs??null,assistedMs:assisted?.inferenceMs??null,independentGate:synthetic&&baseline?syntheticGate(baseline.text):null,assistedGate:synthetic&&assisted?syntheticGate(assisted.text):null},communication:{encoder:modelId('embedding'),workerVectors:viable.length,reviewVectors:good.length,initialReviewers:p.reviewSlots.length,escalations,quorum:{accepted:quorum.accepted,core:quorum.core,agreement:quorum.agreement,minRelevance:quorum.minRelevance,reasons:quorum.reasons,exhausted:quorum.exhausted},reencodedOriginalContributions:0},decomposition:{facets:new Set(p.tasks.map(t=>t.facetIndex)).size,profiles:[...new Set(p.tasks.map(t=>t.profile))],roles:p.tasks.reduce((a,t)=>(a[t.role]=(a[t.role]??0)+1,a),{})},mathAllowed,learnedRoute:p.learnedRoute,effectiveRoute:p.route,capacity:20,tier:meshTier(p.q),synthesisAttempts:synthesisAttempts.map(({part,role,accepted,flags,ms})=>({part,role,accepted,flags,ms})),workers:rows.length,acceptedWorkers:viable.length,groups:coverage,reviewers:reviews.length,acceptedReviewers:good.length,memoryStatus:p.memoryStatus,workerModels:[...new Set(rows.map(x=>x.role))],syntheticGate:synthetic?syntheticGate(output):null};
  const result={id,runId:run,commit,role:choose(p.q,null).role,route:p.route,trace:telemetry,operations:rows.map(x=>({role:x.role,purpose:'mesh-'+x.group+'-'+x.slot,inferenceMs:x.ms,flags:x.accepted?[]:['rejected']})).concat(reviews.map(x=>({role:x.role,purpose:'peer-review-'+x.slot,inferenceMs:x.ms,flags:x.accepted?[]:['rejected']}))),inferenceMs:Date.now()-p.started,output,quality:flags,plan:{role:'mesh',reason:'twenty-worker-semantic-bus'},learning:p.learning,recalled:p.records.length,cognition,qualification:flags.length?'Mesh quality gate rejected output':'Cooperative model output; factual claims not independently verified'};
- if(!synthetic)result.experienceJournal=await captureExperience(p.q,result,'mesh',k,temp);
+ if(!synthetic){result.reflection=makeReflection(p.q,p.tasks,rows,reviews,buildSignals(p.q,p.tasks,rows,p.vector,p.synapticPrior),baseline,assisted,flags);result.experienceJournal=await captureExperience(p.q,result,'mesh',k,temp);}
  await fs.writeFile(path.join(temp,'response.txt'),seal(result,k,id,'response')+'\n',{mode:0o600});
  console.log(JSON.stringify({mesh:'synthesis',...cognition,quality:flags,ms:Date.now()-start,wallMs:result.inferenceMs,...(synthetic?{output,synthesisAttempts}: {})}));
  if(synthetic&&(flags.length||!cognition.syntheticGate))process.exitCode=1;

@@ -198,6 +198,9 @@ def main():
             elif action in ("experience-ids","experience-append","experience-rows"):
                 from .experience import known_artifacts,append_batch,missing_vectors
                 out=known_artifacts(path) if action=="experience-ids" else append_batch(path,q) if action=="experience-append" else missing_vectors(path)
+            elif action in ('plasticity-active','plasticity-pending','plasticity-promote'):
+                from .plasticity import active,pending,promote
+                out=active(path) if action=='plasticity-active' else pending(path) if action=='plasticity-pending' else promote(path,q)
             else: raise ValueError("Unknown action")
             print(json.dumps(out,ensure_ascii=False))
     except Exception as e:
