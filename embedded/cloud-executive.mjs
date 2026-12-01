@@ -3,6 +3,30 @@ import {isBrainRequest,brainCommand} from './brain-intent.mjs';
 import {arithmetic} from './fast-arithmetic.mjs';
 export const supported=['generation','translation','math','coding','reasoning','sentiment','entities','embedding'];
 export const publicIdentity='NeuralMesh is an experimental system of ten locked open-weight model families, with a MiniLM semantic encoder, learned specialist routing, and a small conversational model. A Vercel interface submits bounded research requests to GitHub Actions. Ordinary social chat and simple definitions use the conversational model; substantive questions activate eight or twenty cognitive workers with semantic peer review and synthesis. Explicit specialists and exact deterministic operations retain their existing paths. I can translate, calculate, generate code and text, and answer from supplied documents. User-approved facts and accepted routing updates can be stored in the permanent, private Second Brain. Browser memory is separately opt-in. I do not have independent web access, human consciousness, unlimited memory, or automatic model-weight training. My generated answers can be wrong.';
+// A numerical fact or the word "evaluate" does not by itself require a math model.
+// Deterministic arithmetic remains a separate, faster path.
+export function mathIntent(q){
+ if(q.mode==='math')return true;
+ if(q.mode!=='auto')return false;
+ const s=q.message.trim();
+ if(arithmetic(s))return true;
+ const action=/\b(?:calculate|compute|solve|evaluate|simplify|derive|integrate|differentiate|factor(?:ize)?|estimate|find|determine|work out|calcula|calcular|resuelve|resolver|estima)\b/i;
+ const mathematical=/\b(?:equation|inequality|integral|derivative|polynomial|quadratic|logarithm|matrix determinant|eigenvalues?|standard deviation|variance|probability|percentage|percent|fraction|ratio|compound interest|mean|median|sum|product|arithmetic|algebra|trigonometry|factorial|ecuaci[oó]n|probabilidad|porcentaje|derivada|integral|ra[ií]z cuadrada)\b/i;
+ const operator=/(?:\d|\b[a-z]\b)\s*(?:[+*×÷=^]|\/(?=\s*\d)|-(?=\s*\d))\s*(?:[-+]?\d|[a-z]\b)/i;
+ const numericOperation=/\d[\d,.]*\s*(?:times|plus|minus|divided by|multiplied by|percent of|% of|menos|m[aá]s|por|entre)\s*[-+]?\d/i;
+ const mathProblem=/\b(?:solve for [a-z]\b|differentiate with respect to|integrate .{1,80} with respect to|prove (?:that )?.{0,80}(?:theorem|identity|divisible)|square root of\s+\d|ra[ií]z cuadrada de\s+\d)/i;
+ const request=/^(?:please\s+)?(?:what is|what are|how many|how much|how long|how far|how fast|cu[aá]nto|cu[aá]ntos|cu[aá]l)\b/i;
+ const quantitativeInputs=(s.match(/\d+(?:[.,]\d+)?/g)??[]).length>=2;
+ const conceptsOnly=/^(?:what (?:is|are)|define|explain|describe|why|how does|compare)\s+(?:the\s+)?(?:concept|meaning|history|difference|role|importance|idea|purpose|principle|definition)?/i.test(s)&&!action.test(s)&&!operator.test(s)&&!numericOperation.test(s)&&!mathProblem.test(s);
+ if(conceptsOnly&&!quantitativeInputs)return false;
+ if(mathProblem.test(s)||numericOperation.test(s))return true;
+ if(operator.test(s)&&(action.test(s)||request.test(s)||/^\s*[-+\d(]/.test(s)))return true;
+ if(action.test(s)&&mathematical.test(s))return true;
+ if(request.test(s)&&quantitativeInputs&&/\b(?:each|per|remaining|left|total|altogether|difference|average|interest|speed|distance|cost|discount|increase|decrease|rate|combined|probability|probabilidad|cada|total)\b/i.test(s))return true;
+ if(request.test(s)&&mathematical.test(s)&&/\d/.test(s))return true;
+ if(action.test(s)&&quantitativeInputs&&/\b(?:total|average|cost|distance|speed|discount|interest|rate|remaining|difference|per|each|probability|remaining|mean|median)\b/i.test(s))return true;
+ return false;
+}
 export function choose(q,learned){
  if(isBrainRequest(q))return {role:'knowledge',reason:'explicit-second-brain'};
  if((q.mode==='auto'||q.mode==='math')&&arithmetic(q.message))return {role:'arithmetic',reason:'exact-arithmetic'};
@@ -16,14 +40,13 @@ export function choose(q,learned){
  if(/^(?:create|return|generate|compute|produce) (?:a |the )?(?:semantic |numerical )?(?:embedding|vector)\b/i.test(s))return {role:'embedding',reason:'explicit-embedding'};
  if(/^(?:classify|analy[sz]e|determine|judge) (?:the )?(?:sentiment|tone)\b/i.test(s))return {role:'sentiment',reason:'explicit-sentiment'};
  if(/(?:write|implement|create|return|debug|fix)\b.{0,90}\b(?:python|function|code|program|algorithm|script)\b/i.test(s))return {role:'coding',reason:'coding-intent'};
+ if(mathIntent(q))return {role:'math',reason:'quantitative-intent'};
  if(q.context&&/\?|^(?:extract|find|answer|read|summarize)/i.test(s))return {role:'reasoning',reason:'document-context'};
- if(/^(?:calculate|compute|solve|evaluate)\b|\bhow many\b.*\d|\bwhat is\s+[\d(].*(?:times|plus|minus|divided|[+*/])/i.test(s))return {role:'math',reason:'quantitative-intent'};
  if(/^(?:all|no|some)\b.+\b(?:does that mean|must|necessarily|imply|conclude)\b/is.test(s))return {role:'logic',reason:'deduction-intent'};
  if(/^(?:what happened|who (?:won|fought)|describe (?:the )?(?:battle|war|incident)).*\b(?:1[0-9]{3}|20[0-9]{2})\b/i.test(s)&&!q.context)return {role:'unverified-event',reason:'no-external-evidence'};
  // A classifier observation is not a conversational response. Permit native routes only when suited.
  if(/^(?:please\s+)?(?:explain|describe|define|compare|why|how|what|who|when|where|can|could|would|should|is|are|do|does|tell|give me|hello|hi|thanks|thank you)\b/i.test(s))return {role:'generation',reason:'conversational-intent'};
  // Learned specialist choices are advisory and require independent task-type evidence.
- if(learned==='math'&&/\d/.test(s)&&/\b(?:sum|total|product|ratio|percent|equation|multiply|subtract|divide|add|factor)\b/i.test(s))return {role:learned,reason:'learned-specialist'};
  if(learned==='coding'&&/\b(?:python|javascript|typescript|function|script|code|algorithm|programming|debug)\b/i.test(s))return {role:learned,reason:'learned-specialist'};
  if(learned==='translation'&&/\b(?:spanish|english|translation|translate|traducir|traduce)\b/i.test(s))return {role:learned,reason:'learned-specialist'};
  return {role:'generation',reason:'conversation-default'};

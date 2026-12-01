@@ -1,0 +1,46 @@
+name: NeuralMesh optimization routing proof
+on:
+  push:
+    branches: [optimize/mesh-cognition]
+    paths: ['embedded/cloud-executive.mjs', 'embedded/mesh-chat-*.mjs', 'embedded/optimization-routing-*.mjs', '.github/workflows/optimization-routing.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  routing-contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: node --test cloud/lib/protocol.test.mjs embedded/cloud-executive.test.mjs embedded/mesh-chat-contract.test.mjs embedded/optimization-routing-test.mjs
+      - run: node --check embedded/mesh-chat-runtime.mjs && node --check embedded/cloud-chat.mjs
+  learned-router:
+    needs: routing-contract
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - working-directory: embedded
+        run: |
+          python -m pip install --quiet huggingface_hub==0.34.4
+          npm install --no-audit --no-fund --onnxruntime-node-install-cuda=skip
+          python models.py download --role embedding --lock verified-model-lock.json
+          node optimization-routing-proof.mjs
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: optimization-routing-evidence
+          path: |
+            ${{ runner.temp }}/routing-proof.json
+            ${{ runner.temp }}/router-candidate.json
+          retention-days: 30
