@@ -16,7 +16,7 @@ test('reject absent examples, meta commentary, indirect yes/no answers and confl
  assert(wholeAnswerFlags(req,'Yes, components can work collectively.').includes('missing-substantive-example'));
  assert(wholeAnswerFlags(req,'The user asked for a general response.').includes('meta-answer'));
  assert(wholeAnswerFlags(req,'Components work collectively. For example, ants follow scent trails to coordinate food collection.').includes('missing-direct-stance'));
- const a=c('a','Yes, simple components can work collectively. For example, ants follow and reinforce scent trails to find food.');
+ const a=c('a','Yes, simple components can work collectively. For example, ants follow and reinforce scent trails until the colony discovers a shorter route to a food source.');
  const b=c('b','No, isolated components cannot work collectively. For example, independent machines without communication cannot share tasks effectively.');
  assert.equal(selectWholeAnswer(req,[a,b],v,[]).reason,'candidate-disagreement');
  assert.equal(selectWholeAnswer(req,[a],v,[]).winner.id,'a');
