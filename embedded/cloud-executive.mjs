@@ -9,6 +9,11 @@ export function mathIntent(q){
  if(q.mode==='math')return true;
  if(q.mode!=='auto')return false;
  const s=q.message.trim();
+ // Explicit non-math deliverables take precedence over math mentioned in their input.
+ if(isBrainRequest(q)||/^(?:remember|retain|store|save|recall|what (?:do you remember|did i tell you|have i told you))\b/i.test(s))return false;
+ if(/^(?:translate|give the english (?:translation|equivalent)|traducir|traduce)\b/i.test(s))return false;
+ if(/(?:write|implement|create|return|debug|fix)\b.{0,90}\b(?:python|function|code|program|algorithm|script)\b/i.test(s))return false;
+ if(/^(?:extract|identify|list|label|find)\s+(?:the )?(?:named entities|names of (?:people|persons|organizations|cities|places))\b/i.test(s)||/^(?:create|return|generate|compute|produce)\s+(?:a |the )?(?:semantic |numerical )?(?:embedding|vector)\b/i.test(s)||/^(?:classify|analy[sz]e|determine|judge)\s+(?:the )?(?:sentiment|tone)\b/i.test(s))return false;
  if(arithmetic(s))return true;
  const action=/\b(?:calculate|compute|solve|evaluate|simplify|derive|integrate|differentiate|factor(?:ize)?|estimate|find|determine|work out|calcula|calcular|resuelve|resolver|estima)\b/i;
  const mathematical=/\b(?:equation|inequality|integral|derivative|polynomial|quadratic|logarithm|matrix determinant|eigenvalues?|standard deviation|variance|probability|percentage|percent|fraction|ratio|compound interest|mean|median|sum|product|arithmetic|algebra|trigonometry|factorial|ecuaci[oó]n|probabilidad|porcentaje|derivada|integral|ra[ií]z cuadrada)\b/i;
