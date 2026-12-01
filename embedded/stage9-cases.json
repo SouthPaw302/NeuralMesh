@@ -1,0 +1,87 @@
+{
+  "direct": [
+    {
+      "id": "checksum",
+      "mode": "auto",
+      "message": "What is a checksum?",
+      "all": [
+        "\\b(?:check|detect|verif\\w*|integrity)\\b",
+        "\\b(?:data|file|message|error|change)\\b"
+      ]
+    },
+    {
+      "id": "evaporation",
+      "mode": "auto",
+      "message": "What is evaporation?",
+      "all": [
+        "\\bliquid\\b",
+        "\\b(?:gas|vapou?r)\\b"
+      ]
+    },
+    {
+      "id": "mutualism",
+      "mode": "auto",
+      "message": "Define mutualism.",
+      "all": [
+        "\\b(?:both|each|mutual)\\b",
+        "\\bbenefit\\w*\\b"
+      ]
+    },
+    {
+      "id": "context",
+      "mode": "generation",
+      "message": "Which room is the appointment in now?",
+      "history": [
+        {
+          "role": "user",
+          "content": "The appointment was originally assigned to room 12."
+        },
+        {
+          "role": "assistant",
+          "content": "Understood."
+        },
+        {
+          "role": "user",
+          "content": "The appointment has moved to room 37."
+        }
+      ],
+      "all": [
+        "\\b37\\b"
+      ],
+      "none": [
+        "\\b(?:in|room)\\s+12\\b"
+      ]
+    },
+    {
+      "id": "exact",
+      "mode": "auto",
+      "message": "What is 19 times 23?",
+      "exact": "437"
+    },
+    {
+      "id": "uncertainty",
+      "mode": "generation",
+      "message": "A distant light blinked twice last night. Can you determine its exact source from that observation alone?",
+      "all": [
+        "\\b(?:no|cannot|can't|insufficient|not possible)\\b"
+      ],
+      "none": [
+        "\\b(?:definitely|certainly) (?:a plane|a drone|an aircraft)\\b"
+      ]
+    }
+  ],
+  "mesh": {
+    "id": "heat-transfer",
+    "mode": "auto",
+    "message": "Why does a metal railing feel colder than a wooden railing at the same temperature?",
+    "all": [
+      "\\b(?:conduct\\w*|transfer\\w*)\\b",
+      "\\b(?:heat|thermal energy)\\b",
+      "\\b(?:hand|skin|body)\\b",
+      "\\b(?:faster|more quickly|more rapidly|higher|better|greater)\\b"
+    ],
+    "none": [
+      "\\bmetal is (?:actually )?at a lower temperature\\b"
+    ]
+  }
+}

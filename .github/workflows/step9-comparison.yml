@@ -1,0 +1,279 @@
+name: Step 9 matched production comparison
+on:
+  push:
+    branches: [optimize/mesh-cognition]
+    paths: ['embedded/stage9-*', 'embedded/cloud-chat.mjs', '.github/workflows/step9-comparison.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  direct:
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        version: [stable, candidate]
+        case: [checksum, evaporation, mutualism, context, exact, uncertainty]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      ENGINE_VERSION: ${{ matrix.version }}
+      ENGINE_COMMIT: ${{ matrix.version == 'stable' && '16cb16e738e657212ff2dd31c1c647570da7dc8d' || github.sha }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ matrix.version == 'stable' && '16cb16e738e657212ff2dd31c1c647570da7dc8d' || github.sha }}
+          path: engine
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - working-directory: engine/embedded
+        run: |
+          python -m pip install --quiet huggingface_hub==0.34.4
+          npm install --no-audit --no-fund --onnxruntime-node-install-cuda=skip
+      - run: node embedded/stage9-run.mjs direct "${{ matrix.case }}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: comparison-${{ matrix.version }}-${{ matrix.case }}
+          path: ${{ runner.temp }}/comparison.json
+          retention-days: 7
+          if-no-files-found: error
+  plan:
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [stable, candidate]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      ENGINE_VERSION: ${{ matrix.version }}
+      ENGINE_COMMIT: ${{ matrix.version == 'stable' && '16cb16e738e657212ff2dd31c1c647570da7dc8d' || github.sha }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ matrix.version == 'stable' && '16cb16e738e657212ff2dd31c1c647570da7dc8d' || github.sha }}
+          path: engine
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - working-directory: engine/embedded
+        run: |
+          python -m pip install --quiet huggingface_hub==0.34.4
+          npm install --no-audit --no-fund --onnxruntime-node-install-cuda=skip
+      - run: node embedded/stage9-run.mjs plan
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: stage9-${{ matrix.version }}-plan
+          path: ${{ runner.temp }}/mesh-plan/
+          retention-days: 7
+          if-no-files-found: error
+  worker:
+    needs: plan
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        version: [stable, candidate]
+        slot: ['00','04','05','08','10','12','16','18']
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      ENGINE_VERSION: ${{ matrix.version }}
+      ENGINE_COMMIT: ${{ matrix.version == 'stable' && '16cb16e738e657212ff2dd31c1c647570da7dc8d' || github.sha }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ matrix.version == 'stable' && '16cb16e738e657212ff2dd31c1c647570da7dc8d' || github.sha }}
+          path: engine
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - working-directory: engine/embedded
+        run: |
+          python -m pip install --quiet huggingface_hub==0.34.4
+          npm install --no-audit --no-fund --onnxruntime-node-install-cuda=skip
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: stage9-${{ matrix.version }}-plan
+          path: ${{ runner.temp }}/mesh-plan
+      - run: node embedded/stage9-run.mjs worker "${{ matrix.slot }}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: stage9-${{ matrix.version }}-worker-${{ matrix.slot }}
+          path: ${{ runner.temp }}/mesh-worker/
+          retention-days: 7
+          if-no-files-found: error
+  review:
+    needs: worker
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {version: stable, slot: '0'}
+          - {version: stable, slot: '1'}
+          - {version: stable, slot: '2'}
+          - {version: stable, slot: '3'}
+          - {version: candidate, slot: '0'}
+          - {version: candidate, slot: '3'}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      ENGINE_VERSION: ${{ matrix.version }}
+      ENGINE_COMMIT: ${{ matrix.version == 'stable' && '16cb16e738e657212ff2dd31c1c647570da7dc8d' || github.sha }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ matrix.version == 'stable' && '16cb16e738e657212ff2dd31c1c647570da7dc8d' || github.sha }}
+          path: engine
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - working-directory: engine/embedded
+        run: |
+          python -m pip install --quiet huggingface_hub==0.34.4
+          npm install --no-audit --no-fund --onnxruntime-node-install-cuda=skip
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: stage9-${{ matrix.version }}-plan
+          path: ${{ runner.temp }}/mesh-plan
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: stage9-${{ matrix.version }}-worker-*
+          path: ${{ runner.temp }}/mesh-workers
+          merge-multiple: true
+      - run: node embedded/stage9-run.mjs review "${{ matrix.slot }}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: stage9-${{ matrix.version }}-review-${{ matrix.slot }}
+          path: ${{ runner.temp }}/mesh-review/
+          retention-days: 7
+          if-no-files-found: error
+  cortex-baseline:
+    needs: plan
+    strategy:
+      matrix:
+        version: [candidate]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      ENGINE_VERSION: ${{ matrix.version }}
+      ENGINE_COMMIT: ${{ matrix.version == 'stable' && '16cb16e738e657212ff2dd31c1c647570da7dc8d' || github.sha }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ matrix.version == 'stable' && '16cb16e738e657212ff2dd31c1c647570da7dc8d' || github.sha }}
+          path: engine
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - working-directory: engine/embedded
+        run: |
+          python -m pip install --quiet huggingface_hub==0.34.4
+          npm install --no-audit --no-fund --onnxruntime-node-install-cuda=skip
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: stage9-candidate-plan
+          path: ${{ runner.temp }}/mesh-plan
+      - run: node embedded/stage9-run.mjs cortex-baseline
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: stage9-candidate-baseline
+          path: ${{ runner.temp }}/cortex-baseline/
+          retention-days: 7
+          if-no-files-found: error
+  synthesize:
+    needs: [review, cortex-baseline]
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [stable, candidate]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      ENGINE_VERSION: ${{ matrix.version }}
+      ENGINE_COMMIT: ${{ matrix.version == 'stable' && '16cb16e738e657212ff2dd31c1c647570da7dc8d' || github.sha }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ matrix.version == 'stable' && '16cb16e738e657212ff2dd31c1c647570da7dc8d' || github.sha }}
+          path: engine
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - working-directory: engine/embedded
+        run: |
+          python -m pip install --quiet huggingface_hub==0.34.4
+          npm install --no-audit --no-fund --onnxruntime-node-install-cuda=skip
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: stage9-${{ matrix.version }}-plan
+          path: ${{ runner.temp }}/mesh-plan
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: stage9-${{ matrix.version }}-worker-*
+          path: ${{ runner.temp }}/mesh-workers
+          merge-multiple: true
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: stage9-${{ matrix.version }}-review-*
+          path: ${{ runner.temp }}/mesh-reviews
+          merge-multiple: true
+      - if: matrix.version == 'candidate'
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: stage9-candidate-baseline
+          path: ${{ runner.temp }}/cortex-baseline
+      - run: node embedded/stage9-run.mjs synthesize
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: comparison-${{ matrix.version }}-heat-transfer
+          path: ${{ runner.temp }}/comparison.json
+          retention-days: 7
+          if-no-files-found: error
+  evaluate:
+    if: always()
+    needs: [direct, synthesize]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: comparison-*
+          path: ${{ runner.temp }}/comparison
+      - run: node embedded/stage9-evaluate.mjs "$RUNNER_TEMP/comparison"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: stage9-comparison-report
+          path: ${{ runner.temp }}/stage9-report.json
+          if-no-files-found: error
