@@ -15,9 +15,10 @@ test('Sparse20 family graph contains 100 non-self directed edges and two bounded
 });
 test('actual verified feedback changes edge strength through original Stage 14 posterior; absent data stays neutral',()=>{
  assert.equal(posteriorReliability({wins:5,trials:5}),6/7);
- const a=buildSignals(q,tasks,rows,v,prior),b=buildSignals(q,tasks,rows,v,prior,{'05<-00':{wins:0,trials:8}});
- assert.equal(a.incoming['05'].find(x=>x.from==='00')?.reliability,.5);
- assert(!b.incoming['05'].some(x=>x.from==='00'));
+ const a=buildSignals(q,tasks,rows,v,prior),chosen=a.incoming['05'].find(x=>x.group==='intent');
+ assert(chosen);assert.equal(chosen.reliability,.5);
+ const b=buildSignals(q,tasks,rows,v,prior,{['05<-'+chosen.from]:{wins:0,trials:8}});
+ assert(!b.incoming['05'].some(x=>x.from===chosen.from));
  assert.throws(()=>posteriorReliability({wins:3,trials:2}));
 });
 test('missing or rejected workers never transmit; 8-slot graph is valid',()=>{
