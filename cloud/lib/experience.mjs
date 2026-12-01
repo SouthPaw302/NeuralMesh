@@ -13,7 +13,8 @@ export function validateExperience(x){
 export function makeExperience(q,result,origin){
  if(q.recordExperience===false)return null;
  const question=String(q.message??'').trim(),o=result.output;
- const answer=result.role==='embedding'?'[Semantic embedding produced; raw vector omitted.]':result.brainGraph?'[Private knowledge graph rendered; graph content omitted.]':result.error?'[Execution reported an error.]':typeof o==='string'?o:Array.isArray(o)&&typeof(o[0]?.generated_text??o[0]?.translation_text)==='string'?(o[0].generated_text??o[0].translation_text):typeof o?.answer==='string'?o.answer:JSON.stringify(o??null);
+ const fromSources=(result.role!=='arithmetic'&&Boolean(q.context?.trim()))||result.recalled>0;
+ const answer=result.role==='embedding'?'[Semantic embedding produced; raw vector omitted.]':result.brainGraph?'[Private knowledge graph rendered; graph content omitted.]':result.error?'[Execution reported an error.]':fromSources?'[Answer based on supplied or retrieved sources; text omitted.]':typeof o==='string'?o:Array.isArray(o)&&typeof(o[0]?.generated_text??o[0]?.translation_text)==='string'?(o[0].generated_text??o[0].translation_text):typeof o?.answer==='string'?o.answer:JSON.stringify(o??null);
  const redacted=secret.test(question)||secret.test(answer);
  return validateExperience({schema:'neuralmesh-experience-v1',id:q.id,occurredAt:q.issued,origin,role:roles.includes(result.role)?result.role:'auto',status:redacted?'redacted':result.error?'error':result.quality?.length?'rejected':'completed',question:redacted?mask:question.slice(0,2000),answer:redacted?mask:answer.slice(0,5000),...(!redacted&&origin==='mesh'&&result.reflection?{reflection:result.reflection}:{})});
 }

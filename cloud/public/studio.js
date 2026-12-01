@@ -57,8 +57,8 @@ function finishRemoteAnswer(answer,run,journal,message){
  $('lastRole').textContent=answer.role??'error';
  $('lastTime').textContent=Number.isFinite(answer.inferenceMs)?(answer.inferenceMs/1000).toFixed(2)+' s':'—';
  $('lastRun').textContent=String(run??'—');
- step(3);add('assistant',format(answer),answer.diagnosticOnly);
- $('trace').textContent=JSON.stringify({run,commit:answer.commit,role:answer.role,origin:answer.origin,learnedRoute:answer.route,models:answer.trace,inferenceMs:answer.inferenceMs,qualification:answer.qualification,plan:answer.plan,operations:answer.operations,quality:answer.quality,learning:answer.learning,recalled:answer.recalled,cognition:answer.cognition},null,2);
+ step(3);add('assistant',format(answer),Boolean(answer.diagnosticOnly||answer.error||answer.quality?.length));
+ $('trace').textContent=JSON.stringify({request:answer.id,run,commit:answer.commit,role:answer.role,origin:answer.origin,learnedRoute:answer.route,models:answer.trace,inferenceMs:answer.inferenceMs,qualification:answer.qualification,plan:answer.plan,operations:answer.operations,quality:answer.quality,learning:answer.learning,recalled:answer.recalled,cognition:answer.cognition},null,2);
  status(answer.error?'Model error':answer.origin==='independent-cortex'?'Complete · independent':'Complete');
 }
 async function trackRemoteAnswer(id,current,message){

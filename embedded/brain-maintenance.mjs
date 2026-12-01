@@ -5,7 +5,7 @@ import {loadModel,encode} from './cognitive-router.mjs';
 import {verify} from './continuous-learning.mjs';
 import {candidateFor} from './cloud-learning.mjs';
 import {key,open,validate} from '../cloud/lib/protocol.mjs';
-import {brainCommand,brainQuery} from './brain-intent.mjs';
+import {brainCommand,brainCorrection,brainQuery} from './brain-intent.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 export function ipc(action,db,payload=null,secret=false){return new Promise((resolve,reject)=>{
  const env=secret?process.env:{PATH:process.env.PATH,LANG:'C.UTF-8',PYTHONDONTWRITEBYTECODE:'1',GITHUB_RUN_ID:process.env.GITHUB_RUN_ID??'local'};
@@ -35,17 +35,26 @@ async function run(){
   }else if(process.argv[2]==='write'){
    const id=process.env.MESH_REQUEST_ID,q=validate(open(process.env.MESH_ENVELOPE,key(process.env.NEURALMESH_BRIDGE_KEY),id,'request'));
    if(q.id!==id||!Number.isFinite(q.issued)||Math.abs(Date.now()-q.issued)>7200000)throw Error();
-   const cmd=brainCommand(q);if(!['remember','learn'].includes(cmd))throw Error();
+   const cmd=brainCommand(q);if(!['remember','learn','correct'].includes(cmd))throw Error();
    let receipt={command:cmd};
    if(cmd==='remember'){
     const m=brainQuery(q).match(/^remember(?:\s+(semantic|episodic|procedural))?\s*:\s*(.+)$/is);if(!m||m[2].length>1000)throw Error();
     await ipc('remember',db,{rid:id,text:m[2].trim(),kind:m[1]?.toLowerCase()??'semantic'});receipt.saved=true;
+   }else if(cmd==='correct'){
+    const correction=brainCorrection(q);if(!correction)throw Error();
+    const lesson=await ipc('correct-episode',db,{rid:id,...correction});
+    pipe=await loadModel('embedding');
+    await ipc('vectors',db,[{id:lesson.id,vector:await encode(pipe,lesson.title+' '+lesson.body)}]);
+    receipt.saved=true;
    }else{
     const cp=await acceptedCheckpoint(db);if(!cp)throw Error();
     pipe=await loadModel('embedding');
     const result=await candidateFor(cp,q.feedback??[],pipe);if(result.stats.promoted)await ipc('set-checkpoint',db,{payload:result.checkpoint,metrics:result.stats});receipt.learning=result.stats;
    }
-   if(!pipe)pipe=await loadModel('embedding');await persistVectors(db,pipe);
+   if(cmd!=='correct'){
+    if(!pipe)pipe=await loadModel('embedding');
+    await persistVectors(db,pipe);
+   }
    await fs.writeFile(process.env.RUNNER_TEMP+'/brain-write-receipt.json',JSON.stringify(receipt),{mode:0o600});
   }else throw Error();
  }catch{console.log('PRIVATE_MAINTENANCE_FAILED');process.exitCode=1;}finally{if(pipe)await pipe.dispose();}

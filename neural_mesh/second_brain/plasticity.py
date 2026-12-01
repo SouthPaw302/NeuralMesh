@@ -4,7 +4,12 @@ from . import connect
 from .maintenance import writer,now
 EDGE=re.compile(r'^(?:comparison|diagnosis|planning|creative|evidence|explanation):(?:generation|coding|reasoning|math):(?:0[0-9]|1[0-9])<-(?:generation|coding|reasoning|math):(?:0[0-9]|1[0-9])$')
 def validate_reflection(x):
-    if not isinstance(x,dict) or set(x)!={'version','independent','assisted','quality','groups'} or x['version']!=1 or x['independent'] not in ('pass','fail','unavailable') or x['assisted'] not in ('pass','fail','unavailable') or x['quality'] not in ('accepted','rejected') or not isinstance(x['groups'],list) or len(x['groups'])>20:raise ValueError("Invalid reflection")
+    keys={'version','independent','assisted','quality','groups'}
+    if not isinstance(x,dict):raise ValueError("Invalid reflection")
+    legacy=x.get('version')==1 and set(x)==keys
+    current=x.get('version')==2 and set(x)==keys|{'verifiedOutcome'} and (x['verifiedOutcome'] is None or type(x['verifiedOutcome']) is bool)
+    if not (legacy or current) or x['independent'] not in ('pass','fail','unavailable') or x['assisted'] not in ('pass','fail','unavailable') or x['quality'] not in ('accepted','rejected') or not isinstance(x['groups'],list) or len(x['groups'])>20:raise ValueError("Invalid reflection")
+    if current and ((x['verifiedOutcome'] is True and x['quality']!='accepted') or (x['verifiedOutcome'] is not True and x['groups'])):raise ValueError("Unverified reflection labels")
     seen=set()
     for group in x['groups']:
         if not isinstance(group,list) or not 2<=len(group)<=4:raise ValueError("Invalid group")
@@ -30,10 +35,10 @@ def pending(path):
     with connect(path) as db:
         if not db.execute("SELECT 1 FROM sqlite_master WHERE name='mesh_reflections'").fetchone():return []
         out=[]
-        for r in db.execute("SELECT r.request_id,r.payload FROM mesh_reflections r JOIN experience_receipts e ON e.request_id=r.request_id ORDER BY e.recorded_at,r.request_id"):
+        for r in db.execute("SELECT r.request_id,r.payload FROM mesh_reflections r JOIN experience_receipts e ON e.request_id=r.request_id WHERE e.status='completed' ORDER BY e.recorded_at,r.request_id"):
             if r[0] in used:continue
             x=validate_reflection(json.loads(r[1]))
-            if x['groups']:out.append({'id':r[0],'reflection':x})
+            if x.get('verifiedOutcome') is True and x['groups']:out.append({'id':r[0],'reflection':x})
             if len(out)>=50:break
         return out
 def promote(path,w):

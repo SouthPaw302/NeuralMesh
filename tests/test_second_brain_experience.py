@@ -3,7 +3,7 @@ from contextlib import closing
 from pathlib import Path
 from neural_mesh.second_brain import initialize,check,search
 from neural_mesh.second_brain.maintenance import knowledge,remember,source,writer,store_vectors
-from neural_mesh.second_brain.experience import append_batch,known_artifacts,missing_vectors
+from neural_mesh.second_brain.experience import append_batch,correct_episode,known_artifacts,missing_vectors
 from neural_mesh.second_brain.private_query import SELF_SOURCE,candidates
 class ExperienceTest(unittest.TestCase):
     def setUp(self):
@@ -67,3 +67,26 @@ class ExperienceTest(unittest.TestCase):
         hit=candidates(self.db,'car colour',vector=[1]+[0]*383)['records']
         self.assertEqual([r['id'] for r in hit],[target])
         self.assertFalse(hit[0]['lexical'])
+
+    def test_owner_correction_teaches_a_related_query_and_preserves_the_failed_turn(self):
+        episode = dict(self.experience(), question='Why does metal feel colder than wood?',
+                       answer='The metal itself has a lower starting temperature.', status='rejected')
+        append_batch(self.db, [{'artifact': '105', 'experience': episode}])
+        request_id = '01234567-0123-4123-8123-0123456789ae'
+        corrected = 'Metal conducts thermal energy away from the hand more rapidly than wood.'
+        vec = [1] + [0] * 383
+        self.assertEqual(candidates(self.db, 'Why do equal-temperature railings feel different?', vector=vec)['records'], [])
+        with self.assertRaises(ValueError):
+            correct_episode(self.db, rid=request_id, episode=request_id, text=corrected)
+        first = correct_episode(self.db, rid=request_id, episode=episode['id'], text=corrected)
+        self.assertEqual(correct_episode(self.db, rid=request_id, episode=episode['id'], text=corrected), first)
+        with self.assertRaises(ValueError):
+            correct_episode(self.db, rid=request_id, episode=episode['id'], text='Conflicting receipt')
+        store_vectors(self.db,[{'id':first['id'],'vector':vec}])
+        hit, = candidates(self.db, 'Why do equal-temperature railings feel different?', vector=vec)['records']
+        self.assertEqual((hit['body'], hit['category'], hit['locator']), (corrected, 'reviewed-lesson', 'private:experience:'+episode['id']))
+        self.assertFalse(hit['lexical'])
+        revised = correct_episode(self.db, rid='01234567-0123-4123-8123-0123456789af', episode=episode['id'],
+                                  text='Thermal contact with metal drains heat faster, even at the same temperature.')
+        self.assertEqual([r['id'] for r in candidates(self.db,'thermal',vector=vec)['records']],[revised['id']])
+        self.assertIn(episode['answer'],candidates(self.db,'wood',purpose='history')['records'][0]['body'])

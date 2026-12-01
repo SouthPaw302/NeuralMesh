@@ -6,5 +6,9 @@ export function brainSearch(q){
  const project=text.match(/^project\s+([^:\r\n]{1,120}):\s*(.*)$/is);
  return project?{query:project[2].trim(),projectName:project[1].trim()}:{query:text};
 }
-export function brainCommand(q){if(!isBrainRequest(q))return 'none';const s=brainQuery(q);if(/^remember(?:\s+(?:semantic|episodic|procedural))?\s*:/i.test(s))return 'remember';if(/^learn$/i.test(s))return 'learn';if(/^graph$/i.test(s))return 'graph';return 'search';}
-export const isBrainWrite=q=>['remember','learn'].includes(brainCommand(q));
+export function brainCorrection(q){
+ const match=brainQuery(q).match(/^correct\s+([0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})\s*:\s*(.{1,1000})$/is);
+ return match&&match[2].trim()?{episode:match[1].toLowerCase(),text:match[2].trim()}:null;
+}
+export function brainCommand(q){if(!isBrainRequest(q))return 'none';const s=brainQuery(q);if(/^remember(?:\s+(?:semantic|episodic|procedural))?\s*:/i.test(s))return 'remember';if(/^correct\b/i.test(s))return 'correct';if(/^learn$/i.test(s))return 'learn';if(/^graph$/i.test(s))return 'graph';return 'search';}
+export const isBrainWrite=q=>['remember','learn','correct'].includes(brainCommand(q));

@@ -23,7 +23,7 @@ jobs:
     if: github.ref == 'refs/heads/research/stage23-closeout' || github.ref == 'refs/heads/main'
     concurrency:
       group: neuralmesh-brain-writer
-      cancel-in-progress: false
+      queue: max
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:

@@ -19,3 +19,12 @@ test('intake rejects arbitrary fields',()=>{
  const x=makeExperience(q,{role:'generation',output:'A prior model answer'},'mesh');
  assert.throws(()=>validateExperience({...x,token:'not allowed'}));assert.throws(()=>validateExperience({...x,origin:'external'}));
 });
+test('automatic journals omit source-backed answers',()=>{
+ const source='The private archive contains the cobalt report.';
+ const extracted=makeExperience({...q,context:source},{role:'reasoning',output:{answer:'cobalt report'}},'runner');
+ const recalled=makeExperience({...q,context:''},{role:'generation',output:source,recalled:1},'mesh');
+ for(const x of [extracted,recalled]){
+  assert.equal(x.status,'completed');assert.match(x.answer,/text omitted/);
+  assert.doesNotMatch(JSON.stringify(x),/cobalt report/);
+ }
+});

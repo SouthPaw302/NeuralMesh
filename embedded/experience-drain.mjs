@@ -49,8 +49,14 @@ async function main(){
   }
  }catch{indexUnavailable=true;}finally{if(pipe)await pipe.dispose();}
  let plasticity={changed:false,reason:'unavailable'};
- try{const base=await ipc('plasticity-active',db)??emptyCheckpoint();const result=evaluatePlasticity(base,await ipc('plasticity-pending',db));if(result.changed)await ipc('plasticity-promote',db,result.checkpoint);plasticity={changed:result.changed,reason:result.reason,metrics:result.changed?result.checkpoint.payload.metrics:null};}catch{}
- const changed=stats.receipts>0||indexed>0||plasticity.changed;
+ try{
+  const base=await ipc('plasticity-active',db)??emptyCheckpoint();
+  const result=evaluatePlasticity(base,await ipc('plasticity-pending',db));
+  const {promoted:candidateEligible=false,...metrics}=result.changed?result.checkpoint.payload.metrics:{};
+  // Peer selection is a proxy. Activation requires a matched final-answer comparison.
+  plasticity={changed:false,candidateEligible,reason:candidateEligible?'awaiting-heldout-final-answer-comparison':result.reason,metrics:result.changed?metrics:null};
+ }catch{}
+ const changed=stats.receipts>0||indexed>0;
  if(process.env.GITHUB_OUTPUT)await fs.appendFile(process.env.GITHUB_OUTPUT,'changed='+changed+'\n');
  console.log(JSON.stringify({journal:'consolidation',...stats,indexed,indexUnavailable,unavailable,truncated,scanned:all.length,plasticity,changed}));
 }

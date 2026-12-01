@@ -194,6 +194,9 @@ def main():
             elif action=="checkpoint": out=get_checkpoint(path)
             elif action=="set-checkpoint": set_checkpoint(path,q["payload"],q["metrics"]);out=True
             elif action=="remember": out=remember(path,**q)
+            elif action=="correct-episode":
+                from .experience import correct_episode
+                out=correct_episode(path,**q)
             elif action=="graph": out=graph(path)
             elif action in ("experience-ids","experience-append","experience-rows"):
                 from .experience import known_artifacts,append_batch,missing_vectors

@@ -64,3 +64,42 @@ def missing_vectors(path):
         return [dict(r) for r in db.execute("""SELECT k.id,k.title,k.body FROM experience_receipts e
             JOIN knowledge k ON k.id=e.knowledge_id LEFT JOIN vectors v ON v.record_id=k.id AND v.model_id=?
              WHERE v.record_id IS NULL AND e.status='completed' ORDER BY e.recorded_at,e.request_id LIMIT 100""",(MODEL,))]
+
+
+def correct_episode(path, *, rid, episode, text):
+    """Record an explicit owner correction alongside its original archived receipt."""
+    if not UUID.fullmatch(rid) or not UUID.fullmatch(episode) or not 1 <= len(text.strip()) <= 1000 or SECRET.search(text):
+        raise ValueError("Invalid lesson")
+    text = text.strip()
+    rid, episode = rid.lower(), episode.lower()
+    with contextlib.closing(writer(path)) as db, db:
+        db.execute("BEGIN IMMEDIATE")
+        p = project(db)
+        schema(db)
+        original = db.execute("""
+            SELECT k.id FROM experience_receipts e JOIN knowledge k ON k.id = e.knowledge_id
+            WHERE lower(e.request_id) = ? AND k.project_id = ? AND e.status <> 'redacted'
+        """, (episode, p)).fetchone()
+        if not original:
+            raise ValueError("Episode unavailable for correction")
+
+        locator = "private:experience:" + episode
+        prior = db.execute("""
+            SELECT k.id, k.title, k.body, s.locator FROM knowledge k JOIN sources s ON k.source_id = s.id
+            WHERE k.project_id = ? AND s.title = 'Private owner correction' AND s.revision = ? AND k.kind = 'lesson'
+        """, (p, rid)).fetchone()
+        if prior:
+            if prior[2] != text or prior[3] != locator:
+                raise ValueError("Conflicting correction identity")
+            return {"id": prior[0], "title": prior[1], "body": prior[2]}
+
+        previous = db.execute("""
+            SELECT k.id FROM knowledge k JOIN sources s ON k.source_id = s.id
+            WHERE k.project_id = ? AND k.kind = 'lesson' AND s.title = 'Private owner correction'
+              AND s.locator = ? AND NOT EXISTS (SELECT 1 FROM knowledge newer WHERE newer.supersedes = k.id)
+        """, (p, locator)).fetchone()
+        title = "Owner-confirmed lesson"
+        sid = source(db, p, "Private owner correction", locator, rid, "workflow", "private")
+        kid = knowledge(db, p, sid, "lesson", title, text, "manual-review")
+        db.execute("UPDATE knowledge SET supersedes = ? WHERE id = ?", ((previous or original)[0], kid))
+        return {"id": kid, "title": title, "body": text}

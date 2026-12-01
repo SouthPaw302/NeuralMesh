@@ -27,13 +27,16 @@ WITH superseded AS (
                    THEN 'history'
                WHEN k.kind = 'general' AND k.confidence IN ('manual-review', 'verified-run')
                    THEN 'general'
+               WHEN k.kind = 'lesson' AND k.confidence = 'manual-review'
+                    AND s.source_type = 'workflow' AND s.title = 'Private owner correction'
+                   THEN 'reviewed-lesson'
                WHEN k.kind IN ('memory-semantic', 'memory-procedural')
                     AND s.source_type = 'workflow' AND s.title = 'Private owner memory receipt'
                     AND EXISTS (SELECT 1 FROM memories m WHERE m.project_id = k.project_id
                                 AND m.source_ref = s.id AND m.content = k.body
                                 AND m.kind = substr(k.kind, 8) AND m.consent = 'explicit')
                    THEN 'owner-memory'
-               WHEN k.kind NOT LIKE 'memory-%' AND k.kind <> 'general'
+               WHEN k.kind NOT LIKE 'memory-%' AND k.kind NOT IN ('general', 'lesson')
                     AND (k.confidence IN ('manual-review', 'verified-run') OR
                          (k.confidence IN ('documented', 'source-present') AND s.revision <> ''))
                    THEN 'project-knowledge'
@@ -55,7 +58,7 @@ WITH superseded AS (
     WHERE (:purpose = 'history' AND category = 'history')
        OR (unsuperseded AND current_source AND (
            (:purpose = 'general' AND category = 'general')
-           OR (:purpose = 'evidence' AND category IN ('project-knowledge', 'general', 'owner-memory'))
+           OR (:purpose = 'evidence' AND category IN ('project-knowledge', 'general', 'owner-memory', 'reviewed-lesson'))
        ))
 )
 """

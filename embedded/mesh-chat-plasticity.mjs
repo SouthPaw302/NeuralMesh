@@ -31,10 +31,11 @@ export function referenceHit(text,ref){
  const value=String(text??'').trim().replace(/^Answer:\s*/i,'');
  return ref.alternatives.has(value)?value===ref.expected:null;
 }
-export function makeReflection(q,tasks,rows,reviews,graph,baseline,assisted,flags){
+export function makeReflection(q,tasks,rows,reviews,graph,baseline,assisted,flags,answer){
  const status=x=>!x?'unavailable':x.flags.length?'fail':'pass';
- const out={version:1,independent:status(baseline),assisted:status(assisted),quality:flags.length?'rejected':'accepted',groups:[]};
- const ref=exactReference(q);if(!ref)return out;
+ const ref=exactReference(q),verifiedOutcome=ref&&!flags.length?referenceHit(answer,ref):null;
+ const out={version:2,independent:status(baseline),assisted:status(assisted),quality:flags.length?'rejected':'accepted',verifiedOutcome,groups:[]};
+ if(verifiedOutcome!==true)return out;
  const byId=new Map(tasks.map(t=>[t.id,t])),bySlot=new Map(rows.map(r=>[r.slot,r])),targets=new Set(reviews.filter(r=>r.accepted).map(r=>r.synapticTarget));
  for(const target of [...targets].sort()){
   const dst=byId.get(target);if(!dst||!role(dst.role))continue;
@@ -58,7 +59,7 @@ export function verifyCheckpoint(w){
 const choose=(g,stats)=>[...g].sort((a,b)=>b.strength*posteriorReliability(stats[b.edge]??{wins:0,trials:0})-a.strength*posteriorReliability(stats[a.edge]??{wins:0,trials:0})||a.edge.localeCompare(b.edge))[0].hit;
 export function evaluatePlasticity(base,episodes){
  const p=verifyCheckpoint(base),used=new Set(p.evaluated);
- const fresh=episodes.filter(e=>!used.has(e.id)&&validateReflection(e.reflection).groups.length);
+ const fresh=episodes.filter(e=>!used.has(e.id)&&validateReflection(e.reflection).verifiedOutcome===true&&e.reflection.groups.length);
  // Independent chronological episode splits; never train on the held-out episodes.
  if(fresh.length<10||p.evaluated.length+fresh.length>2000)return {checkpoint:base,changed:false,reason:'insufficient-new-labeled-episodes'};
  const split=Math.max(6,Math.floor(fresh.length*.6)),train=fresh.slice(0,split),test=fresh.slice(split);

@@ -57,7 +57,7 @@ jobs:
     needs: protocol-test
     concurrency:
       group: ${{ inputs.brain_write == 'true' && 'neuralmesh-brain-writer' || format('neuralmesh-chat-{0}', inputs.request_id) }}
-      cancel-in-progress: false
+      queue: max
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:

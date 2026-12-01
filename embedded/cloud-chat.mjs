@@ -12,13 +12,14 @@ import {choose,explicitFact,cleanHistory,quality,logic,publicIdentity,topicFlag,
 import {retrieve} from './cloud-memory.mjs';
 import {arithmetic} from './fast-arithmetic.mjs';
 import {candidateFor} from './cloud-learning.mjs';
-import {isBrainRequest,brainSearch,brainCommand} from './brain-intent.mjs';
+import {isBrainRequest,brainSearch,brainCommand,brainCorrection} from './brain-intent.mjs';
 import {lookup,formatBrain} from './brain-lookup.mjs';
 import {ipc,acceptedCheckpoint} from './brain-maintenance.mjs';
 const exec=promisify(execFile),id=process.env.MESH_REQUEST_ID,k=key(process.env.NEURALMESH_BRIDGE_KEY);
 const q=validate(open(process.env.MESH_ENVELOPE,k,id,'request'));
 if(q.id!==id||!Number.isFinite(q.issued)||Math.abs(Date.now()-q.issued)>7200000)throw Error('Expired or mismatched task');
 const archiveRead=isBrainRequest(q)&&brainCommand(q)==='search'&&brainSearch(q).purpose==='history';
+const command=brainCommand(q);
 const models={},trace=[],ops=[],start=Date.now();
 async function load(role){if(models[role])return models[role];const st=Date.now();if(expandedLock[role])models[role]=await loadExpanded(role);else{await exec('python',['models.py','download','--role',role,'--lock','verified-model-lock.json'],{timeout:180000,maxBuffer:2000000});models[role]=await loadModel(role);}trace.push({role,model:(lock[role]??expandedLock[role]).repo,loadMs:Date.now()-st});return models[role];}
 function count(pipe,output){try{const t=typeof output==='string'?output:output?.[0]?.generated_text??output?.[0]?.translation_text;if(typeof t!=='string')return null;return pipe.tokenizer.encode(t).length;}catch{return null;}}
@@ -33,7 +34,19 @@ try{
  const initialPlan=choose(q,null);
  let cp;if(initialPlan.role!=='identity'&&!isBrainRequest(q)&&(needsLearnedRoute(q)||q.feedback?.length)){const p=await load('embedding');cp=JSON.parse(await fs.readFile('evidence/stage16/generation-2.json','utf8'));verify(cp);if(process.env.NEURALMESH_BRAIN_DB){try{cp=await acceptedCheckpoint(process.env.NEURALMESH_BRAIN_DB)??cp;}catch{}}if(q.feedback?.length){try{const c=await candidateFor(cp,q.feedback,p);cp=c.checkpoint;learning=c.stats;}catch{learning={candidates:q.feedback.length,promoted:false,reason:'candidate-evaluation-failed'};}}if(needsLearnedRoute(q)||q.feedback?.length)route=classify(cp,await encode(p,q.message));}
  plan=route?choose(q,route):initialPlan;role=plan.role;let output,checks=[];
- if(role==='knowledge'&&['remember','learn'].includes(brainCommand(q))){try{const receipt=JSON.parse(await fs.readFile(process.env.RUNNER_TEMP+'/brain-write-receipt.json','utf8'));if(process.env.NEURALMESH_WRITE_COMMITTED!=='true'||receipt.command!==brainCommand(q))throw Error();if(receipt.command==='remember')output='Your explicit memory has been committed to the permanent Second Brain.';else{learning=receipt.learning;output=learning.promoted?'Evaluated router improvement accepted and saved.':'Candidate did not pass the improvement gate; accepted checkpoint retained.';}qualification='Verified durable Second Brain write';}catch{output='Permanent write was not confirmed; no successful save is claimed.';qualification='Write unavailable';}}
+ if(role==='knowledge'&&command==='correct'&&!brainCorrection(q)){
+  output='Use Second Brain: correct <request ID>: <owner-confirmed lesson>.';
+  qualification='Correction command help';
+ }else if(role==='knowledge'&&['remember','learn','correct'].includes(command)){
+  try{
+   const receipt=JSON.parse(await fs.readFile(process.env.RUNNER_TEMP+'/brain-write-receipt.json','utf8'));
+   if(process.env.NEURALMESH_WRITE_COMMITTED!=='true'||receipt.command!==command)throw Error();
+   if(command==='remember')output='Your explicit memory has been committed to the permanent Second Brain.';
+   else if(command==='correct')output='Owner-confirmed lesson saved in Second Brain and linked to the original interaction.';
+   else{learning=receipt.learning;output=learning.promoted?'Evaluated router improvement accepted and saved.':'Candidate did not pass the improvement gate; accepted checkpoint retained.';}
+   qualification='Verified durable Second Brain write';
+  }catch{output=command==='correct'?'Correction was not saved. Check that the original request is available in Second Brain history.':'Permanent write was not confirmed; no successful save is claimed.';qualification='Write unavailable';}
+ }
  else if(role==='knowledge'&&brainCommand(q)==='graph'){try{brainGraph=await ipc('graph',process.env.NEURALMESH_BRAIN_DB);output='Loaded the current self-knowledge graph ('+brainGraph.nodes.length+' nodes, '+brainGraph.edges.length+' links).';qualification='Private database graph';}catch{output='Second Brain graph unavailable.';}}
  else if(role==='knowledge'){let found;try{const {query,...scope}=brainSearch(q);found=await lookup(process.env.NEURALMESH_BRAIN_DB,query,async t=>encode(await load('embedding'),t),scope);}catch{found={status:'unavailable',records:[],method:'none'};}output=formatBrain(found);recalled=found.records.length;qualification='Private Second Brain: '+found.method;}
  else if(role==='arithmetic'){const a=arithmetic(q.message);output=a.answer;checks=[];qualification='Deterministic exact arithmetic; no model inference';}
@@ -53,7 +66,7 @@ try{
   output=checks.length?'I could not produce a reliable complete answer. Try rephrasing or choose a specialist mode.':a.text;
   qualification=checks.length?'Quality gate rejected Cortex output':'Independent Cortex output; factual claims not independently verified';
  }
- else if(role==='logic'){const answer=logic(q.message);if(answer){output=answer;checks=['set-inclusion-counterexample'];qualification='Deterministic limited deduction rule';}else{role='generation';const a=await invoke('coding',q.message,cleanHistory(q.history),false,'conversation-synthesis');output=a.output;checks=a.flags;qualification='Unverified language-model reasoning';}}
+ else if(role==='logic'){const answer=logic(q.message);if(answer){output=answer;qualification='Deterministic set-inclusion counterexample';}else{role='generation';const a=await invoke('coding',q.message,cleanHistory(q.history),false,'conversation-synthesis');output=a.output;checks=a.flags;qualification='Unverified language-model reasoning';}}
  else{
   if(role==='reasoning'&&!q.context)throw Error('Document context required');
   const h=role==='generation'?cleanHistory(q.history):[];
@@ -70,8 +83,8 @@ try{
  result={id,runId:process.env.GITHUB_RUN_ID,commit:process.env.GITHUB_SHA,role,route,trace,operations:ops,inferenceMs:Date.now()-start,output,quality:checks,plan,learning,memoryWrite,recalled,qualification,brainGraph};
 }catch{result={id,runId:process.env.GITHUB_RUN_ID,commit:process.env.GITHUB_SHA,error:'Model inference failed or requested context was missing',role,route,trace,operations:ops,learning};}
 finally{for(const p of Object.values(models)){try{await p.dispose();}catch{}}}
-if(archiveRead){
- result.diagnosticOnly=true;
+if(archiveRead||command==='correct'){
+ if(archiveRead)result.diagnosticOnly=true;
  result.experienceJournal='disabled';
 }else result.experienceJournal=await captureExperience(q,result,'runner',k,process.env.RUNNER_TEMP);
 await fs.writeFile(process.env.RUNNER_TEMP+'/response.txt',seal(result,k,id,'response')+'\n',{mode:0o600});

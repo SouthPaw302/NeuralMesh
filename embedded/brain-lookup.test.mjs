@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {rankRecords,formatBrain} from './brain-lookup.mjs';
-import {isBrainRequest,brainQuery,brainSearch} from './brain-intent.mjs';
+import {isBrainRequest,brainQuery,brainSearch,brainCorrection,isBrainWrite} from './brain-intent.mjs';
 const v=(a,b)=>[a,b,...Array(382).fill(0)];
 const rows=[{id:'a',title:'Harness',body:'Agent runtime',confidence:'documented',locator:'https://example.invalid/a',revision:'abc',lexical:false},{id:'b',title:'Unrelated',body:'Other',lexical:false}];
 test('semantic match, provenance, negative control and explicit route',async()=>{
@@ -25,4 +25,10 @@ test('private search commands opt into history, general knowledge, or a differen
  assert.deepEqual(brainSearch({message:'Second Brain: history: calibration'}),{query:'calibration',purpose:'history'});
  assert.deepEqual(brainSearch({message:'Second Brain: general: calibration'}),{query:'calibration',purpose:'general'});
  assert.deepEqual(brainSearch({message:'Second Brain: project Other Project: calibration'}),{query:'calibration',projectName:'Other Project'});
+});
+test('owner corrections use the private writer and require an archived request ID',()=>{
+ const request={mode:'auto',message:'Second Brain: correct 01234567-0123-4123-8123-0123456789AB: The sensor measures temperature.'};
+ assert(isBrainWrite(request));
+ assert.deepEqual(brainCorrection(request),{episode:'01234567-0123-4123-8123-0123456789ab',text:'The sensor measures temperature.'});
+ assert.equal(brainCorrection({...request,message:'Second Brain: correct it: The sensor measures temperature.'}),null);
 });
