@@ -36,6 +36,16 @@ jobs:
           npm install --no-audit --no-fund --onnxruntime-node-install-cuda=skip
           python models.py download --role embedding --lock verified-model-lock.json
           node optimization-routing-proof.mjs
+      - name: Exercise the real synthetic planner and two assigned worker roles
+        working-directory: embedded
+        env:
+          MESH_SYNTHETIC: 'true'
+          RUNTIME_FETCH_MODELS: '1'
+          BRAIN_WRITE: 'false'
+        run: |
+          node mesh-chat-runtime.mjs plan
+          node mesh-chat-runtime.mjs worker 00
+          node mesh-chat-runtime.mjs worker 04
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:

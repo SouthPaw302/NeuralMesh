@@ -5,7 +5,7 @@ import {mathIntent} from './cloud-executive.mjs';
 
 const clean=s=>String(s??'').replace(/\s+/g,' ').trim();
 const requestVerb=/\b(?:explain|compare|describe|analy[sz]e|evaluate|identify|recommend|outline|list|summarize|find|diagnose|propose|design|write|give|show|suggest|assess|tell)\b/i;
-const exampleOnly=/^(?:please\s+)?(?:explain|illustrate|show|give|include|provide)(?: it| this| us| me)?\s+(?:with |using |an? )?(?:example|analogy|illustration)\b/i;
+const exampleOnly=/^(?:please\s+)?(?:explain|illustrate|show|give|include|provide)(?: it| this| us| me)?\s+(?:(?:with|using)\s+)?(?:an?\s+)?(?:example|analogy|illustration)\b/i;
 const followup=/^(?:why|how so|what about that|tell me more|continue|go on|expand on that|and then|what next|what is next|what do you mean|elaborate|why is that)(?:[.!?]|\s)*$/i;
 export function requestFacets(q){
  const raw=q.message.trim();
