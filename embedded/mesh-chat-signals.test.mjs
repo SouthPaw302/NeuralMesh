@@ -27,3 +27,21 @@ test('missing or rejected workers never transmit; 8-slot graph is valid',()=>{
  const p={...prior,affinity:Object.fromEntries(small.map(t=>[t.id,prior.affinity[t.id]]))};
  const g=buildSignals(q,small,rr,v,p);assert(Object.values(g.incoming).flat().every(e=>e.from!=='12'));assert(signalSummary(g).links<=40);
 });
+test('review surfaces a relevant counterclaim without misreading a different facet as a contradiction',()=>{
+ const subset=tasks.filter(t=>['00','01','04','12','16'].includes(t.id)).map(t=>({
+  ...t,facetIndex:t.id==='12'?1:0,focus:t.id==='12'?'Can magnets rust?':q.message
+ }));
+ const offTopic=[0,1,...Array(382).fill(0)];
+ const replies=rows.filter(r=>subset.some(t=>t.id===r.slot)).map(r=>r.slot==='12'?{...r,text:'No, magnets cannot rust.'}:r.slot==='16'?{...r,vector:offTopic}:r);
+ const p={...prior,affinity:Object.fromEntries(subset.map(t=>[t.id,prior.affinity[t.id]]))};
+ const g=buildSignals(q,subset,replies,v,p,{'04<-00':{wins:0,trials:8}});
+ assert(g.incoming['04'].some(e=>e.from==='01'));
+ assert(!g.options['04'].some(e=>e.from==='16'));
+ assert.equal(g.options['04'].find(e=>e.from==='12').opposite,false);
+ const review=reviewRoute(g,subset,replies,{id:'0',role:'coding'},v);
+ assert.equal(review.target,'04');
+ assert(review.selected.includes('00'));
+ assert(!review.selected.includes('01'));
+ assert(review.edges.some(e=>e.from==='00'&&e.opposite));
+ assert.equal(review.edges.length,g.incoming['04'].length);
+});

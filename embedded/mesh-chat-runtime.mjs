@@ -16,7 +16,7 @@ import {acceptedCheckpoint,ipc} from './brain-maintenance.mjs';
 import {verifyCheckpoint,makeReflection} from './mesh-chat-plasticity.mjs';
 import {candidateFor} from './cloud-learning.mjs';
 import {choose,mathIntent} from './cloud-executive.mjs';
-import {decompose,taskData,scopedEvidence} from './mesh-chat-decomposition.mjs';
+import {decompose,taskData,scopedEvidence,reviewEvidence} from './mesh-chat-decomposition.mjs';
 import {checkSemanticPacket,initialReviewers,quorumDecision,workerCoverage} from './mesh-chat-bus.mjs';
 import {wholeAnswerFlags} from './mesh-chat-synthesis.mjs';
 import {cortexNotes,invokeCortex,assessCortex,chooseCortex} from './mesh-chat-cortex.mjs';
@@ -118,6 +118,7 @@ async function getWorkers(w,p){
  for(const t of p.tasks){
   const x=await read(path.join(temp,'mesh-workers',t.id+'.txt'),'worker',t.id);
   const row=checkSemanticPacket(packetCheck(unwrap(x),{run,commit,id,planHash:w.sha256,phase:'worker',slot:t.id,role:t.role,model:t.model}),modelId('embedding'));assert.equal(row.group,t.group);
+  if(t.role==='reasoning'&&row.accepted)assert(scopedEvidence(p.q,p.records,t).includes(row.text));
   rows.push({...row,sha256:x.sha256});
  }
  return rows;
@@ -126,16 +127,15 @@ async function reviewContribution(w,p,rows,r,escalation=false){
  const start=Date.now(),slot=r.id;
  const graph=buildSignals(p.q,p.tasks,rows,p.vector,p.synapticPrior);
  const route=reviewRoute(graph,p.tasks,rows,r,p.reviewFocus[slot]);
- const selected=route.selected.map(id=>rows.find(x=>x.slot===id));
- const peerData=selected.map(x=>'['+x.slot+' '+x.group+(x.slot===route.target?' own prior contribution':route.edges.find(e=>e.from===x.slot)?.opposite?' competing claim':' incoming signal')+'] '+x.text.slice(0,meshTier(p.q)===8?380:500)).join('\n');
- const reviewInstruction=slot==='2'&&exampleRequested(p.q)?'Evaluate the prior example and incoming peer evidence. Correct or replace it with one concrete applicable real example. Explain why it illustrates the question.':r.focus+' Revise the prior contribution using its incoming peer evidence. Investigate competing claims and correct errors. Give one specific useful corrected contribution, not a discussion of the notes.';
+ const peerData=reviewEvidence(p.records,p.tasks,rows,route,meshTier(p.q)===8?380:500);
+ const reviewInstruction=slot==='2'&&exampleRequested(p.q)?'Evaluate the prior example and incoming peer evidence. Correct or replace it with one concrete applicable real example. Explain why it illustrates the question.':r.focus+' Revise the claim under review using the evidence. For a competing claim, identify the source that settles the disagreement or state what remains uncertain.';
  let text='',vector=null,failed=false;
  try{
   text=completeText(await generate(r.role,reviewInstruction+' '+safeInstruction,data(p.q,p.records)+'\n\nPeer contributions:\n'+peerData,meshTier(p.q)===8?160:260));
   if(text)vector=await encode(await load('embedding'),text);
  }catch{failed=true;text='';vector=null;}
- const packet=wrap({schema:'neuralmesh-chat-packet-v1',run,commit,request:id,planHash:w.sha256,phase:'review',slot,role:r.role,model:modelId(r.role),accepted:!!text,text,encoder:modelId('embedding'),vector,dependencies:rows.map(x=>x.sha256),selected:selected.map(x=>x.slot),synapticTarget:route.target,synapticEdges:route.edges,ms:Date.now()-start,failed});
- console.log(JSON.stringify({mesh:'review',slot,role:r.role,escalation,accepted:!!text,failed,received:rows.length,selected:selected.length,reusedWorkerVectors:rows.filter(x=>x.accepted).length,synapticTarget:route.target,incomingLinks:route.edges.length,vectorProduced:!!vector,ms:Date.now()-start,...(synthetic?{contribution:text}: {})}));
+ const packet=wrap({schema:'neuralmesh-chat-packet-v1',run,commit,request:id,planHash:w.sha256,phase:'review',slot,role:r.role,model:modelId(r.role),accepted:!!text,text,encoder:modelId('embedding'),vector,dependencies:rows.map(x=>x.sha256),selected:route.selected,synapticTarget:route.target,synapticEdges:route.edges,ms:Date.now()-start,failed});
+ console.log(JSON.stringify({mesh:'review',slot,role:r.role,escalation,accepted:!!text,failed,received:rows.length,selected:route.selected.length,reusedWorkerVectors:rows.filter(x=>x.accepted).length,synapticTarget:route.target,incomingLinks:route.edges.length,competingClaims:route.edges.filter(e=>e.opposite).length,vectorProduced:!!vector,ms:Date.now()-start,...(synthetic?{contribution:text}: {})}));
  return packet;
 }
 function validatedReview(x,w,p,rows,r){

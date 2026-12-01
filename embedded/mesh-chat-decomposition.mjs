@@ -31,19 +31,19 @@ const profiles={
  comparison:{
   intent:['generation','Identify the actual alternatives and the user’s comparison criteria; do not choose a winner yet.'],
   reason:['coding','Compare mechanisms using the same criteria for both alternatives; state tradeoffs rather than unrelated descriptions.'],
-  knowledge:['coding','Identify distinguishing facts or constraints for each alternative; mark missing information.'],
+  knowledge:['generation','Identify distinguishing facts or constraints for each alternative; mark missing information.'],
   application:['generation','Describe a concrete situation where one alternative is preferable and why.'],
   critique:['coding','Look for unfair comparisons, hidden assumptions and conditions that reverse the result.']},
  diagnosis:{
   intent:['generation','Identify the observed symptom, affected component and success condition; distinguish observations from interpretations.'],
   reason:['coding','Trace a plausible causal path and identify the dependency or bottleneck that would explain the symptom.'],
-  knowledge:['coding','Separate observed measurements from hypotheses; specify which evidence supports the diagnosis.'],
+  knowledge:['generation','Separate observed measurements from hypotheses; specify which evidence supports the diagnosis.'],
   application:['coding','Suggest one targeted diagnostic check or reversible mitigation with an observable expected result.'],
   critique:['coding','Identify competing causes or confounders and a test that could falsify the proposed diagnosis.']},
  planning:{
   intent:['generation','Extract the requested outcome, constraints and what must be preserved.'],
   reason:['coding','Identify dependencies, ordering and the critical path toward the requested outcome.'],
-  knowledge:['coding','Identify relevant existing capabilities, prerequisites and constraints; avoid inventing resources.'],
+  knowledge:['generation','Identify relevant existing capabilities, prerequisites and constraints; avoid inventing resources.'],
   application:['generation','Propose a specific actionable milestone with a measurable acceptance condition.'],
   critique:['coding','Identify failure modes, rollback requirements and a way to verify improvement.']},
  creative:{
@@ -55,35 +55,43 @@ const profiles={
  evidence:{
   intent:['generation','Identify the claim or question that must be answered from the supplied material.'],
   reason:['coding','Connect supported statements to the question and distinguish direct evidence from inference.'],
-  knowledge:['coding','Find a specific relevant statement in the supplied evidence; do not treat unrelated notes as proof.'],
+  knowledge:['generation','Find a specific relevant statement in the supplied evidence; do not treat unrelated notes as proof.'],
   application:['generation','Explain a practical implication supported by the supplied material.'],
   critique:['coding','Identify what the source does not establish, conflicting passages and uncertainty.']},
  explanation:{
   intent:['generation','Identify the concept and the exact scope of the question.'],
   reason:['coding','Explain the mechanism or relationship that directly answers this question.'],
-  knowledge:['coding','Identify a relevant factual or conceptual building block; distinguish uncertainty.'],
+  knowledge:['generation','Identify a relevant factual or conceptual building block; distinguish uncertainty.'],
   application:['generation','Provide a concrete example or application that illustrates the concept.'],
   critique:['coding','Identify a misconception, boundary case or missing qualification relevant to the question.']}
 };
 const factQuestion=/^(?:please\s+)?(?:who|when|where|which|what (?:is|was|are|were|name|number|date)|how many)\b/i;
 const extractable=s=>factQuestion.test(s)&&!/\b(?:why|explain|compare|recommend|should|tradeoffs?|summari[sz]e)\b/i.test(s);
+const evidenceStop=new Set('according answer are document many name number source supplied the value was were what when where which who'.split(' '));
+const evidenceTerms=text=>new Set((text.toLowerCase().match(/[\p{L}\p{N}]{3,}/gu)??[]).filter(word=>!evidenceStop.has(word)));
+
 export function decompose(q,records=[]){
  const facets=requestFacets(q),selected=slotsFor(q),offsets={intent:0,reason:1,knowledge:2,application:0,critique:1};
  const source=clean(q.context),memory=records.filter(r=>clean(r.body)).slice(0,4);
+ const sourceTerms=memory.map(r=>evidenceTerms(r.title+' '+r.body)),assignedEvidence=new Set();
  const counts={};
  return selected.map(s=>{
   const i=counts[s.group]??0;counts[s.group]=i+1;
   const facetIndex=(offsets[s.group]+i)%facets.length,focus=facets[facetIndex],profile=taskProfile(focus,q);
   const [preferred,goal]=profiles[profile][s.group];
   let role=preferred,scope='none',sourceIndex=null,question=focus;
-  // Only extract an answer span when a genuine fact question and source exist.
-  // One independent evidence task per source, rather than asking every node the same thing.
-  if(s.group==='knowledge'&&extractable(focus)&&(source||memory.length)){
-   if(source&&i===0){role='reasoning';scope='document';}
-   else if(memory.length&&i<(source?memory.length+1:memory.length)){role='reasoning';scope='memory';sourceIndex=(i-(source?1:0))%memory.length;}
+  if(s.group==='knowledge'&&extractable(focus)){
+   if(source&&!assignedEvidence.has(facetIndex+':document')){
+    role='reasoning';scope='document';assignedEvidence.add(facetIndex+':document');
+   }else{
+    const terms=[...evidenceTerms(focus)];
+    const match=sourceTerms.map((words,index)=>({index,overlap:terms.filter(term=>words.has(term)).length}))
+     .filter(x=>x.overlap&&!assignedEvidence.has(facetIndex+':'+x.index))
+     .sort((a,b)=>b.overlap-a.overlap||a.index-b.index)[0];
+    if(match){role='reasoning';scope='memory';sourceIndex=match.index;assignedEvidence.add(facetIndex+':'+sourceIndex);}
+   }
   }
   if(role!=='reasoning'){
-   if(s.group==='intent'||s.group==='application'||profile==='creative')role=i%2===0?preferred:(preferred==='generation'?'coding':'generation');
    if(s.group==='reason'&&i===2&&profile==='explanation')role='generation';
    if(s.group==='critique'&&i===3)role='generation';
    if(source||memory.length)scope='context';
@@ -99,6 +107,16 @@ export function scopedEvidence(q,records,task){
  if(task.scope==='document')return q.context.trim().slice(0,4000);
  if(task.scope==='memory')return String(memory[task.sourceIndex]?.body??'').trim().slice(0,4000);
  return '';
+}
+export function reviewEvidence(records,tasks,rows,route,limit){
+ const memory=records.filter(r=>clean(r.body)).slice(0,4);
+ return route.selected.map(id=>{
+  const row=rows.find(x=>x.slot===id),task=tasks.find(x=>x.id===id);
+  const role=id===route.target?'claim under review':route.edges.find(e=>e.from===id)?.opposite?'competing claim':'peer contribution';
+  const source=task.scope==='memory'?memory[task.sourceIndex]:null;
+  const label=task.scope==='document'?'\nEvidence: user-supplied document':source?'\nEvidence: '+source.title+[source.locator,source.revision].filter(Boolean).map(x=>' | '+x).join(''):'';
+  return '['+id+' '+row.group+' '+role+'] '+row.text.slice(0,limit)+label;
+ }).join('\n');
 }
 export function taskData(q,records,task){
  const bits=['Assigned question or facet:\n'+task.focus];

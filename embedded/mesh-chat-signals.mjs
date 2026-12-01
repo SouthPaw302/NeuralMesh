@@ -20,18 +20,22 @@ export function buildSignals(q,tasks,rows,queryVector,prior,edgeStats=prior.edge
  validatePrior(tasks,prior);assert(unitVector(queryVector));
  const byId=new Map(tasks.map(t=>[t.id,t])),good=rows.filter(r=>r.accepted&&unitVector(r.vector));
  const source=new Map(good.map(r=>[r.slot,r]));
+ const stances=new Map(good.map(r=>[r.slot,stanceSignals({...q,message:byId.get(r.slot).focus??q.message},r.text)]));
  const base=Object.fromEntries(tasks.map(t=>[t.id,source.has(t.id)?clamp(dot(queryVector,source.get(t.id).vector)):0]));
  const incoming={},options={};
  for(const dst of tasks){
-  const own=source.get(dst.id),ownStance=own?stanceSignals(q,own.text):[];
+  const ownStance=stances.get(dst.id)??[];
   const candidates=good.filter(r=>r.slot!==dst.id).map(r=>{
-   const rel=positive(dot(dst.vector,r.vector)),aff=clamp((prior.affinity[dst.id][byId.get(r.slot).role]+1)/2);
-   const reliability=posteriorReliability(edgeStats[edgeIdentity(dst,byId.get(r.slot))]??edgeStats[dst.id+'<-'+r.slot]??{wins:0,trials:0});
-   const opposite=ownStance.length===1&&stanceSignals(q,r.text).length===1&&ownStance[0]!==stanceSignals(q,r.text)[0];
+   const src=byId.get(r.slot),rel=positive(dot(dst.vector,r.vector));
+   const aff=clamp((prior.affinity[dst.id][src.role]+1)/2),sameFacet=src.facetIndex===dst.facetIndex;
+   const reliability=posteriorReliability(edgeStats[edgeIdentity(dst,src)]??edgeStats[dst.id+'<-'+r.slot]??{wins:0,trials:0});
+   const stance=stances.get(r.slot);
+   const opposite=sameFacet&&ownStance.length===1&&stance.length===1&&ownStance[0]!==stance[0];
    // Signed activity is a conflict signal, not a vote on truth. Keep the counterclaim in text.
    const strength=.5*rel+.3*base[r.slot]+.2*aff,magnitude=strength*reliability;
-   return {from:r.slot,group:r.group,weight:opposite?-magnitude:magnitude,reliability,opposite,strength};
-  }).sort((a,b)=>Math.abs(b.weight)-Math.abs(a.weight)||a.from.localeCompare(b.from));
+   return {from:r.slot,group:r.group,weight:opposite?-magnitude:magnitude,reliability,opposite,strength,sameFacet,relevance:rel};
+  }).filter(e=>Math.max(e.relevance,base[e.from])>=.15)
+   .sort((a,b)=>Number(b.sameFacet)-Number(a.sameFacet)||Math.abs(b.weight)-Math.abs(a.weight)||a.from.localeCompare(b.from));
   options[dst.id]=candidates;
   incoming[dst.id]=GROUPS.map(g=>candidates.find(r=>r.group===g)).filter(Boolean);
  }
@@ -49,11 +53,17 @@ export function buildSignals(q,tasks,rows,queryVector,prior,edgeStats=prior.edge
 }
 export function reviewRoute(graph,tasks,rows,review,focus){
  const preferred=review.id==='2'?'application':review.id==='1'?'knowledge':review.id==='3'?'critique':'reason';
- const accepted=new Set(rows.filter(x=>x.accepted).map(x=>x.slot));
+ const accepted=new Map(rows.filter(x=>x.accepted&&unitVector(x.vector)).map(x=>[x.slot,dot(focus,x.vector)]));
  const active=graph.states.at(-1);
- const target=tasks.filter(t=>accepted.has(t.id)).sort((a,b)=>(Number(b.group===preferred)-Number(a.group===preferred))||(Number(b.role===review.role)-Number(a.role===review.role))||(active[b.id]-active[a.id])||(dot(focus,b.vector)-dot(focus,a.vector))||a.id.localeCompare(b.id))[0];
+ const target=tasks.filter(t=>accepted.has(t.id)).sort((a,b)=>
+  (Number(accepted.get(b.id)>=.15)-Number(accepted.get(a.id)>=.15))||
+  (Number(b.group===preferred)-Number(a.group===preferred))||
+  (accepted.get(b.id)-accepted.get(a.id))||(active[b.id]-active[a.id])||a.id.localeCompare(b.id))[0];
  if(!target)return {target:null,selected:[],edges:[]};
- const edges=graph.incoming[target.id];
+ let edges=graph.incoming[target.id];
+ // Reserve a peer slot for a relevant counterclaim when the ranked inputs omit one.
+ const competing=graph.options[target.id].find(e=>e.opposite);
+ if(competing&&!edges.some(e=>e.opposite))edges=edges.map(e=>e.group===competing.group?competing:e);
  return {target:target.id,selected:[target.id,...edges.map(e=>e.from)],edges};
 }
 export function signalSummary(graph){

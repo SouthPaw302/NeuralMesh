@@ -1,5 +1,5 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';
-import {decompose,requestFacets,taskProfile,scopedEvidence,taskData} from './mesh-chat-decomposition.mjs';
+import {decompose,requestFacets,taskProfile,scopedEvidence,taskData,reviewEvidence} from './mesh-chat-decomposition.mjs';
 import {meshTier} from './mesh-chat-contract.mjs';
 const q=(message,context='',history=[])=>({mode:'auto',message,context,history});
 test('retains capacity, five groups, unique assignments and no accidental math',()=>{
@@ -54,4 +54,23 @@ test('follow-up uses prior user topic and keeps original request separate',()=>{
  assert.match(requestFacets(request)[0],/distributed cognition/);
  assert(decompose(request).every(t=>t.focus.includes('previous user topic')));
  assert.match(taskData(request,[],decompose(request)[0]),/Overall user request/);
+});
+test('specialists receive distinct work and extract evidence relevant to their assigned facet',()=>{
+ const request=q('Who calibrated the pump? Who approved the valve?');
+ const records=[{title:'Valve approval',body:'Morgan approved the valve.'},{title:'Calibration',body:'Alex calibrated the pump.'},{title:'Paint',body:'Dana painted the wall.'}];
+ const tasks=decompose(request,records);
+ const sources=tasks.filter(t=>t.role==='reasoning').map(t=>[t.focus,scopedEvidence(request,records,t)]);
+ assert.deepEqual(sources.sort(),[['Who approved the valve?','Morgan approved the valve.'],['Who calibrated the pump?','Alex calibrated the pump.']]);
+ const general=decompose(q('Can components exhibit intelligence? Explain with an example.'));
+ assert(general.filter(t=>['intent','application','knowledge'].includes(t.group)).every(t=>t.role==='generation'));
+ assert(general.some(t=>t.group==='critique'&&t.role==='coding'));
+});
+test('review notes preserve both claims and the source of an extracted answer',()=>{
+ const rows=[{slot:'04',group:'reason',text:'The valve was approved.'},{slot:'08',group:'knowledge',text:'Still awaiting approval.'}];
+ const tasks=[{id:'04',scope:'context'},{id:'08',scope:'memory',sourceIndex:0}];
+ const route={target:'04',selected:['04','08'],edges:[{from:'08',opposite:true}]};
+ const notes=reviewEvidence([{title:'Valve log',body:'Still awaiting approval.',locator:'https://example.invalid/log',revision:'r1'}],tasks,rows,route,380);
+ assert.match(notes,/claim under review\] The valve was approved\./);
+ assert.match(notes,/competing claim\] Still awaiting approval\./);
+ assert.match(notes,/Evidence: Valve log \| https:\/\/example\.invalid\/log \| r1/);
 });
