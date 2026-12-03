@@ -33,7 +33,7 @@ jobs:
       fail-fast: false
       matrix:
         variant: [main, candidate]
-        case: [exact, identity, density, missing, conflict, lesson, replay]
+        case: [exact, identity, density, missing, conflict, gasket, handoff, unresolved, lesson, replay]
     env:
       ENGINE_ROOT: engine
       ENGINE_COMMIT: ${{ matrix.variant == 'main' && 'd96a5393ac411bfcf4fd338c5512d5d067740019' || github.sha }}

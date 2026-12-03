@@ -13,6 +13,7 @@ const head = process.env.ENGINE_COMMIT;
 const directory = process.argv[2];
 const results = {};
 const failures = [];
+const challengeOutcomes = {};
 for (const [name, fixture] of Object.entries(cases)) {
   const pair = {};
   for (const [variant, commit] of [['main', base], ['candidate', head]]) {
@@ -27,18 +28,30 @@ for (const [name, fixture] of Object.entries(cases)) {
   }
   results[name] = pair;
   if (!pair.candidate || !pair.main) continue;
-  if (!usable(fixture, pair.candidate.final)) failures.push(`${name} candidate answer failed the rubric.`);
-  if (pair.candidate.preview && !usable(fixture, pair.candidate.preview)) failures.push(`${name} published an unusable preview.`);
-  if (fixture.ordinary && Object.keys(pair.candidate.timings).some(p => /^(?:worker|review)-|^synthesize$/.test(p))) {
+  const {main, candidate} = pair;
+  const finalPass = usable(fixture, candidate.final);
+  const peersRan = Object.keys(candidate.timings).some(p => /^(?:worker|review)-|^synthesize$/.test(p));
+  if (!finalPass) failures.push(`${name} candidate answer failed the rubric.`);
+  if (candidate.preview && !usable(fixture, candidate.preview)) failures.push(`${name} published an unusable preview.`);
+  if (fixture.ordinary && peersRan) {
     failures.push(`${name} consumed peer inference without source evidence.`);
   }
-  if (fixture.compareCortex) {
-    const {main, candidate} = pair;
-    if (!main.cortex || !candidate.cortex || !candidate.evidence?.length
+  if (fixture.cortexCheck) {
+    if (!main.cortex || !candidate.cortex || !(fixture.context || candidate.evidence?.length)
       || main.cortex.evidenceSha !== candidate.cortex.evidenceSha || main.cortex.model !== candidate.cortex.model) {
       failures.push(`${name} lacks a matched Cortex control.`);
-    } else if (candidate.final.origin !== 'assisted-cortex' || usable(fixture, candidate.cortex) || !usable(fixture, candidate.final)) {
-      failures.push(`${name} showed no verified improvement over same-evidence Cortex.`);
+      continue;
+    }
+    const cortexPass = usable(fixture, candidate.cortex);
+    if (fixture.cortexCheck === 'early-exit') {
+      if (!cortexPass || candidate.final.origin !== 'independent-cortex' || candidate.final.output !== candidate.cortex.output
+        || candidate.routing?.reason !== 'verified-source-answer' || peersRan || candidate.runnerProcessMs >= main.runnerProcessMs) {
+        failures.push(`${name} did not preserve the correct Cortex answer while saving peer compute.`);
+      }
+    } else {
+      if (candidate.routing?.assist !== true || !candidate.timings.synthesize) failures.push(`${name} did not exercise escalation.`);
+      challengeOutcomes[name] = finalPass === cortexPass ? (finalPass ? 'both pass' : 'both fail')
+        : (finalPass ? 'candidate improved the answer' : 'candidate regressed');
     }
   }
 }
@@ -69,6 +82,8 @@ for (const [name, pair] of Object.entries(results)) {
 }
 lines.push('', `Ordinary median first usable: ${ms(first.main)} → ${ms(first.candidate)}.`,
   `Ordinary summed runner process time: ${ms(compute.main)} → ${ms(compute.candidate)}.`, '',
+  ...Object.entries(challengeOutcomes).map(([name, outcome]) => `Same-evidence challenge (${name}): ${outcome}.`),
+  '',
   'Latency estimates follow the production job dependencies using measured phase durations on isolated case runners. They exclude GitHub queueing, artifact transfer and browser polling.',
   'Answers and phase durations are included in the artifact for factual review.', '',
   ...(failures.length ? failures.map(failure => '- ' + failure) : ['Automated checks passed.']));
@@ -76,5 +91,5 @@ const summary = lines.join('\n') + '\n';
 console.log(summary);
 if (process.env.GITHUB_STEP_SUMMARY) await fs.appendFile(process.env.GITHUB_STEP_SUMMARY, summary);
 await fs.writeFile(path.join(process.env.RUNNER_TEMP, 'release-report.json'),
-  JSON.stringify({base, head, results, first, compute, failures}, null, 2));
+  JSON.stringify({base, head, results, first, compute, challengeOutcomes, failures}, null, 2));
 if (failures.length) process.exitCode = 1;

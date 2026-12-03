@@ -174,7 +174,6 @@ jobs:
     outputs:
       slots: ${{ steps.plan.outputs.slots }}
       review_slots: ${{ steps.plan.outputs.review_slots }}
-      assist: ${{ steps.plan.outputs.assist }}
     if: needs.protocol-test.outputs.mesh == 'true'
     needs: protocol-test
     runs-on: ubuntu-24.04
@@ -222,8 +221,8 @@ jobs:
           retention-days: 1
           if-no-files-found: error
   mesh-workers:
-    if: needs.mesh-plan.outputs.assist == 'true'
-    needs: mesh-plan
+    if: needs.cortex-baseline.outputs.assist == 'true'
+    needs: [mesh-plan, cortex-baseline]
     name: "Mesh worker / ${{ matrix.slot }}"
     strategy:
       fail-fast: false
@@ -309,13 +308,14 @@ jobs:
           if-no-files-found: error
   cortex-baseline:
     needs: mesh-plan
+    outputs:
+      assist: ${{ steps.baseline.outputs.assist }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
       MESH_SYNTHETIC: ${{ github.event_name == 'push' && 'true' || 'false' }}
       NEURALMESH_BRIDGE_KEY: ${{ github.event_name == 'workflow_dispatch' && secrets.NEURALMESH_BRIDGE_KEY || '' }}
       MESH_REQUEST_ID: ${{ inputs.request_id }}
-      MESH_ASSISTED_ENABLED: ${{ needs.mesh-plan.outputs.assist }}
       RUNTIME_FETCH_MODELS: '1'
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -328,12 +328,13 @@ jobs:
         with:
           name: mesh-plan
           path: ${{ runner.temp }}/mesh-plan
-      - working-directory: embedded
+      - id: baseline
+        working-directory: embedded
         run: |
           python -m pip install --quiet huggingface_hub==0.34.4
           npm install --no-audit --no-fund --onnxruntime-node-install-cuda=skip
           node mesh-chat-runtime.mjs cortex-baseline
-      - if: github.event_name == 'workflow_dispatch' && needs.mesh-plan.outputs.assist == 'true'
+      - if: github.event_name == 'workflow_dispatch' && steps.baseline.outputs.assist == 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         continue-on-error: true
         with:
@@ -341,21 +342,21 @@ jobs:
           path: ${{ runner.temp }}/cortex-preview/response.txt
           retention-days: 1
           if-no-files-found: ignore
-      - if: needs.mesh-plan.outputs.assist == 'true'
+      - if: steps.baseline.outputs.assist == 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: cortex-baseline
           path: ${{ runner.temp }}/cortex-baseline/
           retention-days: 1
           if-no-files-found: error
-      - if: github.event_name == 'workflow_dispatch' && needs.mesh-plan.outputs.assist == 'false'
+      - if: github.event_name == 'workflow_dispatch' && steps.baseline.outputs.assist == 'false'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: mesh-chat-${{ inputs.request_id }}
           path: ${{ runner.temp }}/response.txt
           retention-days: 1
           if-no-files-found: error
-      - if: github.event_name == 'workflow_dispatch' && needs.mesh-plan.outputs.assist == 'false'
+      - if: github.event_name == 'workflow_dispatch' && steps.baseline.outputs.assist == 'false'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         continue-on-error: true
         with:

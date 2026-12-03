@@ -23,7 +23,7 @@ process.chdir(workingDirectory);
 const temp = await fs.mkdtemp(path.join(process.env.RUNNER_TEMP || os.tmpdir(), 'mesh-release-'));
 const id = randomUUID(), key = randomBytes(32);
 const run = process.env.GITHUB_RUN_ID ?? 'release-local';
-const request = {id, mode: 'auto', message: fixture.question, context: '', history: [], issued: Date.now(), recordExperience: false};
+const request = {id, mode: 'auto', message: fixture.question, context: fixture.context ?? '', history: [], issued: Date.now(), recordExperience: false};
 const db = fixture.brain ? path.join(temp, 'brain.sqlite3') : '';
 const outputs = path.join(temp, 'outputs');
 const env = {...process.env, RUNNER_TEMP: temp, GITHUB_OUTPUT: outputs, GITHUB_RUN_ID: run,
@@ -78,30 +78,31 @@ async function benchmark() {
     delete timings.fixture;
   }
   const tier = meshTier(request);
-  let preview = null, cortex = null, evidence = null, meshDiagnostics = null, finalMs;
+  let preview = null, cortex = null, evidence = null, meshDiagnostics = null, routing = null, finalMs;
   if (tier === 0) {
     await call(process.execPath, ['cloud-chat.mjs'], path.join(root, 'embedded'), 'direct');
     finalMs = timings.direct;
   } else {
     await phase('plan');
-    const lines = (await fs.readFile(outputs, 'utf8')).trim().split('\n');
-    const vars = Object.fromEntries(lines.map(line => line.split(/=(.*)/s, 2)));
     const kind = part => `mesh-chat-${run}-${commit}-${part}`;
     const wrappedPlan = await read('mesh-plan/plan.txt', kind('plan'));
     const plan = unwrap(wrappedPlan);
     assert.equal(plan.id, id);
     assert.equal(plan.commit, commit);
+    await phase('cortex-baseline');
+    const lines = (await fs.readFile(outputs, 'utf8')).trim().split('\n');
+    const vars = Object.fromEntries(lines.map(line => line.split(/=(.*)/s, 2)));
     const assist = variant === 'main' || vars.assist === 'true';
     if (variant === 'candidate') assert.match(vars.assist, /^(true|false)$/);
-    env.MESH_ASSISTED_ENABLED = String(assist);
-    await phase('cortex-baseline');
     const baseline = unwrap(await read('cortex-baseline/baseline.txt', kind('cortex-baseline')));
     assert.equal(baseline.planHash, wrappedPlan.sha256);
     assert.equal(baseline.commit, commit);
+    routing = baseline.routing ?? null;
+    if (variant === 'candidate') assert.equal(routing.assist, assist);
     const baselineMs = timings.plan + timings['cortex-baseline'];
     evidence = plan.records.map(({title, body, confidence, locator, revision}) => ({title, body, confidence, locator, revision}));
     cortex = {...measured(baseline, baselineMs), model: baseline.model,
-      evidenceSha: createHash('sha256').update(JSON.stringify(evidence)).digest('hex')};
+      evidenceSha: createHash('sha256').update(JSON.stringify([request.context,evidence])).digest('hex')};
     preview = measured(await read('cortex-preview/response.txt', 'response-preview', true), baselineMs);
     if (assist) {
       for (const slot of JSON.parse(vars.slots)) await phase('worker', slot);
@@ -110,9 +111,10 @@ async function benchmark() {
       await fs.rename(path.join(temp, 'mesh-review'), path.join(temp, 'mesh-reviews'));
       await phase('synthesize');
     }
-    // Production overlaps Cortex with the peer path and runs each wave's slots in parallel.
-    finalMs = timings.plan + Math.max(timings['cortex-baseline'], maximum('worker-') + maximum('review-'))
-      + (timings.synthesize ?? 0);
+    const peerMs = maximum('worker-') + maximum('review-');
+    const inferenceMs = variant === 'main'
+      ? Math.max(timings['cortex-baseline'], peerMs) : timings['cortex-baseline'] + peerMs;
+    finalMs = timings.plan + inferenceMs + (timings.synthesize ?? 0);
   }
   const response = await read('response.txt', 'response');
   assert.equal(response.id, id);
@@ -122,7 +124,7 @@ async function benchmark() {
       selection: response.cognition.synthesis.selection, attempts: response.cognition.synthesisAttempts};
   }
   const final = measured(response, finalMs);
-  const report = {variant, commit, case: name, tier, final, preview, cortex, evidence, meshDiagnostics, timings,
+  const report = {variant, commit, case: name, tier, final, preview, cortex, evidence, meshDiagnostics, routing, timings,
     runnerProcessMs: Object.values(timings).reduce((sum, ms) => sum + ms, 0)};
   await fs.writeFile(path.resolve(process.env.RELEASE_RESULT ?? 'release-result.json'), JSON.stringify(report, null, 2));
   console.log(JSON.stringify(report));

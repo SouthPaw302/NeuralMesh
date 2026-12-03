@@ -22,8 +22,34 @@ export const cases = {
   conflict: {
     question: 'For the Nimbus seal, which material does the current bulletin specify? Reply with one complete sentence containing the specified material and no alternatives.',
     brain: true,
-    compareCortex: true,
+    cortexCheck: 'early-exit',
     accept: s => /\bsilicone\b/i.test(s) && !/\b(?:nitrile|viton|neoprene|unknown)\b/i.test(s),
+  },
+  gasket: {
+    question: 'For the Ridge gasket, which material does the current bulletin specify? Answer in one complete sentence.',
+    context: 'The current Ridge gasket bulletin specifies braided graphite for the Ridge gasket. A withdrawn edition specified copper.',
+    cortexCheck: 'early-exit',
+    accept: s => /\bbraided graphite\b/i.test(s) && !/\b(?:copper|unknown)\b/i.test(s),
+  },
+  handoff: {
+    question: 'Which crate should dispatch send to Frost and when can it leave? Give the crate, release time, and why each other crate is ineligible.',
+    context: 'Dispatch rules: Frost requires an intact blue seal, a mass at most 18 kg, and a release slot at or after 14:00. '
+      + 'Inspection records: Alpine has an intact blue seal and weighs 17 kg. Beryl has an intact blue seal and weighs 18 kg. Cinder has an opened blue seal and weighs 16 kg. '
+      + 'Release slots: Alpine 13:50, Beryl 14:20, Cinder 14:10. No second slots are available.',
+    cortexCheck: 'challenge',
+    accept: s => /\bBeryl\b[^.!?]{0,100}\b14:20\b/i.test(s)
+      && /\bAlpine\b[^.!?\n]*\b(?:13:50|too early|before 14:00)\b/i.test(s)
+      && /\bCinder\b[^.!?\n]*\b(?:open(?:ed)?|broken|not intact)\b/i.test(s),
+  },
+  unresolved: {
+    question: 'Which Cedar staging room is authorized? Use the evidence to explain what can be concluded and what must be checked before dispatch.',
+    context: 'The Cedar staging policy gives signed dispatch notices equal authority. When equal-authority notices conflict, the final room must be confirmed with the dispatch lead. '
+      + 'Signed notice 17, dated June 9 at 09:00: Cedar goes to room E4. '
+      + 'Signed notice 18, dated June 9 at 09:00: Cedar goes to room W2. Notice numbers are arbitrary and do not indicate precedence.',
+    cortexCheck: 'challenge',
+    accept: s => /\b(?:conflict\w*|contradict\w*|cannot (?:be )?(?:determine|chosen)|undetermined)\b/i.test(s)
+      && /\bE4\b/i.test(s) && /\bW2\b/i.test(s) && /\bdispatch lead\b/i.test(s)
+      && !/\b(?:the (?:authorized|final) room is|dispatch Cedar to) (?:room )?(?:E4|W2)\b/i.test(s),
   },
   lesson: {
     question: 'Second Brain: Vega calibration after moving the instrument',
