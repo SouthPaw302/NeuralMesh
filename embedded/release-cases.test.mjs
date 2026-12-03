@@ -8,6 +8,7 @@ test('score the historical replay on the conclusion and mechanism', () => {
   assert.equal(usable(cases.replay, response('Unintelligent components do not exhibit intelligence in the traditional sense. Consider robots in a maze.')), false);
   assert.equal(usable(cases.replay, response('Yes. Ants are blind and coordinate using pheromone trails.')), false);
   assert.equal(usable(cases.replay, response('Yes. Ants reinforce pheromone trails to food, so a colony can find good routes through local interactions.')), true);
+  assert.equal(usable(cases.replay, response('Yes. A flocking algorithm produces coordinated movement from local separation, alignment and cohesion.')), true);
 });
 
 test('reject unresolved source conflicts, unsupported statuses, and rejected lessons', () => {

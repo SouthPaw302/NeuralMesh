@@ -6,7 +6,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
-import {cases, usable} from './release-cases.mjs';
+import {cases} from './release-cases.mjs';
 
 const [name, variant] = process.argv.slice(2);
 const fixture = cases[name];
@@ -123,7 +123,6 @@ async function benchmark() {
   }
   const final = measured(response, finalMs);
   const report = {variant, commit, case: name, tier, final, preview, cortex, evidence, meshDiagnostics, timings,
-    firstUsableMs: usable(fixture, preview) ? preview.ms : usable(fixture, final) ? final.ms : null,
     runnerProcessMs: Object.values(timings).reduce((sum, ms) => sum + ms, 0)};
   await fs.writeFile(path.resolve(process.env.RELEASE_RESULT ?? 'release-result.json'), JSON.stringify(report, null, 2));
   console.log(JSON.stringify(report));

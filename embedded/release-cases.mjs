@@ -45,9 +45,12 @@ export function usable(fixture, response) {
 // Run 46587172939 job 142437054821 returned a negative answer with a
 // hypothetical robot example even though all three peer reviews passed.
 export function replayEmergence(text) {
+  const simulatedFlock = /\b(?:boids?|flocking algorithm)\b/i.test(text)
+    && [/\bseparation\b/i, /\balignment\b/i, /\bcohesion\b/i].every(rule => rule.test(text));
   const localMechanism = /\b(?:ants?|ant colony)\b[\s\S]*\b(?:pheromones?|chemical trails?)\b/i.test(text)
     || /\b(?:birds?|fish)\b[\s\S]*\b(?:neighbors?|neighbours?|alignment|local cues)\b/i.test(text)
-    || /\b(?:bees?|bee colony)\b[\s\S]*\b(?:waggle dance|quorum|scouts?)\b/i.test(text);
+    || /\b(?:bees?|bee colony)\b[\s\S]*\b(?:waggle dance|quorum|scouts?)\b/i.test(text)
+    || simulatedFlock;
   return /^(?:\*\*)?yes\b/i.test(text.trim()) && localMechanism
     && !/\b(?:ants? (?:is|are) blind|ants? (?:cannot|can't) see)\b/i.test(text);
 }

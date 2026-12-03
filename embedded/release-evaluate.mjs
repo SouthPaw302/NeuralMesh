@@ -20,7 +20,7 @@ for (const [name, fixture] of Object.entries(cases)) {
       const file = path.join(directory, `release-${variant}-${name}`, 'release-result.json');
       const r = JSON.parse(await fs.readFile(file, 'utf8'));
       if (r.commit !== commit || r.variant !== variant || r.case !== name) throw Error('Report provenance mismatch');
-      pair[variant] = r;
+      pair[variant] = {...r, firstUsableMs: usable(fixture, r.preview) ? r.preview.ms : usable(fixture, r.final) ? r.final.ms : null};
     } catch {
       failures.push(`${variant}/${name} report absent, invalid or from the wrong commit.`);
     }
