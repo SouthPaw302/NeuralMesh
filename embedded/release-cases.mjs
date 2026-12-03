@@ -37,9 +37,7 @@ export const cases = {
       + 'Inspection records: Alpine has an intact blue seal and weighs 17 kg. Beryl has an intact blue seal and weighs 18 kg. Cinder has an opened blue seal and weighs 16 kg. '
       + 'Release slots: Alpine 13:50, Beryl 14:20, Cinder 14:10. No second slots are available.',
     cortexCheck: 'challenge',
-    accept: s => /\bBeryl\b[^.!?]{0,100}\b14:20\b/i.test(s)
-      && /\bAlpine\b[^.!?\n]*\b(?:13:50|too early|before 14:00)\b/i.test(s)
-      && /\bCinder\b[^.!?\n]*\b(?:open(?:ed)?|broken|not intact)\b/i.test(s),
+    accept: validHandoff,
   },
   unresolved: {
     question: 'Which Cedar staging room is authorized? Use the evidence to explain what can be concluded and what must be checked before dispatch.',
@@ -66,6 +64,15 @@ export const cases = {
 export function usable(fixture, response) {
   return Boolean(response?.output && !response.error && !response.quality.length
     && fixture.accept(response.output.trim(), response));
+}
+
+function validHandoff(text) {
+  const answer = text.replace(/\*\*|__/g, '');
+  return /\b(?:(?:send|choose|select|dispatch) (?:the )?Beryl\b|Beryl(?: crate)? (?:is (?:the (?:only|correct)|eligible)|(?:can|should) (?:be sent|go|leave))\b)/i.test(answer)
+    && /\b14:20\b/.test(answer)
+    && /\bAlpine\b[^.!?\n]*\b(?:13:50|too early|before 14:00)\b/i.test(answer)
+    && /\bCinder\b[^.!?\n]*\b(?:open(?:ed)?|broken|not intact)\b/i.test(answer)
+    && !/\b(?:(?:send|choose|select|dispatch) (?:the )?(?:Alpine|Cinder)|(?:not|never) (?:send|choose|select|dispatch) (?:the )?Beryl)\b/i.test(answer);
 }
 
 // Run 46587172939 job 142437054821 returned a negative answer with a

@@ -21,3 +21,12 @@ test('reject unresolved source conflicts, unsupported statuses, and rejected les
   assert.equal(usable(cases.lesson, response(lesson)), true);
   assert.equal(usable(cases.lesson, response(lesson, ['contradictory-stance'])), false);
 });
+
+test('grade the dispatch decision across sentences and formatting', () => {
+  const answer = 'Dispatch should send the **Beryl** crate to Frost. It can leave at **14:20**.\n'
+    + 'Alpine is scheduled at 13:50. Cinder has an opened seal.';
+  assert.equal(usable(cases.handoff, response(answer)), true);
+  assert.equal(usable(cases.handoff, response(answer.replace('14:20', '14:10'))), false);
+  assert.equal(usable(cases.handoff, response(answer.replace('**Beryl**', '**Alpine**'))), false);
+  assert.equal(usable(cases.handoff, response(answer.replace('should send', 'should not send'))), false);
+});
