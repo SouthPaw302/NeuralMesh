@@ -1,9 +1,10 @@
-name: Step 6.2 — Memory boundary validation
+name: NeuralMesh computation and memory contract validation
 on:
   push:
     branches: [optimize/memory-boundary, main]
     paths:
       - 'embedded/computation-primitives*.mjs'
+      - 'embedded/typed-computation-*.mjs'
       - 'embedded/distributed-reasoning.mjs'
       - 'embedded/experiential-memory.mjs'
       - 'embedded/memory-boundary*.mjs'
@@ -30,6 +31,6 @@ jobs:
         with:
           node-version: '22'
       - run: node --test embedded/memory-boundary.test.mjs embedded/brain-lookup.test.mjs embedded/cloud-executive.test.mjs embedded/mesh-chat-contract.test.mjs embedded/mesh-chat-decomposition.test.mjs embedded/mesh-chat-cortex.test.mjs cloud/lib/protocol.test.mjs cloud/lib/experience.test.mjs
-      - run: node --test embedded/computation-primitives.test.mjs
+      - run: node --test embedded/computation-primitives.test.mjs embedded/typed-computation-state.test.mjs
       - run: python -B -m unittest discover -s tests
       - run: node --check embedded/cloud-chat.mjs && node --check embedded/mesh-chat-runtime.mjs && node --check cloud/public/studio.js && node --check cloud/api/mesh.mjs
