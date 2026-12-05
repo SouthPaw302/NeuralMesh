@@ -51,3 +51,18 @@ test('malformed model responses fail closed without unbounded retries',async()=>
  const x=await runCortexGraph(fixture(),{invoke:async()=>({text:'invalid',finish:'length'})});
  assert(!x.result.complete);assert(x.answer.includes('Unresolved'));assert(x.calls.length<=3);assert(x.calls.every(c=>c.status==='rejected-selection'));
 });
+
+test('source blockers prove actual conflicting spans or missing dependency, not arbitrary candidate failure',async()=>{
+ const conflict=fixture([...records,o('reading',15)]);
+ const a=verifyTypedResult(conflict,await runTypedGraph(conflict));
+ assert.equal(a.fields[0].status,'source-blocked');assert.equal(a.fields[0].reason,'conflicting-source-bindings');
+ assert.equal(a.fields[0].blockers[0].target.field,'reading');assert.equal(a.fields[0].blockers[0].evidence.length,2);
+ const missing=fixture(records.filter(x=>x.target.field!=='reference'));
+ const b=verifyTypedResult(missing,await runTypedGraph(missing));
+ assert.equal(b.fields[0].status,'source-blocked');assert.equal(b.fields[0].reason,'missing-source-binding');
+ assert.equal(b.fields[0].blockers[0].target.field,'reference');assert.deepEqual(b.fields[0].blockers[0].evidence,[]);
+ const complete=fixture();
+ const omitted=await runTypedGraph(complete,{mode:'one-shot',observationOperator:s=>observe(s).filter(n=>n.target.field!=='reference')});
+ const c=verifyTypedResult(complete,omitted);
+ assert.equal(c.fields[0].status,'candidate-failed');assert.deepEqual(c.fields[0].blockers,[]);assert.match(renderVerified(c),/candidate failure/);
+});

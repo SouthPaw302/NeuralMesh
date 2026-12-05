@@ -31,7 +31,7 @@ jobs:
         with:
           node-version: '22'
       - run: node --test embedded/memory-boundary.test.mjs embedded/brain-lookup.test.mjs embedded/cloud-executive.test.mjs embedded/mesh-chat-contract.test.mjs embedded/mesh-chat-decomposition.test.mjs embedded/mesh-chat-cortex.test.mjs cloud/lib/protocol.test.mjs cloud/lib/experience.test.mjs
-      - run: node --test embedded/computation-primitives.test.mjs embedded/typed-computation-state.test.mjs embedded/typed-computation-graph.test.mjs embedded/typed-computation-verify.test.mjs embedded/typed-computation-trial-parser.test.mjs
+      - run: node --test embedded/computation-primitives.test.mjs embedded/typed-computation-state.test.mjs embedded/typed-computation-graph.test.mjs embedded/typed-computation-verify.test.mjs embedded/typed-computation-trial-parser.test.mjs embedded/typed-computation-trial-score.test.mjs
       - run: python -B -m unittest discover -s tests
       - run: node --check embedded/cloud-chat.mjs && node --check embedded/mesh-chat-runtime.mjs && node --check cloud/public/studio.js && node --check cloud/api/mesh.mjs
   typed-cortex:

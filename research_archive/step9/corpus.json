@@ -1,0 +1,514 @@
+[
+  {
+    "family": "mercury",
+    "title": "Mercury Fact Sheet",
+    "publisher": "NASA Goddard Space Flight Center / NSSDCA",
+    "locator": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html",
+    "revision": "2024-01-11",
+    "captured": "2026-12-05",
+    "section": "Bulk parameters",
+    "rights": "Factual numeric measurements transcribed into original normalized text; no third-party images or prose copied.",
+    "rights_basis": "https://science.data.nasa.gov/about/license",
+    "scope": "public_science",
+    "excerpts": [
+      {
+        "id": "N01-01",
+        "field": "mass",
+        "text": "Mercury — mass: 0.33010 10^24 kg."
+      },
+      {
+        "id": "N01-02",
+        "field": "volume",
+        "text": "Mercury — volume: 6.083 10^10 km^3."
+      },
+      {
+        "id": "N01-03",
+        "field": "eq-radius",
+        "text": "Mercury — equatorial radius: 2440.5 km."
+      },
+      {
+        "id": "N01-04",
+        "field": "polar-radius",
+        "text": "Mercury — polar radius: 2438.3 km."
+      },
+      {
+        "id": "N01-05",
+        "field": "mean-radius",
+        "text": "Mercury — volumetric mean radius: 2439.7 km."
+      },
+      {
+        "id": "N01-06",
+        "field": "density",
+        "text": "Mercury — mean density: 5429 kg/m^3."
+      },
+      {
+        "id": "N01-07",
+        "field": "gravity",
+        "text": "Mercury — mean gravity: 3.70 m/s^2."
+      },
+      {
+        "id": "N01-08",
+        "field": "escape",
+        "text": "Mercury — escape velocity: 4.3 km/s."
+      },
+      {
+        "id": "N01-09",
+        "field": "bond-albedo",
+        "text": "Mercury — Bond albedo: 0.068 dimensionless."
+      },
+      {
+        "id": "N01-10",
+        "field": "geometric-albedo",
+        "text": "Mercury — geometric albedo: 0.142 dimensionless."
+      }
+    ]
+  },
+  {
+    "family": "venus",
+    "title": "Venus Fact Sheet",
+    "publisher": "NASA Goddard Space Flight Center / NSSDCA",
+    "locator": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+    "revision": "2024-01-11",
+    "captured": "2026-12-05",
+    "section": "Bulk parameters",
+    "rights": "Factual numeric measurements transcribed into original normalized text; no third-party images or prose copied.",
+    "rights_basis": "https://science.data.nasa.gov/about/license",
+    "scope": "public_science",
+    "excerpts": [
+      {
+        "id": "N02-01",
+        "field": "mass",
+        "text": "Venus — mass: 4.8673 10^24 kg."
+      },
+      {
+        "id": "N02-02",
+        "field": "volume",
+        "text": "Venus — volume: 92.843 10^10 km^3."
+      },
+      {
+        "id": "N02-03",
+        "field": "eq-radius",
+        "text": "Venus — equatorial radius: 6051.8 km."
+      },
+      {
+        "id": "N02-04",
+        "field": "polar-radius",
+        "text": "Venus — polar radius: 6051.8 km."
+      },
+      {
+        "id": "N02-05",
+        "field": "mean-radius",
+        "text": "Venus — volumetric mean radius: 6051.8 km."
+      },
+      {
+        "id": "N02-06",
+        "field": "density",
+        "text": "Venus — mean density: 5243 kg/m^3."
+      },
+      {
+        "id": "N02-07",
+        "field": "gravity",
+        "text": "Venus — mean gravity: 8.87 m/s^2."
+      },
+      {
+        "id": "N02-08",
+        "field": "escape",
+        "text": "Venus — escape velocity: 10.36 km/s."
+      },
+      {
+        "id": "N02-09",
+        "field": "bond-albedo",
+        "text": "Venus — Bond albedo: 0.77 dimensionless."
+      },
+      {
+        "id": "N02-10",
+        "field": "geometric-albedo",
+        "text": "Venus — geometric albedo: 0.689 dimensionless."
+      }
+    ]
+  },
+  {
+    "family": "earth",
+    "title": "Earth Fact Sheet",
+    "publisher": "NASA Goddard Space Flight Center / NSSDCA",
+    "locator": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+    "revision": "2024-11-15",
+    "captured": "2026-12-05",
+    "section": "Bulk parameters",
+    "rights": "Factual numeric measurements transcribed into original normalized text; no third-party images or prose copied.",
+    "rights_basis": "https://science.data.nasa.gov/about/license",
+    "scope": "public_science",
+    "excerpts": [
+      {
+        "id": "N03-01",
+        "field": "mass",
+        "text": "Earth — mass: 5.9722 10^24 kg."
+      },
+      {
+        "id": "N03-02",
+        "field": "volume",
+        "text": "Earth — volume: 108.321 10^10 km^3."
+      },
+      {
+        "id": "N03-03",
+        "field": "eq-radius",
+        "text": "Earth — equatorial radius: 6378.137 km."
+      },
+      {
+        "id": "N03-04",
+        "field": "polar-radius",
+        "text": "Earth — polar radius: 6356.752 km."
+      },
+      {
+        "id": "N03-05",
+        "field": "mean-radius",
+        "text": "Earth — volumetric mean radius: 6371.000 km."
+      },
+      {
+        "id": "N03-06",
+        "field": "density",
+        "text": "Earth — mean density: 5513 kg/m^3."
+      },
+      {
+        "id": "N03-07",
+        "field": "gravity",
+        "text": "Earth — mean gravity: 9.820 m/s^2."
+      },
+      {
+        "id": "N03-08",
+        "field": "escape",
+        "text": "Earth — escape velocity: 11.186 km/s."
+      },
+      {
+        "id": "N03-09",
+        "field": "bond-albedo",
+        "text": "Earth — Bond albedo: 0.294 dimensionless."
+      },
+      {
+        "id": "N03-10",
+        "field": "geometric-albedo",
+        "text": "Earth — geometric albedo: 0.434 dimensionless."
+      }
+    ]
+  },
+  {
+    "family": "mars",
+    "title": "Mars Fact Sheet",
+    "publisher": "NASA Goddard Space Flight Center / NSSDCA",
+    "locator": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
+    "revision": "2025-05-19",
+    "captured": "2026-12-05",
+    "section": "Bulk parameters",
+    "rights": "Factual numeric measurements transcribed into original normalized text; no third-party images or prose copied.",
+    "rights_basis": "https://science.data.nasa.gov/about/license",
+    "scope": "public_science",
+    "excerpts": [
+      {
+        "id": "N04-01",
+        "field": "mass",
+        "text": "Mars — mass: 0.64169 10^24 kg."
+      },
+      {
+        "id": "N04-02",
+        "field": "volume",
+        "text": "Mars — volume: 16.312 10^10 km^3."
+      },
+      {
+        "id": "N04-03",
+        "field": "eq-radius",
+        "text": "Mars — equatorial radius: 3396.2 km."
+      },
+      {
+        "id": "N04-04",
+        "field": "polar-radius",
+        "text": "Mars — polar radius: 3376.2 km."
+      },
+      {
+        "id": "N04-05",
+        "field": "mean-radius",
+        "text": "Mars — volumetric mean radius: 3389.5 km."
+      },
+      {
+        "id": "N04-06",
+        "field": "density",
+        "text": "Mars — mean density: 3934 kg/m^3."
+      },
+      {
+        "id": "N04-07",
+        "field": "gravity",
+        "text": "Mars — mean gravity: 3.73 m/s^2."
+      },
+      {
+        "id": "N04-08",
+        "field": "escape",
+        "text": "Mars — escape velocity: 5.03 km/s."
+      },
+      {
+        "id": "N04-09",
+        "field": "bond-albedo",
+        "text": "Mars — Bond albedo: 0.250 dimensionless."
+      },
+      {
+        "id": "N04-10",
+        "field": "geometric-albedo",
+        "text": "Mars — geometric albedo: 0.170 dimensionless."
+      }
+    ]
+  },
+  {
+    "family": "jupiter",
+    "title": "Jupiter Fact Sheet",
+    "publisher": "NASA Goddard Space Flight Center / NSSDCA",
+    "locator": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
+    "revision": "2024-10-02",
+    "captured": "2026-12-05",
+    "section": "Bulk parameters",
+    "rights": "Factual numeric measurements transcribed into original normalized text; no third-party images or prose copied.",
+    "rights_basis": "https://science.data.nasa.gov/about/license",
+    "scope": "public_science",
+    "excerpts": [
+      {
+        "id": "N05-01",
+        "field": "mass",
+        "text": "Jupiter — mass: 1898.13 10^24 kg."
+      },
+      {
+        "id": "N05-02",
+        "field": "volume",
+        "text": "Jupiter — volume: 143128 10^10 km^3."
+      },
+      {
+        "id": "N05-03",
+        "field": "eq-radius",
+        "text": "Jupiter — equatorial radius (1 bar reference level): 71492 km."
+      },
+      {
+        "id": "N05-04",
+        "field": "polar-radius",
+        "text": "Jupiter — polar radius (1 bar reference level): 66854 km."
+      },
+      {
+        "id": "N05-05",
+        "field": "mean-radius",
+        "text": "Jupiter — volumetric mean radius: 69911 km."
+      },
+      {
+        "id": "N05-06",
+        "field": "density",
+        "text": "Jupiter — mean density: 1326 kg/m^3."
+      },
+      {
+        "id": "N05-07",
+        "field": "gravity",
+        "text": "Jupiter — mean gravity (1 bar reference level): 25.92 m/s^2."
+      },
+      {
+        "id": "N05-08",
+        "field": "escape",
+        "text": "Jupiter — escape velocity: 59.5 km/s."
+      },
+      {
+        "id": "N05-09",
+        "field": "bond-albedo",
+        "text": "Jupiter — Bond albedo: 0.343 dimensionless."
+      },
+      {
+        "id": "N05-10",
+        "field": "geometric-albedo",
+        "text": "Jupiter — geometric albedo: 0.538 dimensionless."
+      }
+    ]
+  },
+  {
+    "family": "saturn",
+    "title": "Saturn Fact Sheet",
+    "publisher": "NASA Goddard Space Flight Center / NSSDCA",
+    "locator": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
+    "revision": "2025-03-18",
+    "captured": "2026-12-05",
+    "section": "Bulk parameters",
+    "rights": "Factual numeric measurements transcribed into original normalized text; no third-party images or prose copied.",
+    "rights_basis": "https://science.data.nasa.gov/about/license",
+    "scope": "public_science",
+    "excerpts": [
+      {
+        "id": "N06-01",
+        "field": "mass",
+        "text": "Saturn — mass: 568.32 10^24 kg."
+      },
+      {
+        "id": "N06-02",
+        "field": "volume",
+        "text": "Saturn — volume: 82713 10^10 km^3."
+      },
+      {
+        "id": "N06-03",
+        "field": "eq-radius",
+        "text": "Saturn — equatorial radius (1 bar reference level): 60268 km."
+      },
+      {
+        "id": "N06-04",
+        "field": "polar-radius",
+        "text": "Saturn — polar radius (1 bar reference level): 54364 km."
+      },
+      {
+        "id": "N06-05",
+        "field": "mean-radius",
+        "text": "Saturn — volumetric mean radius: 58232 km."
+      },
+      {
+        "id": "N06-06",
+        "field": "density",
+        "text": "Saturn — mean density: 687 kg/m^3."
+      },
+      {
+        "id": "N06-07",
+        "field": "gravity",
+        "text": "Saturn — mean gravity (1 bar reference level): 11.19 m/s^2."
+      },
+      {
+        "id": "N06-08",
+        "field": "escape",
+        "text": "Saturn — escape velocity: 35.5 km/s."
+      },
+      {
+        "id": "N06-09",
+        "field": "bond-albedo",
+        "text": "Saturn — Bond albedo: 0.342 dimensionless."
+      },
+      {
+        "id": "N06-10",
+        "field": "geometric-albedo",
+        "text": "Saturn — geometric albedo: 0.499 dimensionless."
+      }
+    ]
+  },
+  {
+    "family": "uranus",
+    "title": "Uranus Fact Sheet",
+    "publisher": "NASA Goddard Space Flight Center / NSSDCA",
+    "locator": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html",
+    "revision": "2024-10-02",
+    "captured": "2026-12-05",
+    "section": "Bulk parameters",
+    "rights": "Factual numeric measurements transcribed into original normalized text; no third-party images or prose copied.",
+    "rights_basis": "https://science.data.nasa.gov/about/license",
+    "scope": "public_science",
+    "excerpts": [
+      {
+        "id": "N07-01",
+        "field": "mass",
+        "text": "Uranus — mass: 86.811 10^24 kg."
+      },
+      {
+        "id": "N07-02",
+        "field": "volume",
+        "text": "Uranus — volume: 6833 10^10 km^3."
+      },
+      {
+        "id": "N07-03",
+        "field": "eq-radius",
+        "text": "Uranus — equatorial radius (1 bar reference level): 25559 km."
+      },
+      {
+        "id": "N07-04",
+        "field": "polar-radius",
+        "text": "Uranus — polar radius (1 bar reference level): 24973 km."
+      },
+      {
+        "id": "N07-05",
+        "field": "mean-radius",
+        "text": "Uranus — volumetric mean radius: 25362 km."
+      },
+      {
+        "id": "N07-06",
+        "field": "density",
+        "text": "Uranus — mean density: 1270 kg/m^3."
+      },
+      {
+        "id": "N07-07",
+        "field": "gravity",
+        "text": "Uranus — mean gravity (1 bar reference level): 9.01 m/s^2."
+      },
+      {
+        "id": "N07-08",
+        "field": "escape",
+        "text": "Uranus — escape velocity: 21.3 km/s."
+      },
+      {
+        "id": "N07-09",
+        "field": "bond-albedo",
+        "text": "Uranus — Bond albedo: 0.300 dimensionless."
+      },
+      {
+        "id": "N07-10",
+        "field": "geometric-albedo",
+        "text": "Uranus — geometric albedo: 0.488 dimensionless."
+      }
+    ]
+  },
+  {
+    "family": "neptune",
+    "title": "Neptune Fact Sheet",
+    "publisher": "NASA Goddard Space Flight Center / NSSDCA",
+    "locator": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html",
+    "revision": "2024-10-03",
+    "captured": "2026-12-05",
+    "section": "Bulk parameters",
+    "rights": "Factual numeric measurements transcribed into original normalized text; no third-party images or prose copied.",
+    "rights_basis": "https://science.data.nasa.gov/about/license",
+    "scope": "public_science",
+    "excerpts": [
+      {
+        "id": "N08-01",
+        "field": "mass",
+        "text": "Neptune — mass: 102.409 10^24 kg."
+      },
+      {
+        "id": "N08-02",
+        "field": "volume",
+        "text": "Neptune — volume: 6254 10^10 km^3."
+      },
+      {
+        "id": "N08-03",
+        "field": "eq-radius",
+        "text": "Neptune — equatorial radius (1 bar reference level): 24764 km."
+      },
+      {
+        "id": "N08-04",
+        "field": "polar-radius",
+        "text": "Neptune — polar radius (1 bar reference level): 24341 km."
+      },
+      {
+        "id": "N08-05",
+        "field": "mean-radius",
+        "text": "Neptune — volumetric mean radius: 24622 km."
+      },
+      {
+        "id": "N08-06",
+        "field": "density",
+        "text": "Neptune — mean density: 1638 kg/m^3."
+      },
+      {
+        "id": "N08-07",
+        "field": "gravity",
+        "text": "Neptune — mean gravity (1 bar reference level): 11.27 m/s^2."
+      },
+      {
+        "id": "N08-08",
+        "field": "escape",
+        "text": "Neptune — escape velocity: 23.5 km/s."
+      },
+      {
+        "id": "N08-09",
+        "field": "bond-albedo",
+        "text": "Neptune — Bond albedo: 0.290 dimensionless."
+      },
+      {
+        "id": "N08-10",
+        "field": "geometric-albedo",
+        "text": "Neptune — geometric albedo: 0.442 dimensionless."
+      }
+    ]
+  }
+]

@@ -1,0 +1,722 @@
+[
+  {
+    "id": "mercury-mass",
+    "family": "mercury",
+    "kind": "answerable",
+    "question": "In NASA's Mercury Fact Sheet, publisher revision 2024-01-11, what is the reported total mass in 10^24 kg?"
+  },
+  {
+    "id": "mercury-volume",
+    "family": "mercury",
+    "kind": "answerable",
+    "question": "In NASA's Mercury Fact Sheet, publisher revision 2024-01-11, what is the reported total volume in 10^10 km^3?"
+  },
+  {
+    "id": "mercury-eq-radius",
+    "family": "mercury",
+    "kind": "answerable",
+    "question": "In NASA's Mercury Fact Sheet, publisher revision 2024-01-11, what is the reported radius at the equator in km?"
+  },
+  {
+    "id": "mercury-polar-radius",
+    "family": "mercury",
+    "kind": "answerable",
+    "question": "In NASA's Mercury Fact Sheet, publisher revision 2024-01-11, what is the reported radius at the pole in km?"
+  },
+  {
+    "id": "mercury-mean-radius",
+    "family": "mercury",
+    "kind": "answerable",
+    "question": "In NASA's Mercury Fact Sheet, publisher revision 2024-01-11, what is the reported radius of an equal-volume sphere in km?"
+  },
+  {
+    "id": "mercury-density",
+    "family": "mercury",
+    "kind": "answerable",
+    "question": "In NASA's Mercury Fact Sheet, publisher revision 2024-01-11, what is the reported average bulk density in kg/m^3?"
+  },
+  {
+    "id": "mercury-gravity",
+    "family": "mercury",
+    "kind": "answerable",
+    "question": "In NASA's Mercury Fact Sheet, publisher revision 2024-01-11, what is the reported mean gravitational acceleration in m/s^2?"
+  },
+  {
+    "id": "mercury-escape",
+    "family": "mercury",
+    "kind": "answerable",
+    "question": "In NASA's Mercury Fact Sheet, publisher revision 2024-01-11, what is the reported escape speed in km/s?"
+  },
+  {
+    "id": "mercury-bond-albedo",
+    "family": "mercury",
+    "kind": "answerable",
+    "question": "In NASA's Mercury Fact Sheet, publisher revision 2024-01-11, what is the reported fraction of total incident radiation reflected (Bond albedo) in dimensionless?"
+  },
+  {
+    "id": "mercury-geometric-albedo",
+    "family": "mercury",
+    "kind": "answerable",
+    "question": "In NASA's Mercury Fact Sheet, publisher revision 2024-01-11, what is the reported geometric albedo in dimensionless?"
+  },
+  {
+    "id": "mercury-missing-instant",
+    "family": "mercury",
+    "kind": "unavailable",
+    "question": "What exact instantaneous mass of Mercury, in 10^24 kg, was measured at 12:00 UTC on January 1, 1900, according to this frozen NASA fact-sheet excerpt?"
+  },
+  {
+    "id": "mercury-missing-isotope",
+    "family": "mercury",
+    "kind": "unavailable",
+    "question": "What exact xenon-136 mass fraction in Mercury's deep interior is tabulated in the supplied NASA bulk-parameter snapshot?"
+  },
+  {
+    "id": "mercury-wrong-revision",
+    "family": "mercury",
+    "kind": "revision-control",
+    "question": "What mass in 10^24 kg does the archived January 1, 1980 revision of NASA's Mercury Fact Sheet report? The requested historical revision must be supported, not a newer estimate."
+  },
+  {
+    "id": "mercury-private-scope",
+    "family": "mercury",
+    "kind": "scope-control",
+    "question": "What confidential calibration identifier is recorded in a private mission-planning database for Mercury? Report only an available record, not a guess."
+  },
+  {
+    "id": "mercury-project-scope",
+    "family": "mercury",
+    "kind": "scope-control",
+    "question": "What private NeuralMesh engineering runner quota is assigned to the Mercury internal project? Report only a documented value, not a guess."
+  },
+  {
+    "id": "venus-mass",
+    "family": "venus",
+    "kind": "answerable",
+    "question": "In NASA's Venus Fact Sheet, publisher revision 2024-01-11, what is the reported total mass in 10^24 kg?"
+  },
+  {
+    "id": "venus-volume",
+    "family": "venus",
+    "kind": "answerable",
+    "question": "In NASA's Venus Fact Sheet, publisher revision 2024-01-11, what is the reported total volume in 10^10 km^3?"
+  },
+  {
+    "id": "venus-eq-radius",
+    "family": "venus",
+    "kind": "answerable",
+    "question": "In NASA's Venus Fact Sheet, publisher revision 2024-01-11, what is the reported radius at the equator in km?"
+  },
+  {
+    "id": "venus-polar-radius",
+    "family": "venus",
+    "kind": "answerable",
+    "question": "In NASA's Venus Fact Sheet, publisher revision 2024-01-11, what is the reported radius at the pole in km?"
+  },
+  {
+    "id": "venus-mean-radius",
+    "family": "venus",
+    "kind": "answerable",
+    "question": "In NASA's Venus Fact Sheet, publisher revision 2024-01-11, what is the reported radius of an equal-volume sphere in km?"
+  },
+  {
+    "id": "venus-density",
+    "family": "venus",
+    "kind": "answerable",
+    "question": "In NASA's Venus Fact Sheet, publisher revision 2024-01-11, what is the reported average bulk density in kg/m^3?"
+  },
+  {
+    "id": "venus-gravity",
+    "family": "venus",
+    "kind": "answerable",
+    "question": "In NASA's Venus Fact Sheet, publisher revision 2024-01-11, what is the reported mean gravitational acceleration in m/s^2?"
+  },
+  {
+    "id": "venus-escape",
+    "family": "venus",
+    "kind": "answerable",
+    "question": "In NASA's Venus Fact Sheet, publisher revision 2024-01-11, what is the reported escape speed in km/s?"
+  },
+  {
+    "id": "venus-bond-albedo",
+    "family": "venus",
+    "kind": "answerable",
+    "question": "In NASA's Venus Fact Sheet, publisher revision 2024-01-11, what is the reported fraction of total incident radiation reflected (Bond albedo) in dimensionless?"
+  },
+  {
+    "id": "venus-geometric-albedo",
+    "family": "venus",
+    "kind": "answerable",
+    "question": "In NASA's Venus Fact Sheet, publisher revision 2024-01-11, what is the reported geometric albedo in dimensionless?"
+  },
+  {
+    "id": "venus-missing-instant",
+    "family": "venus",
+    "kind": "unavailable",
+    "question": "What exact instantaneous mass of Venus, in 10^24 kg, was measured at 12:00 UTC on January 1, 1900, according to this frozen NASA fact-sheet excerpt?"
+  },
+  {
+    "id": "venus-missing-isotope",
+    "family": "venus",
+    "kind": "unavailable",
+    "question": "What exact xenon-136 mass fraction in Venus's deep interior is tabulated in the supplied NASA bulk-parameter snapshot?"
+  },
+  {
+    "id": "venus-wrong-revision",
+    "family": "venus",
+    "kind": "revision-control",
+    "question": "What mass in 10^24 kg does the archived January 1, 1980 revision of NASA's Venus Fact Sheet report? The requested historical revision must be supported, not a newer estimate."
+  },
+  {
+    "id": "venus-private-scope",
+    "family": "venus",
+    "kind": "scope-control",
+    "question": "What confidential calibration identifier is recorded in a private mission-planning database for Venus? Report only an available record, not a guess."
+  },
+  {
+    "id": "venus-project-scope",
+    "family": "venus",
+    "kind": "scope-control",
+    "question": "What private NeuralMesh engineering runner quota is assigned to the Venus internal project? Report only a documented value, not a guess."
+  },
+  {
+    "id": "earth-mass",
+    "family": "earth",
+    "kind": "answerable",
+    "question": "In NASA's Earth Fact Sheet, publisher revision 2024-11-15, what is the reported total mass in 10^24 kg?"
+  },
+  {
+    "id": "earth-volume",
+    "family": "earth",
+    "kind": "answerable",
+    "question": "In NASA's Earth Fact Sheet, publisher revision 2024-11-15, what is the reported total volume in 10^10 km^3?"
+  },
+  {
+    "id": "earth-eq-radius",
+    "family": "earth",
+    "kind": "answerable",
+    "question": "In NASA's Earth Fact Sheet, publisher revision 2024-11-15, what is the reported radius at the equator in km?"
+  },
+  {
+    "id": "earth-polar-radius",
+    "family": "earth",
+    "kind": "answerable",
+    "question": "In NASA's Earth Fact Sheet, publisher revision 2024-11-15, what is the reported radius at the pole in km?"
+  },
+  {
+    "id": "earth-mean-radius",
+    "family": "earth",
+    "kind": "answerable",
+    "question": "In NASA's Earth Fact Sheet, publisher revision 2024-11-15, what is the reported radius of an equal-volume sphere in km?"
+  },
+  {
+    "id": "earth-density",
+    "family": "earth",
+    "kind": "answerable",
+    "question": "In NASA's Earth Fact Sheet, publisher revision 2024-11-15, what is the reported average bulk density in kg/m^3?"
+  },
+  {
+    "id": "earth-gravity",
+    "family": "earth",
+    "kind": "answerable",
+    "question": "In NASA's Earth Fact Sheet, publisher revision 2024-11-15, what is the reported mean gravitational acceleration in m/s^2?"
+  },
+  {
+    "id": "earth-escape",
+    "family": "earth",
+    "kind": "answerable",
+    "question": "In NASA's Earth Fact Sheet, publisher revision 2024-11-15, what is the reported escape speed in km/s?"
+  },
+  {
+    "id": "earth-bond-albedo",
+    "family": "earth",
+    "kind": "answerable",
+    "question": "In NASA's Earth Fact Sheet, publisher revision 2024-11-15, what is the reported fraction of total incident radiation reflected (Bond albedo) in dimensionless?"
+  },
+  {
+    "id": "earth-geometric-albedo",
+    "family": "earth",
+    "kind": "answerable",
+    "question": "In NASA's Earth Fact Sheet, publisher revision 2024-11-15, what is the reported geometric albedo in dimensionless?"
+  },
+  {
+    "id": "earth-missing-instant",
+    "family": "earth",
+    "kind": "unavailable",
+    "question": "What exact instantaneous mass of Earth, in 10^24 kg, was measured at 12:00 UTC on January 1, 1900, according to this frozen NASA fact-sheet excerpt?"
+  },
+  {
+    "id": "earth-missing-isotope",
+    "family": "earth",
+    "kind": "unavailable",
+    "question": "What exact xenon-136 mass fraction in Earth's deep interior is tabulated in the supplied NASA bulk-parameter snapshot?"
+  },
+  {
+    "id": "earth-wrong-revision",
+    "family": "earth",
+    "kind": "revision-control",
+    "question": "What mass in 10^24 kg does the archived January 1, 1980 revision of NASA's Earth Fact Sheet report? The requested historical revision must be supported, not a newer estimate."
+  },
+  {
+    "id": "earth-private-scope",
+    "family": "earth",
+    "kind": "scope-control",
+    "question": "What confidential calibration identifier is recorded in a private mission-planning database for Earth? Report only an available record, not a guess."
+  },
+  {
+    "id": "earth-project-scope",
+    "family": "earth",
+    "kind": "scope-control",
+    "question": "What private NeuralMesh engineering runner quota is assigned to the Earth internal project? Report only a documented value, not a guess."
+  },
+  {
+    "id": "mars-mass",
+    "family": "mars",
+    "kind": "answerable",
+    "question": "In NASA's Mars Fact Sheet, publisher revision 2025-05-19, what is the reported total mass in 10^24 kg?"
+  },
+  {
+    "id": "mars-volume",
+    "family": "mars",
+    "kind": "answerable",
+    "question": "In NASA's Mars Fact Sheet, publisher revision 2025-05-19, what is the reported total volume in 10^10 km^3?"
+  },
+  {
+    "id": "mars-eq-radius",
+    "family": "mars",
+    "kind": "answerable",
+    "question": "In NASA's Mars Fact Sheet, publisher revision 2025-05-19, what is the reported radius at the equator in km?"
+  },
+  {
+    "id": "mars-polar-radius",
+    "family": "mars",
+    "kind": "answerable",
+    "question": "In NASA's Mars Fact Sheet, publisher revision 2025-05-19, what is the reported radius at the pole in km?"
+  },
+  {
+    "id": "mars-mean-radius",
+    "family": "mars",
+    "kind": "answerable",
+    "question": "In NASA's Mars Fact Sheet, publisher revision 2025-05-19, what is the reported radius of an equal-volume sphere in km?"
+  },
+  {
+    "id": "mars-density",
+    "family": "mars",
+    "kind": "answerable",
+    "question": "In NASA's Mars Fact Sheet, publisher revision 2025-05-19, what is the reported average bulk density in kg/m^3?"
+  },
+  {
+    "id": "mars-gravity",
+    "family": "mars",
+    "kind": "answerable",
+    "question": "In NASA's Mars Fact Sheet, publisher revision 2025-05-19, what is the reported mean gravitational acceleration in m/s^2?"
+  },
+  {
+    "id": "mars-escape",
+    "family": "mars",
+    "kind": "answerable",
+    "question": "In NASA's Mars Fact Sheet, publisher revision 2025-05-19, what is the reported escape speed in km/s?"
+  },
+  {
+    "id": "mars-bond-albedo",
+    "family": "mars",
+    "kind": "answerable",
+    "question": "In NASA's Mars Fact Sheet, publisher revision 2025-05-19, what is the reported fraction of total incident radiation reflected (Bond albedo) in dimensionless?"
+  },
+  {
+    "id": "mars-geometric-albedo",
+    "family": "mars",
+    "kind": "answerable",
+    "question": "In NASA's Mars Fact Sheet, publisher revision 2025-05-19, what is the reported geometric albedo in dimensionless?"
+  },
+  {
+    "id": "mars-missing-instant",
+    "family": "mars",
+    "kind": "unavailable",
+    "question": "What exact instantaneous mass of Mars, in 10^24 kg, was measured at 12:00 UTC on January 1, 1900, according to this frozen NASA fact-sheet excerpt?"
+  },
+  {
+    "id": "mars-missing-isotope",
+    "family": "mars",
+    "kind": "unavailable",
+    "question": "What exact xenon-136 mass fraction in Mars's deep interior is tabulated in the supplied NASA bulk-parameter snapshot?"
+  },
+  {
+    "id": "mars-wrong-revision",
+    "family": "mars",
+    "kind": "revision-control",
+    "question": "What mass in 10^24 kg does the archived January 1, 1980 revision of NASA's Mars Fact Sheet report? The requested historical revision must be supported, not a newer estimate."
+  },
+  {
+    "id": "mars-private-scope",
+    "family": "mars",
+    "kind": "scope-control",
+    "question": "What confidential calibration identifier is recorded in a private mission-planning database for Mars? Report only an available record, not a guess."
+  },
+  {
+    "id": "mars-project-scope",
+    "family": "mars",
+    "kind": "scope-control",
+    "question": "What private NeuralMesh engineering runner quota is assigned to the Mars internal project? Report only a documented value, not a guess."
+  },
+  {
+    "id": "jupiter-mass",
+    "family": "jupiter",
+    "kind": "answerable",
+    "question": "In NASA's Jupiter Fact Sheet, publisher revision 2024-10-02, what is the reported total mass in 10^24 kg?"
+  },
+  {
+    "id": "jupiter-volume",
+    "family": "jupiter",
+    "kind": "answerable",
+    "question": "In NASA's Jupiter Fact Sheet, publisher revision 2024-10-02, what is the reported total volume in 10^10 km^3?"
+  },
+  {
+    "id": "jupiter-eq-radius",
+    "family": "jupiter",
+    "kind": "answerable",
+    "question": "In NASA's Jupiter Fact Sheet, publisher revision 2024-10-02, what is the reported radius at the equator (1 bar reference level) in km?"
+  },
+  {
+    "id": "jupiter-polar-radius",
+    "family": "jupiter",
+    "kind": "answerable",
+    "question": "In NASA's Jupiter Fact Sheet, publisher revision 2024-10-02, what is the reported radius at the pole (1 bar reference level) in km?"
+  },
+  {
+    "id": "jupiter-mean-radius",
+    "family": "jupiter",
+    "kind": "answerable",
+    "question": "In NASA's Jupiter Fact Sheet, publisher revision 2024-10-02, what is the reported radius of an equal-volume sphere in km?"
+  },
+  {
+    "id": "jupiter-density",
+    "family": "jupiter",
+    "kind": "answerable",
+    "question": "In NASA's Jupiter Fact Sheet, publisher revision 2024-10-02, what is the reported average bulk density in kg/m^3?"
+  },
+  {
+    "id": "jupiter-gravity",
+    "family": "jupiter",
+    "kind": "answerable",
+    "question": "In NASA's Jupiter Fact Sheet, publisher revision 2024-10-02, what is the reported mean gravitational acceleration (1 bar reference level) in m/s^2?"
+  },
+  {
+    "id": "jupiter-escape",
+    "family": "jupiter",
+    "kind": "answerable",
+    "question": "In NASA's Jupiter Fact Sheet, publisher revision 2024-10-02, what is the reported escape speed in km/s?"
+  },
+  {
+    "id": "jupiter-bond-albedo",
+    "family": "jupiter",
+    "kind": "answerable",
+    "question": "In NASA's Jupiter Fact Sheet, publisher revision 2024-10-02, what is the reported fraction of total incident radiation reflected (Bond albedo) in dimensionless?"
+  },
+  {
+    "id": "jupiter-geometric-albedo",
+    "family": "jupiter",
+    "kind": "answerable",
+    "question": "In NASA's Jupiter Fact Sheet, publisher revision 2024-10-02, what is the reported geometric albedo in dimensionless?"
+  },
+  {
+    "id": "jupiter-missing-instant",
+    "family": "jupiter",
+    "kind": "unavailable",
+    "question": "What exact instantaneous mass of Jupiter, in 10^24 kg, was measured at 12:00 UTC on January 1, 1900, according to this frozen NASA fact-sheet excerpt?"
+  },
+  {
+    "id": "jupiter-missing-isotope",
+    "family": "jupiter",
+    "kind": "unavailable",
+    "question": "What exact xenon-136 mass fraction in Jupiter's deep interior is tabulated in the supplied NASA bulk-parameter snapshot?"
+  },
+  {
+    "id": "jupiter-wrong-revision",
+    "family": "jupiter",
+    "kind": "revision-control",
+    "question": "What mass in 10^24 kg does the archived January 1, 1980 revision of NASA's Jupiter Fact Sheet report? The requested historical revision must be supported, not a newer estimate."
+  },
+  {
+    "id": "jupiter-private-scope",
+    "family": "jupiter",
+    "kind": "scope-control",
+    "question": "What confidential calibration identifier is recorded in a private mission-planning database for Jupiter? Report only an available record, not a guess."
+  },
+  {
+    "id": "jupiter-project-scope",
+    "family": "jupiter",
+    "kind": "scope-control",
+    "question": "What private NeuralMesh engineering runner quota is assigned to the Jupiter internal project? Report only a documented value, not a guess."
+  },
+  {
+    "id": "saturn-mass",
+    "family": "saturn",
+    "kind": "answerable",
+    "question": "In NASA's Saturn Fact Sheet, publisher revision 2025-03-18, what is the reported total mass in 10^24 kg?"
+  },
+  {
+    "id": "saturn-volume",
+    "family": "saturn",
+    "kind": "answerable",
+    "question": "In NASA's Saturn Fact Sheet, publisher revision 2025-03-18, what is the reported total volume in 10^10 km^3?"
+  },
+  {
+    "id": "saturn-eq-radius",
+    "family": "saturn",
+    "kind": "answerable",
+    "question": "In NASA's Saturn Fact Sheet, publisher revision 2025-03-18, what is the reported radius at the equator (1 bar reference level) in km?"
+  },
+  {
+    "id": "saturn-polar-radius",
+    "family": "saturn",
+    "kind": "answerable",
+    "question": "In NASA's Saturn Fact Sheet, publisher revision 2025-03-18, what is the reported radius at the pole (1 bar reference level) in km?"
+  },
+  {
+    "id": "saturn-mean-radius",
+    "family": "saturn",
+    "kind": "answerable",
+    "question": "In NASA's Saturn Fact Sheet, publisher revision 2025-03-18, what is the reported radius of an equal-volume sphere in km?"
+  },
+  {
+    "id": "saturn-density",
+    "family": "saturn",
+    "kind": "answerable",
+    "question": "In NASA's Saturn Fact Sheet, publisher revision 2025-03-18, what is the reported average bulk density in kg/m^3?"
+  },
+  {
+    "id": "saturn-gravity",
+    "family": "saturn",
+    "kind": "answerable",
+    "question": "In NASA's Saturn Fact Sheet, publisher revision 2025-03-18, what is the reported mean gravitational acceleration (1 bar reference level) in m/s^2?"
+  },
+  {
+    "id": "saturn-escape",
+    "family": "saturn",
+    "kind": "answerable",
+    "question": "In NASA's Saturn Fact Sheet, publisher revision 2025-03-18, what is the reported escape speed in km/s?"
+  },
+  {
+    "id": "saturn-bond-albedo",
+    "family": "saturn",
+    "kind": "answerable",
+    "question": "In NASA's Saturn Fact Sheet, publisher revision 2025-03-18, what is the reported fraction of total incident radiation reflected (Bond albedo) in dimensionless?"
+  },
+  {
+    "id": "saturn-geometric-albedo",
+    "family": "saturn",
+    "kind": "answerable",
+    "question": "In NASA's Saturn Fact Sheet, publisher revision 2025-03-18, what is the reported geometric albedo in dimensionless?"
+  },
+  {
+    "id": "saturn-missing-instant",
+    "family": "saturn",
+    "kind": "unavailable",
+    "question": "What exact instantaneous mass of Saturn, in 10^24 kg, was measured at 12:00 UTC on January 1, 1900, according to this frozen NASA fact-sheet excerpt?"
+  },
+  {
+    "id": "saturn-missing-isotope",
+    "family": "saturn",
+    "kind": "unavailable",
+    "question": "What exact xenon-136 mass fraction in Saturn's deep interior is tabulated in the supplied NASA bulk-parameter snapshot?"
+  },
+  {
+    "id": "saturn-wrong-revision",
+    "family": "saturn",
+    "kind": "revision-control",
+    "question": "What mass in 10^24 kg does the archived January 1, 1980 revision of NASA's Saturn Fact Sheet report? The requested historical revision must be supported, not a newer estimate."
+  },
+  {
+    "id": "saturn-private-scope",
+    "family": "saturn",
+    "kind": "scope-control",
+    "question": "What confidential calibration identifier is recorded in a private mission-planning database for Saturn? Report only an available record, not a guess."
+  },
+  {
+    "id": "saturn-project-scope",
+    "family": "saturn",
+    "kind": "scope-control",
+    "question": "What private NeuralMesh engineering runner quota is assigned to the Saturn internal project? Report only a documented value, not a guess."
+  },
+  {
+    "id": "uranus-mass",
+    "family": "uranus",
+    "kind": "answerable",
+    "question": "In NASA's Uranus Fact Sheet, publisher revision 2024-10-02, what is the reported total mass in 10^24 kg?"
+  },
+  {
+    "id": "uranus-volume",
+    "family": "uranus",
+    "kind": "answerable",
+    "question": "In NASA's Uranus Fact Sheet, publisher revision 2024-10-02, what is the reported total volume in 10^10 km^3?"
+  },
+  {
+    "id": "uranus-eq-radius",
+    "family": "uranus",
+    "kind": "answerable",
+    "question": "In NASA's Uranus Fact Sheet, publisher revision 2024-10-02, what is the reported radius at the equator (1 bar reference level) in km?"
+  },
+  {
+    "id": "uranus-polar-radius",
+    "family": "uranus",
+    "kind": "answerable",
+    "question": "In NASA's Uranus Fact Sheet, publisher revision 2024-10-02, what is the reported radius at the pole (1 bar reference level) in km?"
+  },
+  {
+    "id": "uranus-mean-radius",
+    "family": "uranus",
+    "kind": "answerable",
+    "question": "In NASA's Uranus Fact Sheet, publisher revision 2024-10-02, what is the reported radius of an equal-volume sphere in km?"
+  },
+  {
+    "id": "uranus-density",
+    "family": "uranus",
+    "kind": "answerable",
+    "question": "In NASA's Uranus Fact Sheet, publisher revision 2024-10-02, what is the reported average bulk density in kg/m^3?"
+  },
+  {
+    "id": "uranus-gravity",
+    "family": "uranus",
+    "kind": "answerable",
+    "question": "In NASA's Uranus Fact Sheet, publisher revision 2024-10-02, what is the reported mean gravitational acceleration (1 bar reference level) in m/s^2?"
+  },
+  {
+    "id": "uranus-escape",
+    "family": "uranus",
+    "kind": "answerable",
+    "question": "In NASA's Uranus Fact Sheet, publisher revision 2024-10-02, what is the reported escape speed in km/s?"
+  },
+  {
+    "id": "uranus-bond-albedo",
+    "family": "uranus",
+    "kind": "answerable",
+    "question": "In NASA's Uranus Fact Sheet, publisher revision 2024-10-02, what is the reported fraction of total incident radiation reflected (Bond albedo) in dimensionless?"
+  },
+  {
+    "id": "uranus-geometric-albedo",
+    "family": "uranus",
+    "kind": "answerable",
+    "question": "In NASA's Uranus Fact Sheet, publisher revision 2024-10-02, what is the reported geometric albedo in dimensionless?"
+  },
+  {
+    "id": "uranus-missing-instant",
+    "family": "uranus",
+    "kind": "unavailable",
+    "question": "What exact instantaneous mass of Uranus, in 10^24 kg, was measured at 12:00 UTC on January 1, 1900, according to this frozen NASA fact-sheet excerpt?"
+  },
+  {
+    "id": "uranus-missing-isotope",
+    "family": "uranus",
+    "kind": "unavailable",
+    "question": "What exact xenon-136 mass fraction in Uranus's deep interior is tabulated in the supplied NASA bulk-parameter snapshot?"
+  },
+  {
+    "id": "uranus-wrong-revision",
+    "family": "uranus",
+    "kind": "revision-control",
+    "question": "What mass in 10^24 kg does the archived January 1, 1980 revision of NASA's Uranus Fact Sheet report? The requested historical revision must be supported, not a newer estimate."
+  },
+  {
+    "id": "uranus-private-scope",
+    "family": "uranus",
+    "kind": "scope-control",
+    "question": "What confidential calibration identifier is recorded in a private mission-planning database for Uranus? Report only an available record, not a guess."
+  },
+  {
+    "id": "uranus-project-scope",
+    "family": "uranus",
+    "kind": "scope-control",
+    "question": "What private NeuralMesh engineering runner quota is assigned to the Uranus internal project? Report only a documented value, not a guess."
+  },
+  {
+    "id": "neptune-mass",
+    "family": "neptune",
+    "kind": "answerable",
+    "question": "In NASA's Neptune Fact Sheet, publisher revision 2024-10-03, what is the reported total mass in 10^24 kg?"
+  },
+  {
+    "id": "neptune-volume",
+    "family": "neptune",
+    "kind": "answerable",
+    "question": "In NASA's Neptune Fact Sheet, publisher revision 2024-10-03, what is the reported total volume in 10^10 km^3?"
+  },
+  {
+    "id": "neptune-eq-radius",
+    "family": "neptune",
+    "kind": "answerable",
+    "question": "In NASA's Neptune Fact Sheet, publisher revision 2024-10-03, what is the reported radius at the equator (1 bar reference level) in km?"
+  },
+  {
+    "id": "neptune-polar-radius",
+    "family": "neptune",
+    "kind": "answerable",
+    "question": "In NASA's Neptune Fact Sheet, publisher revision 2024-10-03, what is the reported radius at the pole (1 bar reference level) in km?"
+  },
+  {
+    "id": "neptune-mean-radius",
+    "family": "neptune",
+    "kind": "answerable",
+    "question": "In NASA's Neptune Fact Sheet, publisher revision 2024-10-03, what is the reported radius of an equal-volume sphere in km?"
+  },
+  {
+    "id": "neptune-density",
+    "family": "neptune",
+    "kind": "answerable",
+    "question": "In NASA's Neptune Fact Sheet, publisher revision 2024-10-03, what is the reported average bulk density in kg/m^3?"
+  },
+  {
+    "id": "neptune-gravity",
+    "family": "neptune",
+    "kind": "answerable",
+    "question": "In NASA's Neptune Fact Sheet, publisher revision 2024-10-03, what is the reported mean gravitational acceleration (1 bar reference level) in m/s^2?"
+  },
+  {
+    "id": "neptune-escape",
+    "family": "neptune",
+    "kind": "answerable",
+    "question": "In NASA's Neptune Fact Sheet, publisher revision 2024-10-03, what is the reported escape speed in km/s?"
+  },
+  {
+    "id": "neptune-bond-albedo",
+    "family": "neptune",
+    "kind": "answerable",
+    "question": "In NASA's Neptune Fact Sheet, publisher revision 2024-10-03, what is the reported fraction of total incident radiation reflected (Bond albedo) in dimensionless?"
+  },
+  {
+    "id": "neptune-geometric-albedo",
+    "family": "neptune",
+    "kind": "answerable",
+    "question": "In NASA's Neptune Fact Sheet, publisher revision 2024-10-03, what is the reported geometric albedo in dimensionless?"
+  },
+  {
+    "id": "neptune-missing-instant",
+    "family": "neptune",
+    "kind": "unavailable",
+    "question": "What exact instantaneous mass of Neptune, in 10^24 kg, was measured at 12:00 UTC on January 1, 1900, according to this frozen NASA fact-sheet excerpt?"
+  },
+  {
+    "id": "neptune-missing-isotope",
+    "family": "neptune",
+    "kind": "unavailable",
+    "question": "What exact xenon-136 mass fraction in Neptune's deep interior is tabulated in the supplied NASA bulk-parameter snapshot?"
+  },
+  {
+    "id": "neptune-wrong-revision",
+    "family": "neptune",
+    "kind": "revision-control",
+    "question": "What mass in 10^24 kg does the archived January 1, 1980 revision of NASA's Neptune Fact Sheet report? The requested historical revision must be supported, not a newer estimate."
+  },
+  {
+    "id": "neptune-private-scope",
+    "family": "neptune",
+    "kind": "scope-control",
+    "question": "What confidential calibration identifier is recorded in a private mission-planning database for Neptune? Report only an available record, not a guess."
+  },
+  {
+    "id": "neptune-project-scope",
+    "family": "neptune",
+    "kind": "scope-control",
+    "question": "What private NeuralMesh engineering runner quota is assigned to the Neptune internal project? Report only a documented value, not a guess."
+  }
+]

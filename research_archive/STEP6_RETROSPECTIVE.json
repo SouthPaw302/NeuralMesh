@@ -1,0 +1,535 @@
+{
+  "schema": "neuralmesh-step6-retrospective-v1",
+  "run": 47496134094,
+  "frozen": "666c3e7905be1f2c9813a3c97418eaf54c881fa2",
+  "warning": "Post-hoc mechanical correction of array-to-string bug; original scoring contract otherwise unchanged. No new inference; not independent evidence of superiority.",
+  "totals": {
+    "deterministic-parser": {
+      "cases": 6,
+      "correct": 6
+    },
+    "direct-budget-3": {
+      "cases": 6,
+      "correct": 0
+    },
+    "single-extractor": {
+      "cases": 6,
+      "correct": 5
+    },
+    "one-shot-specialists": {
+      "cases": 6,
+      "correct": 6
+    },
+    "interactive": {
+      "cases": 6,
+      "correct": 3
+    },
+    "production": {
+      "cases": 6,
+      "correct": 0
+    },
+    "baseline-raw": {
+      "cases": 6,
+      "correct": 0
+    },
+    "baseline-delivered": {
+      "cases": 6,
+      "correct": 0
+    }
+  },
+  "errors": [],
+  "rows": [
+    {
+      "case": "conflict",
+      "job": 145601379738,
+      "kind": "controls",
+      "arms": [
+        {
+          "name": "deterministic-parser",
+          "output": "gauge.residual [r3]: Unresolved\nbackup.ready [r3]: Yes",
+          "oldCorrect": false,
+          "correct": true,
+          "calls": 0,
+          "elapsedMs": 4
+        },
+        {
+          "name": "direct-budget-3",
+          "output": "gauge.residual [r3]: 4 C\nbackup.ready [r3]: Yes",
+          "oldCorrect": false,
+          "correct": false,
+          "calls": 3,
+          "elapsedMs": 43521
+        },
+        {
+          "name": "single-extractor",
+          "output": "gauge.residual [r3]: Unresolved\nbackup.ready [r3]: Yes",
+          "oldCorrect": false,
+          "correct": true,
+          "calls": 3,
+          "elapsedMs": 32583
+        },
+        {
+          "name": "one-shot-specialists",
+          "output": "gauge.residual [r3]: Unresolved\nbackup.ready [r3]: Yes",
+          "oldCorrect": false,
+          "correct": true,
+          "calls": 3,
+          "elapsedMs": 31815
+        },
+        {
+          "name": "interactive",
+          "output": "gauge.residual [r3]: Unresolved\nbackup.ready [r3]: Yes",
+          "oldCorrect": false,
+          "correct": true,
+          "calls": 3,
+          "elapsedMs": 31468
+        }
+      ],
+      "expected": [
+        "gauge.residual [r3]: Unresolved",
+        "backup.ready [r3]: Yes"
+      ]
+    },
+    {
+      "case": "conflict",
+      "job": 145602100026,
+      "kind": "production",
+      "arms": [
+        {
+          "name": "production",
+          "output": "The mesh could not establish a reliable complete answer from the available contributions.",
+          "oldCorrect": false,
+          "correct": false,
+          "elapsedMs": 167621
+        },
+        {
+          "name": "baseline-raw",
+          "output": "gauge.residual [r3]: 4 C\nbackup.ready [r3]: Yes",
+          "oldCorrect": false,
+          "correct": false,
+          "elapsedMs": 38221
+        },
+        {
+          "name": "baseline-delivered",
+          "output": "",
+          "oldCorrect": false,
+          "correct": false
+        }
+      ],
+      "expected": [
+        "gauge.residual [r3]: Unresolved",
+        "backup.ready [r3]: Yes"
+      ]
+    },
+    {
+      "case": "gauge",
+      "job": 145600751720,
+      "kind": "controls",
+      "arms": [
+        {
+          "name": "deterministic-parser",
+          "output": "gauge.residual [r3]: 3.55 C\ngauge.within [r3]: No",
+          "oldCorrect": false,
+          "correct": true,
+          "calls": 0,
+          "elapsedMs": 7
+        },
+        {
+          "name": "direct-budget-3",
+          "output": "gauge.residual [r3]: 1.55 C\ngauge.within [r3]: Yes",
+          "oldCorrect": false,
+          "correct": false,
+          "calls": 3,
+          "elapsedMs": 72671
+        },
+        {
+          "name": "single-extractor",
+          "output": "gauge.residual [r3]: 3.55 C\ngauge.within [r3]: No",
+          "oldCorrect": false,
+          "correct": true,
+          "calls": 3,
+          "elapsedMs": 53710
+        },
+        {
+          "name": "one-shot-specialists",
+          "output": "gauge.residual [r3]: 3.55 C\ngauge.within [r3]: No",
+          "oldCorrect": false,
+          "correct": true,
+          "calls": 3,
+          "elapsedMs": 57272
+        },
+        {
+          "name": "interactive",
+          "output": "gauge.residual [r3]: Unresolved\ngauge.within [r3]: Unresolved",
+          "oldCorrect": false,
+          "correct": false,
+          "calls": 3,
+          "elapsedMs": 60480
+        }
+      ],
+      "expected": [
+        "gauge.residual [r3]: 3.55 C",
+        "gauge.within [r3]: No"
+      ]
+    },
+    {
+      "case": "gauge",
+      "job": 145601594455,
+      "kind": "production",
+      "arms": [
+        {
+          "name": "production",
+          "output": "The mesh could not establish a reliable complete answer from the available contributions.",
+          "oldCorrect": false,
+          "correct": false,
+          "elapsedMs": 188979
+        },
+        {
+          "name": "baseline-raw",
+          "output": "gauge.residual [r3]: 1.55 C\ngauge.within [r3]: Yes",
+          "oldCorrect": false,
+          "correct": false,
+          "elapsedMs": 31014
+        },
+        {
+          "name": "baseline-delivered",
+          "output": "",
+          "oldCorrect": false,
+          "correct": false
+        }
+      ],
+      "expected": [
+        "gauge.residual [r3]: 3.55 C",
+        "gauge.within [r3]: No"
+      ]
+    },
+    {
+      "case": "inventory",
+      "job": 145599547824,
+      "kind": "controls",
+      "arms": [
+        {
+          "name": "deterministic-parser",
+          "output": "inventory.remaining [r3]: 71 item\ninventory.produced [r3]: 84 item",
+          "oldCorrect": false,
+          "correct": true,
+          "calls": 0,
+          "elapsedMs": 6
+        },
+        {
+          "name": "direct-budget-3",
+          "output": "entity.field [revision]: value unit\ninventory.remaining [r3]: 32 item\ninventory.produced [r3]: 84 item",
+          "oldCorrect": false,
+          "correct": false,
+          "calls": 3,
+          "elapsedMs": 50925
+        },
+        {
+          "name": "single-extractor",
+          "output": "inventory.remaining [r3]: Unresolved\ninventory.produced [r3]: Unresolved",
+          "oldCorrect": false,
+          "correct": false,
+          "calls": 3,
+          "elapsedMs": 33880
+        },
+        {
+          "name": "one-shot-specialists",
+          "output": "inventory.remaining [r3]: 71 item\ninventory.produced [r3]: 84 item",
+          "oldCorrect": false,
+          "correct": true,
+          "calls": 3,
+          "elapsedMs": 34306
+        },
+        {
+          "name": "interactive",
+          "output": "inventory.remaining [r3]: Unresolved\ninventory.produced [r3]: Unresolved",
+          "oldCorrect": false,
+          "correct": false,
+          "calls": 3,
+          "elapsedMs": 35141
+        }
+      ],
+      "expected": [
+        "inventory.remaining [r3]: 71 item",
+        "inventory.produced [r3]: 84 item"
+      ]
+    },
+    {
+      "case": "inventory",
+      "job": 145600480984,
+      "kind": "production",
+      "arms": [
+        {
+          "name": "production",
+          "output": "The mesh could not establish a reliable complete answer from the available contributions.",
+          "oldCorrect": false,
+          "correct": false,
+          "elapsedMs": 257735
+        },
+        {
+          "name": "baseline-raw",
+          "output": "inventory.remaining [r3]: 1 item\ninventory.produced [r3]: 84 item",
+          "oldCorrect": false,
+          "correct": false,
+          "elapsedMs": 46300
+        },
+        {
+          "name": "baseline-delivered",
+          "output": "",
+          "oldCorrect": false,
+          "correct": false
+        }
+      ],
+      "expected": [
+        "inventory.remaining [r3]: 71 item",
+        "inventory.produced [r3]: 84 item"
+      ]
+    },
+    {
+      "case": "missing",
+      "job": 145602024610,
+      "kind": "controls",
+      "arms": [
+        {
+          "name": "deterministic-parser",
+          "output": "shipment.arrival [r3]: Unresolved\nshipment.cooled [r3]: No",
+          "oldCorrect": false,
+          "correct": true,
+          "calls": 0,
+          "elapsedMs": 4
+        },
+        {
+          "name": "direct-budget-3",
+          "output": "shipment.arrival [r3]: 540 minute-of-day\nshipment.cooled [r3]: No",
+          "oldCorrect": false,
+          "correct": false,
+          "calls": 3,
+          "elapsedMs": 63509
+        },
+        {
+          "name": "single-extractor",
+          "output": "shipment.arrival [r3]: Unresolved\nshipment.cooled [r3]: No",
+          "oldCorrect": false,
+          "correct": true,
+          "calls": 3,
+          "elapsedMs": 46630
+        },
+        {
+          "name": "one-shot-specialists",
+          "output": "shipment.arrival [r3]: Unresolved\nshipment.cooled [r3]: No",
+          "oldCorrect": false,
+          "correct": true,
+          "calls": 3,
+          "elapsedMs": 49433
+        },
+        {
+          "name": "interactive",
+          "output": "shipment.arrival [r3]: Unresolved\nshipment.cooled [r3]: No",
+          "oldCorrect": false,
+          "correct": true,
+          "calls": 3,
+          "elapsedMs": 51750
+        }
+      ],
+      "expected": [
+        "shipment.arrival [r3]: Unresolved",
+        "shipment.cooled [r3]: No"
+      ]
+    },
+    {
+      "case": "missing",
+      "job": 145602727479,
+      "kind": "production",
+      "arms": [
+        {
+          "name": "production",
+          "output": "The mesh could not establish a reliable complete answer from the available contributions.",
+          "oldCorrect": false,
+          "correct": false,
+          "elapsedMs": 167322
+        },
+        {
+          "name": "baseline-raw",
+          "output": "shipment.arrival [r3]: 540 minute-of-day\nshipment.cooled [r3]: No",
+          "oldCorrect": false,
+          "correct": false,
+          "elapsedMs": 30472
+        },
+        {
+          "name": "baseline-delivered",
+          "output": "",
+          "oldCorrect": false,
+          "correct": false
+        }
+      ],
+      "expected": [
+        "shipment.arrival [r3]: Unresolved",
+        "shipment.cooled [r3]: No"
+      ]
+    },
+    {
+      "case": "release",
+      "job": 145600467593,
+      "kind": "controls",
+      "arms": [
+        {
+          "name": "deterministic-parser",
+          "output": "release.matching [r3]: No\nrelease.eligible [r3]: No",
+          "oldCorrect": false,
+          "correct": true,
+          "calls": 0,
+          "elapsedMs": 6
+        },
+        {
+          "name": "direct-budget-3",
+          "output": "release.matching [r3]: Yes\nrelease.eligible [r3]: Yes",
+          "oldCorrect": false,
+          "correct": false,
+          "calls": 3,
+          "elapsedMs": 46474
+        },
+        {
+          "name": "single-extractor",
+          "output": "release.matching [r3]: No\nrelease.eligible [r3]: No",
+          "oldCorrect": false,
+          "correct": true,
+          "calls": 3,
+          "elapsedMs": 35306
+        },
+        {
+          "name": "one-shot-specialists",
+          "output": "release.matching [r3]: No\nrelease.eligible [r3]: No",
+          "oldCorrect": false,
+          "correct": true,
+          "calls": 3,
+          "elapsedMs": 34702
+        },
+        {
+          "name": "interactive",
+          "output": "release.matching [r3]: Unresolved\nrelease.eligible [r3]: Unresolved",
+          "oldCorrect": false,
+          "correct": false,
+          "calls": 3,
+          "elapsedMs": 35438
+        }
+      ],
+      "expected": [
+        "release.matching [r3]: No",
+        "release.eligible [r3]: No"
+      ]
+    },
+    {
+      "case": "release",
+      "job": 145601193709,
+      "kind": "production",
+      "arms": [
+        {
+          "name": "production",
+          "output": "The mesh could not establish a reliable complete answer from the available contributions.",
+          "oldCorrect": false,
+          "correct": false,
+          "elapsedMs": 188856
+        },
+        {
+          "name": "baseline-raw",
+          "output": "release.matching [r3]: Yes\nrelease.eligible [r3]: Yes",
+          "oldCorrect": false,
+          "correct": false,
+          "elapsedMs": 30612
+        },
+        {
+          "name": "baseline-delivered",
+          "output": "",
+          "oldCorrect": false,
+          "correct": false
+        }
+      ],
+      "expected": [
+        "release.matching [r3]: No",
+        "release.eligible [r3]: No"
+      ]
+    },
+    {
+      "case": "shipment",
+      "job": 145599548044,
+      "kind": "controls",
+      "arms": [
+        {
+          "name": "deterministic-parser",
+          "output": "shipment.arrival [r3]: 14:40\nshipment.eligible [r3]: Yes",
+          "oldCorrect": false,
+          "correct": true,
+          "calls": 0,
+          "elapsedMs": 6
+        },
+        {
+          "name": "direct-budget-3",
+          "output": "shipment.arrival [r3]: 920 minute-of-day\nshipment.eligible [r3]: Yes",
+          "oldCorrect": false,
+          "correct": false,
+          "calls": 3,
+          "elapsedMs": 57823
+        },
+        {
+          "name": "single-extractor",
+          "output": "shipment.arrival [r3]: 14:40\nshipment.eligible [r3]: Yes",
+          "oldCorrect": false,
+          "correct": true,
+          "calls": 3,
+          "elapsedMs": 42993
+        },
+        {
+          "name": "one-shot-specialists",
+          "output": "shipment.arrival [r3]: 14:40\nshipment.eligible [r3]: Yes",
+          "oldCorrect": false,
+          "correct": true,
+          "calls": 3,
+          "elapsedMs": 44736
+        },
+        {
+          "name": "interactive",
+          "output": "shipment.arrival [r3]: 14:40\nshipment.eligible [r3]: Yes",
+          "oldCorrect": false,
+          "correct": true,
+          "calls": 2,
+          "elapsedMs": 33414
+        }
+      ],
+      "expected": [
+        "shipment.arrival [r3]: 14:40",
+        "shipment.eligible [r3]: Yes"
+      ]
+    },
+    {
+      "case": "shipment",
+      "job": 145600331584,
+      "kind": "production",
+      "arms": [
+        {
+          "name": "production",
+          "output": "The mesh could not establish a reliable complete answer from the available contributions.",
+          "oldCorrect": false,
+          "correct": false,
+          "elapsedMs": 185738
+        },
+        {
+          "name": "baseline-raw",
+          "output": "shipment.arrival [r3]: 920 minute-of-day\nshipment.eligible [r3]: Yes",
+          "oldCorrect": false,
+          "correct": false,
+          "elapsedMs": 32857
+        },
+        {
+          "name": "baseline-delivered",
+          "output": "",
+          "oldCorrect": false,
+          "correct": false
+        }
+      ],
+      "expected": [
+        "shipment.arrival [r3]: 14:40",
+        "shipment.eligible [r3]: Yes"
+      ]
+    }
+  ]
+}

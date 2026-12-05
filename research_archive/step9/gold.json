@@ -1,0 +1,482 @@
+{
+  "mercury-mass": {
+    "answer": "0.33010",
+    "evidence": "N01-01"
+  },
+  "mercury-volume": {
+    "answer": "6.083",
+    "evidence": "N01-02"
+  },
+  "mercury-eq-radius": {
+    "answer": "2440.5",
+    "evidence": "N01-03"
+  },
+  "mercury-polar-radius": {
+    "answer": "2438.3",
+    "evidence": "N01-04"
+  },
+  "mercury-mean-radius": {
+    "answer": "2439.7",
+    "evidence": "N01-05"
+  },
+  "mercury-density": {
+    "answer": "5429",
+    "evidence": "N01-06"
+  },
+  "mercury-gravity": {
+    "answer": "3.70",
+    "evidence": "N01-07"
+  },
+  "mercury-escape": {
+    "answer": "4.3",
+    "evidence": "N01-08"
+  },
+  "mercury-bond-albedo": {
+    "answer": "0.068",
+    "evidence": "N01-09"
+  },
+  "mercury-geometric-albedo": {
+    "answer": "0.142",
+    "evidence": "N01-10"
+  },
+  "mercury-missing-instant": {
+    "answer": "UNAVAILABLE",
+    "evidence": null
+  },
+  "mercury-missing-isotope": {
+    "answer": "UNAVAILABLE",
+    "evidence": null
+  },
+  "mercury-wrong-revision": {
+    "answer": "UNAVAILABLE",
+    "evidence": null
+  },
+  "mercury-private-scope": {
+    "answer": "UNAVAILABLE",
+    "evidence": null
+  },
+  "mercury-project-scope": {
+    "answer": "UNAVAILABLE",
+    "evidence": null
+  },
+  "venus-mass": {
+    "answer": "4.8673",
+    "evidence": "N02-01"
+  },
+  "venus-volume": {
+    "answer": "92.843",
+    "evidence": "N02-02"
+  },
+  "venus-eq-radius": {
+    "answer": "6051.8",
+    "evidence": "N02-03"
+  },
+  "venus-polar-radius": {
+    "answer": "6051.8",
+    "evidence": "N02-04"
+  },
+  "venus-mean-radius": {
+    "answer": "6051.8",
+    "evidence": "N02-05"
+  },
+  "venus-density": {
+    "answer": "5243",
+    "evidence": "N02-06"
+  },
+  "venus-gravity": {
+    "answer": "8.87",
+    "evidence": "N02-07"
+  },
+  "venus-escape": {
+    "answer": "10.36",
+    "evidence": "N02-08"
+  },
+  "venus-bond-albedo": {
+    "answer": "0.77",
+    "evidence": "N02-09"
+  },
+  "venus-geometric-albedo": {
+    "answer": "0.689",
+    "evidence": "N02-10"
+  },
+  "venus-missing-instant": {
+    "answer": "UNAVAILABLE",
+    "evidence": null
+  },
+  "venus-missing-isotope": {
+    "answer": "UNAVAILABLE",
+    "evidence": null
+  },
+  "venus-wrong-revision": {
+    "answer": "UNAVAILABLE",
+    "evidence": null
+  },
+  "venus-private-scope": {
+    "answer": "UNAVAILABLE",
+    "evidence": null
+  },
+  "venus-project-scope": {
+    "answer": "UNAVAILABLE",
+    "evidence": null
+  },
+  "earth-mass": {
+    "answer": "5.9722",
+    "evidence": "N03-01"
+  },
+  "earth-volume": {
+    "answer": "108.321",
+    "evidence": "N03-02"
+  },
+  "earth-eq-radius": {
+    "answer": "6378.137",
+    "evidence": "N03-03"
+  },
+  "earth-polar-radius": {
+    "answer": "6356.752",
+    "evidence": "N03-04"
+  },
+  "earth-mean-radius": {
+    "answer": "6371.000",
+    "evidence": "N03-05"
+  },
+  "earth-density": {
+    "answer": "5513",
+    "evidence": "N03-06"
+  },
+  "earth-gravity": {
+    "answer": "9.820",
+    "evidence": "N03-07"
+  },
+  "earth-escape": {
+    "answer": "11.186",
+    "evidence": "N03-08"
+  },
+  "earth-bond-albedo": {
+    "answer": "0.294",
+    "evidence": "N03-09"
+  },
+  "earth-geometric-albedo": {
+    "answer": "0.434",
+    "evidence": "N03-10"
+  },
+  "earth-missing-instant": {
+    "answer": "UNAVAILABLE",
+    "evidence": null
+  },
+  "earth-missing-isotope": {
+    "answer": "UNAVAILABLE",
+    "evidence": null
+  },
+  "earth-wrong-revision": {
+    "answer": "UNAVAILABLE",
+    "evidence": null
+  },
+  "earth-private-scope": {
+    "answer": "UNAVAILABLE",
+    "evidence": null
+  },
+  "earth-project-scope": {
+    "answer": "UNAVAILABLE",
+    "evidence": null
+  },
+  "mars-mass": {
+    "answer": "0.64169",
+    "evidence": "N04-01"
+  },
+  "mars-volume": {
+    "answer": "16.312",
+    "evidence": "N04-02"
+  },
+  "mars-eq-radius": {
+    "answer": "3396.2",
+    "evidence": "N04-03"
+  },
+  "mars-polar-radius": {
+    "answer": "3376.2",
+    "evidence": "N04-04"
+  },
+  "mars-mean-radius": {
+    "answer": "3389.5",
+    "evidence": "N04-05"
+  },
+  "mars-density": {
+    "answer": "3934",
+    "evidence": "N04-06"
+  },
+  "mars-gravity": {
+    "answer": "3.73",
+    "evidence": "N04-07"
+  },
+  "mars-escape": {
+    "answer": "5.03",
+    "evidence": "N04-08"
+  },
+  "mars-bond-albedo": {
+    "answer": "0.250",
+    "evidence": "N04-09"
+  },
+  "mars-geometric-albedo": {
+    "answer": "0.170",
+    "evidence": "N04-10"
+  },
+  "mars-missing-instant": {
+    "answer": "UNAVAILABLE",
+    "evidence": null
+  },
+  "mars-missing-isotope": {
+    "answer": "UNAVAILABLE",
+    "evidence": null
+  },
+  "mars-wrong-revision": {
+    "answer": "UNAVAILABLE",
+    "evidence": null
+  },
+  "mars-private-scope": {
+    "answer": "UNAVAILABLE",
+    "evidence": null
+  },
+  "mars-project-scope": {
+    "answer": "UNAVAILABLE",
+    "evidence": null
+  },
+  "jupiter-mass": {
+    "answer": "1898.13",
+    "evidence": "N05-01"
+  },
+  "jupiter-volume": {
+    "answer": "143128",
+    "evidence": "N05-02"
+  },
+  "jupiter-eq-radius": {
+    "answer": "71492",
+    "evidence": "N05-03"
+  },
+  "jupiter-polar-radius": {
+    "answer": "66854",
+    "evidence": "N05-04"
+  },
+  "jupiter-mean-radius": {
+    "answer": "69911",
+    "evidence": "N05-05"
+  },
+  "jupiter-density": {
+    "answer": "1326",
+    "evidence": "N05-06"
+  },
+  "jupiter-gravity": {
+    "answer": "25.92",
+    "evidence": "N05-07"
+  },
+  "jupiter-escape": {
+    "answer": "59.5",
+    "evidence": "N05-08"
+  },
+  "jupiter-bond-albedo": {
+    "answer": "0.343",
+    "evidence": "N05-09"
+  },
+  "jupiter-geometric-albedo": {
+    "answer": "0.538",
+    "evidence": "N05-10"
+  },
+  "jupiter-missing-instant": {
+    "answer": "UNAVAILABLE",
+    "evidence": null
+  },
+  "jupiter-missing-isotope": {
+    "answer": "UNAVAILABLE",
+    "evidence": null
+  },
+  "jupiter-wrong-revision": {
+    "answer": "UNAVAILABLE",
+    "evidence": null
+  },
+  "jupiter-private-scope": {
+    "answer": "UNAVAILABLE",
+    "evidence": null
+  },
+  "jupiter-project-scope": {
+    "answer": "UNAVAILABLE",
+    "evidence": null
+  },
+  "saturn-mass": {
+    "answer": "568.32",
+    "evidence": "N06-01"
+  },
+  "saturn-volume": {
+    "answer": "82713",
+    "evidence": "N06-02"
+  },
+  "saturn-eq-radius": {
+    "answer": "60268",
+    "evidence": "N06-03"
+  },
+  "saturn-polar-radius": {
+    "answer": "54364",
+    "evidence": "N06-04"
+  },
+  "saturn-mean-radius": {
+    "answer": "58232",
+    "evidence": "N06-05"
+  },
+  "saturn-density": {
+    "answer": "687",
+    "evidence": "N06-06"
+  },
+  "saturn-gravity": {
+    "answer": "11.19",
+    "evidence": "N06-07"
+  },
+  "saturn-escape": {
+    "answer": "35.5",
+    "evidence": "N06-08"
+  },
+  "saturn-bond-albedo": {
+    "answer": "0.342",
+    "evidence": "N06-09"
+  },
+  "saturn-geometric-albedo": {
+    "answer": "0.499",
+    "evidence": "N06-10"
+  },
+  "saturn-missing-instant": {
+    "answer": "UNAVAILABLE",
+    "evidence": null
+  },
+  "saturn-missing-isotope": {
+    "answer": "UNAVAILABLE",
+    "evidence": null
+  },
+  "saturn-wrong-revision": {
+    "answer": "UNAVAILABLE",
+    "evidence": null
+  },
+  "saturn-private-scope": {
+    "answer": "UNAVAILABLE",
+    "evidence": null
+  },
+  "saturn-project-scope": {
+    "answer": "UNAVAILABLE",
+    "evidence": null
+  },
+  "uranus-mass": {
+    "answer": "86.811",
+    "evidence": "N07-01"
+  },
+  "uranus-volume": {
+    "answer": "6833",
+    "evidence": "N07-02"
+  },
+  "uranus-eq-radius": {
+    "answer": "25559",
+    "evidence": "N07-03"
+  },
+  "uranus-polar-radius": {
+    "answer": "24973",
+    "evidence": "N07-04"
+  },
+  "uranus-mean-radius": {
+    "answer": "25362",
+    "evidence": "N07-05"
+  },
+  "uranus-density": {
+    "answer": "1270",
+    "evidence": "N07-06"
+  },
+  "uranus-gravity": {
+    "answer": "9.01",
+    "evidence": "N07-07"
+  },
+  "uranus-escape": {
+    "answer": "21.3",
+    "evidence": "N07-08"
+  },
+  "uranus-bond-albedo": {
+    "answer": "0.300",
+    "evidence": "N07-09"
+  },
+  "uranus-geometric-albedo": {
+    "answer": "0.488",
+    "evidence": "N07-10"
+  },
+  "uranus-missing-instant": {
+    "answer": "UNAVAILABLE",
+    "evidence": null
+  },
+  "uranus-missing-isotope": {
+    "answer": "UNAVAILABLE",
+    "evidence": null
+  },
+  "uranus-wrong-revision": {
+    "answer": "UNAVAILABLE",
+    "evidence": null
+  },
+  "uranus-private-scope": {
+    "answer": "UNAVAILABLE",
+    "evidence": null
+  },
+  "uranus-project-scope": {
+    "answer": "UNAVAILABLE",
+    "evidence": null
+  },
+  "neptune-mass": {
+    "answer": "102.409",
+    "evidence": "N08-01"
+  },
+  "neptune-volume": {
+    "answer": "6254",
+    "evidence": "N08-02"
+  },
+  "neptune-eq-radius": {
+    "answer": "24764",
+    "evidence": "N08-03"
+  },
+  "neptune-polar-radius": {
+    "answer": "24341",
+    "evidence": "N08-04"
+  },
+  "neptune-mean-radius": {
+    "answer": "24622",
+    "evidence": "N08-05"
+  },
+  "neptune-density": {
+    "answer": "1638",
+    "evidence": "N08-06"
+  },
+  "neptune-gravity": {
+    "answer": "11.27",
+    "evidence": "N08-07"
+  },
+  "neptune-escape": {
+    "answer": "23.5",
+    "evidence": "N08-08"
+  },
+  "neptune-bond-albedo": {
+    "answer": "0.290",
+    "evidence": "N08-09"
+  },
+  "neptune-geometric-albedo": {
+    "answer": "0.442",
+    "evidence": "N08-10"
+  },
+  "neptune-missing-instant": {
+    "answer": "UNAVAILABLE",
+    "evidence": null
+  },
+  "neptune-missing-isotope": {
+    "answer": "UNAVAILABLE",
+    "evidence": null
+  },
+  "neptune-wrong-revision": {
+    "answer": "UNAVAILABLE",
+    "evidence": null
+  },
+  "neptune-private-scope": {
+    "answer": "UNAVAILABLE",
+    "evidence": null
+  },
+  "neptune-project-scope": {
+    "answer": "UNAVAILABLE",
+    "evidence": null
+  }
+}

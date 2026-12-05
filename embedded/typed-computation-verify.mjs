@@ -27,10 +27,40 @@ function fullRecords(initial){
  if(nodes.some(n=>n.binding!=='record-match'))throw reason('unconfirmed-source-record');
  return nodes;
 }
+// Audit the trusted corpus independently of candidate coverage. A failed
+// candidate must not be mistaken for evidence that the source is insufficient.
+function sourceResolution(corpus,target,path=new Set(),memo=new Map()){
+ const k=key(target);
+ if(path.has(k))return {blockers:[{target,reason:'cyclic-source-dependency',evidence:[]}]};
+ if(memo.has(k))return memo.get(k);
+ const matches=corpus.filter(n=>key(n.target)===k);
+ const unique=new Map(matches.map(n=>[n.type+':'+semantic(n),n]));
+ const evidence=matches.map(n=>n.evidence);
+ const blocked=(reason)=>({blockers:[{target,reason,evidence}]});
+ let result;
+ if(!matches.length)result=blocked('missing-source-binding');
+ else if(unique.size!==1)result=blocked('conflicting-source-bindings');
+ else{
+  const n=matches[0];
+  if(n.type==='observation')result={value:n.value,blockers:[]};
+  else{
+   const next=new Set(path);next.add(k);
+   const inputs=n.operands.map(t=>sourceResolution(corpus,t,next,memo));
+   const blockers=inputs.flatMap(x=>x.blockers);
+   if(blockers.length)result={blockers:[...new Map(blockers.map(x=>[key(x.target)+':'+x.reason,x])).values()]};
+   else try{result={value:compute(n.operator,inputs.map(x=>x.value)),blockers:[]};}
+   catch{result=blocked('incompatible-operation');}
+  }
+ }
+ // Cycles depend on the active path; do not cache them.
+ if(!result.blockers.some(b=>b.reason==='cyclic-source-dependency'))memo.set(k,result);
+ return result;
+}
+
 export function verifyTypedResult(initial,candidate){
  const trusted=verifyState(initial);
  assert.equal(trusted.nodes.length,0,'trusted input must be empty state');
- const failed=(why)=>({schema:'neuralmesh-verified-fields-v1',input:initial.sha256,fields:trusted.requested.map(target=>({target,verified:false,value:null,reason:why,proof:[]})),complete:false});
+ const failed=(why)=>({schema:'neuralmesh-verified-fields-v1',input:initial.sha256,fields:trusted.requested.map(target=>({target,verified:false,status:'invalid-input-or-candidate',value:null,reason:why,proof:[],blockers:[]})),complete:false});
  let corpus,p;
  try{
   corpus=fullRecords(initial);
@@ -77,8 +107,12 @@ export function verifyTypedResult(initial,candidate){
   try{
    const {value,proof}=replay(target,claim.node);
    if(JSON.stringify(value)!==JSON.stringify(claim.value))throw reason('incorrect-reported-value');
-   return {target,verified:true,value,reason:null,proof};
-  }catch(e){return {target,verified:false,value:null,reason:e.code??'invalid-derivation',proof:[]};}
+   return {target,verified:true,status:'verified-value',value,reason:null,proof,blockers:[]};
+  }catch(e){
+   const source=sourceResolution(corpus,target);
+   const blockers=source.blockers;
+   return {target,verified:false,status:blockers.length?'source-blocked':'candidate-failed',value:null,reason:blockers[0]?.reason??e.code??'invalid-derivation',proof:[],blockers};
+  }
  });
  return {schema:'neuralmesh-verified-fields-v1',input:initial.sha256,candidate:candidate.state.sha256,fields,complete:fields.every(f=>f.verified)};
 }
@@ -89,7 +123,7 @@ export function renderVerified(result){
   if(v.kind==='time')return String(Math.floor(v.value/60)).padStart(2,'0')+':'+String(v.value%60).padStart(2,'0');
   return String(v.value)+(v.unit&&v.unit!=='1'?' '+v.unit:'');
  };
- return result.fields.map(f=>f.target.entity+'.'+f.target.field+' ['+f.target.revision+']: '+(f.verified?format(f.value):'Unresolved ('+f.reason+')')).join('\n');
+ return result.fields.map(f=>f.target.entity+'.'+f.target.field+' ['+f.target.revision+']: '+(f.verified?format(f.value):'Unresolved ('+(f.status==='candidate-failed'?'candidate failure: ':'')+f.reason+')')).join('\n');
 }
 export function verifiedReceipt(initial,candidate){
  const result=verifyTypedResult(initial,candidate);
