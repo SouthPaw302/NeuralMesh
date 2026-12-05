@@ -1,0 +1,38 @@
+name: Current system diagnostic
+on:
+  push:
+    branches: [diagnostics/current-system]
+    paths: ['.github/workflows/current-system-diagnostic.yml','embedded/current-system-diagnostic.mjs']
+permissions:
+  contents: read
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [reasoning, language, memory]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: python -m pip install --quiet huggingface_hub==0.34.4 google-auth==2.40.3 requests==2.32.5
+      - working-directory: embedded
+        run: npm install --no-audit --no-fund --onnxruntime-node-install-cuda=skip
+      - name: Restore authorized snapshot read-only
+        env:
+          NEURALMESH_DRIVE_SA_JSON: ${{ secrets.NEURALMESH_DRIVE_SA_JSON }}
+          NEURALMESH_BRAIN_FILE_ID: ${{ secrets.NEURALMESH_BRAIN_FILE_ID }}
+        run: python -m neural_mesh.second_brain.live_verify "$RUNNER_TEMP/second-brain.sqlite3"
+      - name: Probe unchanged production worker with synthetic questions
+        working-directory: embedded
+        env:
+          NEURALMESH_BRAIN_DB: ${{ runner.temp }}/second-brain.sqlite3
+          RUNTIME_FETCH_MODELS: '1'
+        run: node current-system-diagnostic.mjs ${{ matrix.lane }}
+      - if: always()
+        run: rm -f "$RUNNER_TEMP/second-brain.sqlite3" "$RUNNER_TEMP/response.txt"

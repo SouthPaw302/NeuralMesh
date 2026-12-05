@@ -1,0 +1,49 @@
+name: NeuralMesh Stage 5 - Read Original Evidence
+on:
+  pull_request:
+    branches: [main]
+    paths: [.github/workflows/cooperative-stats-evidence.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  evidence:
+    if: github.head_ref == 'research/cooperative-sufficient-statistics'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ORIGINAL_SHA: 04add3dcbccb3117416dba93c774ed4f94cdba84
+    steps:
+      - name: Find exact original push run without repeating the experiment
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/cooperative-stats.yml/runs?event=push&head_sha=$ORIGINAL_SHA&per_page=10" > runs.json
+          python - <<'PY'
+          import json, os
+          runs=[r for r in json.load(open("runs.json"))["workflow_runs"] if r["head_sha"]==os.environ["ORIGINAL_SHA"]]
+          print(json.dumps([{k:r[k] for k in ("id","status","conclusion","html_url")} for r in runs],indent=2))
+          assert len(runs)==1,"Expected exactly one original run; no new evaluation performed"
+          with open(os.environ["GITHUB_ENV"],"a") as f:
+              f.write("ORIGINAL_RUN="+str(runs[0]["id"])+"\n")
+          PY
+      - name: Report original job outcomes and metrics
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$ORIGINAL_RUN/jobs?per_page=100" > jobs.json
+          python - <<'PY'
+          import json
+          jobs=json.load(open("jobs.json"))["jobs"]
+          print(json.dumps([{k:j[k] for k in ("id","name","status","conclusion")} for j in jobs],indent=2))
+          PY
+          gh run download "$ORIGINAL_RUN" --repo "$GITHUB_REPOSITORY" -n "cooperative-stats-evidence-$ORIGINAL_RUN" -D proof
+          cat proof/metrics.json
+          gh run download "$ORIGINAL_RUN" --repo "$GITHUB_REPOSITORY" -n "cooperative-stats-concurrency-$ORIGINAL_RUN" -D audit
+          python -c 'import json; r=json.load(open("audit/concurrency.json")); print("Observed concurrency:",r["peak"],"of",r["worker_count"])'
+          cat proof/metrics.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: original-stage5-evidence
+          path: |
+            proof/metrics.json
+            audit/concurrency.json
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,47 @@
+name: Step 6.1 — Fresh conversation holdout
+on:
+  push:
+    branches: [validate/6-1-conversations]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  conversation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        case: [identity, origin, ice, history, philosophy, logic, followup, uncertainty]
+    env:
+      ENGINE_ROOT: engine
+      ENGINE_COMMIT: 789a3858d4d03757a48df8230f8b72ba293aa96c
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_DISABLE_XET: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.ENGINE_COMMIT }}
+          path: engine
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - if: matrix.case != 'identity'
+        working-directory: engine/embedded
+        run: |
+          python -m pip install --quiet huggingface_hub==0.34.4
+          npm install --no-audit --no-fund --onnxruntime-node-install-cuda=skip
+      - run: node embedded/conversation-holdout.mjs "${{ matrix.case }}" candidate
+        env:
+          RELEASE_RESULT: ${{ runner.temp }}/conversation-holdout.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: holdout-${{ matrix.case }}
+          path: ${{ runner.temp }}/conversation-holdout.json
+          if-no-files-found: error
+          retention-days: 7

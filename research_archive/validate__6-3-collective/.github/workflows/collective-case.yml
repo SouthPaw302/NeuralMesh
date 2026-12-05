@@ -1,0 +1,184 @@
+name: Matched public case
+on:
+  workflow_call:
+    inputs:
+      case:
+        required: true
+        type: string
+      id:
+        required: true
+        type: string
+permissions:
+  contents: read
+env:
+  CASE: ${{ inputs.case }}
+  MESH_REQUEST_ID: ${{ inputs.id }}
+  NEURALMESH_BRIDGE_KEY: '1717171717171717171717171717171717171717171717171717171717171717'
+  MESH_SYNTHETIC: 'false'
+  BRAIN_WRITE: 'false'
+  NEURALMESH_BRAIN_DB: ''
+  RUNTIME_FETCH_MODELS: '1'
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      slots: ${{ steps.plan.outputs.slots }}
+      review_slots: ${{ steps.plan.outputs.review_slots }}
+      assist: ${{ steps.baseline.outputs.assist }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - working-directory: embedded
+        run: |
+          python -m pip install --quiet huggingface_hub==0.34.4
+          npm install --no-audit --no-fund --onnxruntime-node-install-cuda=skip
+      - working-directory: embedded
+        run: node collective-compare.mjs init
+      - id: plan
+        working-directory: embedded
+        run: node mesh-chat-runtime.mjs plan
+      - id: baseline
+        working-directory: embedded
+        run: node mesh-chat-runtime.mjs cortex-baseline
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: collective-${{ inputs.case }}-plan
+          path: ${{ runner.temp }}/mesh-plan/
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: collective-${{ inputs.case }}-baseline
+          path: ${{ runner.temp }}/cortex-baseline/
+          if-no-files-found: error
+          retention-days: 7
+      - if: steps.baseline.outputs.assist == 'false'
+        working-directory: embedded
+        run: node collective-compare.mjs report
+      - if: steps.baseline.outputs.assist == 'false'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: collective-${{ inputs.case }}-report
+          path: ${{ runner.temp }}/collective-report.json
+  workers:
+    needs: plan
+    if: needs.plan.outputs.assist == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        slot: ${{ fromJSON(needs.plan.outputs.slots) }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - working-directory: embedded
+        run: |
+          python -m pip install --quiet huggingface_hub==0.34.4
+          npm install --no-audit --no-fund --onnxruntime-node-install-cuda=skip
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: collective-${{ inputs.case }}-plan
+          path: ${{ runner.temp }}/mesh-plan
+      - working-directory: embedded
+        env:
+          SLOT: ${{ matrix.slot }}
+        run: node mesh-chat-runtime.mjs worker "$SLOT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: collective-${{ inputs.case }}-worker-${{ matrix.slot }}
+          path: ${{ runner.temp }}/mesh-worker/
+          if-no-files-found: error
+          retention-days: 7
+  review:
+    needs: [plan, workers]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        slot: ${{ fromJSON(needs.plan.outputs.review_slots) }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - working-directory: embedded
+        run: |
+          python -m pip install --quiet huggingface_hub==0.34.4
+          npm install --no-audit --no-fund --onnxruntime-node-install-cuda=skip
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: collective-${{ inputs.case }}-plan
+          path: ${{ runner.temp }}/mesh-plan
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: collective-${{ inputs.case }}-worker-*
+          path: ${{ runner.temp }}/mesh-workers
+          merge-multiple: true
+      - working-directory: embedded
+        env:
+          SLOT: ${{ matrix.slot }}
+        run: node mesh-chat-runtime.mjs review "$SLOT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: collective-${{ inputs.case }}-review-${{ matrix.slot }}
+          path: ${{ runner.temp }}/mesh-review/
+          if-no-files-found: error
+          retention-days: 7
+  synthesis:
+    needs: [plan, review]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - working-directory: embedded
+        run: |
+          python -m pip install --quiet huggingface_hub==0.34.4
+          npm install --no-audit --no-fund --onnxruntime-node-install-cuda=skip
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: collective-${{ inputs.case }}-plan
+          path: ${{ runner.temp }}/mesh-plan
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: collective-${{ inputs.case }}-baseline
+          path: ${{ runner.temp }}/cortex-baseline
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: collective-${{ inputs.case }}-worker-*
+          path: ${{ runner.temp }}/mesh-workers
+          merge-multiple: true
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: collective-${{ inputs.case }}-review-*
+          path: ${{ runner.temp }}/mesh-reviews
+          merge-multiple: true
+      - working-directory: embedded
+        run: node mesh-chat-runtime.mjs synthesize
+      - working-directory: embedded
+        run: node collective-compare.mjs report
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: collective-${{ inputs.case }}-report
+          path: ${{ runner.temp }}/collective-report.json
+          if-no-files-found: error
+          retention-days: 7

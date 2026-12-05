@@ -1,0 +1,101 @@
+name: NeuralMesh Stage 5 - Cooperative Sufficient Statistics
+on:
+  push:
+    branches: [research/cooperative-sufficient-statistics]
+    paths: [.github/workflows/cooperative-stats.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python -m unittest discover -s tests -v
+      - run: python -m neural_mesh.cooperative_stats selftest
+  workers:
+    needs: preflight
+    name: stats-worker-${{ matrix.node }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        node: [position-00, position-01, position-02, position-03, velocity-00, velocity-01, velocity-02, velocity-03, acceleration-00, acceleration-01, acceleration-02, acceleration-03, curvature-00, curvature-01, curvature-02, curvature-03, stabilizer-00, stabilizer-01, stabilizer-02, stabilizer-03]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python -m neural_mesh.cooperative_stats worker --node "${{ matrix.node }}" --out receipts
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: stats-${{ matrix.node }}
+          path: receipts/
+          if-no-files-found: error
+          retention-days: 30
+  evaluate:
+    needs: workers
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: stats-*
+          path: receipts
+      - run: python -m neural_mesh.cooperative_stats evaluate --input receipts --out proof
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cooperative-stats-evidence-${{ github.run_id }}
+          path: proof/
+          retention-days: 30
+          if-no-files-found: error
+  audit:
+    needs: workers
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - run: |
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?per_page=100" > jobs.json
+          python - <<'PY'
+          import json
+          from datetime import datetime
+          jobs=[j for j in json.load(open("jobs.json"))["jobs"] if j["name"].startswith("stats-worker-")]
+          assert len(jobs)==20 and len({j["name"] for j in jobs})==20
+          assert all(j["conclusion"]=="success" for j in jobs)
+          times=[(datetime.fromisoformat(j["started_at"].replace("Z","+00:00")),datetime.fromisoformat(j["completed_at"].replace("Z","+00:00"))) for j in jobs]
+          peak=max(sum(a<=t<b for a,b in times) for t,_ in times)
+          print("Observed concurrent worker jobs:",peak)
+          json.dump({"worker_count":len(jobs),"peak":peak,"jobs":[{"id":j["id"],"name":j["name"],"started_at":j["started_at"],"completed_at":j["completed_at"]} for j in jobs]},open("concurrency.json","w"))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cooperative-stats-concurrency-${{ github.run_id }}
+          path: concurrency.json
+          if-no-files-found: error
+          retention-days: 30
+      - run: python -c 'import json; assert json.load(open("concurrency.json"))["peak"]==20, "20-way overlap not established"'
+  scientific-acceptance:
+    needs: evaluate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: cooperative-stats-evidence-${{ github.run_id }}
+          path: proof
+      - run: |
+          python - <<'PY'
+          import json
+          r=json.load(open("proof/metrics.json"))
+          print(r["gates"])
+          assert r["accepted"], "STOP: preregistered scientific gate failed"
+          PY

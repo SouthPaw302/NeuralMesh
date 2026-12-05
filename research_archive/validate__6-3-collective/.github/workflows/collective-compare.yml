@@ -1,0 +1,30 @@
+name: Step 6.3 — Matched collective intelligence
+on:
+  push:
+    branches: [validate/6-3-collective]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - case: relay
+            id: '00000000-0000-4000-8000-000000000001'
+          - case: route
+            id: '00000000-0000-4000-8000-000000000002'
+          - case: authority
+            id: '00000000-0000-4000-8000-000000000003'
+          - case: sensor
+            id: '00000000-0000-4000-8000-000000000004'
+          - case: origin
+            id: '00000000-0000-4000-8000-000000000005'
+          - case: followup
+            id: '00000000-0000-4000-8000-000000000006'
+    uses: ./.github/workflows/collective-case.yml
+    with:
+      case: ${{ matrix.case }}
+      id: ${{ matrix.id }}

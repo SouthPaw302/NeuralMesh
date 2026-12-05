@@ -1,0 +1,148 @@
+name: NeuralMesh Cloud Chat Research
+run-name: ${{ github.event_name == 'workflow_dispatch' && format('NeuralMesh chat {0}', inputs.request_id) || 'Stage 21 cloud validation' }}
+on:
+  workflow_dispatch:
+    inputs:
+      request_id:
+        description: Opaque request UUID
+        required: true
+        type: string
+      envelope:
+        description: Authenticated encrypted request (no plaintext)
+        required: true
+        type: string
+      brain_write:
+        description: Explicit serialized memory mutation flag
+        required: false
+        default: 'false'
+        type: string
+  push:
+    branches: [deploy/stage21-cloud]
+    paths: ['cloud/**', 'embedded/cloud-chat.mjs', '.github/workflows/stage21-chat.yml']
+permissions:
+  contents: read
+concurrency:
+  group: stage21-${{ github.event_name }}-${{ inputs.request_id || github.ref }}
+  cancel-in-progress: false
+jobs:
+  protocol-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: node --test cloud/lib/protocol.test.mjs
+      - run: node --check cloud/api/mesh.mjs && node --check embedded/cloud-chat.mjs && node --check cloud/public/studio.js
+  inference:
+    if: github.event_name == 'workflow_dispatch'
+    needs: protocol-test
+    concurrency:
+      group: ${{ inputs.brain_write == 'true' && 'neuralmesh-brain-writer' || format('neuralmesh-chat-{0}', inputs.request_id) }}
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Check whether the authenticated request requires private knowledge
+        id: brain_gate
+        env:
+          NEURALMESH_BRIDGE_KEY: ${{ secrets.NEURALMESH_BRIDGE_KEY }}
+          MESH_REQUEST_ID: ${{ inputs.request_id }}
+          MESH_ENVELOPE: ${{ inputs.envelope }}
+          BRAIN_WRITE: ${{ inputs.brain_write }}
+        run: node embedded/brain-restore-gate.mjs
+      - name: Install pinned model tooling
+        if: steps.brain_gate.outputs.models == 'true'
+        working-directory: embedded
+        run: |
+          python -m pip install huggingface_hub==0.34.4
+          npm install --no-audit --no-fund --onnxruntime-node-install-cuda=skip
+      - name: Install Drive authentication tooling
+        if: steps.brain_gate.outputs.requested == 'true'
+        run: python -m pip install --quiet google-auth==2.40.3 requests==2.32.5
+      - name: Restore authorized Second Brain snapshot
+        if: steps.brain_gate.outputs.requested == 'true'
+        id: brain_restore
+        continue-on-error: true
+        env:
+          NEURALMESH_DRIVE_SA_JSON: ${{ secrets.NEURALMESH_DRIVE_SA_JSON }}
+          NEURALMESH_BRAIN_FILE_ID: ${{ secrets.NEURALMESH_BRAIN_FILE_ID }}
+        run: python -m neural_mesh.second_brain.live_verify "$RUNNER_TEMP/second-brain.sqlite3"
+
+      - name: Prepare private memory or evaluated router mutation
+        id: mutation
+        if: steps.brain_gate.outputs.write == 'true' && steps.brain_restore.outcome == 'success' && github.ref == 'refs/heads/main'
+        working-directory: embedded
+        continue-on-error: true
+        env:
+          NEURALMESH_BRIDGE_KEY: ${{ secrets.NEURALMESH_BRIDGE_KEY }}
+          MESH_REQUEST_ID: ${{ inputs.request_id }}
+          MESH_ENVELOPE: ${{ inputs.envelope }}
+          NEURALMESH_BRAIN_DB: ${{ runner.temp }}/second-brain.sqlite3
+          RUNTIME_FETCH_MODELS: '1'
+        run: |
+          python models.py download --role embedding --lock verified-model-lock.json
+          python -c 'import hashlib,os,pathlib; p=pathlib.Path(os.environ["NEURALMESH_BRAIN_DB"]); (p.parent/"brain-baseline.txt").write_text(hashlib.md5(p.read_bytes(),usedforsecurity=False).hexdigest())'
+          node brain-maintenance.mjs write
+      - name: Commit private memory mutation
+        id: commit_brain
+        if: steps.mutation.outcome == 'success'
+        continue-on-error: true
+        env:
+          NEURALMESH_DRIVE_SA_JSON: ${{ secrets.NEURALMESH_DRIVE_SA_JSON }}
+          NEURALMESH_BRAIN_FILE_ID: ${{ secrets.NEURALMESH_BRAIN_FILE_ID }}
+        run: python -m neural_mesh.second_brain.maintenance publish "$RUNNER_TEMP/second-brain.sqlite3" "$(cat "$RUNNER_TEMP/brain-baseline.txt")"
+      - name: Execute private research request
+        working-directory: embedded
+        env:
+          NEURALMESH_BRIDGE_KEY: ${{ secrets.NEURALMESH_BRIDGE_KEY }}
+          MESH_REQUEST_ID: ${{ inputs.request_id }}
+          MESH_ENVELOPE: ${{ inputs.envelope }}
+          RUNTIME_FETCH_MODELS: '1'
+          NEURALMESH_BRAIN_DB: ${{ steps.brain_restore.outcome == 'success' && format('{0}/second-brain.sqlite3', runner.temp) || '' }}
+          NEURALMESH_WRITE_COMMITTED: ${{ steps.commit_brain.outcome == 'success' && 'true' || 'false' }}
+        run: node cloud-chat.mjs
+      - name: Remove private snapshot
+        if: always()
+        run: rm -f "$RUNNER_TEMP/second-brain.sqlite3" "$RUNNER_TEMP/brain-baseline.txt" "$RUNNER_TEMP/brain-write-receipt.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mesh-chat-${{ inputs.request_id }}
+          path: ${{ runner.temp }}/response.txt
+          if-no-files-found: error
+          retention-days: 1
+
+  synthetic-inference:
+    if: github.event_name == 'push'
+    needs: protocol-test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install pinned model tooling
+        working-directory: embedded
+        run: |
+          python -m pip install huggingface_hub==0.34.4
+          npm install --no-audit --no-fund --onnxruntime-node-install-cuda=skip
+      - name: Synthetic encrypted conversation trial
+        working-directory: embedded
+        run: node cloud-chat-proof.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: stage21-synthetic-proof
+          path: ${{ runner.temp }}/synthetic-proof.json
+          if-no-files-found: error

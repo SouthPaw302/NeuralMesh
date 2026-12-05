@@ -1,0 +1,960 @@
+{
+  "baseline": "c24af50e071a32db2c97d2c6702c77c77bd4ce36",
+  "branches": [
+    {
+      "branch": "deploy/pages-studio",
+      "commit": "0616644cd007870961d9cef721735063e0e8d849",
+      "disposition": "existing main implementation authoritative; historical commit preserved"
+    },
+    {
+      "branch": "deploy/stage21-cloud",
+      "commit": "846322675e6fcacff81b90ce66550d183b94062b",
+      "disposition": "existing main implementation authoritative; historical commit preserved"
+    },
+    {
+      "branch": "diagnostics/current-system",
+      "commit": "0319f3126c81d0ebbc8ff34ec401506a731fda4f",
+      "disposition": "archived research delta; original history preserved"
+    },
+    {
+      "branch": "diagnostics/existing-conversation-models",
+      "commit": "56dff7644d9255a4c47ffd2c57e0005abfc3d366",
+      "disposition": "archived research delta; original history preserved"
+    },
+    {
+      "branch": "feat/sparse20-local-learning",
+      "commit": "1e654a8bb419941de3dea6e141eef33924ea8ca1",
+      "disposition": "existing main implementation authoritative; historical commit preserved"
+    },
+    {
+      "branch": "feat/stage6-embedded-models",
+      "commit": "40d7c85ad452415ebcd1ba020bd22e70f701e6a1",
+      "disposition": "existing main implementation authoritative; historical commit preserved"
+    },
+    {
+      "branch": "feat/stage7-semantic-bus",
+      "commit": "c250424af155ec8565185066556d75e7745b0e8a",
+      "disposition": "existing main implementation authoritative; historical commit preserved"
+    },
+    {
+      "branch": "feat/stage8-cognitive-routing",
+      "commit": "78c57568032b526d159960d1031f9fbaba2af42b",
+      "disposition": "existing main implementation authoritative; historical commit preserved"
+    },
+    {
+      "branch": "feat/stage9-experiential-memory",
+      "commit": "9461a8fb15aad7ee5c3757482787662fb2730230",
+      "disposition": "existing main implementation authoritative; historical commit preserved"
+    },
+    {
+      "branch": "feat/stage10-autonomous-loop",
+      "commit": "c6af06bfee1b6bb2bdcec4dba2caa37f5caab24c",
+      "disposition": "existing main implementation authoritative; historical commit preserved"
+    },
+    {
+      "branch": "feat/stage11-operational-runtime",
+      "commit": "c34061957bd7cea65dbd56fba516f125585cde0f",
+      "disposition": "existing main implementation authoritative; historical commit preserved"
+    },
+    {
+      "branch": "feat/stage12-cognitive-expansion",
+      "commit": "7ef457f0645abc8ebd8a52e6d6638cee0e13076e",
+      "disposition": "existing main implementation authoritative; historical commit preserved"
+    },
+    {
+      "branch": "feat/stage13-distributed-reasoning",
+      "commit": "64942edeed304144180bed991ead1881265e1d82",
+      "disposition": "existing main implementation authoritative; historical commit preserved"
+    },
+    {
+      "branch": "feat/stage14-adaptive-connections",
+      "commit": "8dc5b6e470f00bb1b9e327d91f8d8e1ce13c3dd5",
+      "disposition": "existing main implementation authoritative; historical commit preserved"
+    },
+    {
+      "branch": "feat/stage15-memory-consolidation",
+      "commit": "b49375873cbdeb9fa224ce4d7e933672e06480a9",
+      "disposition": "existing main implementation authoritative; historical commit preserved"
+    },
+    {
+      "branch": "feat/stage16-continuous-learning",
+      "commit": "bd1b4d35ec33ef202e25be0097ab74f9e8bd5a00",
+      "disposition": "existing main implementation authoritative; historical commit preserved"
+    },
+    {
+      "branch": "feat/stage17-resource-allocation",
+      "commit": "f24e6041c0d2a36411deb0a7ad09e80407ecf7ef",
+      "disposition": "existing main implementation authoritative; historical commit preserved"
+    },
+    {
+      "branch": "feat/stage18-external-tools",
+      "commit": "8a6c28584db27bf628adc0230607e093b02649dc",
+      "disposition": "existing main implementation authoritative; historical commit preserved"
+    },
+    {
+      "branch": "feat/stage19-controlled-improvement",
+      "commit": "63ccf8667c1fd0f4283e84d87135e6b9de66f6ed",
+      "disposition": "existing main implementation authoritative; historical commit preserved"
+    },
+    {
+      "branch": "feat/stage20-operational-interface",
+      "commit": "008856a1e91a7d5eabf8d48c3e09d611b0c6e0b2",
+      "disposition": "existing main implementation authoritative; historical commit preserved"
+    },
+    {
+      "branch": "feat/20-parallel-runners",
+      "commit": "133da5ed8beda7e0bd08f2dad3609e5280a6fa15",
+      "disposition": "existing main implementation authoritative; historical commit preserved"
+    },
+    {
+      "branch": "fix/connect-mesh-chat",
+      "commit": "a9ed841c5f42425117582771e44f71db7c168d43",
+      "disposition": "existing main implementation authoritative; historical commit preserved"
+    },
+    {
+      "branch": "fix/cooperative-cognition",
+      "commit": "45ef15a2986d8154a7023d924230cf998a101041",
+      "disposition": "archived research delta; original history preserved"
+    },
+    {
+      "branch": "fix/2.5-replay-regression-gates",
+      "commit": "a1f1168803d02dc53a292b39ac5bc2730d3f17a8",
+      "disposition": "existing main implementation authoritative; historical commit preserved"
+    },
+    {
+      "branch": "fix/2.6.1-retention-safe-routing",
+      "commit": "ace8139ac31337df42a0681b66cca2ffd439d103",
+      "disposition": "archived research delta; original history preserved"
+    },
+    {
+      "branch": "fix/2.6.2-observed-competence-tree",
+      "commit": "c3574d45d8b768d60f5a3e140f074423f0e5f605",
+      "disposition": "archived research delta; original history preserved"
+    },
+    {
+      "branch": "improve/six-layer-runtime",
+      "commit": "1c5c02defe93d64aa2b8121e90425eff57fc697f",
+      "disposition": "existing main implementation authoritative; historical commit preserved"
+    },
+    {
+      "branch": "main",
+      "commit": "c24af50e071a32db2c97d2c6702c77c77bd4ce36",
+      "disposition": "authoritative runtime"
+    },
+    {
+      "branch": "optimize/independent-knowledge",
+      "commit": "4a8793b81595d42279c12014db0d836830e23b15",
+      "disposition": "existing main implementation authoritative; historical commit preserved"
+    },
+    {
+      "branch": "optimize/memory-boundary",
+      "commit": "0f1d87ad9284c3eb6a1d4f6fe8dc5511ca1b2574",
+      "disposition": "existing main implementation authoritative; historical commit preserved"
+    },
+    {
+      "branch": "optimize/mesh-cognition",
+      "commit": "853ee0e5beb704814b014c84a663349e39097d12",
+      "disposition": "existing main implementation authoritative; historical commit preserved"
+    },
+    {
+      "branch": "optimize/public-knowledge",
+      "commit": "7e90d19ad0bdad5746e9727cb2fe6f6836824bcc",
+      "disposition": "existing main implementation authoritative; historical commit preserved"
+    },
+    {
+      "branch": "phase/2.1-multiscenario-plasticity",
+      "commit": "4c03d27caee3eca463351ab98434369f632500ae",
+      "disposition": "existing main implementation authoritative; historical commit preserved"
+    },
+    {
+      "branch": "phase/2.2-contextual-synapses",
+      "commit": "67bee4aade4754ba8de752f0a07c3bb4905f56d6",
+      "disposition": "existing main implementation authoritative; historical commit preserved"
+    },
+    {
+      "branch": "phase/2.3-selective-feedback-cross-seed",
+      "commit": "d0f47316e27b6f0ea3c2401108726c66a524de64",
+      "disposition": "existing main implementation authoritative; historical commit preserved"
+    },
+    {
+      "branch": "phase/2.4-robustness-neural-memory",
+      "commit": "824fc91c70e3d2ee19b31f2b864cc214a9532f63",
+      "disposition": "existing main implementation authoritative; historical commit preserved"
+    },
+    {
+      "branch": "phase/2.5-memory-evolution",
+      "commit": "cb445f92b3acda1106930bd0c632943b3b2dd5af",
+      "disposition": "existing main implementation authoritative; historical commit preserved"
+    },
+    {
+      "branch": "research/cognitive-quality",
+      "commit": "13bb57f3b717cdefd7be9eabc1426bad060456b7",
+      "disposition": "existing main implementation authoritative; historical commit preserved"
+    },
+    {
+      "branch": "research/compositional-chat",
+      "commit": "5848907c5c6843fdcea0dac19e677bf459f0a114",
+      "disposition": "archived research delta; original history preserved"
+    },
+    {
+      "branch": "research/cooperative-multiview",
+      "commit": "224c79375622ca481a07aa38bb72a692c2b02b74",
+      "disposition": "archived research delta; original history preserved"
+    },
+    {
+      "branch": "research/cooperative-real-data",
+      "commit": "29099639dddf15cee4c35f95c20e94182bdbe5bb",
+      "disposition": "archived research delta; original history preserved"
+    },
+    {
+      "branch": "research/cooperative-specialists",
+      "commit": "0238c77f8c553d145bd2f92e6ab7f662f9afbc71",
+      "disposition": "archived research delta; original history preserved"
+    },
+    {
+      "branch": "research/cooperative-sufficient-statistics",
+      "commit": "e10831cf8ce4b1f9be8ec389704fbcf160236c4f",
+      "disposition": "archived research delta; original history preserved"
+    },
+    {
+      "branch": "research/stage5-integration",
+      "commit": "1fe2339d9be5056227f8b0f56798e5c861b51cc5",
+      "disposition": "existing main implementation authoritative; historical commit preserved"
+    },
+    {
+      "branch": "research/stage22-1-evaluator",
+      "commit": "ce5683372431b6179dd8c3808df4a665e1a6930a",
+      "disposition": "existing main implementation authoritative; historical commit preserved"
+    },
+    {
+      "branch": "research/stage22-integration",
+      "commit": "00b31de9abb19f1bdd23f5d74963c02f7753b893",
+      "disposition": "existing main implementation authoritative; historical commit preserved"
+    },
+    {
+      "branch": "research/stage23-closeout",
+      "commit": "dffc6abb480c8e4be0153f7b7dbf63db65247079",
+      "disposition": "existing main implementation authoritative; historical commit preserved"
+    },
+    {
+      "branch": "research/stage23-live-retrieval",
+      "commit": "2ab6ac555c8ee7d2dde44a0ac9d0aee724f2d6c1",
+      "disposition": "existing main implementation authoritative; historical commit preserved"
+    },
+    {
+      "branch": "research/stage23-second-brain",
+      "commit": "51850ec8265fa14c05c3d4c8ac534a0d1b4c4ba6",
+      "disposition": "existing main implementation authoritative; historical commit preserved"
+    },
+    {
+      "branch": "research/2.6-cross-domain-physics-experts",
+      "commit": "3d9572039ed63f77b3640aa3ba55ae8e9c9abe13",
+      "disposition": "existing main implementation authoritative; historical commit preserved"
+    },
+    {
+      "branch": "research/2.7-temporal-observability",
+      "commit": "f84da8e319bd8dff4c3c9a985f4b8a5dc39f9fab",
+      "disposition": "archived research delta; original history preserved"
+    },
+    {
+      "branch": "stabilize/single-source-of-truth",
+      "commit": "5d07a433f9057eec07369874e01e235a9dbfc7cb",
+      "disposition": "existing main implementation authoritative; historical commit preserved"
+    },
+    {
+      "branch": "stable/2026-12-01-working-mesh",
+      "commit": "16cb16e738e657212ff2dd31c1c647570da7dc8d",
+      "disposition": "existing main implementation authoritative; historical commit preserved"
+    },
+    {
+      "branch": "validate/6-1-conversations",
+      "commit": "27c6f1d46be8caaee72ce13062b46fc76d0e1ab6",
+      "disposition": "archived research delta; original history preserved"
+    },
+    {
+      "branch": "validate/6-3-collective",
+      "commit": "f0d00b88c0cceff66112c9a0aa8f081671afe582",
+      "disposition": "archived research delta; original history preserved"
+    }
+  ],
+  "archive": [
+    {
+      "branch": "diagnostics/current-system",
+      "commit": "0319f3126c81d0ebbc8ff34ec401506a731fda4f",
+      "files": [
+        {
+          "original": ".github/workflows/current-system-diagnostic.yml",
+          "path": "research_archive/diagnostics__current-system/.github/workflows/current-system-diagnostic.yml",
+          "sha": "839c5b7a961a171386b9906f358359b25a3e2906",
+          "kind": "unique"
+        },
+        {
+          "original": "embedded/current-system-diagnostic.mjs",
+          "path": "research_archive/diagnostics__current-system/embedded/current-system-diagnostic.mjs",
+          "sha": "d79528410261fe46b6320eb54ce7fba3027bdec4",
+          "kind": "unique"
+        }
+      ]
+    },
+    {
+      "branch": "diagnostics/existing-conversation-models",
+      "commit": "56dff7644d9255a4c47ffd2c57e0005abfc3d366",
+      "files": [
+        {
+          "original": ".github/workflows/cognitive-quality.yml",
+          "path": "research_archive/diagnostics__existing-conversation-models/.github/workflows/cognitive-quality.yml",
+          "sha": "dd1a60fd2b38ec881cfd60273c21c634884a46e3",
+          "kind": "alternate"
+        },
+        {
+          "original": ".github/workflows/conversation-model-probe.yml",
+          "path": "research_archive/diagnostics__existing-conversation-models/.github/workflows/conversation-model-probe.yml",
+          "sha": "6d4f19d8c7a1deb65a5b4bb14d2e6cb7fc513bd2",
+          "kind": "unique"
+        },
+        {
+          "original": ".github/workflows/stage21-chat.yml",
+          "path": "research_archive/diagnostics__existing-conversation-models/.github/workflows/stage21-chat.yml",
+          "sha": "c0c8b48816d75ddc81cd16592efbf74719efc639",
+          "kind": "alternate"
+        },
+        {
+          "original": "embedded/cloud-chat.mjs",
+          "path": "research_archive/diagnostics__existing-conversation-models/embedded/cloud-chat.mjs",
+          "sha": "48cf5c1d1dad251c0295c957770af1021560f3e4",
+          "kind": "alternate"
+        },
+        {
+          "original": "embedded/cloud-executive.mjs",
+          "path": "research_archive/diagnostics__existing-conversation-models/embedded/cloud-executive.mjs",
+          "sha": "cfcb00fba1e424e63c2e7ea7bfa88ce3683ecbac",
+          "kind": "alternate"
+        },
+        {
+          "original": "embedded/cognitive-quality-probe.mjs",
+          "path": "research_archive/diagnostics__existing-conversation-models/embedded/cognitive-quality-probe.mjs",
+          "sha": "b80d6dd66b5a6db92308da6b1951ed1da3e711c3",
+          "kind": "alternate"
+        },
+        {
+          "original": "embedded/cognitive-quality.test.mjs",
+          "path": "research_archive/diagnostics__existing-conversation-models/embedded/cognitive-quality.test.mjs",
+          "sha": "9aa7a3e8f692e5c4caed24fa60cb925f20be8614",
+          "kind": "alternate"
+        },
+        {
+          "original": "embedded/conversation-model-probe.mjs",
+          "path": "research_archive/diagnostics__existing-conversation-models/embedded/conversation-model-probe.mjs",
+          "sha": "44fbd323fab8d5b3b8147b6bef0e1e326f06648e",
+          "kind": "unique"
+        }
+      ]
+    },
+    {
+      "branch": "fix/cooperative-cognition",
+      "commit": "45ef15a2986d8154a7023d924230cf998a101041",
+      "files": [
+        {
+          "original": ".github/workflows/cognitive-quality.yml",
+          "path": "research_archive/fix__cooperative-cognition/.github/workflows/cognitive-quality.yml",
+          "sha": "119b78bd0dc4234f7b9a30b10ee2ae97ce9bca6e",
+          "kind": "alternate"
+        },
+        {
+          "original": "embedded/brain-lookup.mjs",
+          "path": "research_archive/fix__cooperative-cognition/embedded/brain-lookup.mjs",
+          "sha": "1822036a20c8fbabe223af7fe780151a41cc613a",
+          "kind": "alternate"
+        },
+        {
+          "original": "embedded/cloud-chat.mjs",
+          "path": "research_archive/fix__cooperative-cognition/embedded/cloud-chat.mjs",
+          "sha": "86e92fb29538ca936e5ab582ca4077fca5feceff",
+          "kind": "alternate"
+        },
+        {
+          "original": "embedded/cloud-executive.mjs",
+          "path": "research_archive/fix__cooperative-cognition/embedded/cloud-executive.mjs",
+          "sha": "b67ad032502c6cf6192c940bb50be6ec03f8f1c5",
+          "kind": "alternate"
+        },
+        {
+          "original": "embedded/cognitive-quality-probe.mjs",
+          "path": "research_archive/fix__cooperative-cognition/embedded/cognitive-quality-probe.mjs",
+          "sha": "72d95bf364fdc78d92b92b0cbf759027d03d95cf",
+          "kind": "alternate"
+        },
+        {
+          "original": "embedded/cooperative-cognition.mjs",
+          "path": "research_archive/fix__cooperative-cognition/embedded/cooperative-cognition.mjs",
+          "sha": "472fefaf527ad29718e0e4f534d19e32c36838df",
+          "kind": "unique"
+        },
+        {
+          "original": "embedded/cooperative-cognition.test.mjs",
+          "path": "research_archive/fix__cooperative-cognition/embedded/cooperative-cognition.test.mjs",
+          "sha": "0665cff055c2b7ed964d87d9aba8da7bcf554b23",
+          "kind": "unique"
+        }
+      ]
+    },
+    {
+      "branch": "research/compositional-chat",
+      "commit": "5848907c5c6843fdcea0dac19e677bf459f0a114",
+      "files": [
+        {
+          "original": ".github/workflows/compositional-chat.yml",
+          "path": "research_archive/research__compositional-chat/.github/workflows/compositional-chat.yml",
+          "sha": "675f23e05f13d3a190ca3bba6eead38d289e9582",
+          "kind": "unique"
+        },
+        {
+          "original": "embedded/brain-lookup.mjs",
+          "path": "research_archive/research__compositional-chat/embedded/brain-lookup.mjs",
+          "sha": "b942bc94528d97f8a87a08f30209bc56161ea0f5",
+          "kind": "alternate"
+        },
+        {
+          "original": "embedded/cloud-chat.mjs",
+          "path": "research_archive/research__compositional-chat/embedded/cloud-chat.mjs",
+          "sha": "3ac552237201b86fc9877f9fedeff40ae3180198",
+          "kind": "alternate"
+        },
+        {
+          "original": "embedded/cloud-executive.mjs",
+          "path": "research_archive/research__compositional-chat/embedded/cloud-executive.mjs",
+          "sha": "71cbd3d00f8d29e0d0d656b22034b016c9394023",
+          "kind": "alternate"
+        },
+        {
+          "original": "embedded/composition-live-proof.mjs",
+          "path": "research_archive/research__compositional-chat/embedded/composition-live-proof.mjs",
+          "sha": "ff7fc6fe43ed97f8883df150912811978b8d4f8f",
+          "kind": "unique"
+        },
+        {
+          "original": "embedded/compositional-chat.mjs",
+          "path": "research_archive/research__compositional-chat/embedded/compositional-chat.mjs",
+          "sha": "29aca6ff928cb03b33f330f94afddbef6c0721cd",
+          "kind": "unique"
+        },
+        {
+          "original": "embedded/compositional-chat.test.mjs",
+          "path": "research_archive/research__compositional-chat/embedded/compositional-chat.test.mjs",
+          "sha": "8465f84e3cc19eef469ecd9f52ba0dc9ab8db2c7",
+          "kind": "unique"
+        },
+        {
+          "original": "neural_mesh/second_brain/private_query.py",
+          "path": "research_archive/research__compositional-chat/neural_mesh/second_brain/private_query.py",
+          "sha": "571d0684385402d795c899eca136c413e74c2028",
+          "kind": "alternate"
+        }
+      ]
+    },
+    {
+      "branch": "research/cooperative-real-data",
+      "commit": "29099639dddf15cee4c35f95c20e94182bdbe5bb",
+      "files": [
+        {
+          "original": ".github/workflows/cooperative-multiview.yml",
+          "path": "research_archive/research__cooperative-real-data/.github/workflows/cooperative-multiview.yml",
+          "sha": "25d6d4bc1bed4ffbfc5baf08ffedba1282cb15e5",
+          "kind": "unique"
+        },
+        {
+          "original": ".github/workflows/cooperative-real-data.yml",
+          "path": "research_archive/research__cooperative-real-data/.github/workflows/cooperative-real-data.yml",
+          "sha": "ad063db85067175b3128feede1eb85e6524e7502",
+          "kind": "unique"
+        },
+        {
+          "original": ".github/workflows/cooperative-specialists.yml",
+          "path": "research_archive/research__cooperative-real-data/.github/workflows/cooperative-specialists.yml",
+          "sha": "d670df4b7310e2f749552da53be7c37adcb399d7",
+          "kind": "unique"
+        },
+        {
+          "original": ".github/workflows/cooperative-stats-evidence.yml",
+          "path": "research_archive/research__cooperative-real-data/.github/workflows/cooperative-stats-evidence.yml",
+          "sha": "c54187815a33ea08878791afa02c6538d2f9472f",
+          "kind": "unique"
+        },
+        {
+          "original": ".github/workflows/cooperative-stats.yml",
+          "path": "research_archive/research__cooperative-real-data/.github/workflows/cooperative-stats.yml",
+          "sha": "d4b38c08663f2113eddc0aab485131e0a8c7203f",
+          "kind": "unique"
+        },
+        {
+          "original": "docs/COOPERATIVE_MULTIVIEW_PROTOCOL.md",
+          "path": "research_archive/research__cooperative-real-data/docs/COOPERATIVE_MULTIVIEW_PROTOCOL.md",
+          "sha": "5bfd2afa574bdda45449a5e3ea43a526964f0840",
+          "kind": "unique"
+        },
+        {
+          "original": "docs/COOPERATIVE_MULTIVIEW_RESULTS.md",
+          "path": "research_archive/research__cooperative-real-data/docs/COOPERATIVE_MULTIVIEW_RESULTS.md",
+          "sha": "6de0994e5a3b478769da66c11e6a1ff8010e29c5",
+          "kind": "unique"
+        },
+        {
+          "original": "docs/COOPERATIVE_REAL_DATA_PROTOCOL.md",
+          "path": "research_archive/research__cooperative-real-data/docs/COOPERATIVE_REAL_DATA_PROTOCOL.md",
+          "sha": "b87cffc0aad849fabf1921a8c3e79ac15412ace0",
+          "kind": "unique"
+        },
+        {
+          "original": "docs/COOPERATIVE_REAL_DATA_RESULTS.md",
+          "path": "research_archive/research__cooperative-real-data/docs/COOPERATIVE_REAL_DATA_RESULTS.md",
+          "sha": "5b027f35637f7bc9b9ce245981858491d7ec2281",
+          "kind": "unique"
+        },
+        {
+          "original": "docs/COOPERATIVE_SPECIALISTS_PROTOCOL.md",
+          "path": "research_archive/research__cooperative-real-data/docs/COOPERATIVE_SPECIALISTS_PROTOCOL.md",
+          "sha": "384bedcf643fcff8bb1b3a8fe9f7d2169edf1c43",
+          "kind": "unique"
+        },
+        {
+          "original": "docs/COOPERATIVE_SPECIALISTS_RESULTS.md",
+          "path": "research_archive/research__cooperative-real-data/docs/COOPERATIVE_SPECIALISTS_RESULTS.md",
+          "sha": "047f52ebf371be14f13a1cc40fc95228407499a5",
+          "kind": "unique"
+        },
+        {
+          "original": "docs/COOPERATIVE_STATS_PROTOCOL.md",
+          "path": "research_archive/research__cooperative-real-data/docs/COOPERATIVE_STATS_PROTOCOL.md",
+          "sha": "cf890c9e34db7c29473fb2446c5a15f1836d7818",
+          "kind": "unique"
+        },
+        {
+          "original": "docs/COOPERATIVE_STATS_RESULTS.md",
+          "path": "research_archive/research__cooperative-real-data/docs/COOPERATIVE_STATS_RESULTS.md",
+          "sha": "13a8e12ac6ee3c8f17b21f331d2e301c90394fe2",
+          "kind": "unique"
+        },
+        {
+          "original": "neural_mesh/cooperative_multiview.py",
+          "path": "research_archive/research__cooperative-real-data/neural_mesh/cooperative_multiview.py",
+          "sha": "efb01ab3ddd0b3d002384d929582b9bff5176819",
+          "kind": "unique"
+        },
+        {
+          "original": "neural_mesh/cooperative_real_data.py",
+          "path": "research_archive/research__cooperative-real-data/neural_mesh/cooperative_real_data.py",
+          "sha": "86eac0109e6c314584249dd3ed7229d4aacb0d6c",
+          "kind": "alternate"
+        },
+        {
+          "original": "neural_mesh/cooperative_specialists.py",
+          "path": "research_archive/research__cooperative-real-data/neural_mesh/cooperative_specialists.py",
+          "sha": "4fccc37fcc3d9283a051ddbb460bb780ac1db0c8",
+          "kind": "unique"
+        },
+        {
+          "original": "neural_mesh/cooperative_stats.py",
+          "path": "research_archive/research__cooperative-real-data/neural_mesh/cooperative_stats.py",
+          "sha": "dcaa68580109aaffc3455533b323b9e9fe8599db",
+          "kind": "unique"
+        }
+      ]
+    },
+    {
+      "branch": "research/cooperative-specialists",
+      "commit": "0238c77f8c553d145bd2f92e6ab7f662f9afbc71",
+      "files": [
+        {
+          "original": ".github/workflows/cooperative-multiview.yml",
+          "path": "research_archive/research__cooperative-real-data/.github/workflows/cooperative-multiview.yml",
+          "sha": "25d6d4bc1bed4ffbfc5baf08ffedba1282cb15e5",
+          "kind": "unique"
+        },
+        {
+          "original": ".github/workflows/cooperative-specialists.yml",
+          "path": "research_archive/research__cooperative-real-data/.github/workflows/cooperative-specialists.yml",
+          "sha": "d670df4b7310e2f749552da53be7c37adcb399d7",
+          "kind": "unique"
+        },
+        {
+          "original": ".github/workflows/cooperative-stats-evidence.yml",
+          "path": "research_archive/research__cooperative-real-data/.github/workflows/cooperative-stats-evidence.yml",
+          "sha": "c54187815a33ea08878791afa02c6538d2f9472f",
+          "kind": "unique"
+        },
+        {
+          "original": ".github/workflows/cooperative-stats.yml",
+          "path": "research_archive/research__cooperative-real-data/.github/workflows/cooperative-stats.yml",
+          "sha": "d4b38c08663f2113eddc0aab485131e0a8c7203f",
+          "kind": "unique"
+        },
+        {
+          "original": "docs/COOPERATIVE_MULTIVIEW_PROTOCOL.md",
+          "path": "research_archive/research__cooperative-real-data/docs/COOPERATIVE_MULTIVIEW_PROTOCOL.md",
+          "sha": "5bfd2afa574bdda45449a5e3ea43a526964f0840",
+          "kind": "unique"
+        },
+        {
+          "original": "docs/COOPERATIVE_MULTIVIEW_RESULTS.md",
+          "path": "research_archive/research__cooperative-real-data/docs/COOPERATIVE_MULTIVIEW_RESULTS.md",
+          "sha": "6de0994e5a3b478769da66c11e6a1ff8010e29c5",
+          "kind": "unique"
+        },
+        {
+          "original": "docs/COOPERATIVE_SPECIALISTS_PROTOCOL.md",
+          "path": "research_archive/research__cooperative-real-data/docs/COOPERATIVE_SPECIALISTS_PROTOCOL.md",
+          "sha": "384bedcf643fcff8bb1b3a8fe9f7d2169edf1c43",
+          "kind": "unique"
+        },
+        {
+          "original": "docs/COOPERATIVE_SPECIALISTS_RESULTS.md",
+          "path": "research_archive/research__cooperative-real-data/docs/COOPERATIVE_SPECIALISTS_RESULTS.md",
+          "sha": "047f52ebf371be14f13a1cc40fc95228407499a5",
+          "kind": "unique"
+        },
+        {
+          "original": "docs/COOPERATIVE_STATS_PROTOCOL.md",
+          "path": "research_archive/research__cooperative-real-data/docs/COOPERATIVE_STATS_PROTOCOL.md",
+          "sha": "cf890c9e34db7c29473fb2446c5a15f1836d7818",
+          "kind": "unique"
+        },
+        {
+          "original": "docs/COOPERATIVE_STATS_RESULTS.md",
+          "path": "research_archive/research__cooperative-real-data/docs/COOPERATIVE_STATS_RESULTS.md",
+          "sha": "13a8e12ac6ee3c8f17b21f331d2e301c90394fe2",
+          "kind": "unique"
+        },
+        {
+          "original": "neural_mesh/cooperative_multiview.py",
+          "path": "research_archive/research__cooperative-real-data/neural_mesh/cooperative_multiview.py",
+          "sha": "efb01ab3ddd0b3d002384d929582b9bff5176819",
+          "kind": "unique"
+        },
+        {
+          "original": "neural_mesh/cooperative_specialists.py",
+          "path": "research_archive/research__cooperative-real-data/neural_mesh/cooperative_specialists.py",
+          "sha": "4fccc37fcc3d9283a051ddbb460bb780ac1db0c8",
+          "kind": "unique"
+        },
+        {
+          "original": "neural_mesh/cooperative_stats.py",
+          "path": "research_archive/research__cooperative-real-data/neural_mesh/cooperative_stats.py",
+          "sha": "dcaa68580109aaffc3455533b323b9e9fe8599db",
+          "kind": "unique"
+        }
+      ]
+    },
+    {
+      "branch": "research/cooperative-multiview",
+      "commit": "224c79375622ca481a07aa38bb72a692c2b02b74",
+      "files": [
+        {
+          "original": ".github/workflows/cooperative-multiview.yml",
+          "path": "research_archive/research__cooperative-real-data/.github/workflows/cooperative-multiview.yml",
+          "sha": "25d6d4bc1bed4ffbfc5baf08ffedba1282cb15e5",
+          "kind": "unique"
+        },
+        {
+          "original": ".github/workflows/cooperative-stats-evidence.yml",
+          "path": "research_archive/research__cooperative-real-data/.github/workflows/cooperative-stats-evidence.yml",
+          "sha": "c54187815a33ea08878791afa02c6538d2f9472f",
+          "kind": "unique"
+        },
+        {
+          "original": ".github/workflows/cooperative-stats.yml",
+          "path": "research_archive/research__cooperative-real-data/.github/workflows/cooperative-stats.yml",
+          "sha": "d4b38c08663f2113eddc0aab485131e0a8c7203f",
+          "kind": "unique"
+        },
+        {
+          "original": "docs/COOPERATIVE_MULTIVIEW_PROTOCOL.md",
+          "path": "research_archive/research__cooperative-real-data/docs/COOPERATIVE_MULTIVIEW_PROTOCOL.md",
+          "sha": "5bfd2afa574bdda45449a5e3ea43a526964f0840",
+          "kind": "unique"
+        },
+        {
+          "original": "docs/COOPERATIVE_MULTIVIEW_RESULTS.md",
+          "path": "research_archive/research__cooperative-real-data/docs/COOPERATIVE_MULTIVIEW_RESULTS.md",
+          "sha": "6de0994e5a3b478769da66c11e6a1ff8010e29c5",
+          "kind": "unique"
+        },
+        {
+          "original": "docs/COOPERATIVE_STATS_PROTOCOL.md",
+          "path": "research_archive/research__cooperative-real-data/docs/COOPERATIVE_STATS_PROTOCOL.md",
+          "sha": "cf890c9e34db7c29473fb2446c5a15f1836d7818",
+          "kind": "unique"
+        },
+        {
+          "original": "docs/COOPERATIVE_STATS_RESULTS.md",
+          "path": "research_archive/research__cooperative-real-data/docs/COOPERATIVE_STATS_RESULTS.md",
+          "sha": "13a8e12ac6ee3c8f17b21f331d2e301c90394fe2",
+          "kind": "unique"
+        },
+        {
+          "original": "neural_mesh/cooperative_multiview.py",
+          "path": "research_archive/research__cooperative-real-data/neural_mesh/cooperative_multiview.py",
+          "sha": "efb01ab3ddd0b3d002384d929582b9bff5176819",
+          "kind": "unique"
+        },
+        {
+          "original": "neural_mesh/cooperative_stats.py",
+          "path": "research_archive/research__cooperative-real-data/neural_mesh/cooperative_stats.py",
+          "sha": "dcaa68580109aaffc3455533b323b9e9fe8599db",
+          "kind": "unique"
+        }
+      ]
+    },
+    {
+      "branch": "research/cooperative-sufficient-statistics",
+      "commit": "e10831cf8ce4b1f9be8ec389704fbcf160236c4f",
+      "files": [
+        {
+          "original": ".github/workflows/cooperative-stats-evidence.yml",
+          "path": "research_archive/research__cooperative-real-data/.github/workflows/cooperative-stats-evidence.yml",
+          "sha": "c54187815a33ea08878791afa02c6538d2f9472f",
+          "kind": "unique"
+        },
+        {
+          "original": ".github/workflows/cooperative-stats.yml",
+          "path": "research_archive/research__cooperative-real-data/.github/workflows/cooperative-stats.yml",
+          "sha": "d4b38c08663f2113eddc0aab485131e0a8c7203f",
+          "kind": "unique"
+        },
+        {
+          "original": "docs/COOPERATIVE_STATS_PROTOCOL.md",
+          "path": "research_archive/research__cooperative-real-data/docs/COOPERATIVE_STATS_PROTOCOL.md",
+          "sha": "cf890c9e34db7c29473fb2446c5a15f1836d7818",
+          "kind": "unique"
+        },
+        {
+          "original": "docs/COOPERATIVE_STATS_RESULTS.md",
+          "path": "research_archive/research__cooperative-real-data/docs/COOPERATIVE_STATS_RESULTS.md",
+          "sha": "13a8e12ac6ee3c8f17b21f331d2e301c90394fe2",
+          "kind": "unique"
+        },
+        {
+          "original": "neural_mesh/cooperative_stats.py",
+          "path": "research_archive/research__cooperative-real-data/neural_mesh/cooperative_stats.py",
+          "sha": "dcaa68580109aaffc3455533b323b9e9fe8599db",
+          "kind": "unique"
+        }
+      ]
+    },
+    {
+      "branch": "fix/2.6.2-observed-competence-tree",
+      "commit": "c3574d45d8b768d60f5a3e140f074423f0e5f605",
+      "files": [
+        {
+          "original": ".github/workflows/competence28-proof.yml",
+          "path": "research_archive/fix__2.6.2-observed-competence-tree/.github/workflows/competence28-proof.yml",
+          "sha": "629524f9dd6aad47ab4f737fe472bebdbccfc6d5",
+          "kind": "unique"
+        },
+        {
+          "original": ".github/workflows/curvature29-proof.yml",
+          "path": "research_archive/fix__2.6.2-observed-competence-tree/.github/workflows/curvature29-proof.yml",
+          "sha": "17e284293c9d03bdbd95f49f7c43624993fe6667",
+          "kind": "unique"
+        },
+        {
+          "original": ".github/workflows/diagnose30-quality.yml",
+          "path": "research_archive/fix__2.6.2-observed-competence-tree/.github/workflows/diagnose30-quality.yml",
+          "sha": "9d1ee14ac0bc3c3134c18f5b4956ddf7f3be6062",
+          "kind": "unique"
+        },
+        {
+          "original": ".github/workflows/retention27-proof.yml",
+          "path": "research_archive/fix__2.6.2-observed-competence-tree/.github/workflows/retention27-proof.yml",
+          "sha": "89d4c56aec66a7e237009f7cfa97e171b4721873",
+          "kind": "unique"
+        },
+        {
+          "original": "docs/competence-retention-repair.md",
+          "path": "research_archive/fix__2.6.2-observed-competence-tree/docs/competence-retention-repair.md",
+          "sha": "3e4ba714f39785d0d0c68db194c371d2b5a4d7dc",
+          "kind": "unique"
+        },
+        {
+          "original": "docs/phase-2.6.1.md",
+          "path": "research_archive/fix__2.6.2-observed-competence-tree/docs/phase-2.6.1.md",
+          "sha": "d5ae48698d7ad62225083e2fa8647f5468bc75c7",
+          "kind": "unique"
+        },
+        {
+          "original": "docs/retention-failure-ledger.md",
+          "path": "research_archive/fix__2.6.2-observed-competence-tree/docs/retention-failure-ledger.md",
+          "sha": "ef57ba489998defc1a056010993f3e36e2598011",
+          "kind": "unique"
+        },
+        {
+          "original": "neural_mesh/competence28.py",
+          "path": "research_archive/fix__2.6.2-observed-competence-tree/neural_mesh/competence28.py",
+          "sha": "8f4e7a908a2f975b7524ef28ebcb1de55955e9a1",
+          "kind": "unique"
+        },
+        {
+          "original": "neural_mesh/diagnose30.py",
+          "path": "research_archive/fix__2.6.2-observed-competence-tree/neural_mesh/diagnose30.py",
+          "sha": "7b3b899cd5b77362fd666e498de9d871faacaf49",
+          "kind": "unique"
+        },
+        {
+          "original": "neural_mesh/research_gate.py",
+          "path": "research_archive/fix__2.6.2-observed-competence-tree/neural_mesh/research_gate.py",
+          "sha": "e166f5a1ac6838940003e6cffbd66907c8f8deab",
+          "kind": "unique"
+        },
+        {
+          "original": "neural_mesh/safety27.py",
+          "path": "research_archive/fix__2.6.2-observed-competence-tree/neural_mesh/safety27.py",
+          "sha": "455a04b81e7737e203413513e830b423e33529a4",
+          "kind": "unique"
+        },
+        {
+          "original": "tests/test_competence28.py",
+          "path": "research_archive/fix__2.6.2-observed-competence-tree/tests/test_competence28.py",
+          "sha": "eac3efcd36eea2ce44c2adccfd48dc78954f7fa2",
+          "kind": "unique"
+        },
+        {
+          "original": "tests/test_diagnose30.py",
+          "path": "research_archive/fix__2.6.2-observed-competence-tree/tests/test_diagnose30.py",
+          "sha": "78e2eae7c678105136628c7d9920f11070f40a87",
+          "kind": "unique"
+        },
+        {
+          "original": "tests/test_safety27.py",
+          "path": "research_archive/fix__2.6.2-observed-competence-tree/tests/test_safety27.py",
+          "sha": "1d30114a67e92e66882088a629d0220449d602fc",
+          "kind": "unique"
+        }
+      ]
+    },
+    {
+      "branch": "fix/2.6.1-retention-safe-routing",
+      "commit": "ace8139ac31337df42a0681b66cca2ffd439d103",
+      "files": [
+        {
+          "original": ".github/workflows/retention27-proof.yml",
+          "path": "research_archive/fix__2.6.2-observed-competence-tree/.github/workflows/retention27-proof.yml",
+          "sha": "89d4c56aec66a7e237009f7cfa97e171b4721873",
+          "kind": "unique"
+        },
+        {
+          "original": "docs/phase-2.6.1.md",
+          "path": "research_archive/fix__2.6.2-observed-competence-tree/docs/phase-2.6.1.md",
+          "sha": "d5ae48698d7ad62225083e2fa8647f5468bc75c7",
+          "kind": "unique"
+        },
+        {
+          "original": "neural_mesh/safety27.py",
+          "path": "research_archive/fix__2.6.2-observed-competence-tree/neural_mesh/safety27.py",
+          "sha": "455a04b81e7737e203413513e830b423e33529a4",
+          "kind": "unique"
+        },
+        {
+          "original": "tests/test_safety27.py",
+          "path": "research_archive/fix__2.6.2-observed-competence-tree/tests/test_safety27.py",
+          "sha": "1d30114a67e92e66882088a629d0220449d602fc",
+          "kind": "unique"
+        }
+      ]
+    },
+    {
+      "branch": "research/2.7-temporal-observability",
+      "commit": "f84da8e319bd8dff4c3c9a985f4b8a5dc39f9fab",
+      "files": [
+        {
+          "original": ".github/workflows/temporal31-proof.yml",
+          "path": "research_archive/research__2.7-temporal-observability/.github/workflows/temporal31-proof.yml",
+          "sha": "301c097a5c35c119a488221db103590b1cecce70",
+          "kind": "unique"
+        },
+        {
+          "original": "docs/temporal-observability-experiment.md",
+          "path": "research_archive/research__2.7-temporal-observability/docs/temporal-observability-experiment.md",
+          "sha": "30a40ea5c31901e34b57b5ba5db58a2fd4d724b9",
+          "kind": "unique"
+        },
+        {
+          "original": "docs/temporal-observability-results.md",
+          "path": "research_archive/research__2.7-temporal-observability/docs/temporal-observability-results.md",
+          "sha": "9686a94e386c35c9d54531db015ec9aa9749d61e",
+          "kind": "unique"
+        },
+        {
+          "original": "neural_mesh/temporal31.py",
+          "path": "research_archive/research__2.7-temporal-observability/neural_mesh/temporal31.py",
+          "sha": "f0c5cb9c55ba97252ba90bba511b20a4c2fd9c56",
+          "kind": "unique"
+        },
+        {
+          "original": "tests/test_temporal31.py",
+          "path": "research_archive/research__2.7-temporal-observability/tests/test_temporal31.py",
+          "sha": "bcf0f343fb2e3ca9dca2091ca0c009fcdf2f98e1",
+          "kind": "unique"
+        }
+      ]
+    },
+    {
+      "branch": "validate/6-1-conversations",
+      "commit": "27c6f1d46be8caaee72ce13062b46fc76d0e1ab6",
+      "files": [
+        {
+          "original": ".github/workflows/conversation-holdout.yml",
+          "path": "research_archive/validate__6-1-conversations/.github/workflows/conversation-holdout.yml",
+          "sha": "8dd0c66f291d1926e8f9d107e5c6ca6ed26131f7",
+          "kind": "unique"
+        },
+        {
+          "original": "embedded/conversation-holdout-cases.mjs",
+          "path": "research_archive/validate__6-1-conversations/embedded/conversation-holdout-cases.mjs",
+          "sha": "64fad50ab4e91e314c99be7325ee1738bb58518e",
+          "kind": "unique"
+        },
+        {
+          "original": "embedded/conversation-holdout.mjs",
+          "path": "research_archive/validate__6-1-conversations/embedded/conversation-holdout.mjs",
+          "sha": "2ef7ecfdd04f9f135a57a1c9e45696a55eee95d8",
+          "kind": "unique"
+        }
+      ]
+    },
+    {
+      "branch": "validate/6-3-collective",
+      "commit": "f0d00b88c0cceff66112c9a0aa8f081671afe582",
+      "files": [
+        {
+          "original": ".github/workflows/collective-case.yml",
+          "path": "research_archive/validate__6-3-collective/.github/workflows/collective-case.yml",
+          "sha": "0929ed7bd0ab9c9886867cdd69840e13f8e8fa6f",
+          "kind": "unique"
+        },
+        {
+          "original": ".github/workflows/collective-compare.yml",
+          "path": "research_archive/validate__6-3-collective/.github/workflows/collective-compare.yml",
+          "sha": "9b8c9b29f08de023b119d78b2dd0a57fb50c0a3c",
+          "kind": "unique"
+        },
+        {
+          "original": "docs/VALIDATION_6_3.md",
+          "path": "research_archive/validate__6-3-collective/docs/VALIDATION_6_3.md",
+          "sha": "019a1d5e41660a8c075554b978b737966e6e003c",
+          "kind": "unique"
+        },
+        {
+          "original": "embedded/collective-cases.mjs",
+          "path": "research_archive/validate__6-3-collective/embedded/collective-cases.mjs",
+          "sha": "fa146fee84bc065fee7c241fe1977701e3ea1b19",
+          "kind": "unique"
+        },
+        {
+          "original": "embedded/collective-compare.mjs",
+          "path": "research_archive/validate__6-3-collective/embedded/collective-compare.mjs",
+          "sha": "105fbcc35edcf397aaf24b533840f639bbd723b4",
+          "kind": "unique"
+        }
+      ]
+    }
+  ]
+}
