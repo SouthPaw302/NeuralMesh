@@ -1,10 +1,10 @@
 export const isBrainRequest=q=>q.mode==='knowledge'||(q.mode==='auto'&&/^\s*(?:second brain|knowledge|project knowledge)\s*:/i.test(q.message));
 export const brainQuery=q=>q.message.replace(/^\s*(?:second brain|knowledge|project knowledge)\s*:\s*/i,'').trim();
 export function brainSearch(q){
- const text=brainQuery(q),scope=text.match(/^(history|general)\s*:\s*(.*)$/is);
+ const text=brainQuery(q),scope=text.match(/^(history|general|memory|development)\s*:\s*(.*)$/is);
  if(scope)return {query:scope[2].trim(),purpose:scope[1].toLowerCase()};
  const project=text.match(/^project\s+([^:\r\n]{1,120}):\s*(.*)$/is);
- return project?{query:project[2].trim(),projectName:project[1].trim()}:{query:text};
+ return project?{query:project[2].trim(),projectName:project[1].trim(),purpose:'development'}:{query:text,purpose:/^\s*project knowledge\s*:/i.test(q.message)?'development':'reference'};
 }
 export function brainCorrection(q){
  const match=brainQuery(q).match(/^correct\s+([0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})\s*:\s*(.{1,1000})$/is);

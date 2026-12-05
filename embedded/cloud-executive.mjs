@@ -7,11 +7,12 @@ const cortex=JSON.parse(readFileSync(new URL('./cortex-executive-lock.json',impo
 const {embedding}=JSON.parse(readFileSync(new URL('./verified-model-lock.json',import.meta.url),'utf8'));
 export const publicIdentity=[
  'I am NeuralMesh, an experimental assistant. My conversation and synthesis model is '+cortex.repo+' (revision '+cortex.revision+').',
- 'I use '+embedding.repo+' to find relevant material and prioritize specialist contributions. GitHub Actions runs the models, and Second Brain can supply private project knowledge and saved memories.',
+ 'I use '+embedding.repo+' to find relevant material and prioritize specialist contributions. GitHub Actions runs the models, and Second Brain stores reviewed references and explicit saved memories; development archives require explicit access.',
  'I can calculate, generate code and text, translate, and answer from supplied documents. My answers can be wrong.'
 ].join('\n\n');
 
 const identityQuestions=[
+ /^(?:what(?: is|'s) your name|what(?: is|'s) your name,? and what do you know about yourself|what (?:do you call yourself|are you called))$/i,
  /^(?:(?:who|what) are you|(?:who|what) is NeuralMesh|what can you do)$/i,
  /^(?:(?:describe|tell me about) (?:yourself|your (?:architecture|capabilities))|how (?:do you|does NeuralMesh) work)$/i,
  /^(?:which|what) (?:(?:AI|base|chat|(?:large )?language) )?(?:models?|LLM) (?:are you(?: (?:using|running))?|do you (?:use|run)|powers? (?:you|NeuralMesh)|(?:is|are) (?:running|active))$/i
@@ -19,7 +20,7 @@ const identityQuestions=[
 const translationRequest=/^(?:please\s+)?(?:translate|give the english (?:translation|equivalent)|traducir|traduce)\b/i;
 
 function asksRuntimeIdentity(message){
- const question=message.replace(/^please\s+/i,'').replace(/[?.!\s]+$/,'').replace(/\s+(?:exactly|internally|please)$/i,'');
+ const question=message.replace(/^(?:(?:ok(?:ay)?|well|so|please)[,\s]+)+/i,'').replace(/[?.!\s]+$/,'').replace(/\s+(?:exactly|internally|please)$/i,'');
  return identityQuestions.some(pattern=>pattern.test(question));
 }
 
@@ -94,7 +95,7 @@ export function topicFlag(question,answer){const m=question.match(/^\s*(?:explai
 
 export function needsLearnedRoute(q){return q.mode==='auto'&&choose(q,null).reason==='conversation-default';}
 export function needsModels(q){const r=choose(q,null).role;if(r==='identity')return false;if(q.feedback?.length&&!isBrainRequest(q))return true;if(r==='arithmetic'||r==='memory-write'||r==='unverified-event')return false;if(r==='logic'&&logic(q.message))return false;if(r==='knowledge'&&brainCommand(q)==='graph')return false;return true;}
-export function needsBrain(q){const {role,reason}=choose(q,null);if(role==='identity')return false;return isBrainRequest(q)||reason==='conversation-default'||!!q.feedback?.length||(role==='generation'&&reason!=='translation-language-pair'&&!/^(?:hi|hello|hey|thanks|thank you|bye)[.!?\s]*$/i.test(q.message.trim()));}
+export function needsBrain(q){const {role,reason}=choose(q,null);if(role==='identity')return false;return role==='memory-read'||isBrainRequest(q)||reason==='conversation-default'||!!q.feedback?.length||(role==='generation'&&reason!=='translation-language-pair'&&!/^(?:hi|hello|hey|thanks|thank you|bye)[.!?\s]*$/i.test(q.message.trim()));}
 export const wantsExample=q=>/\b(?:example|illustrat(?:e|ion)|analogy)\b/i.test(q);
 export function conversationRole(q){return !definitionQuestion(q)&&q.mode==='auto'&&(/^(?:please\s+)?(?:explain|describe|define|compare|why|how (?:does|do|can|would)|can a)\b/i.test(q.message)||wantsExample(q.message))?'coding':'generation';}
 // Keep the established budget on ordinary definition questions; shortening it caused truncation.

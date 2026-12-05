@@ -26,6 +26,8 @@ WITH superseded AS (
                     OR (s.source_type = 'workflow' AND s.title = 'Private interaction journal')
                    THEN 'history'
                WHEN k.kind = 'general' AND k.confidence IN ('manual-review', 'verified-run')
+                    AND s.source_type IN ('git','drive')
+                    AND lower(s.locator) NOT LIKE 'https://github.com/southpaw302/neuralmesh/%'
                    THEN 'general'
                WHEN k.kind = 'lesson' AND k.confidence = 'manual-review'
                     AND s.source_type = 'workflow' AND s.title = 'Private owner correction'
@@ -58,6 +60,9 @@ WITH superseded AS (
     WHERE (:purpose = 'history' AND category = 'history')
        OR (unsuperseded AND current_source AND (
            (:purpose = 'general' AND category = 'general')
+           OR (:purpose = 'memory' AND category IN ('owner-memory', 'reviewed-lesson'))
+           OR (:purpose = 'reference' AND category IN ('general', 'owner-memory', 'reviewed-lesson'))
+           OR (:purpose = 'development' AND category = 'project-knowledge')
            OR (:purpose = 'evidence' AND category IN ('project-knowledge', 'general', 'owner-memory', 'reviewed-lesson'))
        ))
 )
@@ -78,8 +83,8 @@ def _similarity(query_vector, raw):
     return sum(a * b for a, b in zip(query_vector, vector))
 
 
-def candidates(path, query, *, purpose="evidence", project_name=None, vector=None):
-    if not isinstance(query, str) or not 1 <= len(query) <= 2000 or purpose not in ("evidence", "general", "history"):
+def candidates(path, query, *, purpose="general", project_name=None, vector=None):
+    if not isinstance(query, str) or not 1 <= len(query) <= 2000 or purpose not in ("evidence", "general", "history", "memory", "reference", "development"):
         raise ValueError("Invalid retrieval request")
     if project_name is not None and (not isinstance(project_name, str) or not 1 <= len(project_name) <= 120):
         raise ValueError("Invalid project")
