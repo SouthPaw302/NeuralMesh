@@ -1,0 +1,61 @@
+name: NeuralMesh typed computation — frozen matched pilot
+on:
+  push:
+    branches: [validate/typed-collective]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - case: inventory
+            id: '00000000-0000-4000-8000-000000000101'
+          - case: shipment
+            id: '00000000-0000-4000-8000-000000000102'
+          - case: release
+            id: '00000000-0000-4000-8000-000000000103'
+          - case: gauge
+            id: '00000000-0000-4000-8000-000000000104'
+          - case: conflict
+            id: '00000000-0000-4000-8000-000000000105'
+          - case: missing
+            id: '00000000-0000-4000-8000-000000000106'
+    uses: ./.github/workflows/typed-trial-case.yml
+    with:
+      case: ${{ matrix.case }}
+      id: ${{ matrix.id }}
+  summarize:
+    needs: compare
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: typed-trial-*
+          path: trial-artifacts
+          merge-multiple: false
+      - run: |
+          python - <<'PY'
+          import json,pathlib
+          controls=[json.loads(p.read_text()) for p in pathlib.Path('trial-artifacts').glob('*/typed-controls-report.json')]
+          mesh=[json.loads(p.read_text()) for p in pathlib.Path('trial-artifacts').glob('*/typed-mesh-report.json')]
+          result={'cases':len(controls),'meshCases':len(mesh),'arms':{},'productionCorrect':sum(x['production']['screen']['correct'] for x in mesh),'baselineRawCorrect':sum(x['baseline']['rawScreen']['correct'] for x in mesh),'baselineDeliveredCorrect':sum(x['baseline']['deliveredScreen']['correct'] for x in mesh)}
+          for x in controls:
+              for a in x['arms']:
+                  row=result['arms'].setdefault(a['name'],{'correct':0,'cases':0,'elapsedMs':[],'calls':0})
+                  row['cases']+=1;row['correct']+=int(a['screen']['correct']);row['elapsedMs'].append(a['elapsedMs']);row['calls']+=len(a['calls'])
+          result['parserDominates']=len(controls)==6 and result['arms'].get('deterministic-parser',{}).get('correct')==6
+          result['decision']='STOP structured-record cooperation; exact parser ceiling reached' if result['parserDominates'] else 'NO PROMOTION; inspect pilot limitations; no statistical acceptance'
+          print(json.dumps(result,indent=2))
+          pathlib.Path('typed-trial-summary.json').write_text(json.dumps(result,indent=2))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: typed-trial-summary
+          path: typed-trial-summary.json
+          if-no-files-found: error
+          retention-days: 30
