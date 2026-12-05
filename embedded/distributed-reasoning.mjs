@@ -3,7 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {expandedLock,loadExpanded,inferExpanded,validateExpanded,expandedDigest} from './expanded-specialists.mjs';
-import {wrap,unwrap,hash} from './experiential-memory.mjs';
+import {wrap,unwrap,hash,arithmetic} from './computation-primitives.mjs';
 
 const run=process.env.GITHUB_RUN_ID??'local',commit=process.env.GITHUB_SHA??'local';
 const read=async f=>JSON.parse(await fs.readFile(f,'utf8'));
@@ -18,17 +18,8 @@ export function validateCase(c){
  assert.equal(digits(c.source).length,3);assert(digits(c.source).every(n=>Number.isSafeInteger(n)&&n>=0&&n<=100000));
  return c;
 }
-// Evaluate a tiny, integer-only arithmetic grammar. Never evaluate Python or JS.
-export function arithmetic(s){
- s=s.trim().replace(/^```(?:python)?\s*([\s\S]*?)\s*```$/i,'$1').trim();
- assert(s.length<=120&&/^[0-9\s()+*\-]+$/.test(s),'expression outside arithmetic grammar');
- const tokens=s.match(/\d+|[()+*\-]/g)??[];assert(tokens.length<=40);
- let i=0;
- function atom(){const t=tokens[i++];if(t==='('){const v=expr();assert.equal(tokens[i++],')');return v;}assert(/^\d+$/.test(t??''));const n=Number(t);assert(Number.isSafeInteger(n)&&n<=1000000000);return n;}
- function product(){let n=atom();while(tokens[i]==='*'){i++;n*=atom();assert(Number.isSafeInteger(n));}return n;}
- function expr(){let n=product();while(tokens[i]==='+'||tokens[i]==='-'){const op=tokens[i++],r=product();n=op==='+'?n+r:n-r;assert(Number.isSafeInteger(n));}return n;}
- const n=expr();assert.equal(i,tokens.length);return n;
-}
+// Keep the historical public export while sharing the pure implementation.
+export {arithmetic} from './computation-primitives.mjs';
 function inputs(c,role,prior){
  if(role==='translation')return [{specialist:role,text:c.source}];
  if(role==='reasoning'){const context=prior[0].payload.outputs[0][0].translation_text;return [c.boxesQuestion,c.question,c.query].map(text=>({specialist:role,text,context}));}

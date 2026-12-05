@@ -1,7 +1,20 @@
 name: Step 6.2 — Memory boundary validation
 on:
   push:
-    branches: [optimize/memory-boundary]
+    branches: [optimize/memory-boundary, main]
+    paths:
+      - 'embedded/computation-primitives*.mjs'
+      - 'embedded/distributed-reasoning.mjs'
+      - 'embedded/experiential-memory.mjs'
+      - 'embedded/memory-boundary*.mjs'
+      - 'embedded/brain-lookup*.mjs'
+      - 'embedded/cloud-executive*.mjs'
+      - 'embedded/mesh-chat-*.mjs'
+      - 'cloud/lib/protocol*.mjs'
+      - 'cloud/lib/experience*.mjs'
+      - 'neural_mesh/second_brain/**'
+      - 'tests/test_second_brain*.py'
+      - '.github/workflows/memory-boundary.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -17,5 +30,6 @@ jobs:
         with:
           node-version: '22'
       - run: node --test embedded/memory-boundary.test.mjs embedded/brain-lookup.test.mjs embedded/cloud-executive.test.mjs embedded/mesh-chat-contract.test.mjs embedded/mesh-chat-decomposition.test.mjs embedded/mesh-chat-cortex.test.mjs cloud/lib/protocol.test.mjs cloud/lib/experience.test.mjs
+      - run: node --test embedded/computation-primitives.test.mjs
       - run: python -B -m unittest discover -s tests
       - run: node --check embedded/cloud-chat.mjs && node --check embedded/mesh-chat-runtime.mjs && node --check cloud/public/studio.js && node --check cloud/api/mesh.mjs

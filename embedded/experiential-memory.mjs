@@ -3,17 +3,15 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import crypto from 'node:crypto';
+import {hash,wrap,unwrap} from './computation-primitives.mjs';
 const lock=JSON.parse(await fs.readFile('verified-model-lock.json','utf8'));
 const expandedLock=JSON.parse(await fs.readFile('expanded-model-lock.json','utf8'));
 const SOURCE_RUN='46252582968',SOURCE_COMMIT='6e723937380e97c8404e0f789e9378f482b63ea7';
 const run=process.env.GITHUB_RUN_ID,commit=process.env.GITHUB_SHA;
-const hash=x=>crypto.createHash('sha256').update(typeof x==='string'?x:JSON.stringify(x)).digest('hex');
 const zero='0'.repeat(64);
 const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
 const unit=v=>Array.isArray(v)&&v.length===384&&v.every(Number.isFinite)&&Math.abs(dot(v,v)-1)<.001;
-const wrap=p=>({payload:p,sha256:hash(p)});
 async function read(f){return JSON.parse(await fs.readFile(f,'utf8'));}
-function unwrap(w){assert.equal(w.sha256,hash(w.payload));return w.payload;}
 async function save(f,p){await fs.mkdir(path.dirname(f),{recursive:true});await fs.writeFile(f,JSON.stringify(p)+'\n');}
 async function files(dir){const out=[];for(const e of await fs.readdir(dir,{withFileTypes:true})){const p=path.join(dir,e.name);if(e.isDirectory())out.push(...await files(p));else if(e.name.endsWith('.json'))out.push(p);}return out.sort();}
 function empty(){return {schema:'neuralmesh-episodic-memory-v1',encoder:lock.embedding,source_run:SOURCE_RUN,source_commit:SOURCE_COMMIT,records:[],root:zero};}
