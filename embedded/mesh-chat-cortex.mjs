@@ -16,6 +16,11 @@ export function cortexNotes(q,rows,reviews,vector,activation={}){
  for(const x of ranked){if(chosen.length>=6)break;if(!chosen.some(y=>y.slot===x.slot||dot(x.vector,y.vector)>.96))chosen.push(x);}
  return {slots:chosen.map(x=>x.slot),text:chosen.map(x=>'['+x.group+' '+x.slot+'] '+x.text.slice(0,350)).join('\n').slice(0,2600)};
 }
+// Size the conversational response, not the supplied document or private history.
+export function completionBudget(q){
+ const s=String(q.message??'').trim();
+ return s.length>=160||(s.match(/\?/g)??[]).length>1?768:384;
+}
 export function invokeCortex(input){
  return new Promise((resolve,reject)=>{
   const child=spawn('python',['cortex-executive.py'],{stdio:['pipe','pipe','ignore']});

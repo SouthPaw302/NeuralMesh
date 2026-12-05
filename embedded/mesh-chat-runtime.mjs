@@ -19,7 +19,7 @@ import {choose,mathIntent} from './cloud-executive.mjs';
 import {decompose,taskData,scopedEvidence,reviewEvidence} from './mesh-chat-decomposition.mjs';
 import {checkSemanticPacket,initialReviewers,quorumDecision,workerCoverage} from './mesh-chat-bus.mjs';
 import {wholeAnswerFlags} from './mesh-chat-synthesis.mjs';
-import {cortexNotes,invokeCortex,assessCortex,chooseCortex,cortexRouting,synthesisSources,hasSupportedObservation} from './mesh-chat-cortex.mjs';
+import {cortexNotes,invokeCortex,completionBudget,assessCortex,chooseCortex,cortexRouting,synthesisSources,hasSupportedObservation} from './mesh-chat-cortex.mjs';
 import {meshRequest,meshTier,slotsFor,reviewersFor,syntheticQuestion,syntheticGate,completeText,packetCheck,exampleRequested} from './mesh-chat-contract.mjs';
 const exec=promisify(execFile),run=process.env.GITHUB_RUN_ID,commit=process.env.GITHUB_SHA;
 const synthetic=process.env.MESH_SYNTHETIC==='true',id=synthetic?'00000000-0000-4000-8000-000000000020':process.env.MESH_REQUEST_ID;
@@ -147,7 +147,7 @@ async function review(slot){
 async function independentCortex(){
  const {w,p}=await getPlan();
  let result,vector=null;
- try{result=await invokeCortex({question:data(p.q,p.records),notes:'',mode:'independent'});}
+ try{result=await invokeCortex({question:data(p.q,p.records),notes:'',mode:'independent',answerBudget:completionBudget(p.q)});}
  catch{result={text:'',finish:null,model:null,loadMs:null,inferenceMs:null,error:true};}
  if(result.text)try{vector=await encode(await load('embedding'),result.text);}catch{}
  const flags=assessCortex(p.q,result,vector,p.vector);
@@ -158,7 +158,7 @@ async function independentCortex(){
  const answer={id,runId:String(run),commit,role:choose(p.q,null).role,route:p.route,
   output:flags.length?'I could not produce a reliable complete answer.':result.text,quality:flags,
   trace:[...(result.model?[{role:'cortex',model:result.model,loadMs:result.loadMs}]:[]),...telemetry],
-  inferenceMs:readyMs,qualification:'Independent Cortex answer',origin:'independent-cortex',
+  inferenceMs:readyMs,qualification:flags.length?'Independent Cortex output rejected by quality gate':'Independent Cortex answer; factual claims not independently verified',origin:flags.length?null:'independent-cortex',cortexAttempts:result.attempts??[],
   recalled:p.records.length,learning:p.learning};
  if(!routing.assist){
   answer.experienceJournal=await captureExperience(p.q,answer,'mesh',k,temp);
@@ -168,7 +168,7 @@ async function independentCortex(){
   await fs.writeFile(path.join(folder,'response.txt'),seal(answer,k,id,'response-preview')+'\n',{mode:0o600});
  }
  if(process.env.GITHUB_OUTPUT)await fs.appendFile(process.env.GITHUB_OUTPUT,'assist='+routing.assist+'\n');
- console.log(JSON.stringify({mesh:'cortex-baseline',model:result.model,flags,routing,loadMs:result.loadMs,inferenceMs:result.inferenceMs,readyMs,...(synthetic?{text:result.text}: {})}));
+ console.log(JSON.stringify({mesh:'cortex-baseline',model:result.model,flags,routing,attempts:result.attempts??[],loadMs:result.loadMs,inferenceMs:result.inferenceMs,readyMs,...(synthetic?{text:result.text}: {})}));
 }
 async function synthesize(){
  const {w,p}=await getPlan(),rows=await getWorkers(w,p),reviews=[],start=Date.now();
@@ -195,7 +195,7 @@ async function synthesize(){
   const x=await read(path.join(temp,'cortex-baseline','baseline.txt'),'cortex-baseline');
   const a=unwrap(x);assert.equal(a.schema,'neuralmesh-cortex-baseline-v1');assert.equal(a.run,run);assert.equal(a.commit,commit);assert.equal(a.request,id);assert.equal(a.planHash,w.sha256);
   assert.deepEqual(a.flags,assessCortex(p.q,a,a.vector,p.vector));baseline=a;
-  synthesisAttempts.push({part:'independent',role:'cortex',accepted:!a.flags.length,flags:a.flags,ms:a.inferenceMs,...(synthetic?{text:a.text}: {})});
+  synthesisAttempts.push({part:'independent',role:'cortex',accepted:!a.flags.length,flags:a.flags,ms:a.inferenceMs,attempts:a.attempts??[],...(synthetic?{text:a.text}: {})});
  }catch{synthesisAttempts.push({part:'independent',role:'cortex',accepted:false,flags:['baseline-unavailable']});}
  if(canUseEvidence&&!quorum.reasons.length){
   const focus=cortexNotes(p.q,viable,good,p.vector,graph.states.at(-1));selectedSlots=focus.slots;
@@ -205,11 +205,11 @@ async function synthesize(){
   }else{
   try{
    const notes=retained?'Keep the following independent answer and add only complete, verbatim statements from the supplied sources if useful.\n'+retained+'\n\n'+focus.text:focus.text;
-   const a=await invokeCortex({question:data(p.q,p.records),notes:notes.slice(0,2600),mode:'assisted'});
+   const a=await invokeCortex({question:data(p.q,p.records),notes:notes.slice(0,2600),mode:'assisted',answerBudget:completionBudget(p.q)});
    const encoder=await load('embedding');
    const vector=a.text?await encode(encoder,a.text):null;
    assisted={...a,flags:assessCortex(p.q,a,vector,p.vector)};
-   synthesisAttempts.push({part:'assisted',role:'cortex',accepted:!assisted.flags.length,flags:assisted.flags,ms:a.inferenceMs,...(synthetic?{text:a.text}: {})});
+   synthesisAttempts.push({part:'assisted',role:'cortex',accepted:!assisted.flags.length,flags:assisted.flags,ms:a.inferenceMs,attempts:a.attempts??[],...(synthetic?{text:a.text}: {})});
   }catch{synthesisAttempts.push({part:'assisted',role:'cortex',accepted:false,flags:['cortex-inference-failed']});}
   }
  }else synthesisAttempts.push({part:'assisted',role:'cortex',accepted:false,flags:canUseEvidence?quorum.reasons:['no-checkable-evidence']});
@@ -218,7 +218,7 @@ async function synthesize(){
  const flags=output?wholeAnswerFlags(p.q,output):[selection];
  if(synthetic&&(decision.winner!==assisted||!assisted||assisted.flags.length||!syntheticGate(assisted.text)))flags.push('swarm-assisted-regression');
  if(flags.length)output='The mesh could not establish a reliable complete answer from the available contributions.';
- const cognition={signaling:{...signalSummary(graph),reactivated:reviews.map(r=>({review:r.slot,target:r.synapticTarget,incoming:r.synapticEdges.length}))},synthesis:{mode:'cortex-cascade',selection,selectedSlots,independentMs:baseline?.inferenceMs??null,independentReadyMs:baseline&&!baseline.flags.length?baseline.readyMs:null,assistedMs:assisted?.inferenceMs??null,independentGate:synthetic&&baseline?syntheticGate(baseline.text):null,assistedGate:synthetic&&assisted?syntheticGate(assisted.text):null},communication:{encoder:modelId('embedding'),workerVectors:viable.length,reviewVectors:good.length,initialReviewers:p.reviewSlots.length,escalations,quorum:{accepted:quorum.accepted,core:quorum.core,agreement:quorum.agreement,minRelevance:quorum.minRelevance,reasons:quorum.reasons,exhausted:quorum.exhausted},reencodedOriginalContributions:0},decomposition:{facets:new Set(p.tasks.map(t=>t.facetIndex)).size,profiles:[...new Set(p.tasks.map(t=>t.profile))],roles:p.tasks.reduce((a,t)=>(a[t.role]=(a[t.role]??0)+1,a),{})},mathAllowed,learnedRoute:p.learnedRoute,effectiveRoute:p.route,capacity:20,tier:meshTier(p.q),synthesisAttempts:synthesisAttempts.map(({part,role,accepted,flags,ms})=>({part,role,accepted,flags,ms})),workers:rows.length,acceptedWorkers:viable.length,groups:coverage,reviewers:reviews.length,acceptedReviewers:good.length,memoryStatus:p.memoryStatus,workerModels:[...new Set(rows.map(x=>x.role))],syntheticGate:synthetic?syntheticGate(output):null};
+ const cognition={signaling:{...signalSummary(graph),reactivated:reviews.map(r=>({review:r.slot,target:r.synapticTarget,incoming:r.synapticEdges.length}))},synthesis:{mode:'cortex-cascade',selection,selectedSlots,independentMs:baseline?.inferenceMs??null,independentReadyMs:baseline&&!baseline.flags.length?baseline.readyMs:null,assistedMs:assisted?.inferenceMs??null,independentGate:synthetic&&baseline?syntheticGate(baseline.text):null,assistedGate:synthetic&&assisted?syntheticGate(assisted.text):null},communication:{encoder:modelId('embedding'),workerVectors:viable.length,reviewVectors:good.length,initialReviewers:p.reviewSlots.length,escalations,quorum:{accepted:quorum.accepted,core:quorum.core,agreement:quorum.agreement,minRelevance:quorum.minRelevance,reasons:quorum.reasons,exhausted:quorum.exhausted},reencodedOriginalContributions:0},decomposition:{facets:new Set(p.tasks.map(t=>t.facetIndex)).size,profiles:[...new Set(p.tasks.map(t=>t.profile))],roles:p.tasks.reduce((a,t)=>(a[t.role]=(a[t.role]??0)+1,a),{})},mathAllowed,learnedRoute:p.learnedRoute,effectiveRoute:p.route,capacity:20,tier:meshTier(p.q),synthesisAttempts:synthesisAttempts.map(({part,role,accepted,flags,ms,attempts})=>({part,role,accepted,flags,ms,attempts})),workers:rows.length,acceptedWorkers:viable.length,groups:coverage,reviewers:reviews.length,acceptedReviewers:good.length,memoryStatus:p.memoryStatus,workerModels:[...new Set(rows.map(x=>x.role))],syntheticGate:synthetic?syntheticGate(output):null};
  const origin=decision.winner?(decision.winner===baseline?'independent-cortex':'assisted-cortex'):null;
  const result={id,runId:run,commit,role:choose(p.q,null).role,origin,route:p.route,trace:telemetry,operations:rows.map(x=>({role:x.role,purpose:'mesh-'+x.group+'-'+x.slot,inferenceMs:x.ms,flags:x.accepted?[]:['rejected']})).concat(reviews.map(x=>({role:x.role,purpose:'peer-review-'+x.slot,inferenceMs:x.ms,flags:x.accepted?[]:['rejected']}))),inferenceMs:Date.now()-p.started,output,quality:flags,plan:{role:'mesh',reason:'twenty-worker-semantic-bus'},learning:p.learning,recalled:p.records.length,cognition,qualification:flags.length?'Mesh quality gate rejected output':origin==='independent-cortex'?'Independent Cortex answer':'Assisted Cortex answer with supplied evidence'};
  if(!synthetic){result.reflection=makeReflection(p.q,p.tasks,rows,reviews,graph,baseline,assisted,flags,output);result.experienceJournal=await captureExperience(p.q,result,'mesh',k,temp);}

@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {cortexNotes,chooseCortex,cortexRouting,hasSupportedObservation} from './mesh-chat-cortex.mjs';
+import {cortexNotes,chooseCortex,cortexRouting,hasSupportedObservation,completionBudget} from './mesh-chat-cortex.mjs';
 const v=Array.from({length:384},(_,i)=>i===0?1:0);
 const q={message:'Can parts work together?',context:'',history:[],mode:'auto'};
 test('Cortex retains distinct useful group provenance and filters meta replies',()=>{
@@ -41,4 +41,10 @@ test('synthesis spends a second Cortex call only where the peers can add checkab
  assert.equal(hasSupportedObservation(q,'[intent 02] The two gauges are calibrated.',baseline,sources),false);
  assert.equal(hasSupportedObservation(q,'[reason 05] The red gauge uses a 9 bar limit.',baseline,sources),false);
  assert.equal(hasSupportedObservation(q,'[knowledge 08] The red gauge uses a 2 bar limit.',baseline,sources),true);
+});
+
+test('conversational budget scales to multi-part requests, not private context',()=>{
+ assert.equal(completionBudget({message:'What is osmosis?',context:'x'.repeat(4000)}),384);
+ assert.equal(completionBudget({message:'What is osmosis? How does it differ from diffusion?'}),768);
+ assert.equal(completionBudget({message:'x'.repeat(160)}),768);
 });

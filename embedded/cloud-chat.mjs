@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
 import {captureExperience} from './experience-journal.mjs';
-import {invokeCortex} from './mesh-chat-cortex.mjs';
+import {invokeCortex,completionBudget} from './mesh-chat-cortex.mjs';
 import {wholeAnswerFlags} from './mesh-chat-synthesis.mjs';
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
@@ -62,10 +62,10 @@ try{
  else if(role==='generation'){
   let records=[];if(process.env.NEURALMESH_BRAIN_DB)try{const found=await lookup(process.env.NEURALMESH_BRAIN_DB,q.message,async t=>encode(await load('embedding'),t),{purpose:conversationPurpose,strict:true});records=permittedConversationRecords(found.records);}catch{}
   recalled=records.length;
-  const a=await invokeCortex({question:conversationPrompt(q,records),notes:'',mode:'independent'});
+  const a=await invokeCortex({question:conversationPrompt(q,records),notes:'',mode:'independent',answerBudget:completionBudget(q)});
   trace.push({role:'cortex',model:a.model,loadMs:a.loadMs});
   checks=wholeAnswerFlags(q,a.text);if(a.finish==='length')checks.push('truncated');checks=[...new Set(checks)];
-  ops.push({role:'cortex',purpose:'direct-executive',inferenceMs:a.inferenceMs,flags:checks});
+  ops.push({role:'cortex',purpose:'direct-executive',inferenceMs:a.inferenceMs,flags:checks,attempts:a.attempts??[]});
   output=checks.length?'I could not produce a reliable complete answer. Try rephrasing or choose a specialist mode.':a.text;
   qualification=checks.length?'Quality gate rejected Cortex output':'Independent Cortex output; factual claims not independently verified';
  }
