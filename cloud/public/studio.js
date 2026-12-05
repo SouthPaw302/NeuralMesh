@@ -39,7 +39,7 @@ function step(n){if(n===-1)for(const id of ['lastRole','lastTime','lastRun'])$(i
 async function api(path,options={}){const r=await fetch('/api/mesh'+path,{...options,headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},cache:'no-store'});const j=await r.json();if(!r.ok)throw Error(j.error||'Request failed');return j;}
 $('unlock').onclick=async()=>{token=$('token').value.trim();$('token').value='';$('unlock').disabled=true;try{await api('?health=1');$('login').hidden=true;$('chat').hidden=false;status('Connected · research');restoreBrain();try{const a=JSON.parse(localStorage.getItem(saved)||'[]');if(Array.isArray(a)&&a.length){$('remember').checked=true;messages=a.filter(x=>['user','assistant'].includes(x.role)&&typeof x.content==='string').slice(-40);$('messages').replaceChildren();for(const x of messages)line(x.role,x.content);}}catch{}}catch(e){token='';$('loginStatus').textContent=e.message;status('Locked');}finally{$('unlock').disabled=false;}};
 $('lock').onclick=()=>{experienceOutbox.clear();journalStatus('Session locked; unsubmitted local records cleared');window.meshLocal?.stop();$('localEnabled').checked=false;$('localStatus').textContent='Local mode off';window.meshGraph?.clear();session++;token='';busy=false;$('chat').hidden=true;$('login').hidden=false;$('loginStatus').textContent='';$('send').disabled=false;$('messages').replaceChildren();messages=[];memory=[];feedback=[];lastQuestion='';renderMemory();$('prompt').value='';$('context').value='';status('Locked');};
-$('new').onclick=()=>{if(busy)return;messages=[];lastQuestion='';renderMemory();$('messages').replaceChildren();save();$('trace').textContent='No task submitted.';step(-1);$('runLink').hidden=true;};
+$('new').onclick=()=>{if(busy)return;messages=[];lastQuestion='';$('context').value='';renderMemory();$('messages').replaceChildren();save();$('trace').textContent='No task submitted.';step(-1);$('runLink').hidden=true;};
 $('remember').onchange=save;
 $('export').onclick=()=>{if(!token)return;const blob=new Blob([JSON.stringify(messages,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='neuralmesh-conversation.json';a.click();URL.revokeObjectURL(url);};
 document.querySelectorAll('[data-example]').forEach(b=>b.onclick=()=>{$('prompt').value=b.dataset.example;$('prompt').focus();});
@@ -47,6 +47,12 @@ $('localEnabled').onchange=()=>{if(!$('localEnabled').checked){window.meshLocal?
 $('localLoad').onclick=async()=>{if(!token||!window.meshLocal)return;const current=session;$('localEnabled').checked=true;$('localLoad').disabled=true;$('localStatus').textContent='Loading pinned MiniLM on this device…';try{const a=await window.meshLocal.warm();if(current===session&&$('localEnabled').checked)$('localStatus').textContent='MiniLM ready · '+(a.ms/1000).toFixed(2)+' s load';}catch{if(current===session)$('localStatus').textContent='Local model unavailable; remote fallback remains available.';}finally{$('localLoad').disabled=false;}};
 function localResult(a,message,ms){lastQuestion=message;renderMemory();$('lastRole').textContent=a.role;$('lastTime').textContent=(ms/1000).toFixed(2)+' s';$('lastRun').textContent='Local';step(3);add('assistant',format(a));$('trace').textContent=JSON.stringify({...a,execution:'browser',inferenceMs:ms},null,2);status('Complete · local');$('progress').textContent='No inference runner dispatched.';queueLocalExperience(a,message);}
 function format(a){if(a.error)return a.error;const o=a.output;if(typeof o==='string')return o;if(Array.isArray(o)){if(o[0]?.generated_text)return o[0].generated_text;if(o[0]?.translation_text)return o[0].translation_text;return JSON.stringify(o,null,2);}if(o?.answer)return o.answer+' (confidence '+Math.round(o.score*100)+'%)';return JSON.stringify(o,null,2);}
+function resultState(answer){
+ if(answer.error)return {status:'Model error',progress:'Execution failed'};
+ if(answer.completion?.status==='partial')return {status:'Partial answer',progress:'Some requested parts remain unresolved'};
+ if(answer.quality?.length)return {status:'Answer rejected',progress:'Quality gate rejected the answer'};
+ return {status:answer.origin==='independent-cortex'?'Complete · independent':'Complete',progress:'Result ready'};
+}
 function finishRemoteAnswer(answer,run,journal,message){
  journalStatus(answer.diagnosticOnly?'History view':journal==='queued-for-drive'?'Remote experience queued for Drive · not yet committed':journal==='disabled'?'Automatic journaling off':'Remote journal unavailable or unconfirmed');
  if(answer.brainGraph)window.meshGraph?.load(answer.brainGraph);
@@ -58,8 +64,10 @@ function finishRemoteAnswer(answer,run,journal,message){
  $('lastTime').textContent=Number.isFinite(answer.inferenceMs)?(answer.inferenceMs/1000).toFixed(2)+' s':'—';
  $('lastRun').textContent=String(run??'—');
  step(3);add('assistant',format(answer),Boolean(answer.diagnosticOnly||answer.error||answer.quality?.length));
- $('trace').textContent=JSON.stringify({request:answer.id,run,commit:answer.commit,role:answer.role,origin:answer.origin,learnedRoute:answer.route,models:answer.trace,inferenceMs:answer.inferenceMs,qualification:answer.qualification,plan:answer.plan,operations:answer.operations,cortexAttempts:answer.cortexAttempts,quality:answer.quality,learning:answer.learning,recalled:answer.recalled,cognition:answer.cognition},null,2);
- status(answer.error?'Model error':answer.quality?.length?'Answer rejected':answer.origin==='independent-cortex'?'Complete · independent':'Complete');
+ $('trace').textContent=JSON.stringify({request:answer.id,run,commit:answer.commit,role:answer.role,origin:answer.origin,learnedRoute:answer.route,models:answer.trace,inferenceMs:answer.inferenceMs,qualification:answer.qualification,plan:answer.plan,operations:answer.operations,cortexAttempts:answer.cortexAttempts,quality:answer.quality,completion:answer.completion,learning:answer.learning,recalled:answer.recalled,cognition:answer.cognition},null,2);
+ const state=resultState(answer);
+ status(state.status);
+ $('progress').textContent=state.progress;
 }
 async function trackRemoteAnswer(id,current,message){
  let runId,preview,previewLine;
@@ -87,7 +95,6 @@ async function trackRemoteAnswer(id,current,message){
   if(result.answer){
    previewLine?.remove();
    finishRemoteAnswer(result.answer,runId,result.journalStatus,message);
-   $('progress').textContent=result.answer.error?'Execution failed':result.answer.quality?.length?'Quality gate rejected the answer':'Result ready';
    return;
   }
   if(result.error&&!preview)throw Error(result.error);

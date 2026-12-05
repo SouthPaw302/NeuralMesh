@@ -2,19 +2,19 @@
 // Each task is a reproducible, scoped assignment, not a second copy of chat.
 import {slotsFor,exampleRequested} from './mesh-chat-contract.mjs';
 import {mathIntent} from './cloud-executive.mjs';
+import {conversationTopic,historyContext,isBriefFollowup} from './memory-boundary.mjs';
 
 const clean=s=>String(s??'').replace(/\s+/g,' ').trim();
 const requestVerb=/\b(?:explain|compare|describe|analy[sz]e|evaluate|identify|recommend|outline|list|summarize|find|diagnose|propose|design|write|give|show|suggest|assess|tell)\b/i;
 const exampleOnly=/^(?:please\s+)?(?:explain|illustrate|show|give|include|provide)(?: it| this| us| me)?\s+(?:(?:with|using)\s+)?(?:an?\s+)?(?:example|analogy|illustration)\b/i;
-const followup=/^(?:why|how so|what about that|tell me more|continue|go on|expand on that|and then|what next|what is next|what do you mean|elaborate|why is that)(?:[.!?]|\s)*$/i;
 export function requestFacets(q){
  const raw=q.message.trim();
  const split=raw.split(/(?<=\?)\s+|[;\n]+|(?<=\.)\s+(?=(?:please\s+)?(?:explain|compare|describe|analy[sz]e|evaluate|identify|recommend|outline|list|summarize|find|diagnose|propose|design|write|give|show|suggest|assess|tell)\b)|\s+(?:and|also)\s+(?=(?:please\s+)?(?:explain|compare|describe|analy[sz]e|evaluate|identify|recommend|outline|list|summarize|find|diagnose|propose|design|write|give|show|suggest|assess|tell)\b)/i).map(clean).filter(Boolean);
  const substantive=[...new Set(split.filter(s=>!exampleOnly.test(s)))];
  let facets=(substantive.length?substantive:[clean(raw)]).slice(0,4).map(s=>s.slice(0,1000));
- if(followup.test(raw)){
-  const previous=[...(q.history??[])].reverse().find(x=>x.role==='user'&&clean(x.content).length>=8&&!followup.test(clean(x.content)));
-  if(previous)facets=[(clean(raw)+' — previous user topic: '+clean(previous.content)).slice(0,1000)];
+ if(isBriefFollowup(raw)){
+  const topic=conversationTopic(q);
+  if(topic!==q.message)facets=[clean(topic).replace('Previous user topic:', '— previous user topic:').slice(0,1000)];
  }
  return facets;
 }
@@ -121,8 +121,8 @@ export function reviewEvidence(records,tasks,rows,route,limit){
 export function taskData(q,records,task){
  const bits=['Assigned question or facet:\n'+task.focus];
  if(clean(q.message)!==task.focus)bits.push('Overall user request (for context):\n'+q.message);
- const history=(q.history??[]).slice(-2);
- if(history.length)bits.push('Relevant prior conversation:\n'+history.map(x=>x.role+': '+x.content.slice(0,500)).join('\n'));
+ const history=historyContext(q,500);
+ if(history)bits.push(history);
  if(task.scope==='context'){
   if(q.context?.trim())bits.push('User-supplied document:\n'+q.context.slice(0,2500));
   const useful=records.filter(x=>clean(x.body)).slice(0,task.group==='knowledge'||task.group==='critique'?4:2);

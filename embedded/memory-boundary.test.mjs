@@ -12,7 +12,8 @@ test('ordinary prompt refuses all non-general archive categories even on a poiso
 });
 test('explicit archive views cannot enter future working history',()=>{
  const h=[{role:'user',content:'Second Brain: development: phases'},{role:'assistant',content:'CANARY'},{role:'user',content:'Why does ice float?'},{role:'assistant',content:'It is less dense.'}];
- assert.equal(workingHistory(h).length,2);assert.doesNotMatch(conversationPrompt({...q,history:h}),/CANARY/);assert.match(conversationPrompt({...q,history:h}),/less dense/);
+ const followup=conversationPrompt({...q,message:'Why?',history:h});
+ assert.equal(workingHistory(h).length,2);assert.doesNotMatch(followup,/CANARY/);assert.match(followup,/less dense/);
 });
 test('automatic ranking rejects lexical-only or failed embeddings',async()=>{
  const v=(a,b)=>[a,b,...Array(382).fill(0)];const rows=[{id:'bad',title:'life',body:'unrelated',lexical:true,vector:v(0,1)}];

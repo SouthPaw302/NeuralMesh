@@ -3,6 +3,7 @@ import {spawn} from 'node:child_process';
 import {wholeAnswerFlags,stanceSignals} from './mesh-chat-synthesis.mjs';
 import {unitVector} from './mesh-chat-bus.mjs';
 import {exactReference,referenceHit} from './mesh-chat-plasticity.mjs';
+import {citationPlainText,sourceCitations} from './source-citations.mjs';
 const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
 const meta=/\b(?:the user asked|the question is asking|can you provide an example|here(?:'s| is) a general response)\b/i;
 export function cortexNotes(q,rows,reviews,vector,activation={}){
@@ -34,10 +35,15 @@ export function invokeCortex(input){
   child.stdin.end(JSON.stringify(input));
  });
 }
-export function assessCortex(q,result,vector,queryVector){
- const flags=wholeAnswerFlags(q,result.text);
+export function cortexAnswerFlags(q,result,records=[]){
+ const flags=wholeAnswerFlags(q,citationPlainText(result.text));
+ flags.push(...sourceCitations(q,records,result.text).flags);
  if(result.error)flags.push('cortex-inference-failed');
  if(result.finish==='length')flags.push('truncated');
+ return [...new Set(flags)];
+}
+export function assessCortex(q,result,vector,queryVector,records=[]){
+ const flags=cortexAnswerFlags(q,result,records);
  if(!unitVector(vector)||dot(vector,queryVector)<.15)flags.push('low-topic-relevance');
  return [...new Set(flags)];
 }
@@ -46,7 +52,7 @@ export function synthesisSources(q,records){
 }
 
 function claims(text){
- return text.split(/(?<=[.!?])\s+|\n+/).map(s=>s.trim().replace(/^(?:#{1,6}|[-*>])\s+/,'').replace(/[.!?]+$/,'').replace(/\*\*/g,'').replace(/\s+/g,' ').toLowerCase()).filter(Boolean);
+ return citationPlainText(text).split(/(?<=[.!?])\s+|\n+/).map(s=>s.trim().replace(/^(?:#{1,6}|[-*>])\s+/,'').replace(/[.!?]+$/,'').replace(/\*\*/g,'').replace(/\s+/g,' ').toLowerCase()).filter(Boolean);
 }
 
 const literalValue=value=>/^[a-z0-9-]+(?: [a-z0-9-]+){0,3}$/.test(value)

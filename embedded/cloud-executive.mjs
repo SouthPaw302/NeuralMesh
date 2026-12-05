@@ -2,6 +2,7 @@
 import {readFileSync} from 'node:fs';
 import {isBrainRequest,brainCommand} from './brain-intent.mjs';
 import {arithmetic} from './fast-arithmetic.mjs';
+import {exactMathParts} from './chat-math.mjs';
 import {scienceRequest} from './public-science.mjs';
 export const supported=['generation','translation','math','coding','reasoning','sentiment','entities','embedding'];
 const cortex=JSON.parse(readFileSync(new URL('./cortex-executive-lock.json',import.meta.url),'utf8'));
@@ -96,7 +97,7 @@ export function logic(s){const m=s.match(/^all\s+(.+?)\s+are\s+(.+?)[.!]\s+some\
 export function topicFlag(question,answer){const m=question.match(/^\s*(?:explain|define|describe)\s+(?:what\s+)?(?:an?\s+|the\s+)?(.+?)(?:\s+(?:is|are)\b|\s+in (?:simple|plain|brief) terms\b|[.!?]|$)/i);if(!m)return [];const terms=m[1].toLowerCase().match(/[\p{L}\p{N}]{3,}/gu)??[];const significant=terms.filter(x=>!['what','how','why','please','about','this','that'].includes(x));if(!significant.length)return [];const t=(typeof answer==='string'?answer:answer?.[0]?.generated_text??'').toLowerCase();return significant.some(x=>t.includes(x))?[]:['topic-not-addressed'];}
 
 export function needsLearnedRoute(q){return q.mode==='auto'&&choose(q,null).reason==='conversation-default';}
-export function needsModels(q){const r=choose(q,null).role;if(r==='identity'||r==='public-science')return false;if(q.feedback?.length&&!isBrainRequest(q))return true;if(r==='arithmetic'||r==='memory-write'||r==='unverified-event')return false;if(r==='logic'&&logic(q.message))return false;if(r==='knowledge'&&brainCommand(q)==='graph')return false;return true;}
+export function needsModels(q){const r=choose(q,null).role;if(r==='identity'||r==='public-science')return false;if(q.feedback?.length&&!isBrainRequest(q))return true;if(r==='arithmetic'||r==='memory-write'||r==='unverified-event')return false;if(r==='math'&&exactMathParts(q.message).every(part=>part.exact!==null))return false;if(r==='logic'&&logic(q.message))return false;if(r==='knowledge'&&brainCommand(q)==='graph')return false;return true;}
 export function needsBrain(q){const {role,reason}=choose(q,null);if(role==='identity'||role==='public-science')return false;return role==='memory-read'||isBrainRequest(q)||reason==='conversation-default'||!!q.feedback?.length||(role==='generation'&&reason!=='translation-language-pair'&&!/^(?:hi|hello|hey|thanks|thank you|bye)[.!?\s]*$/i.test(q.message.trim()));}
 export const wantsExample=q=>/\b(?:example|illustrat(?:e|ion)|analogy)\b/i.test(q);
 export function conversationRole(q){return !definitionQuestion(q)&&q.mode==='auto'&&(/^(?:please\s+)?(?:explain|describe|define|compare|why|how (?:does|do|can|would)|can a)\b/i.test(q.message)||wantsExample(q.message))?'coding':'generation';}

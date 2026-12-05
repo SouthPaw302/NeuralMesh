@@ -10,10 +10,15 @@ on:
       - 'embedded/memory-boundary*.mjs'
       - 'embedded/public-science*'
       - 'embedded/cloud-chat.mjs'
+      - 'embedded/chat-math.mjs'
+      - 'embedded/expanded-specialists.mjs'
+      - 'embedded/source-citations.mjs'
+      - 'embedded/production-answer.test.mjs'
       - 'embedded/cortex-executive.py'
       - 'embedded/cortex_completion.py'
       - 'embedded/test_cortex_completion.py'
       - 'cloud/public/studio.js'
+      - 'cloud/studio.test.mjs'
       - 'embedded/brain-lookup*.mjs'
       - 'embedded/cloud-executive*.mjs'
       - 'embedded/mesh-chat-*.mjs'
@@ -38,7 +43,7 @@ jobs:
           node-version: '22'
       - run: node --test embedded/memory-boundary.test.mjs embedded/brain-lookup.test.mjs embedded/cloud-executive.test.mjs embedded/mesh-chat-contract.test.mjs embedded/mesh-chat-decomposition.test.mjs embedded/mesh-chat-cortex.test.mjs cloud/lib/protocol.test.mjs cloud/lib/experience.test.mjs
       - run: node --test embedded/computation-primitives.test.mjs embedded/typed-computation-state.test.mjs embedded/typed-computation-graph.test.mjs embedded/typed-computation-verify.test.mjs embedded/typed-computation-trial-parser.test.mjs embedded/typed-computation-trial-score.test.mjs
-      - run: node --test embedded/public-science.test.mjs
+      - run: node --test embedded/public-science.test.mjs embedded/production-answer.test.mjs cloud/studio.test.mjs
       - working-directory: embedded
         run: node public-science-proof.mjs
       - run: python -B -m unittest discover -s embedded -p 'test_cortex_completion.py'
