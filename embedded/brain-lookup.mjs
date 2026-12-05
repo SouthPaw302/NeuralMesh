@@ -11,21 +11,21 @@ function privateRead(db,request){return new Promise((resolve,reject)=>{
  p.on('close',code=>{clearTimeout(timer);try{if(code!==0||n>8000000)throw Error();resolve(JSON.parse(Buffer.concat(chunks).toString('utf8')));}catch{reject(Error('Private lookup failed'));}});
  p.stdin.on('error',()=>{});p.stdin.end(JSON.stringify(request));
 });}
-export async function rankRecords(records,query,embed,queryVector){
+export async function rankRecords(records,query,embed,queryVector,{strict=false}={}){
  if(!Array.isArray(records)||records.length>512)throw Error('Invalid candidate set');
  let ranked;
  try{
   const q=queryVector===undefined?await embed(query):queryVector;if(!validVector(q))throw Error();
-  ranked=[];for(const r of records){const v=r.vector??await embed(r.title+' '+r.body);if(!validVector(v))throw Error();const similarity=dot(q,v);if(r.lexical||similarity>=.55)ranked.push({...r,similarity,rank:similarity+(r.lexical?.15:0)});}
+  ranked=[];for(const r of records){const v=r.vector??await embed(r.title+' '+r.body);if(!validVector(v))throw Error();const similarity=dot(q,v);if((!strict&&r.lexical)||similarity>=.55)ranked.push({...r,similarity,rank:similarity+(r.lexical?.15:0)});}
   ranked.sort((a,b)=>b.rank-a.rank||a.id.localeCompare(b.id));return {records:ranked.slice(0,3),method:'semantic-lexical'};
- }catch{return {records:records.filter(r=>r.lexical).slice(0,3),method:'lexical-fallback'};}
+ }catch{return {records:strict?[]:records.filter(r=>r.lexical).slice(0,3),method:'lexical-fallback'};}
 }
-export async function lookup(db,query,embed,{purpose='evidence',projectName=null}={}){
+export async function lookup(db,query,embed,{purpose='general',projectName=null,strict=false}={}){
  if(!db||!query)return {status:'unavailable',records:[],method:'none'};
  let vector=null;
  try{const v=await embed(query);if(validVector(v))vector=v;}catch{}
  const data=await privateRead(db,{query,purpose,project_name:projectName,vector});
- const result=await rankRecords(data.records,query,embed,vector);
+ const result=await rankRecords(data.records,query,embed,vector,{strict});
  return {...result,purpose,coverage:data.coverage,status:result.records.length?'matched':'no-match'};
 }
 export function formatBrain(result){

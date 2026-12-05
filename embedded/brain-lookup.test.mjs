@@ -21,10 +21,10 @@ test('safe fallback, no match and no invented answer',async()=>{
  assert.match(formatBrain({status:'unavailable',records:[]}),/unavailable/);
 });
 test('private search commands opt into history, general knowledge, or a different project',()=>{
- assert.deepEqual(brainSearch({message:'Second Brain: calibration'}),{query:'calibration'});
+ assert.deepEqual(brainSearch({message:'Second Brain: calibration'}),{query:'calibration',purpose:'reference'});
  assert.deepEqual(brainSearch({message:'Second Brain: history: calibration'}),{query:'calibration',purpose:'history'});
  assert.deepEqual(brainSearch({message:'Second Brain: general: calibration'}),{query:'calibration',purpose:'general'});
- assert.deepEqual(brainSearch({message:'Second Brain: project Other Project: calibration'}),{query:'calibration',projectName:'Other Project'});
+ assert.deepEqual(brainSearch({message:'Second Brain: project Other Project: calibration'}),{query:'calibration',projectName:'Other Project',purpose:'development'});
 });
 test('owner corrections use the private writer and require an archived request ID',()=>{
  const request={mode:'auto',message:'Second Brain: correct 01234567-0123-4123-8123-0123456789AB: The sensor measures temperature.'};

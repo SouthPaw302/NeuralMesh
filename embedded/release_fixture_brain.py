@@ -20,9 +20,9 @@ def create_fixture(destination, case):
                     "https://example.invalid", "test", "now"))
         if case == "conflict":
             bulletin = source(db, "nm", "Nimbus seal bulletin", "private:release-bulletin", "1", "drive", "private")
-            knowledge(db, "nm", bulletin, "architecture", "Nimbus seal maintenance bulletin",
+            knowledge(db, "nm", bulletin, "general", "Nimbus seal maintenance bulletin",
                       "The current Nimbus seal bulletin specifies silicone for the Nimbus seal. "
-                      "A superseded draft specified nitrile.", "documented")
+                      "A superseded draft specified nitrile.", "manual-review")
 
     if case == "lesson":
         episode = "01234567-0123-4123-8123-0123456789ab"

@@ -43,15 +43,16 @@ class ExperienceTest(unittest.TestCase):
             db.execute("INSERT INTO metadata VALUES(?,?)",('self-file:docs/calibration.md',json.dumps({'source':current})))
             old_id=knowledge(db,'nm',old,'architecture','Calibration old','Older calibration','documented')
             current_id=knowledge(db,'nm',current,'architecture','Calibration current','Current calibration','documented')
-            general=knowledge(db,'nm',current,'general','Calibration reference','Reviewed calibration','manual-review')
-            knowledge(db,'nm',current,'general','Calibration provisional','Provisional calibration','documented')
+            world=source(db,'nm','Reviewed independent reference','private:reference','one','drive','private')
+            general=knowledge(db,'nm',world,'general','Calibration reference','Reviewed calibration','manual-review')
+            knowledge(db,'nm',world,'general','Calibration provisional','Provisional calibration','documented')
             superseded=knowledge(db,'nm',current,'architecture','Calibration superseded','Old fact','manual-review')
             db.execute('UPDATE knowledge SET supersedes=? WHERE id=?',(superseded,current_id))
         store_vectors(self.db,[{'id':i,'vector':[1]+[0]*383} for i in (old_id,superseded,other_id)])
-        evidence=candidates(self.db,'calibration',vector=[1]+[0]*383)['records']
+        evidence=candidates(self.db,'calibration',purpose='evidence',vector=[1]+[0]*383)['records']
         self.assertEqual({r['id'] for r in evidence},{owner,current_id,general})
         self.assertEqual([r['id'] for r in candidates(self.db,'calibration',purpose='general')['records']],[general])
-        self.assertEqual([r['id'] for r in candidates(self.db,'calibration',project_name='Other Project')['records']],[other_id])
+        self.assertEqual([r['id'] for r in candidates(self.db,'calibration',purpose='development',project_name='Other Project')['records']],[other_id])
         archived=candidates(self.db,'calibration',purpose='history')['records']
         self.assertEqual(len(archived),1)
         self.assertIn('rejected',archived[0]['body'])
@@ -64,7 +65,7 @@ class ExperienceTest(unittest.TestCase):
             for i in range(512):
                 knowledge(db,'nm',revision,'architecture',f'Inventory {i}','An inventory entry','documented')
         store_vectors(self.db,[{'id':target,'vector':[1]+[0]*383}])
-        hit=candidates(self.db,'car colour',vector=[1]+[0]*383)['records']
+        hit=candidates(self.db,'car colour',purpose='development',vector=[1]+[0]*383)['records']
         self.assertEqual([r['id'] for r in hit],[target])
         self.assertFalse(hit[0]['lexical'])
 
@@ -75,7 +76,7 @@ class ExperienceTest(unittest.TestCase):
         request_id = '01234567-0123-4123-8123-0123456789ae'
         corrected = 'Metal conducts thermal energy away from the hand more rapidly than wood.'
         vec = [1] + [0] * 383
-        self.assertEqual(candidates(self.db, 'Why do equal-temperature railings feel different?', vector=vec)['records'], [])
+        self.assertEqual(candidates(self.db, 'Why do equal-temperature railings feel different?', purpose='memory', vector=vec)['records'], [])
         with self.assertRaises(ValueError):
             correct_episode(self.db, rid=request_id, episode=request_id, text=corrected)
         first = correct_episode(self.db, rid=request_id, episode=episode['id'], text=corrected)
@@ -83,10 +84,25 @@ class ExperienceTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             correct_episode(self.db, rid=request_id, episode=episode['id'], text='Conflicting receipt')
         store_vectors(self.db,[{'id':first['id'],'vector':vec}])
-        hit, = candidates(self.db, 'Why do equal-temperature railings feel different?', vector=vec)['records']
+        hit, = candidates(self.db, 'Why do equal-temperature railings feel different?', purpose='memory', vector=vec)['records']
         self.assertEqual((hit['body'], hit['category'], hit['locator']), (corrected, 'reviewed-lesson', 'private:experience:'+episode['id']))
         self.assertFalse(hit['lexical'])
         revised = correct_episode(self.db, rid='01234567-0123-4123-8123-0123456789af', episode=episode['id'],
                                   text='Thermal contact with metal drains heat faster, even at the same temperature.')
-        self.assertEqual([r['id'] for r in candidates(self.db,'thermal',vector=vec)['records']],[revised['id']])
+        self.assertEqual([r['id'] for r in candidates(self.db,'thermal',purpose='memory',vector=vec)['records']],[revised['id']])
         self.assertIn(episode['answer'],candidates(self.db,'wood',purpose='history')['records'][0]['body'])
+
+    def test_conversation_never_reads_development_or_personal_archives(self):
+        vec=[1]+[0]*383
+        personal=remember(self.db,'owner-secret','Ice origin personal fact')
+        with closing(writer(self.db)) as db, db:
+            dev=source(db,'nm','Development notes',SELF_SOURCE+'v1/docs/ice.md','v1')
+            archive=knowledge(db,'nm',dev,'architecture','Ice origin','Development canary','documented')
+            mislabeled=knowledge(db,'nm',dev,'general','Ice origin','Mislabeled development canary','manual-review')
+            general_source=source(db,'nm','Reviewed chemistry','private:science','v1','drive','private')
+            general=knowledge(db,'nm',general_source,'general','Ice origin','Reviewed water reference','manual-review')
+        store_vectors(self.db,[{'id':i,'vector':vec} for i in (archive,mislabeled,general,personal)])
+        self.assertEqual({r['id'] for r in candidates(self.db,'ice origin',vector=vec)['records']},{general})
+        self.assertIn(archive,{r['id'] for r in candidates(self.db,'ice origin',purpose='development',vector=vec)['records']})
+        self.assertEqual({r['id'] for r in candidates(self.db,'ice origin',purpose='memory',vector=vec)['records']},{personal})
+        self.assertEqual({r['id'] for r in candidates(self.db,'ice origin',purpose='reference',vector=vec)['records']},{general,personal})

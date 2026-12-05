@@ -98,7 +98,7 @@ async function trackRemoteAnswer(id,current,message){
  finishRemoteAnswer(preview,runId,'unavailable',message);
  $('progress').textContent='Independent answer kept';
 }
-$('send').onclick=async()=>{if(busy||!token)return;const message=$('prompt').value.trim();if(!message)return;const current=session,history=messages.filter(x=>!x.diagnosticOnly).slice(-6).map(x=>({role:x.role,content:x.content.slice(0,600)}));busy=true;$('send').disabled=true;$('prompt').value='';add('user',message);step(-1);$('runLink').hidden=true;status('Submitting');$('progress').textContent='Dispatching the research mesh…';
+$('send').onclick=async()=>{if(busy||!token)return;const message=$('prompt').value.trim();if(!message)return;const current=session,history=messages.filter(x=>!x.diagnosticOnly).slice(-6).map(x=>({role:x.role,content:x.content.slice(0,600)}));busy=true;$('send').disabled=true;$('prompt').value='';add('user',message,$('mode').value==='knowledge'||/^\s*(?:second brain|knowledge|project knowledge)\s*:/i.test(message));step(-1);$('runLink').hidden=true;status('Submitting');$('progress').textContent='Dispatching the research mesh…';
  try{const payload={message,mode:$('mode').value,context:$('context').value,history,memory:[...memory],feedback:[...feedback],recordExperience:$('recordExperience').checked};while(JSON.stringify(payload).length>8500&&payload.history.length)payload.history.shift();while(JSON.stringify(payload).length>8500&&payload.memory.length)payload.memory.shift();while(JSON.stringify(payload).length>8500&&payload.feedback.length)payload.feedback.shift();if($('localEnabled').checked&&window.meshLocal){
  const start=performance.now(),local=window.meshLocal.localAnswer(payload);
  if(local){localResult(local,message,performance.now()-start);return;}
