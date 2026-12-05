@@ -1,0 +1,172 @@
+{
+  "schema": "neuralmesh-public-planetary-snapshot-v1",
+  "publisher": "NASA NSSDCA",
+  "title": "Planetary Fact Sheet – Metric",
+  "locator": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
+  "notes": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/planetfact_notes.html",
+  "revision": "2026-11-13",
+  "checked": "2026-12-05",
+  "rights": "Factual numerical values transcribed from public NASA table; no prose or images copied.",
+  "planets": [
+    "mercury",
+    "venus",
+    "earth",
+    "mars",
+    "jupiter",
+    "saturn",
+    "uranus",
+    "neptune"
+  ],
+  "fields": [
+    {
+      "key": "mass",
+      "label": "Mass",
+      "unit": "10^24 kg",
+      "values": [
+        "0.330",
+        "4.87",
+        "5.97",
+        "0.642",
+        "1898",
+        "568",
+        "86.8",
+        "102"
+      ]
+    },
+    {
+      "key": "diameter",
+      "label": "Diameter",
+      "unit": "km",
+      "values": [
+        "4879",
+        "12104",
+        "12756",
+        "6792",
+        "142984",
+        "120536",
+        "51118",
+        "49528"
+      ]
+    },
+    {
+      "key": "density",
+      "label": "Density",
+      "unit": "kg/m³",
+      "values": [
+        "5429",
+        "5243",
+        "5514",
+        "3934",
+        "1326",
+        "687",
+        "1270",
+        "1638"
+      ]
+    },
+    {
+      "key": "gravity",
+      "label": "Gravity",
+      "unit": "m/s²",
+      "values": [
+        "3.7",
+        "8.9",
+        "9.8",
+        "3.7",
+        "23.1",
+        "9.0",
+        "8.7",
+        "11.0"
+      ]
+    },
+    {
+      "key": "escape velocity",
+      "label": "Escape velocity",
+      "unit": "km/s",
+      "values": [
+        "4.3",
+        "10.4",
+        "11.2",
+        "5.0",
+        "59.5",
+        "35.5",
+        "21.3",
+        "23.5"
+      ]
+    },
+    {
+      "key": "rotation period",
+      "label": "Rotation period",
+      "unit": "hours",
+      "values": [
+        "1407.6",
+        "-5832.5",
+        "23.9",
+        "24.6",
+        "9.9",
+        "10.7",
+        "-17.2",
+        "16.1"
+      ]
+    },
+    {
+      "key": "day length",
+      "label": "Length of day",
+      "unit": "hours",
+      "values": [
+        "4222.6",
+        "2802.0",
+        "24.0",
+        "24.7",
+        "9.9",
+        "10.7",
+        "17.2",
+        "16.1"
+      ]
+    },
+    {
+      "key": "distance from sun",
+      "label": "Distance from Sun",
+      "unit": "10^6 km",
+      "values": [
+        "57.9",
+        "108.2",
+        "149.6",
+        "228.0",
+        "778.5",
+        "1432.0",
+        "2867.0",
+        "4515.0"
+      ]
+    },
+    {
+      "key": "orbital period",
+      "label": "Orbital period",
+      "unit": "days",
+      "values": [
+        "88.0",
+        "224.7",
+        "365.2",
+        "687.0",
+        "4331",
+        "10747",
+        "30589",
+        "59800"
+      ]
+    },
+    {
+      "key": "orbital velocity",
+      "label": "Orbital velocity",
+      "unit": "km/s",
+      "values": [
+        "47.4",
+        "35.0",
+        "29.8",
+        "24.1",
+        "13.1",
+        "9.7",
+        "6.8",
+        "5.4"
+      ]
+    }
+  ]
+}

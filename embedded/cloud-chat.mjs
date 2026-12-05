@@ -11,6 +11,7 @@ import {classify,verify} from './continuous-learning.mjs';
 import {choose,explicitFact,cleanHistory,quality,logic,publicIdentity,topicFlag,needsLearnedRoute,conversationRole,conversationInstruction,normalizeOutput,answerFlags,generationBudget,definitionQuestion} from './cloud-executive.mjs';
 import {retrieve} from './cloud-memory.mjs';
 import {arithmetic} from './fast-arithmetic.mjs';
+import {publicScience} from './public-science.mjs';
 import {candidateFor} from './cloud-learning.mjs';
 import {isBrainRequest,brainSearch,brainCommand,brainCorrection} from './brain-intent.mjs';
 import {lookup,formatBrain} from './brain-lookup.mjs';
@@ -34,9 +35,11 @@ async function invoke(role,text=q.message,history=[],retry=false,purpose='native
 let brainGraph=null,result,route=null,role=q.mode,plan=null,learning={candidates:0,promoted:false,reason:'no-feedback'},memoryWrite=null,recalled=0,qualification='Unverified model output; independent research trial';
 try{
  const initialPlan=choose(q,null);
- let cp;if(initialPlan.role!=='identity'&&!isBrainRequest(q)&&(needsLearnedRoute(q)||q.feedback?.length)){const p=await load('embedding');cp=JSON.parse(await fs.readFile('evidence/stage16/generation-2.json','utf8'));verify(cp);if(process.env.NEURALMESH_BRAIN_DB){try{cp=await acceptedCheckpoint(process.env.NEURALMESH_BRAIN_DB)??cp;}catch{}}if(q.feedback?.length){try{const c=await candidateFor(cp,q.feedback,p);cp=c.checkpoint;learning=c.stats;}catch{learning={candidates:q.feedback.length,promoted:false,reason:'candidate-evaluation-failed'};}}if(needsLearnedRoute(q)||q.feedback?.length)route=classify(cp,await encode(p,q.message));}
+ let cp;if(!['identity','public-science'].includes(initialPlan.role)&&!isBrainRequest(q)&&(needsLearnedRoute(q)||q.feedback?.length)){const p=await load('embedding');cp=JSON.parse(await fs.readFile('evidence/stage16/generation-2.json','utf8'));verify(cp);if(process.env.NEURALMESH_BRAIN_DB){try{cp=await acceptedCheckpoint(process.env.NEURALMESH_BRAIN_DB)??cp;}catch{}}if(q.feedback?.length){try{const c=await candidateFor(cp,q.feedback,p);cp=c.checkpoint;learning=c.stats;}catch{learning={candidates:q.feedback.length,promoted:false,reason:'candidate-evaluation-failed'};}}if(needsLearnedRoute(q)||q.feedback?.length)route=classify(cp,await encode(p,q.message));}
  plan=route?choose(q,route):initialPlan;role=plan.role;let output,checks=[];
- if(role==='knowledge'&&command==='correct'&&!brainCorrection(q)){
+ if(role==='public-science'){
+  const science=publicScience(q);output=science.answer;qualification=science.status==='matched'?'Dated public source lookup; deterministic citation; no model inference':'No supported source record; no model inference';
+ }else if(role==='knowledge'&&command==='correct'&&!brainCorrection(q)){
   output='Use Second Brain: correct <request ID>: <owner-confirmed lesson>.';
   qualification='Correction command help';
  }else if(role==='knowledge'&&['remember','learn','correct'].includes(command)){
@@ -83,7 +86,7 @@ try{
  result={id,runId:process.env.GITHUB_RUN_ID,commit:process.env.GITHUB_SHA,role,route,trace,operations:ops,inferenceMs:Date.now()-start,output,quality:checks,plan,learning,memoryWrite,recalled,qualification,brainGraph};
 }catch{result={id,runId:process.env.GITHUB_RUN_ID,commit:process.env.GITHUB_SHA,error:'Model inference failed or requested context was missing',role,route,trace,operations:ops,learning};}
 finally{for(const p of Object.values(models)){try{await p.dispose();}catch{}}}
-if(archiveRead||command==='correct'){
+if(archiveRead||command==='correct'||role==='public-science'){
  if(archiveRead)result.diagnosticOnly=true;
  result.experienceJournal='disabled';
 }else result.experienceJournal=await captureExperience(q,result,'runner',k,process.env.RUNNER_TEMP);

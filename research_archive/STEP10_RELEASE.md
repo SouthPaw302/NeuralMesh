@@ -1,0 +1,19 @@
+# Step 10 — consolidated bounded release
+
+## Verified research evidence
+
+Step 6 matched run [47496134094](https://github.com/SouthPaw302/NeuralMesh/actions/runs/47496134094) was preserved and mechanically rescored: deterministic 6/6, single extractor 5/6, one-shot 6/6, interactive 3/6, direct budget-3 0/6, production 0/6. No new inference. Step 6 is closed for structured records; not a refutation of distributed intelligence in general. Steps 7/8 remain suspended.
+
+Step 9 frozen commit [37a73af55](https://github.com/SouthPaw302/NeuralMesh/commit/37a73af55fdc1b61170de6bda81d4efddace4a38), [evaluation](https://github.com/SouthPaw302/NeuralMesh/actions/runs/47498203216/job/145608522713), [artifact](https://github.com/SouthPaw302/NeuralMesh/actions/runs/47498203216/artifacts/15923806539). All 264 calls recorded, no inference errors. Baseline 0/80 exact source-specific numeric answers, retrieval 79/80, oracle 24/24, retrieval recall@3 80/80. Supported answers 60/80 with retrieval, 17/24 oracle. Forty of forty controls abstained in both arms. Improvement in numeric accuracy 98.75 pp (document-cluster bootstrap interval 96.25–100 pp); supported improvement 75 pp (61.25–87.5 pp). Narrow gate passed, not generalized scientific reasoning. The baseline was instructed to abstain if it could not know the specified source version; zero does not imply no pretrained knowledge. Citation support is a weaker result than numerical accuracy, including with oracle evidence.
+
+Total inference 2,642,785 ms summed across 8 CPU workers; preparation 1,590 ms. The original raw artifact has finite retention. Preserve this summary in Git. Original pilot data, questions, code and scores remain immutable; no regrading after observing outcomes.
+
+## Released user-facing subset
+
+The source-specific experiment cannot yet justify activating model-generated free-form knowledge answers in production. To make useful progress now, the release exposes an explicit **Science:** lookup in Auto mode. Example: `Science: Mars orbital period`. This is a deterministic adapter for one separate public NASA metric fact-sheet snapshot, not a claim that the experimental model citation issue is solved generally. Source: https://nssdc.gsfc.nasa.gov/planetary/factsheet/ (publisher last updated 13 November 2026; checked 5 December 2026). Ten numerical fields across eight planets, eighty records, with source, revision and content digest. The metric table rounds values and uses conventions that differ from detailed individual-planet pages. It is deliberately separate from Step 9's authored pilot corpus and not scored as a new benchmark. No pilot values or revision labels are assumed validated by this check.
+
+The route is exact and opt-in, abstains for unsupported requests, uses neither model nor private memory, bypasses worker fan-out, and disables the experience journal for this source lookup. The existing normal conversation, public/private memory boundaries, pinned models and encrypted response channel remain unchanged. The UI explains usage. Unit and encrypted worker regression proof run in the existing contract workflow. Owner-authenticated live cloud smoke and production deployment status must be verified separately. Rollback: revert the consolidated release commit, not the Step 9 experiment.
+
+## Release boundaries
+
+The full hybrid retrieval pilot remains offline. Independent broad source validation and evidence-use evaluation are still necessary before general activation. Citation correctness of the new deterministic route follows from exact record selection, not a new model improvement. The selected snapshot is static, not live access, and does not support open-ended science questions, historical revisions, conversions, or comparisons. No model-weight changes, new paid resources, extra roadmap stages, private memory migration, or new external inference APIs.
