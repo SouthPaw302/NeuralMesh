@@ -180,9 +180,11 @@ jobs:
       - run: python -m pip install --quiet numpy==1.26.4 onnx==1.17.0 onnxruntime==1.20.1
       - run: python -m pip install --quiet huggingface_hub==0.34.4
       - run: python embedded/models.py download --role embedding --lock embedded/verified-model-lock.json
+      - run: python research_archive/stage24/test_partition_legacy.py
       - run: |
           python research_archive/stage24/partition.py split partition embedded/models/Xenova/all-MiniLM-L6-v2/onnx/model_quantized.onnx
           python research_archive/stage24/partition.py baseline partition embedded/models/Xenova/all-MiniLM-L6-v2/onnx/model_quantized.onnx
+          python research_archive/stage24/partition.py native-control partition embedded/models/Xenova/all-MiniLM-L6-v2/onnx/model_quantized.onnx
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: stage24-partition-meta
@@ -191,6 +193,8 @@ jobs:
             partition/inputs.npz
             partition/baseline-output.npz
             partition/baseline-metrics.json
+            partition/native-control-output.npz
+            partition/native-control-metrics.json
           retention-days: 1
           if-no-files-found: error
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

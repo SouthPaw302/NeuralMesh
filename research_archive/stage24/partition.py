@@ -12,14 +12,49 @@ from onnx.utils import Extractor
 import onnxruntime as ort
 from onnx.reference import ReferenceEvaluator
 from types import SimpleNamespace
+from onnx.reference.op_run import OpRun
+from onnx import defs
 
 def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
+# ONNX 1.17's reference evaluator does not register the opset-10
+# scalar DequantizeLinear/QuantizeLinear implementations. Supply exactly
+# those legacy contracts, without changing the graph or initializer bytes.
+class DequantizeLinear(OpRun):
+    op_domain = ""
+    op_schema = defs.get_schema("DequantizeLinear", 10, "")
+    def _run(self, x, x_scale, x_zero_point=None):
+        assert x_scale.size == 1 and x_scale.dtype == np.float32
+        assert x_zero_point is None or (x_zero_point.size == 1 and x_zero_point.dtype == x.dtype)
+        z = 0 if x_zero_point is None else int(x_zero_point.item())
+        return ((x.astype(np.float32) - np.float32(z)) * x_scale.reshape(()),)
+
+class QuantizeLinear(OpRun):
+    op_domain = ""
+    op_schema = defs.get_schema("QuantizeLinear", 10, "")
+    def _run(self, x, y_scale, y_zero_point=None):
+        assert y_scale.size == 1 and y_scale.dtype == np.float32 and y_scale.item() > 0
+        assert y_zero_point is None or y_zero_point.size == 1
+        dtype = np.dtype(np.uint8) if y_zero_point is None else y_zero_point.dtype
+        assert dtype in (np.dtype(np.uint8), np.dtype(np.int8))
+        z = 0 if y_zero_point is None else int(y_zero_point.item())
+        limits = np.iinfo(dtype)
+        return (np.clip(np.rint(x / y_scale.reshape(())) + z, limits.min, limits.max).astype(dtype),)
+
+def cpu_profile():
+    info = Path("/proc/cpuinfo").read_text().split("\n\n",1)[0]
+    fields = dict(line.split(":",1) for line in info.splitlines() if ":" in line)
+    fields = {k.strip():v.strip() for k,v in fields.items()}
+    flags = set(fields.get("flags","").split())
+    return {"model":fields.get("model name","unknown"),"quantized_kernel_flags":sorted(flags & {"avx2","avx512f","avx512_vnni","avx_vnni","amx_int8","sse4_1"}),"numpy":np.__version__,"onnx":onnx.__version__,"ort":ort.__version__}
+
 class PortableSession:
     def __init__(self, model):
         graph=onnx.load(model)
-        self.runner=ReferenceEvaluator(graph)
+        version = next(x.version for x in graph.opset_import if x.domain=="")
+        assert version==11, "Portable legacy operators are restricted to the locked opset-11 graph"
+        self.runner=ReferenceEvaluator(graph,new_ops=[DequantizeLinear,QuantizeLinear],optimized=False)
         self.inputs=[SimpleNamespace(name=x.name) for x in graph.graph.input]
         self.outputs=[SimpleNamespace(name=x.name) for x in graph.graph.output]
     def get_inputs(self):return self.inputs
@@ -115,7 +150,8 @@ def split(model_path, folder):
     np.savez(folder/"inputs.npz",**inputs)
     # The locked full-model result remains the reference. A candidate boundary
     # is only admitted if both actual extracted graphs execute correctly.
-    full=session(model_path)
+    backend=os.environ.get("STAGE24_BACKEND","reference")
+    full=session(model_path,backend)
     gold=full.run(outputs,{x.name:inputs[x.name] for x in full.get_inputs()})
     del full
     chosen=None
@@ -137,11 +173,11 @@ def split(model_path, folder):
             onnx.checker.check_model(a);onnx.checker.check_model(b)
             assert a.ByteSize()<lock["bytes"] and b.ByteSize()<lock["bytes"]
             onnx.save(a,folder/"left.onnx");onnx.save(b,folder/"right.onnx")
-            sa=session(folder/"left.onnx")
+            sa=session(folder/"left.onnx",backend)
             activation=sa.run(boundary,{x.name:inputs[x.name] for x in sa.get_inputs()})[0]
             assert activation.dtype==np.float32 and activation.shape==(*ids.shape,384)
             del sa
-            sb=session(folder/"right.onnx")
+            sb=session(folder/"right.onnx",backend)
             feed={**inputs,name:activation}
             result=sb.run(outputs,{x.name:feed[x.name] for x in sb.get_inputs()})
             del sb
@@ -154,7 +190,7 @@ def split(model_path, folder):
     if chosen is None:
         raise ValueError("No executable weight-preserving residual-stream partition")
     cut,boundary,right,shared=chosen
-    meta={"run":os.environ["GITHUB_RUN_ID"],"commit":os.environ["GITHUB_SHA"],"model_sha":lock["sha256"],"model_bytes":Path(model_path).stat().st_size,
+    meta={"run":os.environ["GITHUB_RUN_ID"],"commit":os.environ["GITHUB_SHA"],"model_sha":lock["sha256"],"model_bytes":Path(model_path).stat().st_size,"preflight_backend":backend,
           "cut":cut,"nodes":len(nodes),"boundary":boundary,"shared_initializer_bytes":shared,"right_inputs":right,"outputs":outputs,
           "left_sha":sha(folder/"left.onnx"),"right_sha":sha(folder/"right.onnx"),"inputs_sha":sha(folder/"inputs.npz"),
           "left_bytes":(folder/"left.onnx").stat().st_size,"right_bytes":(folder/"right.onnx").stat().st_size}
@@ -183,7 +219,7 @@ def infer(mode,model_path,folder):
     elapsed=time.perf_counter()-loaded
     assert all(np.isfinite(x).all() for x in result)
     out=folder/(mode+"-output.npz");np.savez(out,**dict(zip(names,result)))
-    metrics={"mode":mode,"backend":backend,"run":meta["run"],"commit":meta["commit"],"load_ms":(loaded-start)*1000,"inference_ms":elapsed*1000,
+    metrics={"mode":mode,"backend":backend,"cpu":cpu_profile(),"run":meta["run"],"commit":meta["commit"],"load_ms":(loaded-start)*1000,"inference_ms":elapsed*1000,
              "rss_kib":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,"output_sha":sha(out),"output_bytes":out.stat().st_size}
     (folder/(mode+"-metrics.json")).write_text(json.dumps(metrics))
     print(json.dumps(metrics))
@@ -193,17 +229,22 @@ def evaluate(folder):
     metrics={m:json.loads((folder/(m+"-metrics.json")).read_text()) for m in ["baseline","left","recovery"]}
     for mode,m in metrics.items():
         assert m["run"]==meta["run"] and m["commit"]==meta["commit"] and sha(folder/(mode+"-output.npz"))==m["output_sha"]
-        assert m["backend"]=="reference"
+        assert m["backend"]==meta["preflight_backend"]=="reference"
     with np.load(folder/"baseline-output.npz",allow_pickle=False) as full, np.load(folder/"recovery-output.npz",allow_pickle=False) as recovered:
         assert set(full.files)==set(recovered.files)
         delta=0.
         for key in full.files:
             np.testing.assert_allclose(full[key],recovered[key],rtol=1e-4,atol=1e-4)
             delta=max(delta,float(np.max(np.abs(full[key]-recovered[key]))))
+    # Compare the discarded downstream result as well, when it is available.
+    # The first worker's payload is intentionally not used for recovery.
+    dropped=json.loads((folder/"right-metrics.json").read_text())
+    assert dropped["run"]==meta["run"] and dropped["commit"]==meta["commit"] and dropped["backend"]=="reference"
+    assert dropped["output_sha"]==metrics["recovery"]["output_sha"] or delta<=1e-4
     report={"schema":"stage24-partition-pilot-v1","partition":meta,"runs":metrics,"max_abs_difference":delta,"output_agreement":True,
             "recovery":"first downstream computed completion deliberately discarded; replacement uses verified saved activation",
             "transport":"GitHub Actions artifact transfer, not streaming RPC",
-            "backend":"ONNX ReferenceEvaluator, pinned original graph and weights; native cross-host run 47620255770 failed strict agreement",
+            "backend":"ONNX ReferenceEvaluator with opset-10 scalar quantization compatibility; pinned original graph and weights; native cross-host run 47620255770 failed strict agreement","discarded_worker":dropped,
             "tolerance":{"rtol":1e-4,"atol":1e-4}}
     (folder/"partition-metrics.json").write_text(json.dumps(report,indent=2))
     print(json.dumps(report))
