@@ -1,0 +1,237 @@
+{
+  "schema": "stage24-verified-release-evidence-v1",
+  "tested_commit": "f118344886fd5e26e64b6d1419ae237a8b03e834",
+  "run": 47622309096,
+  "artifact": 15975993360,
+  "jobs": [
+    {
+      "id": 145995917854,
+      "name": "discovery (b)",
+      "conclusion": "success"
+    },
+    {
+      "id": 145995918172,
+      "name": "partition-prepare",
+      "conclusion": "success"
+    },
+    {
+      "id": 145995918184,
+      "name": "discovery (a)",
+      "conclusion": "success"
+    },
+    {
+      "id": 145995976466,
+      "name": "claim",
+      "conclusion": "success"
+    },
+    {
+      "id": 145996079032,
+      "name": "partition-left",
+      "conclusion": "success"
+    },
+    {
+      "id": 145996109759,
+      "name": "first",
+      "conclusion": "success"
+    },
+    {
+      "id": 145996182607,
+      "name": "partition-drop",
+      "conclusion": "success"
+    },
+    {
+      "id": 145996199388,
+      "name": "replacement",
+      "conclusion": "success"
+    },
+    {
+      "id": 145996326562,
+      "name": "partition-recovery",
+      "conclusion": "success"
+    },
+    {
+      "id": 145996361320,
+      "name": "queue-audit",
+      "conclusion": "success"
+    },
+    {
+      "id": 145996418502,
+      "name": "partition-audit",
+      "conclusion": "success"
+    },
+    {
+      "id": 145996539810,
+      "name": "summary",
+      "conclusion": "success"
+    }
+  ],
+  "queue": {
+    "schema": "stage24-runner-pilot-v1",
+    "run": "47622309096",
+    "commit": "f118344886fd5e26e64b6d1419ae237a8b03e834",
+    "measuredAdvertisements": 2,
+    "stage17Jobs": 1,
+    "attempts": 2,
+    "acceptedResults": 1,
+    "staleRejected": true,
+    "duplicateIdempotent": true,
+    "maxDifference": 0,
+    "baselineMs": 357.919894,
+    "replacementMs": 408.756379,
+    "workerMeasurements": [
+      {
+        "slot": "a",
+        "arch": "x64",
+        "cpus": 4,
+        "ram": 16760320000,
+        "free": 15562989568,
+        "disk": 90294882304
+      },
+      {
+        "slot": "b",
+        "arch": "x64",
+        "cpus": 4,
+        "ram": 16464277504,
+        "free": 15346769920,
+        "disk": 93733036032
+      }
+    ],
+    "clock": "controlled lease clock; separate runner jobs, artifact handoff, no live peer transport"
+  },
+  "partition": {
+    "schema": "stage24-partition-pilot-v1",
+    "partition": {
+      "run": "47622309096",
+      "commit": "f118344886fd5e26e64b6d1419ae237a8b03e834",
+      "model_sha": "afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1",
+      "model_bytes": 22972370,
+      "preflight_backend": "reference",
+      "cut": 170,
+      "nodes": 772,
+      "boundary": [
+        "/embeddings/LayerNorm/Mul_output_0"
+      ],
+      "shared_initializer_bytes": 0,
+      "right_inputs": [
+        "input_ids",
+        "attention_mask",
+        "token_type_ids",
+        "/embeddings/LayerNorm/Mul_output_0"
+      ],
+      "outputs": [
+        "last_hidden_state"
+      ],
+      "left_sha": "b37755067cb4d570f0d4da275e77790431a73b3930080dbb0d258b10b8816dae",
+      "right_sha": "798dbcf512ca9ac744b5c731f9dc79547c48a10f4bc2f927309d8388c0fe1964",
+      "inputs_sha": "41cad72278d17e03c2031ff9d7ac0d28e992d1793dcdce18253fe9a017da4514",
+      "left_bytes": 11930083,
+      "right_bytes": 11057995
+    },
+    "runs": {
+      "baseline": {
+        "mode": "baseline",
+        "backend": "reference",
+        "cpu": {
+          "model": "Intel(R) Xeon(R) 6975P-C",
+          "quantized_kernel_flags": [
+            "amx_int8",
+            "avx2",
+            "avx512_vnni",
+            "avx512f",
+            "avx_vnni",
+            "sse4_1"
+          ],
+          "numpy": "1.26.4",
+          "onnx": "1.17.0",
+          "ort": "1.20.1"
+        },
+        "run": "47622309096",
+        "commit": "f118344886fd5e26e64b6d1419ae237a8b03e834",
+        "load_ms": 46.17019199999817,
+        "inference_ms": 142.05139999999972,
+        "rss_kib": 126416,
+        "output_sha": "173dc86462902c78027f2c5e26961f2ba26a25497fa9be3760f821fb3fa42bc0",
+        "output_bytes": 18720
+      },
+      "left": {
+        "mode": "left",
+        "backend": "reference",
+        "cpu": {
+          "model": "AMD EPYC 7763 64-Core Processor",
+          "quantized_kernel_flags": [
+            "avx2",
+            "sse4_1"
+          ],
+          "numpy": "1.26.4",
+          "onnx": "1.17.0",
+          "ort": "1.20.1"
+        },
+        "run": "47622309096",
+        "commit": "f118344886fd5e26e64b6d1419ae237a8b03e834",
+        "load_ms": 44.910958999999195,
+        "inference_ms": 0.9805859999971744,
+        "rss_kib": 90596,
+        "output_sha": "089c9abb2a2856a2ef3315d33aaff69b3f5d85be5645a9db982bb2c2f676fd3b",
+        "output_bytes": 18754
+      },
+      "recovery": {
+        "mode": "recovery",
+        "backend": "reference",
+        "cpu": {
+          "model": "AMD EPYC 9V45 96-Core Processor",
+          "quantized_kernel_flags": [
+            "avx2",
+            "avx512_vnni",
+            "avx512f",
+            "avx_vnni",
+            "sse4_1"
+          ],
+          "numpy": "1.26.4",
+          "onnx": "1.17.0",
+          "ort": "1.20.1"
+        },
+        "run": "47622309096",
+        "commit": "f118344886fd5e26e64b6d1419ae237a8b03e834",
+        "load_ms": 34.55818999999849,
+        "inference_ms": 140.27782000000144,
+        "rss_kib": 101852,
+        "output_sha": "173dc86462902c78027f2c5e26961f2ba26a25497fa9be3760f821fb3fa42bc0",
+        "output_bytes": 18720
+      }
+    },
+    "max_abs_difference": 0,
+    "output_agreement": true,
+    "recovery": "first downstream computed completion deliberately discarded; replacement uses verified saved activation",
+    "transport": "GitHub Actions artifact transfer, not streaming RPC",
+    "backend": "ONNX ReferenceEvaluator with opset-10 scalar quantization compatibility; pinned original graph and weights; native cross-host run 47620255770 failed strict agreement",
+    "discarded_worker": {
+      "mode": "right",
+      "backend": "reference",
+      "cpu": {
+        "model": "Intel(R) Xeon(R) 6975P-C",
+        "quantized_kernel_flags": [
+          "amx_int8",
+          "avx2",
+          "avx512_vnni",
+          "avx512f",
+          "avx_vnni",
+          "sse4_1"
+        ],
+        "numpy": "1.26.4",
+        "onnx": "1.17.0",
+        "ort": "1.20.1"
+      },
+      "run": "47622309096",
+      "commit": "f118344886fd5e26e64b6d1419ae237a8b03e834",
+      "load_ms": 35.25407300000438,
+      "inference_ms": 144.44821299999688,
+      "rss_kib": 101872,
+      "output_sha": "173dc86462902c78027f2c5e26961f2ba26a25497fa9be3760f821fb3fa42bc0",
+      "output_bytes": 18720
+    },
+    "tolerance": {
+      "rtol": 0.0001,
+      "atol": 0.0001
+    }
+  }
+}
