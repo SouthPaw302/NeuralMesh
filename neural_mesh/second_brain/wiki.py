@@ -103,7 +103,19 @@ def historical(path, query):
         item = db.execute("""SELECT k.id,k.title,k.body,k.confidence,s.locator,s.revision
             FROM knowledge k JOIN sources s ON s.id=k.source_id
             WHERE k.id=? AND k.project_id=? AND k.kind='wiki-page' AND s.scope='public'""",(meta["id"],project(db))).fetchone()
-        return dict(item) if item else None
+        return {**dict(item),"reviewed":meta["reviewed"],"source":meta["source"],"category":"wiki"} if item else None
+
+def current_exact(path, slug):
+    if not SLUG.fullmatch(slug):
+        return None
+    with connect(path) as db:
+        rows = db.execute("""SELECT m.key FROM metadata m JOIN knowledge k ON k.id=json_extract(CASE WHEN json_valid(m.value) THEN m.value ELSE '{}' END,'$.id')
+            JOIN sources s ON k.source_id=s.id
+            WHERE m.key LIKE ? AND k.project_id=? AND k.kind='wiki-page' AND s.scope='public'
+            AND NOT EXISTS (SELECT 1 FROM knowledge newer WHERE newer.supersedes=k.id)""",(KEY+slug+"@%",project(db))).fetchall()
+        if len(rows)!=1:
+            return None
+        return historical(path,rows[0]["key"][len(KEY):])
 
 def missing_vectors(path):
     from .maintenance import MODEL

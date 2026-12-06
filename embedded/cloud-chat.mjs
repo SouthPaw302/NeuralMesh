@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import {captureExperience} from './experience-journal.mjs';
 import {invokeCortex,completionBudget,cortexAnswerFlags} from './mesh-chat-cortex.mjs';
-import {attributedAnswer} from './source-citations.mjs';
+import {attributedAnswer,sourceCitations} from './source-citations.mjs';
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import {key,open,seal,validate} from '../cloud/lib/protocol.mjs';
@@ -54,7 +54,35 @@ try{
   }catch{output=command==='correct'?'Correction was not saved. Check that the original request is available in Second Brain history.':'Permanent write was not confirmed; no successful save is claimed.';qualification='Write unavailable';}
  }
  else if(role==='knowledge'&&brainCommand(q)==='graph'){try{brainGraph=await ipc('graph',process.env.NEURALMESH_BRAIN_DB);output='Loaded the current self-knowledge graph ('+brainGraph.nodes.length+' nodes, '+brainGraph.edges.length+' links).';qualification='Private database graph';}catch{output='Second Brain graph unavailable.';}}
- else if(role==='knowledge'){let found;try{const {query,...scope}=brainSearch(q);found=await lookup(process.env.NEURALMESH_BRAIN_DB,query,async t=>encode(await load('embedding'),t),scope);}catch{found={status:'unavailable',records:[],method:'none'};}output=formatBrain(found);recalled=found.records.length;qualification='Private Second Brain: '+found.method;}
+ else if(role==='knowledge'){
+  let found;const {query,answer,...scope}=brainSearch(q);
+  try{
+   if(scope.purpose==='wiki-history'){
+    const row=await ipc('wiki-history',process.env.NEURALMESH_BRAIN_DB,{query});
+    found={status:row?'matched':'no-match',records:row?[row]:[],method:'exact-revision',purpose:'wiki-history'};
+   }else{
+    const exact=scope.purpose==='wiki'&&!answer&&/^[a-z][a-z0-9-]{0,39}$/.test(query)
+     ?await ipc('wiki-exact',process.env.NEURALMESH_BRAIN_DB,{query}):null;
+    found=exact?{status:'matched',records:[exact],method:'exact-wiki-page',purpose:'wiki'}
+     :await lookup(process.env.NEURALMESH_BRAIN_DB,query,async t=>encode(await load('embedding'),t),{...scope,strict:!!answer});
+   }
+  }catch{found={status:'unavailable',records:[],method:'none'};}
+  output=formatBrain(found);recalled=found.records.length;qualification='Private Second Brain: '+found.method;
+  if(answer&&found.records.length){
+   const request={...q,message:query+' Cite sources.',context:'',history:[],memory:[],feedback:[]};
+   const records=found.records.map(r=>({...r,category:'general'}));
+   try{
+    const a=await invokeCortex({question:conversationPrompt(request,records),notes:'',mode:'independent',answerBudget:completionBudget(request)});
+    trace.push({role:'cortex',model:a.model,loadMs:a.loadMs});
+    const flags=cortexAnswerFlags(request,a,records);
+    const cited=sourceCitations(request,records,a.text);
+    ops.push({role:'cortex',purpose:'explicit-wiki-answer',inferenceMs:a.inferenceMs,flags,attempts:a.attempts??[]});
+    if(!flags.length&&!cited.flags.length&&cited.sources.length){
+     output=attributedAnswer(request,records,a.text);qualification='Exact quoted wiki evidence; project-scoped';
+    }else output='A supported direct answer was not verified. Related excerpts follow.\n\n'+output;
+   }catch{output='Wiki answer generation unavailable. Retrieved excerpts follow.\n\n'+output;}
+  }
+ }
  else if(role==='arithmetic'){const a=arithmetic(q.message);output=a.answer;checks=[];qualification='Deterministic exact arithmetic; no model inference';}
  else if(role==='identity'){output=publicIdentity;qualification='Configured runtime identity';}
  else if(role==='memory-write'){const text=explicitFact(q.message);if(!text)throw Error('empty fact');memoryWrite={id,text};output='Recorded your supplied statement: '+text+'\nIt is a user-provided fact, not independently verified. Keep memory enabled in this browser to retain it between chats.';qualification='Explicit user statement';}

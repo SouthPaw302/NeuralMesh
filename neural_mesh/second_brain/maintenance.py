@@ -198,6 +198,9 @@ def main():
                 from .experience import correct_episode
                 out=correct_episode(path,**q)
             elif action=="graph": out=graph(path)
+            elif action in ("wiki-history","wiki-exact","wiki-rows"):
+                from .wiki import historical, current_exact, missing_vectors
+                out=historical(path,q["query"]) if action=="wiki-history" else current_exact(path,q["query"]) if action=="wiki-exact" else missing_vectors(path)
             elif action in ("experience-ids","experience-append","experience-rows"):
                 from .experience import known_artifacts,append_batch,missing_vectors
                 out=known_artifacts(path) if action=="experience-ids" else append_batch(path,q) if action=="experience-append" else missing_vectors(path)

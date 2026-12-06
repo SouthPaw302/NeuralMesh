@@ -31,6 +31,6 @@ export async function lookup(db,query,embed,{purpose='general',projectName=null,
 export function formatBrain(result){
  if(result.status==='unavailable')return 'Second Brain storage is unavailable for this request. Check the authorized Drive connection.';
  if(!result.records.length)return 'No matching evidence was found in the current Second Brain snapshot. This does not establish that the knowledge does not exist.';
- const heading=result.purpose==='history'?'Second Brain conversation history':'Second Brain source excerpts';
- return heading+'\n\n'+result.records.map((r,i)=>'['+(i+1)+'] '+r.title+' ('+[r.category,r.confidence].filter(Boolean).join(', ')+')\n'+r.body.slice(0,1000)+(r.body.length>1000?'…':'')+'\nSource: '+r.locator+(r.revision?'\nRevision: '+r.revision:'')).join('\n\n');
+ const heading=result.purpose==='history'?'Second Brain conversation history':result.purpose==='wiki-history'?'Second Brain historical wiki revision':result.purpose==='wiki'?'Second Brain current wiki excerpts':'Second Brain source excerpts';
+ return heading+'\n\n'+result.records.map((r,i)=>'['+(i+1)+'] '+r.title+' ('+[r.category,r.confidence].filter(Boolean).join(', ')+')\n'+r.body.slice(0,1000)+(r.body.length>1000?'…':'')+'\nSource: '+r.locator+(r.revision?'\nRevision: '+r.revision:'')+(r.reviewed?'\nReviewed: '+r.reviewed:'')).join('\n\n');
 }

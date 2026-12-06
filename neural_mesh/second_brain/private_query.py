@@ -25,6 +25,8 @@ WITH superseded AS (
                WHEN k.kind = 'memory-episodic'
                     OR (s.source_type = 'workflow' AND s.title = 'Private interaction journal')
                    THEN 'history'
+               WHEN k.kind = 'wiki-page' AND k.confidence = 'manual-review' AND s.scope = 'public'
+                   THEN 'wiki'
                WHEN k.kind = 'general' AND k.confidence IN ('manual-review', 'verified-run')
                     AND s.source_type IN ('git','drive')
                     AND lower(s.locator) NOT LIKE 'https://github.com/southpaw302/neuralmesh/%'
@@ -59,7 +61,8 @@ WITH superseded AS (
     FROM catalog
     WHERE (:purpose = 'history' AND category = 'history')
        OR (unsuperseded AND current_source AND (
-           (:purpose = 'general' AND category = 'general')
+           (:purpose = 'wiki' AND category = 'wiki')
+           OR (:purpose = 'general' AND category = 'general')
            OR (:purpose = 'memory' AND category IN ('owner-memory', 'reviewed-lesson'))
            OR (:purpose = 'reference' AND category IN ('general', 'owner-memory', 'reviewed-lesson'))
            OR (:purpose = 'development' AND category = 'project-knowledge')
@@ -84,7 +87,7 @@ def _similarity(query_vector, raw):
 
 
 def candidates(path, query, *, purpose="general", project_name=None, vector=None):
-    if not isinstance(query, str) or not 1 <= len(query) <= 2000 or purpose not in ("evidence", "general", "history", "memory", "reference", "development"):
+    if not isinstance(query, str) or not 1 <= len(query) <= 2000 or purpose not in ("evidence", "general", "history", "memory", "reference", "development", "wiki"):
         raise ValueError("Invalid retrieval request")
     if project_name is not None and (not isinstance(project_name, str) or not 1 <= len(project_name) <= 120):
         raise ValueError("Invalid project")
