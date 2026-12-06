@@ -18,6 +18,8 @@ The recovery fixture is confined to the candidate branch. Its first allocated ba
 
 Partition parity compares full and split inference at the same input shape. The pilot records the full model's separate padding and batch-shape control, with the same tolerance and its observed agreement, so changes caused by token batching stay visible in the evidence.
 
+The audit checks the SHA-256 of each downstream output, then compares the discarded and recovered tensors at the original numerical tolerance. The recovery job receives the prefix activation and has no dependency on the discarded output.
+
 ## Evidence
 
 GitHub Actions uploads SHA-256 sidecars with its evidence. The synthetic routing and synthesis reports are partial until authenticated browser results and paired answer ratings are recorded. The cabin journal report is partial until signed-in desktop and mobile cases and isolated database readback are recorded. Attach sanitized observations to the relevant report and retain the verified workflow run and attempt. Keep credentials, private payloads, and source text out of evidence.

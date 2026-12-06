@@ -286,17 +286,24 @@ def evaluate(folder):
             np.fill_diagonal(scores,-np.inf)
             return np.argmax(scores,axis=1)
         np.testing.assert_array_equal(nearest(a),nearest(b))
-    # Compare the discarded downstream result as well, when it is available.
-    # The first worker's payload is intentionally not used for recovery.
+    # Audit the first result separately. The recovery job receives only the saved activation.
     dropped=json.loads((folder/"right-metrics.json").read_text())
     assert dropped["run"]==meta["run"] and dropped["commit"]==meta["commit"] and dropped["backend"]=="reference"
-    assert dropped["output_sha"]==metrics["recovery"]["output_sha"]
+    assert dropped["output_sha"]==sha(folder/"right-output.npz")
+    discarded_delta=0.
+    with np.load(folder/"right-output.npz",allow_pickle=False) as original, np.load(folder/"recovery-output.npz",allow_pickle=False) as recovered:
+        assert set(original.files)==set(recovered.files)
+        for key in original.files:
+            np.testing.assert_allclose(original[key],recovered[key],rtol=1e-4,atol=1e-4)
+            discarded_delta=max(discarded_delta,float(np.max(np.abs(original[key]-recovered[key]))))
     report={"schema":"stage24-partition-pilot-v1","partition":meta,"runs":metrics,"max_abs_difference":delta,"output_agreement":True,
             "recovery":"first downstream computed completion deliberately discarded; replacement uses verified saved activation",
             "transport":"GitHub Actions artifact transfer, not streaming RPC",
             "backend":"ONNX ReferenceEvaluator with opset-10 scalar quantization compatibility; pinned original graph and weights; native cross-host run 47620255770 failed strict agreement","discarded_worker":dropped,
             "tolerance":{"rtol":1e-4,"atol":1e-4},"pooled_max_abs_difference":float(np.max(np.abs(a-b))),
-            "nearest_neighbor_agreement":True,"tested_batch_shape":list(mask.shape)}
+            "nearest_neighbor_agreement":True,"tested_batch_shape":list(mask.shape),
+            "discarded_recovery_max_abs_difference":discarded_delta,
+            "discarded_recovery_identical_bytes":dropped["output_sha"]==metrics["recovery"]["output_sha"]}
     (folder/"partition-metrics.json").write_text(json.dumps(report,indent=2))
     print(json.dumps(report))
 

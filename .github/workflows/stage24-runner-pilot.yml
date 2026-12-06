@@ -286,6 +286,7 @@ jobs:
           name: stage24-drop-evidence
           path: |
             partition/right-metrics.json
+            partition/right-output.npz
           retention-days: 1
           if-no-files-found: error
 
