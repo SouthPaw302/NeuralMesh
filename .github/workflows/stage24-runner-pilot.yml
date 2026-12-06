@@ -2,7 +2,7 @@ name: Stage 24 runner mesh pilot
 run-name: ${{ github.event_name == 'workflow_dispatch' && format('NeuralMesh stage24 pilot {0}', inputs.research_id) || 'Stage 24 distributed validation' }}
 on:
   push:
-    branches: [research/stage24-mesh]
+    branches: [research/stage24-mesh, stage25/operational-mesh]
     paths: ['embedded/stage24-runner.mjs','research_archive/stage24/**','.github/workflows/stage24-runner-pilot.yml']
   workflow_dispatch:
     inputs:
@@ -177,12 +177,19 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - working-directory: embedded
+        run: npm install --no-audit --no-fund --onnxruntime-node-install-cuda=skip
       - run: python -m pip install --quiet numpy==1.26.4 onnx==1.17.0 onnxruntime==1.20.1
       - run: python -m pip install --quiet huggingface_hub==0.34.4
       - run: python embedded/models.py download --role embedding --lock embedded/verified-model-lock.json
       - run: python research_archive/stage24/test_partition_legacy.py
       - run: |
-          python research_archive/stage24/partition.py split partition embedded/models/Xenova/all-MiniLM-L6-v2/onnx/model_quantized.onnx
+          mkdir -p partition
+          node embedded/stage24-partition-fixtures.mjs partition/text-fixtures.json
+          python research_archive/stage24/partition.py split partition embedded/models/Xenova/all-MiniLM-L6-v2/onnx/model_quantized.onnx partition/text-fixtures.json
           python research_archive/stage24/partition.py baseline partition embedded/models/Xenova/all-MiniLM-L6-v2/onnx/model_quantized.onnx
           python research_archive/stage24/partition.py native-control partition embedded/models/Xenova/all-MiniLM-L6-v2/onnx/model_quantized.onnx
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -190,6 +197,7 @@ jobs:
           name: stage24-partition-meta
           path: |
             partition/partition.json
+            partition/text-fixtures.json
             partition/inputs.npz
             partition/baseline-output.npz
             partition/baseline-metrics.json
@@ -320,6 +328,9 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
       - run: python -m pip install --quiet numpy==1.26.4 onnx==1.17.0 onnxruntime==1.20.1
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
@@ -338,12 +349,17 @@ jobs:
           name: stage24-partition-recovery
           path: partition
       - run: python research_archive/stage24/partition.py evaluate partition
+      - run: |
+          node embedded/stage25-evidence.mjs write partition/04-partition.json pass partition/partition-metrics.json partition/text-fixtures.json
+          node embedded/stage25-evidence.mjs verify partition/04-partition.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: stage24-partition-metrics
           path: |
             partition/partition-metrics.json
             partition/right-metrics.json
+            partition/04-partition.json
+            partition/04-partition.json.sha256
           retention-days: 1
           if-no-files-found: error
 

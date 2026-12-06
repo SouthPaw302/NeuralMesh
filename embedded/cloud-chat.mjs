@@ -128,6 +128,7 @@ if(archiveRead||command==='correct'||role==='public-science'){
  if(archiveRead)result.diagnosticOnly=true;
  result.experienceJournal='disabled';
 }else result.experienceJournal=await captureExperience(q,result,'runner',k,process.env.RUNNER_TEMP);
+result.runAttempt=Number(process.env.GITHUB_RUN_ATTEMPT??1);
 await fs.writeFile(process.env.RUNNER_TEMP+'/response.txt',seal(result,k,id,'response')+'\n',{mode:0o600});
 // Public repository: only allowlisted operational metadata, never text, embeddings, answers or feedback labels.
 console.log(JSON.stringify({schema:'neuralmesh-live-telemetry-v1',role:result.role,learnedRoute:result.route,models:trace,operations:ops,wallMs:Date.now()-start,quality:result.quality??[],modelError:!!result.error,learning:{candidates:learning.candidates,promoted:learning.promoted},recalled}));

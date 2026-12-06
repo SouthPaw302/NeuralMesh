@@ -71,7 +71,13 @@ def session(model,backend="native"):
     options.inter_op_num_threads=1
     return ort.InferenceSession(str(model),sess_options=options,providers=["CPUExecutionProvider"])
 
-def split(model_path, folder):
+def pooled(hidden,mask):
+    mask=mask[...,None]
+    mean=(hidden*mask).sum(axis=1)/mask.sum(axis=1)
+    return mean/np.linalg.norm(mean,axis=1,keepdims=True)
+
+
+def split(model_path, folder, fixtures=None):
     lock=json.loads(Path("embedded/verified-model-lock.json").read_text())["embedding"]
     assert sha(model_path)==lock["sha256"]
     # The quantized exporter does not guarantee value_info at every internal
@@ -147,12 +153,27 @@ def split(model_path, folder):
         elif item=="attention_mask":inputs[item]=np.ones_like(ids)
         elif item=="token_type_ids":inputs[item]=np.zeros_like(ids)
         else:raise ValueError("Unexpected model input")
+    fixture_sha=None
+    if fixtures:
+        cases=json.loads(fixtures.read_text())
+        assert cases["schema"]=="stage25-minilm-fixtures-v1" and cases["revision"]==lock["revision"]
+        assert cases["labels"]==["short","related","unrelated","truncated"]
+        inputs={key:np.array(cases["inputs"][key],dtype=np.int64) for key in original}
+        ids=inputs["input_ids"]
+        assert ids.shape==(4,32)
+        assert np.array_equal(inputs["attention_mask"].sum(axis=1)[-1:],np.array([32]))
+        assert (inputs["attention_mask"][0]==0).any()
+        fixture_sha=sha(fixtures)
     np.savez(folder/"inputs.npz",**inputs)
     # The locked full-model result remains the reference. A candidate boundary
     # is only admitted if both actual extracted graphs execute correctly.
     backend=os.environ.get("STAGE24_BACKEND","reference")
     full=session(model_path,backend)
     gold=full.run(outputs,{x.name:inputs[x.name] for x in full.get_inputs()})
+    if fixtures:
+        single={x.name:np.array(cases["single"][x.name],dtype=np.int64) for x in full.get_inputs()}
+        unpadded=full.run(outputs,single)[0]
+        np.testing.assert_allclose(pooled(gold[0],inputs["attention_mask"])[0],pooled(unpadded,single["attention_mask"])[0],rtol=1e-4,atol=1e-4)
     del full
     chosen=None
     for _,cut,name,lb,rb,shared in sorted(candidates)[:16]:
@@ -193,7 +214,8 @@ def split(model_path, folder):
     meta={"run":os.environ["GITHUB_RUN_ID"],"commit":os.environ["GITHUB_SHA"],"model_sha":lock["sha256"],"model_bytes":Path(model_path).stat().st_size,"preflight_backend":backend,
           "cut":cut,"nodes":len(nodes),"boundary":boundary,"shared_initializer_bytes":shared,"right_inputs":right,"outputs":outputs,
           "left_sha":sha(folder/"left.onnx"),"right_sha":sha(folder/"right.onnx"),"inputs_sha":sha(folder/"inputs.npz"),
-          "left_bytes":(folder/"left.onnx").stat().st_size,"right_bytes":(folder/"right.onnx").stat().st_size}
+          "left_bytes":(folder/"left.onnx").stat().st_size,"right_bytes":(folder/"right.onnx").stat().st_size,
+          "fixture_sha":fixture_sha}
     (folder/"partition.json").write_text(json.dumps(meta))
     print(json.dumps(meta))
 
@@ -201,6 +223,8 @@ def infer(mode,model_path,folder):
     meta=json.loads((folder/"partition.json").read_text())
     assert meta["run"]==os.environ["GITHUB_RUN_ID"] and meta["commit"]==os.environ["GITHUB_SHA"]
     assert sha(folder/"inputs.npz")==meta["inputs_sha"]
+    if meta.get("fixture_sha"):
+        assert sha(folder/"text-fixtures.json")==meta["fixture_sha"]
     backend=os.environ.get("STAGE24_BACKEND","reference")
     if mode=="native-control":backend="native"
     target={"baseline":meta["model_sha"],"left":meta["left_sha"],"right":meta["right_sha"],"recovery":meta["right_sha"],"native-control":meta["model_sha"]}[mode]
@@ -230,28 +254,42 @@ def evaluate(folder):
     for mode,m in metrics.items():
         assert m["run"]==meta["run"] and m["commit"]==meta["commit"] and sha(folder/(mode+"-output.npz"))==m["output_sha"]
         assert m["backend"]==meta["preflight_backend"]=="reference"
+    assert sha(folder/"inputs.npz")==meta["inputs_sha"]
+    if meta.get("fixture_sha"):
+        assert sha(folder/"text-fixtures.json")==meta["fixture_sha"]
+    with np.load(folder/"inputs.npz",allow_pickle=False) as inputs:
+        mask=inputs["attention_mask"]
     with np.load(folder/"baseline-output.npz",allow_pickle=False) as full, np.load(folder/"recovery-output.npz",allow_pickle=False) as recovered:
         assert set(full.files)==set(recovered.files)
         delta=0.
         for key in full.files:
             np.testing.assert_allclose(full[key],recovered[key],rtol=1e-4,atol=1e-4)
             delta=max(delta,float(np.max(np.abs(full[key]-recovered[key]))))
+        a,b=(pooled(x["last_hidden_state"],mask) for x in (full,recovered))
+        np.testing.assert_allclose(a,b,rtol=1e-4,atol=1e-4)
+        np.testing.assert_allclose(np.linalg.norm(b,axis=1),1,rtol=1e-4,atol=1e-4)
+        def nearest(vectors):
+            scores=vectors@vectors.T
+            np.fill_diagonal(scores,-np.inf)
+            return np.argmax(scores,axis=1)
+        np.testing.assert_array_equal(nearest(a),nearest(b))
     # Compare the discarded downstream result as well, when it is available.
     # The first worker's payload is intentionally not used for recovery.
     dropped=json.loads((folder/"right-metrics.json").read_text())
     assert dropped["run"]==meta["run"] and dropped["commit"]==meta["commit"] and dropped["backend"]=="reference"
-    assert dropped["output_sha"]==metrics["recovery"]["output_sha"] or delta<=1e-4
+    assert dropped["output_sha"]==metrics["recovery"]["output_sha"]
     report={"schema":"stage24-partition-pilot-v1","partition":meta,"runs":metrics,"max_abs_difference":delta,"output_agreement":True,
             "recovery":"first downstream computed completion deliberately discarded; replacement uses verified saved activation",
             "transport":"GitHub Actions artifact transfer, not streaming RPC",
             "backend":"ONNX ReferenceEvaluator with opset-10 scalar quantization compatibility; pinned original graph and weights; native cross-host run 47620255770 failed strict agreement","discarded_worker":dropped,
-            "tolerance":{"rtol":1e-4,"atol":1e-4}}
+            "tolerance":{"rtol":1e-4,"atol":1e-4},"pooled_max_abs_difference":float(np.max(np.abs(a-b))),
+            "nearest_neighbor_agreement":True,"tested_batch_shape":list(mask.shape)}
     (folder/"partition-metrics.json").write_text(json.dumps(report,indent=2))
     print(json.dumps(report))
 
 if __name__=="__main__":
     mode,folder,*rest=sys.argv[1:]
     folder=Path(folder);folder.mkdir(parents=True,exist_ok=True)
-    if mode=="split":split(Path(rest[0]),folder)
+    if mode=="split":split(Path(rest[0]),folder,Path(rest[1]) if len(rest)>1 else None)
     elif mode=="evaluate":evaluate(folder)
     else:infer(mode,Path(rest[0]),folder)

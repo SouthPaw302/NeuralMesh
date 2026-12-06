@@ -55,3 +55,38 @@ test('poll matched runs directly, show the independent result early, and prefer 
  run.path='.github/workflows/something-else.yml';
  assert.equal((await request(headers,{id,runId:'101'})).body.status,'awaiting-run');
 });
+
+test('candidate preview dispatches to its pinned revision and validates real job metadata',async t=>{
+ const id='01234567-0123-4123-8123-0123456789ab',sha='a'.repeat(40),ref='stage25/operational-mesh',secret=Buffer.alloc(32,11).toString('hex');
+ const env={NEURALMESH_ACCESS_TOKEN:'offline-test-owner-token-123',NEURALMESH_BRIDGE_KEY:secret,NEURALMESH_GITHUB_TOKEN:'mock-only',VERCEL_ENV:'preview',VERCEL_GIT_COMMIT_REF:ref,VERCEL_GIT_COMMIT_SHA:sha};
+ const saved=Object.fromEntries(Object.keys(env).map(k=>[k,process.env[k]]));
+ Object.assign(process.env,env);
+ t.after(()=>{for(const [key,value] of Object.entries(saved)){if(value===undefined)delete process.env[key];else process.env[key]=value;}});
+ const headers={authorization:'Bearer '+env.NEURALMESH_ACCESS_TOKEN};
+ const run={id:12,run_attempt:2,head_branch:ref,head_sha:sha,event:'workflow_dispatch',path:'.github/workflows/stage21-chat.yml',display_title:'NeuralMesh chat '+id,status:'in_progress'};
+ let dispatched;
+ t.mock.method(globalThis,'fetch',async (url,options)=>{
+  const path=new URL(url).pathname;
+  if(path.endsWith('/dispatches')){dispatched=JSON.parse(options.body);return new Response(null,{status:204});}
+  if(path.endsWith('/runs/12'))return Response.json(run);
+  if(path.endsWith('/attempts/2/jobs'))return Response.json({jobs:[
+   {name:'Mesh worker 2 / worker-00',status:'in_progress'},
+   {name:'mesh-plan',status:'completed',conclusion:'success'},
+   {name:'mesh-review',status:'completed',conclusion:'skipped'}
+  ]});
+  throw Error('Unexpected request: '+path);
+ });
+ const post=async body=>{
+  const res={setHeader(){},status(code){this.code=code;return this;},json(payload){this.body=payload;return this;}};
+  await handler({method:'POST',headers,body},res);return res;
+ };
+ assert.equal((await post({mode:'auto',message:'Compare queues.',context:'',history:[],expectedCommit:'untrusted'})).code,202);
+ assert.equal(dispatched.ref,ref);
+ const {open}=await import('./cloud/lib/protocol.mjs');
+ assert.equal(open(dispatched.inputs.envelope,Buffer.from(secret,'hex'),dispatched.inputs.request_id,'request').expectedCommit,sha);
+ const observed=await request(headers,{id,runId:'12',skipPreview:'1',activity:'1'});
+ assert.deepEqual(observed.body.activity,{running:1,finished:1,queued:0,retryJobs:1});
+ run.head_sha='b'.repeat(40);
+ assert.equal((await request(headers,{id,runId:'12'})).body.status,'awaiting-run');
+ assert.equal((await post({mode:'knowledge',message:'Second Brain: remember: fixture',context:'',history:[]})).code,409);
+});

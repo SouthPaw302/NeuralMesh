@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
-import os from 'node:os';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {Store,read,save,work,verifyReceipt,LEASE_MS} from './operational-runtime.mjs';
 import {schedule,normalizeResourceTask} from './resource-allocation.mjs';
 import {lock,loadModel,encode} from './cognitive-router.mjs';
 import {wrap,unwrap} from './experiential-memory.mjs';
+import {runnerResources,runnerPayloadLimit} from './runner-capabilities.mjs';
 const [mode,dir,slot]=process.argv.slice(2);
 const run=process.env.GITHUB_RUN_ID,commit=process.env.GITHUB_SHA;
 assert(run&&/^[a-f0-9]{40}$/.test(commit),'GitHub runner required');
@@ -15,14 +15,13 @@ const base=await read('memory/snapshot-v3.json');
 const role='embedding',time=1000000;
 async function resources(id){
  assert(['a','b'].includes(id));
- const disk=await fs.statfs(dir);
- return {slot:id,run,commit,arch:os.arch(),platform:os.platform(),cpus:os.availableParallelism(),ram:os.totalmem(),free:os.freemem(),disk:disk.bavail*disk.bsize,roles:[role],model:lock.embedding,proposedTask:input.id,measuredAt:Date.now()};
+ return {slot:id,run,commit,...await runnerResources(dir),roles:[role],model:lock.embedding,proposedTask:input.id};
 }
 function eligible(row){
  assert.equal(row.run,run);assert.equal(row.commit,commit);
  assert(['a','b'].includes(row.slot));assert.deepEqual(row.model,lock.embedding);
  assert(row.cpus>0&&row.ram>0&&row.free>0&&row.disk>0);
- return row.roles.includes(role)&&row.free>=256*1024*1024+lock.embedding.bytes&&row.disk>=2*lock.embedding.bytes;
+ return row.roles.includes(role)&&runnerPayloadLimit(row)>=lock.embedding.bytes;
 }
 if(mode==='advertise'){
  await fs.mkdir(dir,{recursive:true});
@@ -37,7 +36,7 @@ if(mode==='advertise'){
  assert.equal(available.length,2);
  const pipe=await loadModel(role);let vector;
  try{vector=await encode(pipe,input.instruction);}finally{await pipe.dispose();}
- const limits={workers:available.length,totalBytes:lock.embedding.bytes*available.length,jobBytes:Math.min(...available.map(p=>p.free-256*1024*1024)),workUnits:4096,batch:1};
+ const limits={workers:available.length,totalBytes:lock.embedding.bytes*available.length,jobBytes:Math.min(...available.map(runnerPayloadLimit)),workUnits:4096,batch:1};
  const allocation=schedule([{task:normalizeResourceTask(input,role),role,vector}],limits);
  assert.equal(allocation.jobs.length,1);
  assert.equal(allocation.deferred.length,0);

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {choose,logic,quality,answerFlags,wantsExample,mathIntent} from './cloud-executive.mjs';
+import {conversationTopic} from './memory-boundary.mjs';
 // Capacity is selected by intent, not by the mere existence of 20 slots.
 export function meshTier(q){
  if(q.mode!=='auto')return 0;
@@ -16,6 +17,14 @@ export function meshTier(q){
  return 8;
 }
 export const meshRequest=q=>meshTier(q)>0;
+export function meshPolicy(q){
+ const tier=meshTier(q);
+ if(!tier)return {mode:'direct',tier};
+ const question=q.message.trim();
+ if(q.context?.trim()||/^(?:please\s+)?(?:who|when|where|which|how many|what (?:happened|did|does|was|were))\b|\b(?:cite (?:the |your )?(?:sources?|evidence)|according to|verify whether)\b/i.test(question))return {mode:'evidence',tier};
+ if(/\b(?:analy[sz]e|compare|trade[- ]?offs?|diagnose|troubleshoot|plan|design|counterexample|example|analogy|why|how (?:does|do|can|would|should)|pros and cons|what if)\b/i.test(conversationTopic(q))||choose(q,null).role==='logic')return {mode:'analytical',tier};
+ return {mode:'direct',tier};
+}
 const groups=[
  ['intent','Identify the exact question and deliverable.','Identify ambiguities and assumptions.','Identify the relevant definition and scope.','Identify constraints and requested level of detail.'],
  ['reason','Work out the causal mechanism or logical relationship.','Derive the answer independently from first principles.','Identify conditions under which the conclusion changes.','Offer a distinct mechanism or explanatory perspective.'],

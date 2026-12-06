@@ -16,7 +16,7 @@ const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 const read=async f=>JSON.parse(await fs.readFile(f,'utf8'));
 async function save(f,p){await fs.mkdir(path.dirname(f),{recursive:true});await fs.writeFile(f,JSON.stringify(p)+'\n');}
 const bytes=r=>models[r].bytes??Object.values(models[r].artifacts).reduce((s,x)=>s+x.bytes,0);
-const standard={workers:20,totalBytes:5000000000,jobBytes:2000000000,workUnits:4096,batch:2};
+export const standard={workers:20,totalBytes:5000000000,jobBytes:2000000000,workUnits:4096,batch:2};
 const constrained={...standard,workers:4,totalBytes:250000000};
 const checkpoint=async()=>{const w=await read('evidence/stage16/generation-2.json');verifyCheckpoint(w);return w;};
 function clean(s,n){return typeof s==='string'&&s.trim()&&s.length<=n;}
@@ -37,17 +37,21 @@ function input(q,role){
 }
 const work=(q,r)=>r==='vision'?512:r==='audio'?Math.ceil(Buffer.from(q.audio.base64,'base64').length/32000)*64:Math.ceil(((q.text??'').length+(q.context??'').length)/4)+({math:512,coding:64,generation:16,translation:128}[r]??32);
 export function schedule(rows,limits=standard){
+  for(const r of rows){assert.deepEqual(r.task,input(r.task,r.role));assert(unit(r.vector));}
+  return scheduleMeasured(rows.map(({task,role})=>({id:task.id,priority:task.priority,role,bytes:bytes(role),units:work(task,role)})),limits);
+}
+export function scheduleMeasured(rows,limits=standard){
  for(const k of ['workers','totalBytes','jobBytes','workUnits','batch'])assert(Number.isSafeInteger(limits[k])&&limits[k]>0);
  assert(limits.workers<=20&&limits.batch<=8);
  const seen=new Set(),groups=[],deferred=[];
- for(const r of rows){assert(!seen.has(r.task.id));seen.add(r.task.id);assert.deepEqual(r.task,input(r.task,r.role));assert(unit(r.vector));}
- const sorted=[...rows].sort((a,b)=>Number(b.task.priority==='urgent')-Number(a.task.priority==='urgent')||a.task.id.localeCompare(b.task.id));
+  for(const r of rows){assert(!seen.has(r.id));seen.add(r.id);assert(Number.isSafeInteger(r.bytes)&&r.bytes>0&&Number.isSafeInteger(r.units)&&r.units>0);}
+  const sorted=[...rows].sort((a,b)=>Number(b.priority==='urgent')-Number(a.priority==='urgent')||(b.coverage??0)-(a.coverage??0)||a.id.localeCompare(b.id));
  for(const r of sorted){
-  const w=work(r.task,r.role),b=bytes(r.role);
-  if(w>limits.workUnits||b>limits.jobBytes){deferred.push({id:r.task.id,reason:'per-worker budget'});continue;}
-  let g=r.task.priority==='urgent'?null:groups.find(g=>g.priority==='normal'&&g.role===r.role&&g.tasks.length<limits.batch&&g.units+w<=limits.workUnits);
-  if(!g){g={role:r.role,priority:r.task.priority,bytes:b,units:0,tasks:[]};groups.push(g);}
-  g.tasks.push(r.task.id);g.units+=w;
+   const {id,units:w,bytes:b,priority}=r;
+   if(w>limits.workUnits||b>limits.jobBytes){deferred.push({id,reason:'per-worker budget'});continue;}
+   let g=priority==='urgent'?null:groups.find(g=>g.priority==='normal'&&g.role===r.role&&g.bytes===b&&g.tasks.length<limits.batch&&g.units+w<=limits.workUnits);
+   if(!g){g={role:r.role,priority,bytes:b,units:0,tasks:[]};groups.push(g);}
+   g.tasks.push(id);g.units+=w;
  }
  const jobs=[];let total=0;
  for(const g of groups){if(jobs.length>=limits.workers||total+g.bytes>limits.totalBytes){for(const id of g.tasks)deferred.push({id,reason:'global budget'});continue;}jobs.push({id:'worker-'+String(jobs.length).padStart(2,'0'),...g});total+=g.bytes;}

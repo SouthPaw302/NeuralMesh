@@ -15,9 +15,10 @@ export function initialReviewers(q){
  const ids=meshTier(q)===20?['0','2','3']:['0','3'];
  return reviewersFor(q).filter(r=>ids.includes(r.id));
 }
-export function workerCoverage(rows){
+export function workerCoverage(rows,planned=rows.length){
  const good=rows.filter(x=>x.accepted);
- return {accepted:good.length,groups:new Set(good.map(x=>x.group)).size,adequate:rows.length>0&&good.length>=Math.ceil(rows.length*.6)&&new Set(good.map(x=>x.group)).size===5};
+ const groups=new Set(good.map(x=>x.group)).size;
+ return {accepted:good.length,groups,adequate:planned>0&&good.length>=Math.ceil(planned*.6)&&groups===5};
 }
 // Narrow polarity signal for direct yes/no questions. Unknown is not agreement.
 export function explicitPolarity(question,text){
@@ -26,8 +27,8 @@ export function explicitPolarity(question,text){
  if(/^\s*no\b[,.!:\s]/i.test(text))return -1;
  return 0;
 }
-export function quorumDecision(q,rows,reviews,queryVector){
- const coverage=workerCoverage(rows),remaining=reviewersFor(q).filter(r=>!reviews.some(x=>x.slot===r.id));
+export function quorumDecision(q,rows,reviews,queryVector,planned=rows.length){
+ const coverage=workerCoverage(rows,planned),remaining=reviewersFor(q).filter(r=>!reviews.some(x=>x.slot===r.id));
  const accepted=reviews.filter(x=>x.accepted);
  const core=accepted.filter(x=>!(exampleRequested(q)&&x.slot==='2'));
  const reasons=[];

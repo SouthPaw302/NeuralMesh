@@ -53,7 +53,7 @@ function queueLocalExperience(answer,message) {
  if (!$('recordExperience').checked) return;
  const id=crypto.randomUUID();
  const text=answer.role==='embedding'?'[Semantic embedding produced; raw vector omitted.]':String(answer.output??'').slice(0,5000);
- experienceOutbox.set(id,{kind:'experience',id,occurredAt:Date.now(),message:message.slice(0,2000),answer:text,role:answer.role});
+ experienceOutbox.set(id,{kind:'experience',id,occurredAt:Date.now(),message:message.slice(0,2000),answer:text,role:answer.role,recordExperience:true});
  void flushExperience();
 }
 
@@ -327,8 +327,12 @@ function format(answer) {
 
 function resultState(answer) {
  if (answer.error) return {status:'Model error',progress:'Execution failed'};
+ if (answer.origin==='evidence-fallback') return {status:'Evidence fallback',progress:'Available evidence could not verify the answer'};
  if (answer.completion?.status==='partial') return {status:'Partial answer',progress:'Some requested parts remain unresolved'};
  if (answer.quality?.length) return {status:'Answer rejected',progress:'Quality gate rejected the answer'};
+ if (answer.execution?.recovered) return {status:'Complete · recovered',progress:`${answer.execution.recovered} specialist contributions recovered`};
+ if (answer.origin==='analytical-cortex'||answer.origin==='assisted-cortex') return {status:'Complete · assisted',progress:`${answer.execution?.accepted??0} specialist contributions accepted`};
+ if (answer.origin==='independent-cortex'&&answer.execution?.policy!=='direct'&&answer.execution?.assigned) return {status:'Complete · fallback',progress:'Independent answer delivered'};
  return {status:answer.origin==='independent-cortex'?'Complete · independent':'Complete',progress:'Result ready'};
 }
 
@@ -346,7 +350,7 @@ function traceAnswer(answer,run) {
   request:answer.id,run,commit:answer.commit,role:answer.role,origin:answer.origin,learnedRoute:answer.route,
   models:answer.trace,inferenceMs:answer.inferenceMs,qualification:answer.qualification,plan:answer.plan,
   operations:answer.operations,cortexAttempts:answer.cortexAttempts,quality:answer.quality,
-  completion:answer.completion,learning:answer.learning,recalled:answer.recalled,cognition:answer.cognition
+  completion:answer.completion,learning:answer.learning,recalled:answer.recalled,cognition:answer.cognition,execution:answer.execution
  },null,2);
 }
 
@@ -393,7 +397,7 @@ async function trackRemoteAnswer(id,current,{progress,previewReady=()=>{}}) {
  while (Date.now()<until) {
   await delay(8000);
   if (current!==session) return null;
-  const query=new URLSearchParams({id});
+  const query=new URLSearchParams({id,activity:'1'});
   if (runId) query.set('runId',runId);
   if (preview) query.set('skipPreview','1');
   let result;
@@ -407,7 +411,9 @@ async function trackRemoteAnswer(id,current,{progress,previewReady=()=>{}}) {
   setRunLink($('runLink'),result.url);
   if (result.status!==previous&&inProgress.has(result.status)) feed('Task · '+readable(result.status),'mesh','activity');
   previous=result.status;
-  progress(preview?'Independent answer ready · waiting for review':readable(result.status),inProgress.has(result.status),result.status);
+  const active=result.activity;
+  const detail=active?` · ${active.running} running, ${active.finished} finished${active.retryJobs?`, ${active.retryJobs} retry jobs`:''}`:'';
+  progress((preview?'Independent answer ready · waiting for review':readable(result.status))+detail,inProgress.has(result.status),result.status);
   if (result.preview&&!preview) {
    preview=result.preview;
    previewReady(preview);

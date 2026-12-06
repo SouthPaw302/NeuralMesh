@@ -22,12 +22,12 @@ export function completionBudget(q){
  const s=String(q.message??'').trim();
  return s.length>=160||(s.match(/\?/g)??[]).length>1?768:384;
 }
-export function invokeCortex(input){
+export function invokeCortex(input,timeout=600000){
  return new Promise((resolve,reject)=>{
   const child=spawn('python',['cortex-executive.py'],{stdio:['pipe','pipe','ignore']});
   let output='',settled=false;
   const finish=(err,value)=>{if(settled)return;settled=true;clearTimeout(timer);err?reject(err):resolve(value);};
-  const timer=setTimeout(()=>{child.kill();finish(Error('Cortex timeout'));},600000);
+  const timer=setTimeout(()=>{child.kill();finish(Error('Cortex timeout'));},Math.max(1,Math.min(600000,timeout)));
   child.on('error',()=>finish(Error('Cortex start failed')));
   child.stdout.on('data',x=>{output+=x.toString();if(output.length>64000){child.kill();finish(Error('Cortex response bound'));}});
   child.stdin.on('error',()=>finish(Error('Cortex input failed')));
@@ -116,12 +116,13 @@ function supportedRevision(q,independent,assisted,sources){
  return additions.length>0&&additions.every(claim=>evidence.has(claim))&&[...before].every(claim=>after.has(claim));
 }
 
-export function chooseCortex(q,independent,assisted,{sources=[],synthetic=false}={}){
+export function chooseCortex(q,independent,assisted,{sources=[],synthetic=false,analytical=false}={}){
  const a=independent&&!independent.flags.length,b=assisted&&!assisted.flags.length;
  if(a&&b){
   const directions=new Set([...stanceSignals(q,independent.text),...stanceSignals(q,assisted.text)]);
   if(directions.size>1)return {winner:independent,reason:'cortex-disagreement'};
  }
+ if(b&&analytical)return {winner:assisted,reason:'analytical-assisted'};
  if(b&&(synthetic||supportedRevision(q,a?independent.text:'',assisted.text,sources)))return {winner:assisted,reason:'supported-assisted'};
  if(a)return {winner:independent,reason:'independent-fallback'};
  return {winner:null,reason:'no-coherent-cortex-answer'};

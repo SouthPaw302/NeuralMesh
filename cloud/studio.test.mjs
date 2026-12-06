@@ -59,3 +59,19 @@ test('new chat clears both the conversation and its attached document', async ()
   assert.equal(payloads[1].context,'');
   assert.deepEqual(payloads[1].history,[]);
 });
+
+test('the browser shows actual recovered contributions and an evidence fallback', async () => {
+  const cases=[
+    [{origin:'analytical-cortex',execution:{recovered:1,accepted:7},quality:[]},'Complete · recovered'],
+    [{origin:'analytical-cortex',execution:{accepted:7},quality:[]},'Complete · assisted'],
+    [{origin:'evidence-fallback',quality:['missing-source-citation']},'Evidence fallback'],
+    [{origin:'independent-cortex',execution:{policy:'analytical',assigned:8},quality:[]},'Complete · fallback']
+  ];
+  for(const [fields,label] of cases){
+    const {get}=browserFixture({role:'generation',output:'Synthetic response.',...fields});
+    await get('unlock').onclick();
+    get('prompt').value='Compare one shared queue with independent queues.';
+    await get('send').onclick();
+    assert.equal(get('state').textContent,label);
+  }
+});

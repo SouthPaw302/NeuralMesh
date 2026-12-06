@@ -11,7 +11,7 @@ export function validateExperience(x){
  return x;
 }
 export function makeExperience(q,result,origin){
- if(q.recordExperience===false)return null;
+ if(q.recordExperience!==true)return null;
  const question=String(q.message??'').trim(),o=result.output;
  const fromSources=(result.role!=='arithmetic'&&Boolean(q.context?.trim()))||result.recalled>0;
  const answer=result.role==='embedding'?'[Semantic embedding produced; raw vector omitted.]':result.brainGraph?'[Private knowledge graph rendered; graph content omitted.]':result.error?'[Execution reported an error.]':fromSources?'[Answer based on supplied or retrieved sources; text omitted.]':typeof o==='string'?o:Array.isArray(o)&&typeof(o[0]?.generated_text??o[0]?.translation_text)==='string'?(o[0].generated_text??o[0].translation_text):typeof o?.answer==='string'?o.answer:JSON.stringify(o??null);
