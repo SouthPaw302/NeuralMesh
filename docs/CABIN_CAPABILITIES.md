@@ -18,3 +18,5 @@ This map uses the verified Stage 25 deployment at `5242cb56fcefd7198be2f85944cd5
 | Physics, retention, sparse learning and earlier branches | Archived experiment evidence | [Canonical result](ONE_EXPERIMENT_RESULT.md), [sparse results](SPARSE20_RESULTS.md), [branch dispositions](../research_archive/MANIFEST.json) |
 
 The production release evidence verified at SHA-256 `0873edb5a103c2874f5dbf1d4058ec653fa789f50de173768826c54df863efe4`. Browser-local processing and Drive journaling are independent choices.
+
+For a candidate release, use [Cabin integration and evidence](../.github/workflows/cabin-finish.yml) and the matching [cloud validation](../.github/workflows/stage21-chat.yml) run. The candidate archives include SHA-256 manifests for the repository baseline, browser cache, hosted jobs, device Studio, Research view and GUI. Production smoke uses the owner sign-in on main. The browser route comparison is optional and measures agreement only.

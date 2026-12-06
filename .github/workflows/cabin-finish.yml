@@ -47,6 +47,7 @@ jobs:
         with:
           node-version: '22'
       - run: node --test embedded/computation-primitives.test.mjs cloud/studio.test.mjs
+      - run: node build-wiki.mjs
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 15

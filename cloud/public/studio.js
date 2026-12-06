@@ -390,7 +390,7 @@ function localResult(answer,message,elapsed) {
  queueLocalExperience(answer,message);
 }
 
-function finishChat(answer,run,journal,message) {
+function finishChat(answer,run,journal,message,keptPreview=false) {
  journalStatus(answer.diagnosticOnly?'History view':journal==='queued-for-drive'?'Remote experience queued for Drive · not yet committed':journal==='disabled'?'Automatic journaling off':'Remote journal unavailable or unconfirmed');
  if (answer.brainGraph) {
   window.meshGraph?.load(answer.brainGraph);
@@ -402,7 +402,7 @@ function finishChat(answer,run,journal,message) {
  if (answer.learning?.candidates) $('learnStatus').textContent=JSON.stringify(answer.learning);
  traceAnswer(answer,run);
  step(3);
- const fallback=answer.origin==='evidence-fallback'||answer.origin==='retained-independent';
+ const fallback=keptPreview||answer.origin==='evidence-fallback';
  add('assistant',format(answer),Boolean(answer.diagnosticOnly||answer.error||answer.quality?.length),fallback?'NeuralMesh · Fallback used':'NeuralMesh · Cloud');
  const state=resultState(answer);
  status(state.status);
@@ -477,7 +477,7 @@ async function trackChat(job,current,message='') {
  if (!result||current!==session) return;
  previewLine?.remove();
  pendingJob(null);
- finishChat(result.answer,result.runId,result.journal,message);
+ finishChat(result.answer,result.runId,result.journal,message,result.keptPreview);
  if (result.keptPreview) $('progress').textContent='Independent answer kept';
  const execution=result.answer.execution;
  const detail=execution?[

@@ -11,3 +11,4 @@ node_modules/
 cloud/public/vendor/
 cloud/public/local-models/
 cloud/public/local-arithmetic.mjs
+cloud/public/wiki-snapshot.json

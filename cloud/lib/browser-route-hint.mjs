@@ -5,7 +5,7 @@ const revision=/^[0-9a-f]{40}$/;
 export function browserHint(query){
  const hint=query.browserHint;
  if(query.mode!=='auto'||query.context||query.history?.length||query.memory?.length||query.feedback?.length) return null;
- if(hint?.version!==1||!roles.has(hint.role)||!revision.test(hint.revision)||!digest.test(hint.checkpoint)) return null;
+ if(hint?.version!==1||!roles.has(hint.role)||typeof hint.revision!=='string'||typeof hint.checkpoint!=='string'||!revision.test(hint.revision)||!digest.test(hint.checkpoint)) return null;
  return {version:1,role:hint.role,revision:hint.revision,checkpoint:hint.checkpoint};
 }
 

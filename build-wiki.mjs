@@ -12,7 +12,7 @@ const pages=[];
 for(const r of manifest.pages){
  assert(/^[a-z][a-z0-9-]{0,39}$/.test(r.slug)&&/^v[1-9][0-9]{0,3}$/.test(r.revision));
  assert.equal(r.path,'wiki/pages/'+r.slug+'-'+r.revision+'.md');
- const body=await fs.readFile(r.path,'utf8');
+ const body=(await fs.readFile(r.path,'utf8')).replaceAll('\r\n','\n');
  assert(body.startsWith('# '+r.title+'\n')&&body.length<=2300);
  if(!r.current)continue;
  pages.push({slug:r.slug,title:r.title,revision:r.revision+'-'+crypto.createHash('sha256').update(body).digest('hex'),reviewed:r.reviewed,links:r.links,body:body.split('\n\nSource:')[0].split('\n\n').slice(1).join('\n\n'),locator:'https://github.com/SouthPaw302/NeuralMesh/blob/'+commit+'/'+r.path});
