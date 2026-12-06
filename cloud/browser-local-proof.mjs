@@ -9,7 +9,7 @@ let dispatches=0,journals=[];
 const server=http.createServer(async(req,res)=>{
  try{
   if(req.url.startsWith('/api/mesh')){res.setHeader('Content-Type','application/json');if(req.method==='POST'){let raw='';for await(const b of req)raw+=b;const p=JSON.parse(raw);if(p.kind==='experience'){journals.push(p);res.end(JSON.stringify({id:p.id,status:'queued'}));}else{dispatches++;res.end(JSON.stringify({id:'test',status:'submitted'}));}}else res.end(JSON.stringify({status:'configured'}));return;}
-  const pathname=new URL(req.url,'http://localhost').pathname,filename=path.resolve(root,'.'+(pathname==='/'?'/index.html':pathname));assert(filename.startsWith(root+'/'));
+  const pathname=new URL(req.url,'http://localhost').pathname,filename=path.resolve(root,'.'+(pathname==='/'?'/index.html':pathname));assert(filename.startsWith(root+path.sep));
   const data=await fs.readFile(filename);res.setHeader('Content-Type',types[path.extname(filename)]??'application/octet-stream');res.setHeader('Content-Security-Policy',csp);res.end(data);
  }catch{res.statusCode=404;res.end('not found');}
 });
@@ -23,12 +23,16 @@ async function waitText(selector,predicate,timeout=30000){
 }
 try{
  await page.goto(url);await page.locator('#token').fill('synthetic-browser-proof-token');await page.locator('#unlock').click();await page.locator('#chat').waitFor({state:'visible'});
+ await page.locator('.nav-item[data-view-target="tools"]').click();
  await page.locator('#localEnabled').check();
+ await page.locator('.nav-item[data-view-target="chat"]').click();
  await page.locator('#prompt').fill('What is 18 times 24?');await page.locator('#send').click();
  await waitText('#messages',s=>s.includes('432'));assert.equal(dispatches,0);
+ await page.locator('.nav-item[data-view-target="tools"]').click();
  await page.locator('#localLoad').click();
  await waitText('#localStatus',s=>/MiniLM ready|Local model unavailable/.test(s),120000);
  assert.match(await page.locator('#localStatus').textContent(),/MiniLM ready/);
+ await page.locator('.nav-item[data-view-target="chat"]').click();
  await page.locator('#mode').selectOption('embedding');await page.locator('#prompt').fill('A distributed neural network.');await page.locator('#send').click();
  await waitText('#lastRole',s=>s==='embedding',45000);
  const trace=JSON.parse(await page.locator('#trace').textContent()),v=JSON.parse(trace.output);

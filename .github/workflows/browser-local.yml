@@ -1,8 +1,8 @@
 name: Browser local intelligence
 on:
   push:
-    branches: [optimize/mesh-cognition]
-    paths: ['cloud/public/**', 'cloud/browser-*', 'build-browser.mjs', 'build-cloud.mjs', 'package.json', 'vercel.json', '.github/workflows/browser-local.yml']
+    branches: [main, optimize/mesh-cognition]
+    paths: ['cloud/public/**', 'cloud/browser-*', 'cloud/brain-graph-proof.mjs', 'cloud/vercel.json', 'build-browser.mjs', 'build-cloud.mjs', 'package.json', 'vercel.json', '.github/workflows/browser-local.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,8 +22,12 @@ jobs:
       - run: npm install --no-save --ignore-scripts --no-audit --no-fund playwright@1.51.1
       - run: npx playwright install --with-deps chromium
       - run: node cloud/browser-local-proof.mjs
+      - run: node cloud/brain-graph-proof.mjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: browser-local-proof
-          path: ${{ runner.temp }}/browser-local.png
+          path: |
+            ${{ runner.temp }}/browser-local.png
+            ${{ runner.temp }}/neuralmesh-cabin.png
+            ${{ runner.temp }}/neuralmesh-cabin-mobile.png
           if-no-files-found: error
