@@ -1,0 +1,177 @@
+{
+  "schema": "neuralmesh-public-wiki-v1",
+  "pages": [
+    {
+      "slug": "overview",
+      "title": "NeuralMesh operations",
+      "revision": "v1",
+      "path": "wiki/pages/overview-v1.md",
+      "source": "https://github.com/SouthPaw302/NeuralMesh/blob/1d26fe63e811fd5fa71baee068a56a7ce454ff41/docs/STAGE20_OPERATIONAL_INTERFACE.md",
+      "reviewed": "2026-12-06",
+      "links": [
+        "cortex",
+        "routing",
+        "memory",
+        "research"
+      ],
+      "current": true
+    },
+    {
+      "slug": "cortex",
+      "title": "Cortex and conversational execution",
+      "revision": "v1",
+      "path": "wiki/pages/cortex-v1.md",
+      "source": "https://github.com/SouthPaw302/NeuralMesh/blob/1d26fe63e811fd5fa71baee068a56a7ce454ff41/docs/CORTEX_EXECUTIVE.md",
+      "reviewed": "2026-12-06",
+      "links": [
+        "overview",
+        "routing",
+        "memory"
+      ],
+      "current": true
+    },
+    {
+      "slug": "routing",
+      "title": "Semantic specialist routing",
+      "revision": "v1",
+      "path": "wiki/pages/routing-v1.md",
+      "source": "https://github.com/SouthPaw302/NeuralMesh/blob/1d26fe63e811fd5fa71baee068a56a7ce454ff41/docs/STAGE8_COGNITIVE_ROUTING.md",
+      "reviewed": "2026-12-06",
+      "links": [
+        "cortex",
+        "models",
+        "scheduler"
+      ],
+      "current": true
+    },
+    {
+      "slug": "models",
+      "title": "Embedded specialist model families",
+      "revision": "v1",
+      "path": "wiki/pages/models-v1.md",
+      "source": "https://github.com/SouthPaw302/NeuralMesh/blob/1d26fe63e811fd5fa71baee068a56a7ce454ff41/docs/STAGE6_EMBEDDED_MODELS.md",
+      "reviewed": "2026-12-06",
+      "links": [
+        "routing",
+        "browser",
+        "scheduler"
+      ],
+      "current": true
+    },
+    {
+      "slug": "memory",
+      "title": "Second Brain private persistence",
+      "revision": "v1",
+      "path": "wiki/pages/memory-v1.md",
+      "source": "https://github.com/SouthPaw302/NeuralMesh/blob/1d26fe63e811fd5fa71baee068a56a7ce454ff41/docs/STAGE23_CLOSEOUT.md",
+      "reviewed": "2026-12-06",
+      "links": [
+        "provenance",
+        "browser",
+        "overview"
+      ],
+      "current": true
+    },
+    {
+      "slug": "provenance",
+      "title": "Evidence and revision provenance",
+      "revision": "v1",
+      "path": "wiki/pages/provenance-v1.md",
+      "source": "https://github.com/SouthPaw302/NeuralMesh/blob/1d26fe63e811fd5fa71baee068a56a7ce454ff41/docs/MEMORY_BOUNDARY_6_2.md",
+      "reviewed": "2026-12-06",
+      "links": [
+        "memory",
+        "research",
+        "wiki"
+      ],
+      "current": true
+    },
+    {
+      "slug": "scheduler",
+      "title": "Resource-aware scheduling",
+      "revision": "v1",
+      "path": "wiki/pages/scheduler-v1.md",
+      "source": "https://github.com/SouthPaw302/NeuralMesh/blob/1d26fe63e811fd5fa71baee068a56a7ce454ff41/docs/STAGE17_RESOURCE_ALLOCATION.md",
+      "reviewed": "2026-12-06",
+      "links": [
+        "routing",
+        "models",
+        "research"
+      ],
+      "current": true
+    },
+    {
+      "slug": "research",
+      "title": "Distributed research experiments",
+      "revision": "v1",
+      "path": "wiki/pages/research-v1.md",
+      "source": "https://github.com/SouthPaw302/NeuralMesh/blob/1d26fe63e811fd5fa71baee068a56a7ce454ff41/docs/STAGE13_DISTRIBUTED_REASONING.md",
+      "reviewed": "2026-12-06",
+      "links": [
+        "scheduler",
+        "provenance",
+        "overview"
+      ],
+      "current": true
+    },
+    {
+      "slug": "browser",
+      "title": "Browser-local computation",
+      "revision": "v1",
+      "path": "wiki/pages/browser-v1.md",
+      "source": "https://github.com/SouthPaw302/NeuralMesh/blob/1d26fe63e811fd5fa71baee068a56a7ce454ff41/cloud/public/browser-worker.mjs",
+      "reviewed": "2026-12-06",
+      "links": [
+        "models",
+        "routing",
+        "memory"
+      ],
+      "current": true
+    },
+    {
+      "slug": "wiki",
+      "title": "Stage 24 knowledge library",
+      "revision": "v1",
+      "path": "wiki/pages/wiki-v1.md",
+      "source": "https://github.com/SouthPaw302/NeuralMesh/blob/1d26fe63e811fd5fa71baee068a56a7ce454ff41/docs/STAGE24_HETEROGENEOUS_MESH_PLAN.md",
+      "reviewed": "2026-12-06",
+      "links": [
+        "memory",
+        "provenance",
+        "browser",
+        "overview"
+      ],
+      "current": true
+    },
+    {
+      "slug": "cabin",
+      "title": "Cabin knowledge workspace",
+      "revision": "v1",
+      "path": "wiki/pages/cabin-v1.md",
+      "source": "https://github.com/SouthPaw302/NeuralMesh/blob/1d26fe63e811fd5fa71baee068a56a7ce454ff41/docs/STAGE20_OPERATIONAL_INTERFACE.md",
+      "reviewed": "2026-12-06",
+      "links": [
+        "overview",
+        "browser",
+        "memory"
+      ],
+      "current": false
+    },
+    {
+      "slug": "cabin",
+      "title": "Cabin knowledge workspace",
+      "revision": "v2",
+      "path": "wiki/pages/cabin-v2.md",
+      "source": "https://github.com/SouthPaw302/NeuralMesh/blob/1d26fe63e811fd5fa71baee068a56a7ce454ff41/cloud/public/index.html",
+      "reviewed": "2026-12-06",
+      "links": [
+        "overview",
+        "browser",
+        "memory",
+        "wiki"
+      ],
+      "current": true,
+      "supersedes": "v1"
+    }
+  ]
+}
