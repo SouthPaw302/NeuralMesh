@@ -35,4 +35,18 @@ class CompletionTests(unittest.TestCase):
         req,calls=self.stub([])
         with self.assertRaises(ValueError):complete(req,'question','system',9000)
         self.assertEqual(calls,[])
+    def test_analytical_stop_with_unfinished_sentence_retries_once(self):
+        calls=[]
+        unfinished='Pooling the queues lets free agents take the next pending ticket when workload changes, but there is also'
+        finished='Pooling queues lets free agents take the next pending ticket. Dedicated queues preserve specialist capacity.'
+        def request(path,body,timeout):
+            calls.append(body)
+            return {'choices':[{'message':{'content':unfinished if len(calls)==1 else finished},'finish_reason':'stop'}]}
+        out=complete(request,'compare queues','system',384,recover_unfinished=True)
+        self.assertEqual(out['text'],finished)
+        self.assertEqual([c['max_tokens'] for c in calls],[384,768])
+        self.assertIn('unfinished sentence',calls[1]['messages'][0]['content'])
+        calls.clear()
+        self.assertEqual(complete(request,'compare queues','system',384)['text'],unfinished)
+        self.assertEqual(len(calls),1)
 if __name__=='__main__':unittest.main()

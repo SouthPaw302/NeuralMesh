@@ -329,7 +329,7 @@ async function synthesize(){
   else if(retained&&!hasSupportedObservation(p.q,focus.text,baseline.text,sources))assistFlags=['no-new-supported-observation'];
   else try{
    const notes=retained?'Keep the independent answer and add only complete, verbatim statements from the supplied sources if useful.\n'+retained+'\n\n'+focus.text:focus.text;
-   const a=await invokeCortex({question:data(q,p.records),notes:notes.slice(0,2600),mode:'assisted',answerBudget:completionBudget(p.q)},p.deadline-Date.now()-15_000);
+   const a=await invokeCortex({question:data(q,p.records),notes:notes.slice(0,2600),mode:'assisted',answerBudget:completionBudget(p.q),answerStyle:analytical?'analytical':undefined},p.deadline-Date.now()-15_000);
    const vector=a.text?await encode(await load('embedding'),a.text):null;
    assisted={...a,flags:assessCortex(q,a,vector,p.vector,p.records)};
    assistFlags=assisted.flags;
@@ -373,7 +373,7 @@ async function synthesize(){
  }
  await writeResponse(result);
  if(synthetic&&process.env.GITHUB_REF===stage25Ref)await syntheticEvidence(w,p,result);
- console.log(JSON.stringify({mesh:'synthesis',policy:p.policy.mode,origin,planSha:w.sha256,manifestSha,...operations,quality:flags,wallMs:result.inferenceMs,...(synthetic?{output,assistFlags}:{})}));
+ console.log(JSON.stringify({mesh:'synthesis',policy:p.policy.mode,origin,planSha:w.sha256,manifestSha,...operations,quality:flags,wallMs:result.inferenceMs,...(synthetic?{output,assistFlags,assistedText:assisted?.text,assistedAttempts:assisted?.attempts}:{})}));
  if(synthetic&&(flags.length||!cognition.syntheticGate))process.exitCode=1;
 }
 
