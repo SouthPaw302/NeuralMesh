@@ -1,0 +1,378 @@
+name: Stage 24 runner mesh pilot
+run-name: ${{ github.event_name == 'workflow_dispatch' && format('NeuralMesh stage24 pilot {0}', inputs.research_id) || 'Stage 24 distributed validation' }}
+on:
+  push:
+    branches: [research/stage24-mesh]
+    paths: ['embedded/stage24-runner.mjs','research_archive/stage24/**','.github/workflows/stage24-runner-pilot.yml']
+  workflow_dispatch:
+    inputs:
+      research_id:
+        description: Opaque research identifier
+        type: string
+        required: true
+permissions:
+  contents: read
+env:
+  HF_HUB_DISABLE_XET: '1'
+  HF_HUB_DISABLE_TELEMETRY: '1'
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+jobs:
+  discovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        slot: [a,b]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - working-directory: embedded
+        env:
+          SLOT: ${{ matrix.slot }}
+        run: node stage24-runner.mjs advertise pilot "$SLOT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: stage24-advert-${{ matrix.slot }}
+          path: |
+            embedded/pilot/advert-*.json
+          retention-days: 1
+          if-no-files-found: error
+
+  claim:
+    needs: discovery
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: stage24-advert-*
+          merge-multiple: true
+          path: embedded/pilot
+      - run: python -m pip install --quiet huggingface_hub==0.34.4
+      - run: npm install --prefix embedded --no-audit --no-fund --onnxruntime-node-install-cuda=skip
+      - run: python embedded/models.py download --role embedding --lock embedded/verified-model-lock.json
+      - working-directory: embedded
+        run: node stage24-runner.mjs claim pilot
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: stage24-first-ticket
+          path: |
+            embedded/pilot/queue.db
+            embedded/pilot/first.json
+            embedded/pilot/registry.json
+          retention-days: 1
+          if-no-files-found: error
+
+  first:
+    needs: claim
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: stage24-first-ticket
+          path: embedded/pilot
+      - run: python -m pip install --quiet huggingface_hub==0.34.4
+      - run: npm install --prefix embedded --no-audit --no-fund --onnxruntime-node-install-cuda=skip
+      - run: python embedded/models.py download --role embedding --lock embedded/verified-model-lock.json
+      - working-directory: embedded
+        run: node stage24-runner.mjs work-first pilot
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: stage24-late-receipt
+          path: |
+            embedded/pilot/late.json
+          retention-days: 1
+          if-no-files-found: error
+
+  replacement:
+    needs: first
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: stage24-first-ticket
+          path: embedded/pilot
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: stage24-late-receipt
+          path: embedded/pilot
+      - run: python -m pip install --quiet huggingface_hub==0.34.4
+      - run: npm install --prefix embedded --no-audit --no-fund --onnxruntime-node-install-cuda=skip
+      - run: python embedded/models.py download --role embedding --lock embedded/verified-model-lock.json
+      - working-directory: embedded
+        run: |
+          node stage24-runner.mjs reclaim pilot
+          node stage24-runner.mjs work-retry pilot
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: stage24-replacement
+          path: |
+            embedded/pilot/queue.db
+            embedded/pilot/first.json
+            embedded/pilot/retry.json
+            embedded/pilot/late.json
+            embedded/pilot/replacement.json
+            embedded/pilot/registry.json
+          retention-days: 1
+          if-no-files-found: error
+
+  queue-audit:
+    needs: replacement
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: stage24-replacement
+          path: embedded/pilot
+      - working-directory: embedded
+        run: node stage24-runner.mjs verify pilot
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: stage24-queue-metrics
+          path: |
+            embedded/pilot/runner-metrics.json
+            embedded/pilot/registry.json
+          retention-days: 1
+          if-no-files-found: error
+
+  partition-prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python -m pip install --quiet numpy==1.26.4 onnx==1.17.0 onnxruntime==1.20.1
+      - run: python -m pip install --quiet huggingface_hub==0.34.4
+      - run: python embedded/models.py download --role embedding --lock embedded/verified-model-lock.json
+      - run: |
+          python research_archive/stage24/partition.py split partition embedded/models/Xenova/all-MiniLM-L6-v2/onnx/model_quantized.onnx
+          python research_archive/stage24/partition.py baseline partition embedded/models/Xenova/all-MiniLM-L6-v2/onnx/model_quantized.onnx
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: stage24-partition-meta
+          path: |
+            partition/partition.json
+            partition/inputs.npz
+            partition/baseline-output.npz
+            partition/baseline-metrics.json
+          retention-days: 1
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: stage24-left-model
+          path: |
+            partition/left.onnx
+          retention-days: 1
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: stage24-right-model
+          path: |
+            partition/right.onnx
+          retention-days: 1
+          if-no-files-found: error
+
+  partition-left:
+    needs: partition-prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python -m pip install --quiet numpy==1.26.4 onnx==1.17.0 onnxruntime==1.20.1
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: stage24-partition-meta
+          path: partition
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: stage24-left-model
+          path: partition
+      - run: python research_archive/stage24/partition.py left partition partition/left.onnx
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: stage24-activation
+          path: |
+            partition/left-output.npz
+            partition/left-metrics.json
+          retention-days: 1
+          if-no-files-found: error
+
+  partition-drop:
+    needs: partition-left
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python -m pip install --quiet numpy==1.26.4 onnx==1.17.0 onnxruntime==1.20.1
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: stage24-partition-meta
+          path: partition
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: stage24-right-model
+          path: partition
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: stage24-activation
+          path: partition
+      - name: Deliberately lose first downstream completion
+        id: drop
+        continue-on-error: true
+        run: |
+          python research_archive/stage24/partition.py right partition partition/right.onnx
+          exit 1
+      - name: Verify the failure was injected after actual inference
+        env:
+          OUTCOME: ${{ steps.drop.outcome }}
+        run: |
+          test "$OUTCOME" = failure
+          test -s partition/right-output.npz
+          test -s partition/right-metrics.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: stage24-drop-evidence
+          path: |
+            partition/right-metrics.json
+          retention-days: 1
+          if-no-files-found: error
+
+  partition-recovery:
+    needs: partition-drop
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python -m pip install --quiet numpy==1.26.4 onnx==1.17.0 onnxruntime==1.20.1
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: stage24-partition-meta
+          path: partition
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: stage24-right-model
+          path: partition
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: stage24-activation
+          path: partition
+      - run: python research_archive/stage24/partition.py recovery partition partition/right.onnx
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: stage24-partition-recovery
+          path: |
+            partition/recovery-output.npz
+            partition/recovery-metrics.json
+          retention-days: 1
+          if-no-files-found: error
+
+  partition-audit:
+    needs: partition-recovery
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python -m pip install --quiet numpy==1.26.4 onnx==1.17.0 onnxruntime==1.20.1
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: stage24-partition-meta
+          path: partition
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: stage24-activation
+          path: partition
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: stage24-drop-evidence
+          path: partition
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: stage24-partition-recovery
+          path: partition
+      - run: python research_archive/stage24/partition.py evaluate partition
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: stage24-partition-metrics
+          path: |
+            partition/partition-metrics.json
+            partition/right-metrics.json
+          retention-days: 1
+          if-no-files-found: error
+
+  summary:
+    needs: [queue-audit,partition-audit]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: stage24-queue-metrics
+          path: proof/queue
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: stage24-partition-metrics
+          path: proof/partition
+      - run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          q=json.loads(Path("proof/queue/runner-metrics.json").read_text())
+          p=json.loads(Path("proof/partition/partition-metrics.json").read_text())
+          assert q["acceptedResults"]==1 and q["staleRejected"] and p["output_agreement"]
+          assert q["run"]==p["partition"]["run"]==os.environ["GITHUB_RUN_ID"]
+          report={"queue":q,"partition":p,"accepted":True}
+          Path("proof/metrics.json").write_text(json.dumps(report,indent=2))
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:
+              f.write("# Stage 24 bounded runner pilot\n\nTwo resource advertisements; one accepted result after simulated lease expiry. Pinned ONNX tensor partition and recovery verified. Artifact transport, not live peer networking.\n")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: stage24-mesh-proof
+          path: |
+            proof/metrics.json
+            proof/queue/registry.json
+            proof/partition/right-metrics.json
+          retention-days: 1
+          if-no-files-found: error

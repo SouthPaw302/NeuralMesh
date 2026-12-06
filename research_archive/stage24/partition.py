@@ -8,6 +8,7 @@ import time
 from pathlib import Path
 import numpy as np
 import onnx
+from onnx.utils import Extractor
 import onnxruntime as ort
 
 def sha(path):
@@ -47,8 +48,8 @@ def split(model_path, folder):
     # Try balanced boundaries; every extracted model is checked, no synthetic replacement.
     for _,cut,boundary,right in sorted(candidates)[:12]:
         try:
-            a=onnx.utils.Extractor(model).extract_model(original,boundary)
-            b=onnx.utils.Extractor(model).extract_model(right,outputs)
+            a=Extractor(model).extract_model(original,boundary)
+            b=Extractor(model).extract_model(right,outputs)
             onnx.checker.check_model(a);onnx.checker.check_model(b)
             onnx.save(a,folder/"left.onnx");onnx.save(b,folder/"right.onnx")
             break

@@ -50,8 +50,11 @@ if(mode==='advertise'){
  await save(file('registry.json'),{run,commit,available,allocation,leaseClock:'controlled test clock',selected:available[0].slot,replacement:available[1].slot});
 }else if(mode==='work-first'||mode==='work-retry'){
  const ticket=await read(file(mode==='work-first'?'first.json':'retry.json'));
+ const registry=await read(file('registry.json'));
+ const actual=await resources(mode==='work-first'?registry.selected:registry.replacement);
+ assert(eligible(actual));
  const start=performance.now(),receipt=await work(ticket);
- await save(file(mode==='work-first'?'late.json':'replacement.json'),{receipt,elapsedMs:performance.now()-start});
+ await save(file(mode==='work-first'?'late.json':'replacement.json'),{receipt,actual,job:process.env.GITHUB_JOB,elapsedMs:performance.now()-start});
  console.log(JSON.stringify({delivery:ticket.payload.delivery,run,commit}));
 }else if(mode==='reclaim'){
  const store=new Store(db);
@@ -69,6 +72,7 @@ if(mode==='advertise'){
  const late=await read(file('late.json')),replacement=await read(file('replacement.json'));
  const a=verifyReceipt(first,late.receipt),b=verifyReceipt(retry,replacement.receipt);
  for(const p of [a,b]){assert.equal(p.source.run,run);assert.equal(p.source.commit,commit);}
+ assert(eligible(late.actual)&&eligible(replacement.actual));assert.notEqual(late.job,replacement.job);
  const x=unwrap(a.outputs[0].packet).native,y=unwrap(b.outputs[0].packet).native;
  const maxDifference=Math.max(...x.map((v,i)=>Math.abs(v-y[i])));
  assert(maxDifference<1e-4);
@@ -83,7 +87,7 @@ if(mode==='advertise'){
   assert.equal(state.memory.records.length,base.records.length+1);
   assert.deepEqual(state.memory.records.slice(0,base.records.length),base.records);
   const registry=await read(file('registry.json'));
-  const metrics={schema:'stage24-runner-pilot-v1',run,commit,measuredAdvertisements:registry.available.length,stage17Jobs:registry.allocation.jobs.length,attempts:2,acceptedResults:1,staleRejected:true,duplicateIdempotent:true,maxDifference,baselineMs:late.elapsedMs,replacementMs:replacement.elapsedMs,clock:'controlled lease clock; separate runner jobs, artifact handoff, no live peer transport'};
+  const metrics={schema:'stage24-runner-pilot-v1',run,commit,measuredAdvertisements:registry.available.length,stage17Jobs:registry.allocation.jobs.length,attempts:2,acceptedResults:1,staleRejected:true,duplicateIdempotent:true,maxDifference,baselineMs:late.elapsedMs,replacementMs:replacement.elapsedMs,workerMeasurements:[late.actual,replacement.actual].map(({slot,arch,cpus,ram,free,disk})=>({slot,arch,cpus,ram,free,disk})),clock:'controlled lease clock; separate runner jobs, artifact handoff, no live peer transport'};
   await save(file('runner-metrics.json'),metrics);console.log(JSON.stringify(metrics));
  }finally{store.close();}
 }else throw Error('Unknown pilot operation');

@@ -223,6 +223,7 @@ function lock() {
  $('localStatus').textContent='Off';
  banner('browserState','Off');
  $('researchRun').disabled=false;
+ $('meshPilotRun').disabled=false;
  $('researchLink').hidden=true;
  $('researchLink').removeAttribute?.('href');
  $('researchState').textContent='Ready to submit';
@@ -535,22 +536,23 @@ async function runTool({message,mode='knowledge',destination='toolResult',label,
  }
 }
 
-async function runResearch() {
+async function runResearch(kind='distributed-benchmark') {
  if (!token||researchBusy) return;
  const current=session;
  researchBusy=true;
  $('researchRun').disabled=true;
+ $('meshPilotRun').disabled=true;
  $('researchLink').hidden=true;
  banner('researchBanner','Submitting',true);
  try {
-  const task=await api('',{method:'POST',body:JSON.stringify({kind:'distributed-benchmark'})});
+  const task=await api('',{method:'POST',body:JSON.stringify({kind})});
   if (current!==session) return;
-  feed('Distributed benchmark submitted','research','research');
+  feed((kind==='stage24-pilot'?'Stage 24 runner pilot':'Distributed benchmark')+' submitted','research','research');
   let runId,previous;
   for (let i=0;i<180&&current===session;i++) {
    await delay(10000);
    if (current!==session) return;
-   const query=new URLSearchParams({research:task.id});
+   const query=new URLSearchParams({research:task.id,kind});
    if (runId) query.set('runId',runId);
    let result;
    try {result=await api('?'+query);}
@@ -579,6 +581,7 @@ async function runResearch() {
   if (current===session) {
    researchBusy=false;
    $('researchRun').disabled=false;
+ $('meshPilotRun').disabled=false;
   }
  }
 }
@@ -646,7 +649,8 @@ $('clearMemory').onclick=()=>{memory=[];feedback=[];saveBrain();};
 $('learn').onclick=labelQuestion;
 $('localEnabled').onchange=toggleLocal;
 $('localLoad').onclick=loadMiniLM;
-$('researchRun').onclick=runResearch;
+$('researchRun').onclick=()=>runResearch();
+$('meshPilotRun').onclick=()=>runResearch('stage24-pilot');
 $('send').onclick=sendChat;
 $('brainGraphLoad').onclick=()=>runTool({message:'Second Brain: graph',destination:'brainGraphStatus',label:'Graph snapshot',graph:true});
 $('evaluateFeedback').onclick=()=>{

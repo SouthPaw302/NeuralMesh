@@ -56,7 +56,7 @@ const server = http.createServer(async(req,res)=>{
     requests.set(id,body);
     return json(res,{id,status:'submitted'},202);
    }
-   if (requests.get(url.searchParams.get('research'))?.kind==='distributed-benchmark') {
+   if (['distributed-benchmark','stage24-pilot'].includes(requests.get(url.searchParams.get('research'))?.kind)) {
     return json(res,{status:'completed',conclusion:'success',runId:101,url:runUrl});
    }
    const id=url.searchParams.get('id'),request=requests.get(id);
@@ -219,6 +219,9 @@ try {
  await page.locator('#researchRun').click();
  await page.locator('#researchLink').waitFor();
  assert.equal(submissions.at(-1).kind,'distributed-benchmark');
+ await page.locator('#meshPilotRun').click();
+ await page.locator('#researchLink').waitFor();
+ assert.equal(submissions.at(-1).kind,'stage24-pilot');
  await page.locator('#openContext').click();
  assert.equal(await page.locator('#context').isVisible(),true);
 
