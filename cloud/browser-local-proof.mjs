@@ -5,11 +5,13 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 const root=path.resolve('cloud/public'),csp=JSON.parse(await fs.readFile('vercel.json','utf8')).headers[0].headers.find(x=>x.key==='Content-Security-Policy').value;
 const types={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.wasm':'application/wasm','.css':'text/css'};
-let dispatches=0,journals=[];
+let dispatches=0,journals=[],weights=0,wikiSnapshots=0;
 const server=http.createServer(async(req,res)=>{
  try{
   if(req.url.startsWith('/api/mesh')){res.setHeader('Content-Type','application/json');if(req.method==='POST'){let raw='';for await(const b of req)raw+=b;const p=JSON.parse(raw);if(p.kind==='experience'){journals.push(p);res.end(JSON.stringify({id:p.id,status:'queued'}));}else{dispatches++;res.end(JSON.stringify({id:'test',status:'submitted'}));}}else res.end(JSON.stringify({status:'configured'}));return;}
   const pathname=new URL(req.url,'http://localhost').pathname,filename=path.resolve(root,'.'+(pathname==='/'?'/index.html':pathname));assert(filename.startsWith(root+path.sep));
+  if(pathname.endsWith('.onnx'))weights++;
+  if(pathname==='/wiki-snapshot.json')wikiSnapshots++;
   const data=await fs.readFile(filename);res.setHeader('Content-Type',types[path.extname(filename)]??'application/octet-stream');res.setHeader('Content-Security-Policy',csp);res.end(data);
  }catch{res.statusCode=404;res.end('not found');}
 });
@@ -40,6 +42,11 @@ try{
  await page.locator('#localLoad').click();
  await waitText('#localStatus',s=>/MiniLM ready|Local model unavailable/.test(s),120000);
  assert.match(await page.locator('#localStatus').textContent(),/MiniLM ready/);
+ const initialWeights=weights,coldStatus=await page.locator('#localStatus').textContent();
+ assert(initialWeights>0);
+ await page.locator('#localLoad').click();
+ await waitText('#localStatus',s=>s.includes('already in memory'));
+ assert.equal(weights,initialWeights);
  await page.locator('.nav-item[data-view-target="chat"]').click();
  await page.locator('#mode').selectOption('embedding');await page.locator('#prompt').fill('A distributed neural network.');await page.locator('#send').click();
  await waitText('#lastRole',s=>s==='embedding',45000);
@@ -80,6 +87,11 @@ try{
  console.log(JSON.stringify({wikiRanking:{questions:questions.length,hybridHits,keywordHits,comparisons,sourceChecks:true,modelLoad:await page.locator('#localStatus').textContent()}}));
  assert(hybridHits>=6,'At least six of eight public target pages should rank in the top three');
  assert.equal(dispatches,0);assert.equal(external,0);
+ assert.equal(wikiSnapshots,1);
+ assert.equal(weights,initialWeights);
+
+ const proofDir=process.env.RUNNER_TEMP;
+ await fs.writeFile(path.join(proofDir,'minilm-cache.json'),JSON.stringify({coldStatus,coldWeightRequests:initialWeights,warmWeightRequests:weights-initialWeights,wikiSnapshots,hybridHits,keywordHits,comparisons,model:trace.model,checkpoint:trace.checkpoint,embeddingMs:trace.inferenceMs},null,2));
 
  await page.screenshot({path:process.env.RUNNER_TEMP+'/browser-local.png',fullPage:true});
  await page.locator('.nav-item[data-view-target="chat"]').click();

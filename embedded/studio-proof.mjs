@@ -31,7 +31,25 @@ try{
  const qa=await json('qa',{language:'en',context:'The main door is blue. The roof is red.',question:'What color is the main door?'});assert.equal(qa.policy,'focus');assert.equal(qa.native.answer.toLowerCase(),'blue');checks.policy=true;
  const g=await json('graph',{id:'studio-graph',source:'El almacén recibió 18 cajas. Cada caja contiene 4 botellas. Se enviaron 12 botellas al hospital.',boxesQuestion:'How many boxes did the warehouse receive?',question:'How many bottles does each box contain?',query:'How many bottles were sent to the hospital?',operation:'Multiply the number of boxes by the bottles per box, then subtract the bottles shipped.'});assert.equal(g.accepted,true);assert.equal(g.answer,60);checks.graph=true;
  const tools=await json('tools');assert.equal(tools.tools.length,5);const tool=await json('tools',{id:'studio-tool',tool:'mcp.add',args:{a:17,b:25}});assert.equal(tool.payload.result.sum,42);assert.equal((await api('tools',{id:'studio-denied',tool:'shell.execute',args:{command:'echo no'}})).status,403);checks.tools=true;
- assert.deepEqual(errors,[]);await browser.close();browser=null;await stop();await start(true);const restored=await json('status');assert.equal(restored.records,115);assert.equal(restored.learning.candidateEvents,71);assert.equal(restored.lastBatch.tasks,2);assert.equal((await json('tasks/studio-translation')).status,'completed');checks.restart=true;await stop();
- const store=new Store(db);try{const state=store.read();assert.deepEqual(state.memory.records.slice(0,112),original.memory.records);assert.equal(state.memory.records.length,115);}finally{store.close();}checks.originalPreserved=true;
- const metrics={schema:'neuralmesh-studio-proof-v1',accepted:Object.values(checks).every(Boolean),checks,records:115,catalogEntries:214,learningEvents:71,models:10,run:process.env.GITHUB_RUN_ID,commit:process.env.GITHUB_SHA};await fs.writeFile('studio-proof/metrics.json',JSON.stringify(metrics,null,2));console.log(JSON.stringify(metrics));
+ const media=[];
+ if(process.env.STUDIO_MEDIA_PROOF==='1'){
+  await page.locator('[data-tab="tasks"]').click();
+  await page.locator('#specialist').selectOption('');
+  for(const [file,role,instruction] of [['cat.png','vision','Classify the image'],['speech.pcm','audio','Transcribe the supplied speech']]){
+   const fixture=await fs.readFile('studio-proof/'+file);
+   await page.locator('#instruction').fill(instruction);
+   await page.locator('#media').setInputFiles('studio-proof/'+file);
+   await page.locator('#submit').click();await waitText(page,'#task-output','"pending"');
+   await page.locator('#run').click();await waitText(page,'#task-output','"completed"',480000);
+   const task=JSON.parse(await page.locator('#task-output').textContent());
+   assert.equal(task.result[0].role,role);
+   assert.match(JSON.stringify(task.result[0].native),role==='vision'?/cat|tabby/i:/blue.*sky/i);
+   media.push({id:task.id,role,fixtureSha256:crypto.createHash('sha256').update(fixture).digest('hex'),output:task.result[0].native});
+  }
+  checks.imageAndAudio=true;
+ }
+ const recordCount=115+media.length;
+ assert.deepEqual(errors,[]);await browser.close();browser=null;await stop();await start(true);const restored=await json('status');assert.equal(restored.records,recordCount);assert.equal(restored.learning.candidateEvents,71);assert.equal(restored.lastBatch.tasks,2);assert.equal((await json('tasks/studio-translation')).status,'completed');for(const item of media)assert.equal((await json('tasks/'+item.id)).status,'completed');checks.restart=true;await stop();
+ const store=new Store(db);try{const state=store.read();assert.deepEqual(state.memory.records.slice(0,112),original.memory.records);assert.equal(state.memory.records.length,recordCount);}finally{store.close();}checks.originalPreserved=true;
+ const metrics={schema:'neuralmesh-studio-proof-v1',accepted:Object.values(checks).every(Boolean),checks,media,records:recordCount,catalogEntries:214,learningEvents:71,models:10,run:process.env.GITHUB_RUN_ID,commit:process.env.GITHUB_SHA};await fs.writeFile('studio-proof/metrics.json',JSON.stringify(metrics,null,2));console.log(JSON.stringify(metrics));
 }finally{if(browser)await browser.close();await stop();}

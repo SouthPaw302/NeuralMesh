@@ -5,6 +5,7 @@ import {attributedAnswer,sourceCitations} from './source-citations.mjs';
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import {key,open,seal,validate} from '../cloud/lib/protocol.mjs';
+import {compareBrowserHint} from '../cloud/lib/browser-route-hint.mjs';
 import {lock,loadModel,encode} from './cognitive-router.mjs';
 import {expandedLock,loadExpanded,inferExpanded} from './expanded-specialists.mjs';
 import {completeMathRequest,inferChatMath} from './chat-math.mjs';
@@ -121,7 +122,7 @@ try{
   }else if(role==='coding'&&checks.length){const b=await invoke(role,q.message,[],true);if(b.flags.length<checks.length){output=b.output;checks=b.flags;}}
   if(['generation','coding'].includes(role)&&checks.some(x=>['empty','repetition','raw-intermediate','unclosed-code','topic-not-addressed','possibly-truncated','missing-example'].includes(x))){output='I could not produce a reliable complete answer. Try rephrasing or choose a specialist mode.';qualification='Quality gate rejected model output';}
  }
- result={id,runId:process.env.GITHUB_RUN_ID,commit:process.env.GITHUB_SHA,role,route,trace,operations:ops,inferenceMs:Date.now()-start,output,quality:checks,plan,learning,memoryWrite,recalled,qualification,brainGraph,completion};
+ result={id,runId:process.env.GITHUB_RUN_ID,commit:process.env.GITHUB_SHA,role,route,browserRouting:compareBrowserHint(q,lock.embedding,cp,route),trace,operations:ops,inferenceMs:Date.now()-start,output,quality:checks,plan,learning,memoryWrite,recalled,qualification,brainGraph,completion};
 }catch{result={id,runId:process.env.GITHUB_RUN_ID,commit:process.env.GITHUB_SHA,error:'Model inference failed or requested context was missing',role,route,trace,operations:ops,learning};}
 finally{for(const p of Object.values(models)){try{await p.dispose();}catch{}}}
 if(archiveRead||command==='correct'||role==='public-science'){

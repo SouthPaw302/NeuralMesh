@@ -8,22 +8,29 @@
  const repositories = ['NeuralMesh', 'Lume', 'GodRender'];
  const kinds = {mesh:'mint', brain:'aqua', research:'violet', browser:'amber', warning:'coral'};
  const mobile = window.matchMedia('(max-width: 860px)');
- let events = [], paused = false, projectRequest = 0;
+ let events = [], paused = false, projectRequest = 0, inspectorOpener=null;
 
  function setCollapsed(which, collapsed) {
   const nav = which === 'nav';
   const button = $(nav ? 'toggleNav' : 'toggleMonitor');
   $('cabin').classList.toggle(which + '-collapsed', collapsed);
   if (!nav&&collapsed) $('cabin').classList.remove('inspector-drawer');
+  if (!nav) $('openInspector').setAttribute('aria-expanded',String(!collapsed));
   $(nav ? 'navigationContent' : 'monitorContent').hidden = collapsed;
   button.setAttribute('aria-expanded', String(!collapsed));
   button.textContent = nav === collapsed ? '›' : '‹';
  }
 
+ function closeInspector(restoreFocus=false) {
+  setCollapsed('monitor',true);
+  if (restoreFocus&&inspectorOpener) inspectorOpener.focus();
+  inspectorOpener=null;
+ }
+
  function show(view, focus = true) {
   if (!views.some(section => section.dataset.view === view)) return;
   for (const section of views) section.hidden = section.dataset.view !== view;
-  if (view !== 'brain' && $('cabin').classList.contains('inspector-drawer')) setCollapsed('monitor',true);
+  if (view !== 'brain' && $('cabin').classList.contains('inspector-drawer')) closeInspector();
   document.querySelector('.inspector').hidden = view !== 'brain';
   for (const control of navigation.filter(control => control.classList.contains('nav-item'))) {
    if (control.dataset.viewTarget === view) control.setAttribute('aria-current','page');
@@ -104,6 +111,7 @@
   show('chat',false);
   setCollapsed('nav',mobile.matches);
   setCollapsed('monitor',mobile.matches);
+  inspectorOpener=null;
  }
 
  function repoEntry(repo, event) {
@@ -151,12 +159,23 @@
   if (mobile.matches) setCollapsed('nav',true);
  };
  $('toggleNav').onclick = () => setCollapsed('nav',!$('navigationContent').hidden);
- $('toggleMonitor').onclick = () => setCollapsed('monitor',!$('monitorContent').hidden);
+ $('toggleMonitor').onclick = () => {
+  if ($('monitorContent').hidden) setCollapsed('monitor',false);
+  else closeInspector(true);
+ };
+ $('openInspector').onclick = () => {
+  if (!$('monitorContent').hidden) {closeInspector(true);return;}
+  inspectorOpener=$('openInspector');
+  setCollapsed('monitor',false);
+  $('cabin').classList.add('inspector-drawer');
+  $('toggleMonitor').focus();
+ };
  $('pauseFeed').onclick = toggleFeed;
  $('refreshProjects').onclick = refreshProjects;
  document.addEventListener('keydown',event=>{
-  if (event.key==='Escape'&&$('cabin').classList.contains('inspector-drawer')) setCollapsed('monitor',true);
+  if (event.key==='Escape'&&$('cabin').classList.contains('inspector-drawer')) closeInspector(true);
  });
+ mobile.addEventListener('change',()=>{closeInspector();setCollapsed('monitor',mobile.matches);});
  $('openContext').onclick = () => {
   show('chat');
   $('contextDetails').open = true;
@@ -165,8 +184,7 @@
  window.meshCabin = {
   show, emit, reset, statusText,
   revealInspector() {
-   setCollapsed('monitor',false);
-   $('cabin').classList.toggle('inspector-drawer',mobile.matches);
+   if (!mobile.matches) setCollapsed('monitor',false);
   },
   connected(value) {
    $('state').closest('.connection').classList.toggle('connected',value);

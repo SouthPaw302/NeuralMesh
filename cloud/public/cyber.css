@@ -181,6 +181,10 @@ summary:hover { color: #fff }
 .connections button { min-height: 35px; padding: .38rem .55rem; font-size: .76rem }
 .feed-panel { margin-top: .65rem }
 .inspector[hidden] + .feed-panel { margin-top: 0 }
+#openInspector { display: none }
+.research-results { padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem),1fr)); gap: .65rem }
+.research-results li { padding: .8rem; border: 1px solid #2a4563; border-radius: .7rem; background: #0d1b2f }
+.research-results p { margin: .35rem 0 0; font-size: .85rem }
 .feed-panel h2 { margin: 0 }
 .feed-panel .signal-dot { margin-right: .3rem }
 .feed-panel .feed-list { max-height: 23rem; overflow: auto }
@@ -206,14 +210,9 @@ summary:hover { color: #fff }
   .nav-collapsed .navigation .eyebrow, .monitor-collapsed .monitor .rail-top .eyebrow { display: block }
   .nav-collapsed .navigation .rail-top, .monitor-collapsed .monitor .rail-top { justify-content: space-between }
   .inspector-drawer .monitor {
-    position: fixed;
-    z-index: 11;
-    inset: auto .55rem .55rem;
-    max-height: 55vh;
-    overflow: auto;
     border-color: #46748e;
-    box-shadow: 0 1rem 4rem #02050fcc;
   }
+  #openInspector { display: inline-block }
   #navigationContent { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .25rem .55rem }
   #navigationContent > button:first-child { grid-column: 1 / -1 }
   .graph-viewport { min-height: 340px }

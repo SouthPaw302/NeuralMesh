@@ -23,6 +23,7 @@ const fixture = {
  ], coverage:'Synthetic graph fixture'
 };
 const requests = new Map(), submissions = [];
+let releaseResumeFixture=false;
 const owner = 'synthetic-browser-fixture-token';
 const runUrl = 'https://github.com/SouthPaw302/NeuralMesh/actions/runs/101';
 
@@ -51,7 +52,7 @@ const server = http.createServer(async(req,res)=>{
    if (req.method==='POST') {
     let raw='';
     for await (const chunk of req) raw+=chunk;
-    const body=JSON.parse(raw),id=randomUUID();
+    const body=JSON.parse(raw),id=body.clientRequestId??randomUUID();
     submissions.push(body);
     requests.set(id,body);
     return json(res,{id,status:'submitted'},202);
@@ -61,6 +62,7 @@ const server = http.createServer(async(req,res)=>{
    }
    const id=url.searchParams.get('id'),request=requests.get(id);
    if (!request) return json(res,{error:'Unknown fixture request'},404);
+   if (request.message==='Synthetic reload test'&&!releaseResumeFixture) return json(res,{status:'in_progress',runId:101,url:runUrl,activity:{running:1,finished:0,retryJobs:0}});
    return json(res,{status:'completed',runId:101,url:runUrl,journalStatus:'disabled',answer:answerFor(request,id)});
   }
   const pathname=url.pathname==='/'?'/index.html':url.pathname,filename=path.resolve(root,'.'+pathname);
@@ -246,8 +248,29 @@ try {
  await mobile.locator('#graphLibrary button').first().waitFor();
  assert(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  await mobile.locator('#graphLibrary button').first().click();
+ assert.equal(await mobile.locator('#monitorContent').isVisible(),false);
+ await mobile.locator('#openInspector').click();
  assert.equal(await mobile.locator('#monitorContent').isVisible(),true);
+ assert.notEqual(await mobile.locator('#monitor').evaluate(element=>getComputedStyle(element).position),'fixed');
  await mobile.screenshot({path:path.join(out,'neuralmesh-cabin-mobile.png')});
+ await mobile.keyboard.press('Escape');
+ assert.equal(await mobile.locator('#monitorContent').isVisible(),false);
+ assert.equal(await mobile.locator('#openInspector').evaluate(element=>element===document.activeElement),true);
+ const recovery=await newCabin({width:1280,height:800});
+ await recovery.locator('#prompt').fill('Synthetic reload test');
+ await recovery.locator('#send').click();
+ await waitForDOM('in-flight job',()=>recovery.locator('#progress').textContent(),text=>text.includes('1 running'));
+ const saved=await recovery.evaluate(()=>JSON.parse(sessionStorage.getItem('neuralmesh-pending-chat')));
+ assert.deepEqual(Object.keys(saved).sort(),['id','runId','started']);
+ await recovery.reload();
+ releaseResumeFixture=true;
+ await recovery.locator('#token').fill(owner);
+ await recovery.locator('#unlock').click();
+ await recovery.getByText('Synthetic final chat answer.').waitFor();
+ assert.equal(submissions.filter(body=>body.message==='Synthetic reload test').length,1);
+ assert.equal(await recovery.evaluate(()=>sessionStorage.getItem('neuralmesh-pending-chat')),null);
+ assert.equal(await page.locator('.research-results li').count(),6);
+ await fs.writeFile(path.join(out,'cabin-browser.json'),JSON.stringify({jobReload:true,duplicateDispatch:false,mobileInspectorInFlow:true,focusRestored:true,researchEntries:6},null,2));
  assert.deepEqual(errors,[]);
  console.log('Cabin desktop and mobile: chat, graph views and gestures, project feeds, knowledge tools, research, and session cleanup passed.');
 } finally {

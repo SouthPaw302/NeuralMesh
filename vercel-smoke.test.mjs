@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import handler from './api/mesh.js';
 import {seal} from './cloud/lib/protocol.mjs';
+import {browserHint,compareBrowserHint} from './cloud/lib/browser-route-hint.mjs';
 function request(headers={},query={health:'1'}){const res={code:null,body:null,setHeader(){},status(code){this.code=code;return this;},json(body){this.body=body;return this;}};return handler({method:'GET',headers,query},res).then(()=>res);}
 test('root Vercel API fails closed without credentials',async()=>{delete process.env.NEURALMESH_ACCESS_TOKEN;const r=await request();assert.equal(r.code,503);assert.match(r.body.error,/not configured/);});
 test('root Vercel API rejects unauthenticated calls',async()=>{process.env.NEURALMESH_ACCESS_TOKEN='test-token-not-for-production-123';const r=await request();assert.equal(r.code,401);delete process.env.NEURALMESH_ACCESS_TOKEN;});
@@ -50,10 +51,49 @@ test('poll matched runs directly, show the independent result early, and prefer 
  assert.match(calls[0],/\/actions\/runs\/101$/);
  run.status='completed';run.conclusion='success';
  assert.deepEqual((await request(headers,{id,runId:'101',skipPreview:'1'})).body.answer,final);
+ final.commit='b'.repeat(40);
+ assert.equal((await request(headers,{id,runId:'101',skipPreview:'1'})).code,503);
+ final.commit=sha;
  run.conclusion='failure';
  assert.deepEqual((await request(headers,{id,runId:'101',skipPreview:'1'})).body.answer,preview);
  run.path='.github/workflows/something-else.yml';
  assert.equal((await request(headers,{id,runId:'101'})).body.status,'awaiting-run');
+});
+
+test('concurrent duplicate submissions share one GitHub dispatch',async t=>{
+ const env={NEURALMESH_ACCESS_TOKEN:'offline-test-owner-token-123',NEURALMESH_BRIDGE_KEY:'b'.repeat(64),NEURALMESH_GITHUB_TOKEN:'mock-only'};
+ const saved=Object.fromEntries(Object.keys(env).map(key=>[key,process.env[key]]));
+ Object.assign(process.env,env);
+ t.after(()=>{for(const [key,value] of Object.entries(saved)){if(value===undefined)delete process.env[key];else process.env[key]=value;}});
+ let dispatches=0;
+ t.mock.method(globalThis,'fetch',async url=>{
+  if(new URL(url).pathname.endsWith('/dispatches')){dispatches++;return new Response(null,{status:204});}
+  return Response.json({workflow_runs:[]});
+ });
+ const clientRequestId='10cc10cc-6d3d-4e6d-8c61-508e77961dba';
+ async function submit(){
+  const res={setHeader(){},status(code){this.code=code;return this;},json(payload){this.body=payload;return this;}};
+  await handler({method:'POST',headers:{authorization:'Bearer '+env.NEURALMESH_ACCESS_TOKEN},body:{mode:'auto',message:'Synthetic chat',context:'',history:[],clientRequestId}},res);
+  return res;
+ }
+ const results=await Promise.all([submit(),submit()]);
+ assert.equal(dispatches,1);
+ for(const response of results){
+  assert.equal(response.code,202);
+  assert.equal(response.body.id,clientRequestId);
+ }
+});
+
+test('the optional routing comparison ignores stale checkpoints and private contexts',()=>{
+ const revision='a'.repeat(40),sha256='b'.repeat(64);
+ const hint={version:1,role:'coding',revision,checkpoint:sha256};
+ const q={mode:'auto',history:[],browserHint:{...hint,vector:[1]}};
+ assert.deepEqual(browserHint(q),hint);
+ assert.equal(compareBrowserHint(q,{revision},{sha256},'coding'),'agreed');
+ assert.equal(compareBrowserHint(q,{revision},{sha256},'generation'),'disagreed');
+ assert.equal(compareBrowserHint(q,{revision:'c'.repeat(40)},{sha256},'coding'),'stale-checkpoint');
+ assert.equal(compareBrowserHint({...q,context:'private context'},{revision},{sha256},'coding'),null);
+ assert.equal(browserHint({...q,browserHint:{...hint,role:'vision'}}),null);
 });
 
 test('candidate preview dispatches to its pinned revision and validates real job metadata',async t=>{

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {webcrypto} from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { runInNewContext } from 'node:vm';
@@ -22,7 +23,7 @@ function browserFixture(answer) {
   runInNewContext(studio, {
     document: { getElementById: get, createElement: element, querySelector: element, querySelectorAll: () => [] },
     localStorage: { getItem: () => null, removeItem() {} },
-    window: {}, URL, URLSearchParams, performance, setTimeout: callback => callback(),
+    window: {}, URL, URLSearchParams, performance, crypto:webcrypto, setTimeout: callback => callback(),
     fetch: async (path, options) => {
       if (options.method === 'POST') payloads.push(JSON.parse(options.body));
       const body = path.includes('?id=') ? {status:'completed',runId:123,answer} : {id:'test-run'};

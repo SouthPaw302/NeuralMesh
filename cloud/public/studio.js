@@ -2,6 +2,7 @@
 
 const $ = id => document.getElementById(id);
 const saved = 'neuralmesh-stage21-history', brain = 'neuralmesh-stage22-memory';
+const pendingJobKey='neuralmesh-pending-chat';
 const experienceOutbox = new Map();
 const inProgress = new Set(['submitted','awaiting-run','queued','waiting','pending','in_progress','result-pending']);
 let token = '', messages = [], session = 0, memory = [], feedback = [], lastQuestion = '';
@@ -16,7 +17,7 @@ async function api(path, options={}) {
   ...options, headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'}, cache:'no-store'
  });
  const result = await response.json();
- if (!response.ok) throw Error(result.error||'Request failed');
+ if (!response.ok) throw Object.assign(Error(result.error||'Request failed'),{status:response.status});
  return result;
 }
 
@@ -62,6 +63,24 @@ function syncControls() {
  $('brainGraphLoad').disabled=busy;
  document.querySelectorAll('[data-run-control]').forEach(button=>{button.disabled=busy;});
  $('evaluateFeedback').disabled=busy||!feedback.length;
+ $('resumeJob').disabled=busy;
+}
+
+function pendingJob(job) {
+ try {
+  if (job===null) return sessionStorage.removeItem(pendingJobKey);
+  if (job) return sessionStorage.setItem(pendingJobKey,JSON.stringify(job));
+  const savedJob=JSON.parse(sessionStorage.getItem(pendingJobKey)||'null');
+  if (/^[0-9a-f-]{36}$/.test(savedJob?.id)&&Number.isSafeInteger(savedJob.started)&&Date.now()-savedJob.started<30*60*1000) return savedJob;
+  sessionStorage.removeItem(pendingJobKey);
+ } catch {}
+ return null;
+}
+
+function showJob(state,detail='',resume=false) {
+ $('jobState').textContent=state;
+ $('jobDetail').textContent=detail;
+ $('resumeJob').hidden=!resume;
 }
 
 function renderMemory() {
@@ -152,9 +171,9 @@ function save() {
  }
 }
 
-function add(role,content,diagnosticOnly=false) {
+function add(role,content,diagnosticOnly=false,label) {
  messages.push(diagnosticOnly?{role,content,diagnosticOnly}:{role,content});
- line(role,content);
+ line(role,content,label);
  save();
 }
 
@@ -197,6 +216,7 @@ async function connect(event) {
   window.meshCabin?.show('chat',false);
   $('prompt').focus?.();
   feed('Workspace connected','mesh','activity');
+  if (pendingJob()) void resumeJob();
  } catch (error) {
   token='';
   $('loginStatus').textContent=error.message;
@@ -213,12 +233,15 @@ function lock() {
  researchBusy=false;
  sendingExperience=false;
  experienceOutbox.clear();
+ pendingJob(null);
+ showJob('No job in this tab.');
  journalStatus('Session locked · unsubmitted local records cleared');
  window.meshLocal?.stop();
  window.meshCabin?.reset();
  window.meshCabin?.connected(false);
  window.meshGraph?.clear();
  $('localEnabled').checked=false;
+ $('compareLocalRoute').checked=false;
  $('localLoad').disabled=false;
  $('localStatus').textContent='Off';
  banner('browserState','Off');
@@ -306,8 +329,8 @@ async function loadMiniLM() {
  try {
   const result=await window.meshLocal.warm();
   if (current===session&&$('localEnabled').checked) {
-   localStatus('MiniLM ready · '+(result.ms/1000).toFixed(2)+' s load','MiniLM ready');
-   feed('Browser MiniLM loaded','browser','tools');
+   localStatus(result.reused?'MiniLM ready · already in memory':'MiniLM ready · '+(result.ms/1000).toFixed(2)+' s load','MiniLM ready');
+   feed(result.reused?'Browser MiniLM reused':'Browser MiniLM loaded','browser','tools');
   }
  } catch {
   if (current===session&&$('localEnabled').checked) localStatus('MiniLM unavailable. Remote fallback is available.','Model unavailable');
@@ -350,7 +373,7 @@ function traceAnswer(answer,run) {
   request:answer.id,run,commit:answer.commit,role:answer.role,origin:answer.origin,learnedRoute:answer.route,
   models:answer.trace,inferenceMs:answer.inferenceMs,qualification:answer.qualification,plan:answer.plan,
   operations:answer.operations,cortexAttempts:answer.cortexAttempts,quality:answer.quality,
-  completion:answer.completion,learning:answer.learning,recalled:answer.recalled,cognition:answer.cognition,execution:answer.execution
+  completion:answer.completion,learning:answer.learning,recalled:answer.recalled,cognition:answer.cognition,execution:answer.execution,browserRouting:answer.browserRouting
  },null,2);
 }
 
@@ -360,7 +383,7 @@ function localResult(answer,message,elapsed) {
  traceAnswer({...answer,inferenceMs:elapsed},'Local');
  $('trace').textContent=JSON.stringify({...answer,execution:'browser',inferenceMs:elapsed},null,2);
  step(3);
- add('assistant',format(answer));
+ add('assistant',format(answer),false,'NeuralMesh · On this device');
  status('Complete · local');
  $('progress').textContent='No inference runner dispatched.';
  feed('Browser task completed','browser','activity');
@@ -379,7 +402,8 @@ function finishChat(answer,run,journal,message) {
  if (answer.learning?.candidates) $('learnStatus').textContent=JSON.stringify(answer.learning);
  traceAnswer(answer,run);
  step(3);
- add('assistant',format(answer),Boolean(answer.diagnosticOnly||answer.error||answer.quality?.length));
+ const fallback=answer.origin==='evidence-fallback'||answer.origin==='retained-independent';
+ add('assistant',format(answer),Boolean(answer.diagnosticOnly||answer.error||answer.quality?.length),fallback?'NeuralMesh · Fallback used':'NeuralMesh · Cloud');
  const state=resultState(answer);
  status(state.status);
  $('progress').textContent=state.progress;
@@ -391,9 +415,9 @@ function readable(state) {
   in_progress:'Running','result-pending':'Saving result',completed:'Worker finished'}[state]??String(state);
 }
 
-async function trackRemoteAnswer(id,current,{progress,previewReady=()=>{}}) {
- let runId,preview,previous;
- const until=Date.now()+30*60*1000;
+async function trackRemoteAnswer(id,current,{progress,previewReady=()=>{},runFound=()=>{},job}={}) {
+ let runId=job?.runId,preview,previous;
+ const until=(job?.started??Date.now())+30*60*1000;
  while (Date.now()<until) {
   await delay(8000);
   if (current!==session) return null;
@@ -408,6 +432,7 @@ async function trackRemoteAnswer(id,current,{progress,previewReady=()=>{}}) {
   }
   if (current!==session) return null;
   runId=result.runId??runId;
+  if (runId) runFound(runId);
   setRunLink($('runLink'),result.url);
   if (result.status!==previous&&inProgress.has(result.status)) feed('Task · '+readable(result.status),'mesh','activity');
   previous=result.status;
@@ -420,12 +445,67 @@ async function trackRemoteAnswer(id,current,{progress,previewReady=()=>{}}) {
   }
   if (result.answer) return {answer:result.answer,runId,journal:result.journalStatus};
   if (result.error) {
-   if (!preview) throw Error(result.error);
+   if (!preview) throw Object.assign(Error(result.error),{terminal:true});
    break;
   }
  }
  if (!preview) throw Error('Polling timed out. Open the GitHub run to check the request.');
  return {answer:preview,runId,journal:'unavailable',keptPreview:true};
+}
+
+async function trackChat(job,current,message='') {
+ let previewLine;
+ $('trace').textContent='Request '+job.id;
+ showJob('Cloud running','Waiting for GitHub to report progress.');
+ const result=await trackRemoteAnswer(job.id,current,{
+  job,
+  runFound(runId) {
+   if (job.runId!==runId) {job.runId=runId;pendingJob(job);}
+  },
+  progress(text,active,raw) {
+   status(text,active);
+   $('progress').textContent=text;
+   showJob(text);
+   if (['queued','waiting','pending'].includes(raw)) step(1);
+   if (raw==='in_progress') step(2);
+  },
+  previewReady(answer) {
+   previewLine=line('assistant',format(answer),'NeuralMesh · independent preview');
+   $('progress').textContent='Independent answer ready · waiting for review';
+  }
+ });
+ if (!result||current!==session) return;
+ previewLine?.remove();
+ pendingJob(null);
+ finishChat(result.answer,result.runId,result.journal,message);
+ if (result.keptPreview) $('progress').textContent='Independent answer kept';
+ const execution=result.answer.execution;
+ const detail=execution?[
+  Number.isInteger(execution.assigned)?`${execution.accepted??0} of ${execution.assigned} contributions accepted`:'',
+  execution.retried?`${execution.retried} retried`:'',
+  execution.recovered?`${execution.recovered} recovered`:''
+ ].filter(Boolean).join(' · '):$('progress').textContent;
+ showJob(result.keptPreview?'Independent answer kept':resultState(result.answer).status,detail);
+}
+
+function trackingError(error) {
+ if (error.terminal) pendingJob(null);
+ $('progress').textContent=error.message;
+ status('Error');
+ showJob('Tracking interrupted',error.message,Boolean(pendingJob()));
+ feed('Chat tracking interrupted','warning','activity');
+}
+
+async function resumeJob() {
+ const job=pendingJob(),current=session;
+ if (!job||busy||!token) return;
+ busy=true;
+ syncControls();
+ showJob('Resuming cloud job');
+ status('Resuming cloud job',true);
+ try {await trackChat(job,current);}
+ catch (error) {if (current===session) trackingError(error);}
+ finally {if (current===session) {busy=false;syncControls();}}
 }
 
 async function localChat(payload,current) {
@@ -440,12 +520,15 @@ async function localChat(payload,current) {
   } catch {
    if (current===session) localStatus('Local embedding failed; using authenticated remote fallback.','Embedding fallback');
   }
- } else if (window.meshLocal.ready&&payload.mode==='auto') {
-  window.meshLocal.route(payload.message).then(result=>{
-   if (current===session&&$('localEnabled').checked) localStatus('Local route hint: '+result.rank.map(row=>row.role).join(' / '),'MiniLM ready');
-  }).catch(()=>{});
  }
  return null;
+}
+
+async function addBrowserHint(payload) {
+ if (!$('compareLocalRoute').checked||!$('localEnabled').checked||!window.meshLocal?.ready||payload.mode!=='auto'||payload.context||payload.history.length||payload.memory.length||payload.feedback.length) return;
+ const suggestion=await Promise.race([window.meshLocal.route(payload.message).catch(()=>null),delay(200).then(()=>null)]);
+ const role=suggestion?.rank?.[0]?.role;
+ if (role&&$('localEnabled').checked) payload.browserHint={version:1,role,revision:suggestion.revision,checkpoint:suggestion.checkpoint};
 }
 
 async function sendChat() {
@@ -465,38 +548,31 @@ async function sendChat() {
  clearTrace();
  status('Submitting',true);
  $('progress').textContent='Dispatching the request…';
- let previewLine;
  try {
   const start=performance.now(),local=await localChat(payload,current);
   if (current!==session) return;
   if (local) {localResult(local,message,performance.now()-start);return;}
-  const task=await api('',{method:'POST',body:JSON.stringify(payload)});
+  await addBrowserHint(payload);
   if (current!==session) return;
-  step(0);
-  $('trace').textContent='Request '+task.id;
-  feed('Chat request submitted','mesh','activity');
-  const result=await trackRemoteAnswer(task.id,current,{
-   progress(text,active,raw) {
-    status(text,active);
-    $('progress').textContent=text;
-    if (['queued','waiting','pending'].includes(raw)) step(1);
-    if (raw==='in_progress') step(2);
-   },
-   previewReady(answer) {
-    previewLine=line('assistant',format(answer),'NeuralMesh · independent answer');
-    $('progress').textContent='Independent answer ready · waiting for review';
-   }
-  });
-  if (!result||current!==session) return;
-  previewLine?.remove();
-  finishChat(result.answer,result.runId,result.journal,message);
-  if (result.keptPreview) $('progress').textContent='Independent answer kept';
- } catch (error) {
-  if (current===session) {
-   $('progress').textContent=error.message;
-   status('Error');
-   feed('Chat request failed','warning','activity');
+  const job={id:crypto.randomUUID(),started:Date.now()};
+  payload.clientRequestId=job.id;
+  pendingJob(job);
+  try {
+   const task=await api('',{method:'POST',body:JSON.stringify(payload)});
+   if (current!==session) return;
+   job.id=task.id;
+   job.runId=task.runId;
+   pendingJob(job);
+  } catch (error) {
+   if (current!==session) return;
+   if (error.status>=400&&error.status<500) throw Object.assign(error,{terminal:true});
+   feed('Checking whether GitHub received the request','warning','activity');
   }
+  step(0);
+  feed('Chat request submitted','mesh','activity');
+  await trackChat(job,current,message);
+ } catch (error) {
+  if (current===session) trackingError(error);
  } finally {
   if (current===session) {busy=false;syncControls();}
  }
@@ -658,6 +734,7 @@ $('localLoad').onclick=loadMiniLM;
 $('researchRun').onclick=()=>runResearch();
 $('meshPilotRun').onclick=()=>runResearch('stage24-pilot');
 $('send').onclick=sendChat;
+$('resumeJob').onclick=resumeJob;
 $('brainGraphLoad').onclick=()=>runTool({message:'Second Brain: graph',destination:'brainGraphStatus',label:'Graph snapshot',graph:true});
 $('evaluateFeedback').onclick=()=>{
  if (feedback.length) return runTool({message:'Second Brain: learn',label:'Feedback evaluation',labels:[...feedback]});

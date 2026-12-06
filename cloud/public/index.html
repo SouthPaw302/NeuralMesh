@@ -94,7 +94,7 @@
           </section>
 
           <section id="view-brain" data-view="brain" class="view" hidden aria-labelledby="brain-title">
-            <div class="view-heading"><div><p class="eyebrow aqua">Knowledge</p><h1 id="brain-title" tabindex="-1">Second Brain</h1></div><button id="brainGraphLoad" type="button" class="primary">Load graph</button></div>
+            <div class="view-heading"><div><p class="eyebrow aqua">Knowledge</p><h1 id="brain-title" tabindex="-1">Second Brain</h1></div><div class="row"><button id="openInspector" type="button" aria-controls="monitorContent" aria-expanded="false">Inspector</button><button id="brainGraphLoad" type="button" class="primary">Load graph</button></div></div>
             <section id="brainGraphPanel" aria-label="Knowledge graph">
               <div class="graph-search">
                 <label for="brainFilter" class="sr-only">Find in graph</label><input id="brainFilter" type="search" placeholder="Find in loaded graph">
@@ -150,13 +150,27 @@
                 </form><button type="button" id="openContext">Open reference composer</button>
               </section>
             </div>
-            <div class="row links"><a href="https://github.com/SouthPaw302/NeuralMesh/actions/workflows/stage22-conversation-eval.yml" target="_blank" rel="noopener noreferrer">Conversation evaluator ↗</a><a href="https://github.com/SouthPaw302/NeuralMesh/actions" target="_blank" rel="noopener noreferrer">All experiments ↗</a></div>
+            <section aria-labelledby="researchEvidenceTitle">
+              <h2 id="researchEvidenceTitle">Experiment results</h2>
+              <ul class="research-results">
+                <li><a href="https://github.com/SouthPaw302/NeuralMesh/blob/main/docs/TWENTY_PARALLEL_RESULTS.md">20-runner trial</a><p>Both waves reached 20 overlapping jobs. The collective did not beat the strongest specialist on held-out error.</p></li>
+                <li><a href="https://github.com/SouthPaw302/NeuralMesh/blob/main/research_archive/CODEX_FULL_POST_ADVISORY_HANDOFF.md">Structured computation</a><p>The deterministic parser solved all six frozen structured cases. Model cooperation for that task family stayed a research result.</p></li>
+                <li><a href="https://github.com/SouthPaw302/NeuralMesh/blob/main/docs/STAGE24_GITHUB_RELEASE.md">Runner recovery and model partitioning</a><p>Portable CPU artifact replay passed. Native heterogeneous equivalence remains experimental.</p></li>
+                <li><a href="https://github.com/SouthPaw302/NeuralMesh/blob/main/docs/SPARSE20_RESULTS.md">Sparse cooperative learning</a><p>Peer-informed training increased held-out error by 0.48% against the matched independent control.</p></li>
+                <li><a href="https://github.com/SouthPaw302/NeuralMesh/blob/main/docs/ONE_EXPERIMENT_RESULT.md">Physics and retention</a><p>The canonical transfer experiment failed the predeclared retention gate. The original model was preserved.</p></li>
+                <li><a href="https://github.com/SouthPaw302/NeuralMesh/actions/workflows/stage22-conversation-eval.yml">Conversation evaluator</a><p>Fixed prompts and controls for comparing conversation behavior across revisions.</p></li>
+              </ul>
+            </section>
           </section>
 
           <section id="view-activity" data-view="activity" class="view" hidden aria-labelledby="activity-title">
             <div class="view-heading"><div><p class="eyebrow mint">Operations</p><h1 id="activity-title" tabindex="-1">Activity</h1></div><button id="recheckConnection" type="button">Check connection</button></div>
+            <section class="tool-card" aria-labelledby="jobTitle">
+              <h2 id="jobTitle">Latest job</h2><p id="jobState" role="status">No job in this tab.</p><p id="jobDetail" class="notice"></p>
+              <button id="resumeJob" type="button" hidden>Resume tracking</button>
+            </section>
             <details class="disclosure" open><summary>Session events</summary><ol class="feed-list" data-feed-list aria-label="Session events"></ol></details>
-            <details class="disclosure" open>
+            <details class="disclosure">
               <summary>Execution trace</summary>
               <dl class="trace-metrics"><div><dt>Role</dt><dd id="lastRole">—</dd></div><div><dt>Elapsed</dt><dd id="lastTime">—</dd></div><div><dt>Run</dt><dd id="lastRun">—</dd></div></dl>
               <a id="runLink" target="_blank" rel="noopener noreferrer" hidden>Open GitHub run ↗</a>
@@ -174,7 +188,8 @@
             <details class="disclosure" open>
               <summary>On-device processing</summary>
               <div class="row"><label class="check"><input type="checkbox" id="localEnabled"> Enable local processing</label><button id="localLoad" type="button">Load MiniLM</button><small id="localStatus" role="status">Off</small></div>
-              <p>Exact arithmetic can run locally. Load MiniLM for embeddings and routing hints.</p>
+              <p>Load MiniLM once to reuse it for embeddings and Public wiki searches.</p>
+              <label class="check"><input type="checkbox" id="compareLocalRoute"> Compare browser and cloud routing on eligible new chats</label>
             </details>
             <details class="disclosure" open>
               <summary>Browser facts and journal</summary>
@@ -208,9 +223,9 @@
               <p id="learnStatus" class="notice" role="status">Label a question after submitting it in Chat.</p>
             </details>
             <details class="disclosure">
-              <summary>Local Studio</summary>
-              <p>Open the device dashboard for local jobs, batch inference, and runtime tools when Studio is running on this computer.</p>
-              <a href="http://127.0.0.1:8765/" target="_blank" rel="noopener noreferrer">Open Local Studio ↗</a>
+              <summary>On-device Studio</summary>
+              <p>Use image and audio models, queued jobs, batch inference, scoped recall and read-only tools on this computer.</p>
+              <div class="row links"><a href="http://127.0.0.1:8765/" target="_blank" rel="noopener noreferrer">Open on-device Studio ↗</a><a href="https://github.com/SouthPaw302/NeuralMesh/blob/main/docs/STAGE20_OPERATIONAL_INTERFACE.md#start-locally" target="_blank" rel="noopener noreferrer">Start the local runtime ↗</a></div>
             </details>
             <div id="toolResult" class="result-text" role="status" hidden></div>
           </section>

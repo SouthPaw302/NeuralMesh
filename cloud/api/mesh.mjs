@@ -1,9 +1,11 @@
 import crypto from 'node:crypto';
 import {makeExperience,journalName,uuid} from '../lib/experience.mjs';
 import {isBrainWrite} from '../lib/brain-intent.mjs';
+import {browserHint} from '../lib/browser-route-hint.mjs';
 import {auth,key,seal,open,validate,validId,readZip} from '../lib/protocol.mjs';
 const repo='https://api.github.com/repos/SouthPaw302/NeuralMesh',wf='stage21-chat.yml';
 const stage25Ref='stage25/operational-mesh';
+const submissions=new Map();
 function targetRef(){
  const env=process.env;
  if(env.VERCEL_ENV==='preview'&&env.VERCEL_GIT_COMMIT_REF===stage25Ref){
@@ -23,7 +25,7 @@ async function findRun(workflow,title,runId,{ref,sha}){
  }
  for(let page=1;page<=3;page++){
   const list=await gh('/actions/workflows/'+workflow+'/runs?event=workflow_dispatch&branch='+encodeURIComponent(ref)+'&per_page=100&page='+page);
-  const run=list.workflow_runs.find(matches);
+  const run=list.workflow_runs.filter(matches).sort((a,b)=>a.id-b.id)[0];
   if(run)return run;
   if(list.workflow_runs.length<100)break;
  }
@@ -65,10 +67,33 @@ export default async function handler(req,res){res.setHeader('Cache-Control','no
   const packet=JSON.stringify({id:x.id,envelope:seal(x,k,x.id,'experience')});
   await gh('/actions/workflows/experience-intake.yml/dispatches',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ref,inputs:{packet}})});
   return send(res,202,{id:x.id,status:'queued',kind:'experience'});
- }if(['distributed-benchmark','stage24-pilot'].includes(body?.kind)){const id=crypto.randomUUID(),kind=body.kind,workflow=kind==='stage24-pilot'?'stage24-runner-pilot.yml':'stage13-reasoning.yml';await gh('/actions/workflows/'+workflow+'/dispatches',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ref,inputs:{research_id:id}})});return send(res,202,{id,status:'submitted',kind});}if(!body||typeof body!=='object')return send(res,400,{error:'Invalid request'});if(JSON.stringify(body).length>9000)return send(res,400,{error:'Request too large'});let q;try{q=validate({...body,id:crypto.randomUUID()});}catch{return send(res,400,{error:'Invalid task or context'});}
+ }if(['distributed-benchmark','stage24-pilot'].includes(body?.kind)){const id=crypto.randomUUID(),kind=body.kind,workflow=kind==='stage24-pilot'?'stage24-runner-pilot.yml':'stage13-reasoning.yml';await gh('/actions/workflows/'+workflow+'/dispatches',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ref,inputs:{research_id:id}})});return send(res,202,{id,status:'submitted',kind});}if(!body||typeof body!=='object')return send(res,400,{error:'Invalid request'});if(JSON.stringify(body).length>9000)return send(res,400,{error:'Request too large'});let q;try{
+  const {clientRequestId,...task}=body;
+  if(clientRequestId!==undefined&&!uuid(clientRequestId))throw Error('Invalid client request');
+  q=validate({...task,id:clientRequestId??crypto.randomUUID()});
+ }catch{return send(res,400,{error:'Invalid task or context'});}
  if(ref!=='main'&&isBrainWrite(q))return send(res,409,{error:'Second Brain writes are available on the production cabin'});
  delete q.expectedCommit;
- const payload=seal({...q,issued:Date.now(),...(target.sha?{expectedCommit:target.sha}:{})},k,q.id,'request');await gh('/actions/workflows/'+wf+'/dispatches',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ref,inputs:{request_id:q.id,envelope:payload,brain_write:isBrainWrite(q)?'true':'false'}})});return send(res,202,{id:q.id,status:'submitted'});}
+ const hint=browserHint(q);if(hint)q.browserHint=hint;else delete q.browserHint;
+ const dispatch=async()=>{
+  if(body.clientRequestId){
+   const existing=await findRun(wf,'NeuralMesh chat '+q.id,undefined,target);
+   if(existing)return {id:q.id,status:existing.status,runId:existing.id};
+  }
+  const payload=seal({...q,issued:Date.now(),...(target.sha?{expectedCommit:target.sha}:{})},k,q.id,'request');
+  await gh('/actions/workflows/'+wf+'/dispatches',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ref,inputs:{request_id:q.id,envelope:payload,brain_write:isBrainWrite(q)?'true':'false'}})});
+  return {id:q.id,status:'submitted'};
+ };
+ if(!body.clientRequestId)return send(res,202,await dispatch());
+ const submissionKey=ref+':'+(target.sha??'')+':'+q.id;
+ const now=Date.now();
+ for(const [entry,value] of submissions)if(value.expires<now)submissions.delete(entry);
+ if(!submissions.has(submissionKey)){
+  if(submissions.size>=128)return send(res,429,{error:'Too many pending submissions'});
+  const result=dispatch().catch(error=>{submissions.delete(submissionKey);throw error;});
+  submissions.set(submissionKey,{result,expires:now+60000});
+ }
+ return send(res,202,await submissions.get(submissionKey).result);}
  if(req.method!=='GET'){res.setHeader('Allow','GET, POST');return send(res,405,{error:'Method not allowed'});}
  if(req.query.health==='1'){const workflow=await gh('/actions/workflows/'+wf);if(workflow.state!=='active')return send(res,503,{error:'Research workflow is not active'});return send(res,200,{status:'configured',mode:'research',workflow:wf,ref,commit:target.sha??process.env.VERCEL_GIT_COMMIT_SHA??null});}
  const runId=req.query.runId;if(runId!==undefined&&(typeof runId!=='string'||!/^\d{1,16}$/.test(runId)))return send(res,400,{error:'Invalid run id'});

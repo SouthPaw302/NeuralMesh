@@ -38,12 +38,23 @@ async function exclusive(label,fn){if(busy)throw fail(409,'operation already run
 async function atomic(file,value){const tmp=file+'.'+crypto.randomUUID()+'.tmp';await fs.writeFile(tmp,JSON.stringify(value)+'\n',{mode:0o600});await fs.rename(tmp,file);}
 function taskView(s,j){const rec=j.status==='completed'?s.memory.records.find(r=>r.content.id==='runtime:'+j.task.id):null;return {id:j.task.id,status:j.status,deliveries:j.deliveries,roles:j.task.clauses.map(c=>c.specialist??c.recall??'legacy-auto'),result:rec?.content.receipt.payload.outputs.map(o=>{const p=unwrap(o.packet);return {role:p.role,text:p.text,status:p.status,native:p.native,record_id:p.record_id};})??null};}
 function summary(){const s=store.read();return {status:'ok',busy,records:s.memory.records.length,root:s.memory.root,originalRecords:source.memory.records.length,models:roles.map(role=>({role,bytes:models[role].bytes??Object.values(models[role].artifacts).reduce((n,x)=>n+x.bytes,0)})),catalogEntries:catalog.payload.items.length,catalogScope:'committed source catalog; live results available through queue recall',learning:{acceptedEvents:accepted.payload.events.length,candidateEvents:candidate.payload.events.length,acceptedSha:accepted.sha256,candidateSha:candidate.sha256},policy:selectedPolicy,toolsEnabled:Boolean(gateway),jobs:s.jobs.map(j=>({id:j.task.id,status:j.status,roles:j.task.clauses.map(c=>c.specialist??c.recall??'legacy-auto')})).reverse().slice(0,60),lastBatch:lastBatch?{jobs:lastBatch.plan.payload.allocation.jobs.length,tasks:lastBatch.receipts.reduce((n,r)=>n+r.payload.outputs.length,0)}:null};}
-async function routeClause(q){req(q&&typeof q==='object','invalid clause');if(q.recall)return q;req(clean(q.instruction,500),'instruction required');const role=q.specialist??classify(accepted,await vector(q.instruction));req(roles.includes(role),'invalid specialist');return {...q,specialist:role};}
+async function routeClause(q){
+ req(q&&typeof q==='object','invalid clause');
+ if(q.recall)return q;
+ req(clean(q.instruction,500),'instruction required');
+ const hasImage=Object.hasOwn(q,'image'),hasAudio=Object.hasOwn(q,'audio');
+ req(!(hasImage&&hasAudio)&&!(Object.hasOwn(q,'text')&&(hasImage||hasAudio)),'supply exactly one input');
+ const mediaRole=hasImage?'vision':hasAudio?'audio':null;
+ req(!mediaRole||!q.specialist||q.specialist===mediaRole,'specialist modality mismatch');
+ const role=q.specialist??mediaRole??classify(accepted,await vector(q.instruction));
+ req(roles.includes(role),'invalid specialist');
+ return {...q,specialist:role};
+}
 async function submit(t){req(t&&Array.isArray(t.clauses)&&t.clauses.length>=1&&t.clauses.length<=4,'invalid clauses');const clauses=[];for(const q of t.clauses)clauses.push(await routeClause(q));return store.submit(taskInput({id:t.id,clauses}));}
 async function runOne(){const t=store.claim();if(!t)return {claimed:false};try{const r=await work(t);const j=store.finish(t,r);return taskView(store.read(),store.read().jobs.find(x=>x.task.id===j.id));}catch(e){store.reject(t);throw e;}}
 async function planBatch(b){req(Array.isArray(b.tasks)&&b.tasks.length>=1&&b.tasks.length<=20,'batch requires 1–20 tasks');const rows=[];for(const q of b.tasks){req(clean(q.instruction,500),'instruction required');const v=await vector(q.instruction),role=classify(accepted,v);rows.push({role,vector:v,task:normalizeResourceTask(q,role)});}const limits=b.limits??{workers:20,totalBytes:5000000000,jobBytes:2000000000,workUnits:4096,batch:2};return makePlan(rows,accepted,limits);}
 async function body(req){let bytes=0;const chunks=[];for await(const c of req){bytes+=c.length;if(bytes>1500000)throw fail(413,'body too large');chunks.push(c);}try{return JSON.parse(Buffer.concat(chunks).toString('utf8'));}catch{throw fail(400,'invalid JSON');}}
-const staticFiles={'/':['studio/index.html','text/html; charset=utf-8'],'/studio.js':['studio/studio.js','text/javascript; charset=utf-8'],'/studio.css':['studio/studio.css','text/css; charset=utf-8']};
+const staticFiles={'/':['studio/index.html','text/html; charset=utf-8'],'/studio.js':['studio/studio.js','text/javascript; charset=utf-8'],'/studio.css':['studio/studio.css','text/css; charset=utf-8'],'/cabin-view.webp':['../cloud/public/cabin-view.webp','image/webp']};
 const server=http.createServer(async(request,response)=>{
  const send=(status,data,type='application/json; charset=utf-8')=>{response.writeHead(status,{'content-type':type,'cache-control':'no-store','x-content-type-options':'nosniff','referrer-policy':'no-referrer','content-security-policy':"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'"});response.end(type.startsWith('application/json')?JSON.stringify(data):data);};
  try{

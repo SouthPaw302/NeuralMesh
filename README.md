@@ -1,5 +1,7 @@
 # NeuralMesh
 
+The [hosted cabin](https://neuralmesh-ten.vercel.app/) runs the owner-authenticated GitHub mesh. Start with the [capability map](docs/CABIN_CAPABILITIES.md) for the hosted, on-device, and research entry points. The sections below document earlier stages and their evidence.
+
 **Consolidated research release:** [Step 10 closeout, evidence and limitations](research_archive/STEP10_RELEASE.md). Step 9's offline source-grounding pilot passed; Auto mode now includes an explicit dated public science lookup (e.g. `Science: Mars orbital period`). Free-form retrieval remains experimental. Steps 7–8 remain suspended.
 
 **Active project contract:** [One reproducible experiment and a fixed stopping rule](docs/ONE_EXPERIMENT.md). The stable tested research foundation is on `main`. [The canonical replication](docs/ONE_EXPERIMENT_RESULT.md) rebuilt the exact model from source and improved all nine aggregate seed scores, but **failed strict no-forgetting acceptance** because familiar linear and turning motion regressed. The parent remains protected; the historical failed trust-gating attempts are closed, not promoted.

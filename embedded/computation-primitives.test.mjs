@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import fs from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
 import {arithmetic,hash,wrap,unwrap} from './computation-primitives.mjs';
 const read=async p=>JSON.parse(await fs.readFile(new URL(p,import.meta.url),'utf8'));
 test('restricted Stage 13 grammar evaluates exact integers and rejects arbitrary code',()=>{
@@ -22,7 +23,7 @@ test('historical Stage 13 dependency replay reproduces all five verified results
  const cwd=process.cwd();
  // Stage 13 binds historical receipts to the original run and commit, and
  // model-lock readers expect embedded/ as the working directory.
- process.chdir(new URL('.',import.meta.url).pathname);
+ process.chdir(fileURLToPath(new URL('.',import.meta.url)));
  process.env.GITHUB_RUN_ID=packets[0].payload.run;
  process.env.GITHUB_SHA=packets[0].payload.commit;
  try{

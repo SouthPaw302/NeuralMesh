@@ -17,12 +17,13 @@ on:
         default: 'false'
         type: string
   push:
-    branches: [deploy/stage21-cloud, fix/connect-mesh-chat, optimize/mesh-cognition, stage25/operational-mesh]
+    branches: [deploy/stage21-cloud, fix/connect-mesh-chat, optimize/mesh-cognition, stage25/operational-mesh, finish/cabin-integration]
     paths: ['cloud/**', 'embedded/cloud-chat.mjs', 'embedded/mesh-chat-*.mjs', 'embedded/resource-allocation.mjs', 'embedded/runner-capabilities.mjs', 'embedded/stage25-evidence.mjs', 'research_archive/stage24/**', '.github/workflows/stage21-chat.yml']
   pull_request:
     branches: [main]
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: stage21-${{ github.event_name }}-${{ inputs.request_id || github.ref }}
   cancel-in-progress: false
@@ -60,8 +61,9 @@ jobs:
           NEURALMESH_BRIDGE_KEY: ${{ github.event_name == 'workflow_dispatch' && secrets.NEURALMESH_BRIDGE_KEY || '' }}
           MESH_REQUEST_ID: ${{ inputs.request_id }}
           MESH_ENVELOPE: ${{ inputs.envelope }}
+          GH_TOKEN: ${{ github.event_name == 'workflow_dispatch' && github.token || '' }}
           BRAIN_WRITE: ${{ inputs.brain_write }}
-          MESH_SYNTHETIC: ${{ github.event_name == 'push' && (github.ref == 'refs/heads/fix/connect-mesh-chat' || github.ref == 'refs/heads/optimize/mesh-cognition' || github.ref == 'refs/heads/stage25/operational-mesh') && 'true' || 'false' }}
+          MESH_SYNTHETIC: ${{ github.event_name == 'push' && (github.ref == 'refs/heads/fix/connect-mesh-chat' || github.ref == 'refs/heads/optimize/mesh-cognition' || (github.ref == 'refs/heads/stage25/operational-mesh' || github.ref == 'refs/heads/finish/cabin-integration')) && 'true' || 'false' }}
         run: node embedded/mesh-chat-gate.mjs
       - if: github.event_name != 'workflow_dispatch'
         run: node --check cloud/api/mesh.mjs && node --check embedded/cloud-chat.mjs && node --check cloud/public/studio.js
@@ -279,7 +281,7 @@ jobs:
 
   mesh-control:
     needs: mesh-plan
-    if: github.event_name == 'push' && github.ref == 'refs/heads/stage25/operational-mesh' && needs.mesh-plan.outputs.control_slots != '[]'
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/stage25/operational-mesh' || github.ref == 'refs/heads/finish/cabin-integration') && needs.mesh-plan.outputs.control_slots != '[]'
     name: Unbatched control / ${{ matrix.slot }}
     continue-on-error: true
     strategy:
@@ -580,20 +582,20 @@ jobs:
         with:
           name: 'cortex-baseline-${{ github.run_attempt }}'
           path: ${{ runner.temp }}/cortex-baseline
-      - if: github.event_name == 'push' && github.ref == 'refs/heads/stage25/operational-mesh'
+      - if: github.event_name == 'push' && (github.ref == 'refs/heads/stage25/operational-mesh' || github.ref == 'refs/heads/finish/cabin-integration')
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         continue-on-error: true
         with:
           pattern: 'mesh-control-${{ github.run_attempt }}-*'
           path: ${{ runner.temp }}/mesh-control
           merge-multiple: true
-      - if: github.event_name == 'push' && github.ref == 'refs/heads/stage25/operational-mesh'
+      - if: github.event_name == 'push' && (github.ref == 'refs/heads/stage25/operational-mesh' || github.ref == 'refs/heads/finish/cabin-integration')
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         continue-on-error: true
         with:
           pattern: 'mesh-attempt-${{ github.run_attempt }}-1-*'
           path: ${{ runner.temp }}/mesh-initial
-      - if: github.event_name == 'push' && github.ref == 'refs/heads/stage25/operational-mesh'
+      - if: github.event_name == 'push' && (github.ref == 'refs/heads/stage25/operational-mesh' || github.ref == 'refs/heads/finish/cabin-integration')
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         continue-on-error: true
         with:
@@ -607,7 +609,7 @@ jobs:
           npm install --no-audit --no-fund --onnxruntime-node-install-cuda=skip
       - working-directory: embedded
         run: node mesh-chat-runtime.mjs synthesize
-      - if: ${{ !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/stage25/operational-mesh' }}
+      - if: ${{ !cancelled() && github.event_name == 'push' && (github.ref == 'refs/heads/stage25/operational-mesh' || github.ref == 'refs/heads/finish/cabin-integration') }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: stage25-observed-${{ github.run_attempt }}
