@@ -4,7 +4,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {test} from 'node:test';
 import {wrap} from './computation-primitives.mjs';
-import {workerCoverage} from './mesh-chat-bus.mjs';
+import {quorumDecision,workerCoverage} from './mesh-chat-bus.mjs';
 import {meshPolicy} from './mesh-chat-contract.mjs';
 import {chooseCortex} from './mesh-chat-cortex.mjs';
 import {issueLeases,verifyLeases,admitPackets,replacementJobs,finalizedWorkers} from './mesh-chat-operations.mjs';
@@ -76,6 +76,19 @@ test('source-free assistance requires an analytical policy and a passing answer'
  assert.equal(chooseCortex(question,baseline,assisted,{analytical:true}).winner,assisted);
  assert.equal(chooseCortex(question,baseline,assisted,{sources:[]}).winner,baseline);
  assert.equal(chooseCortex(question,baseline,{...assisted,flags:['unsupported-source-citation']},{analytical:true}).winner,baseline);
+});
+
+test('an off-topic review cannot overrule two relevant independent reviewers',()=>{
+ const rows=['intent','reason','knowledge','application','critique'].map(group=>({group,accepted:true}));
+ const reviews=[
+  {slot:'0',role:'coding',accepted:true,text:'A shared queue pools capacity.',vector},
+  {slot:'3',role:'generation',accepted:true,text:'A shared queue can spread load over idle workers.',vector},
+  {slot:'1',role:'generation',accepted:true,text:'Plants need water.',vector:[0,1,...Array(382).fill(0)]}
+ ];
+ const question=q('Compare shared and independent queues.');
+ assert(quorumDecision(question,rows,reviews,vector).reasons.includes('low-topic-relevance'));
+ assert.deepEqual(quorumDecision(question,rows,reviews,vector,rows.length,{analytical:true}).reasons,[]);
+ assert(quorumDecision(question,rows,reviews.slice(1),vector,rows.length,{analytical:true}).reasons.includes('insufficient-review-quorum'));
 });
 
 test('evidence verification rejects changes to the report and to its attached files',async t=>{

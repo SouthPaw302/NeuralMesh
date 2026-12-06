@@ -18,7 +18,7 @@ on:
         type: string
   push:
     branches: [deploy/stage21-cloud, fix/connect-mesh-chat, optimize/mesh-cognition, stage25/operational-mesh]
-    paths: ['cloud/**', 'embedded/cloud-chat.mjs', 'embedded/mesh-chat-*.mjs', 'embedded/resource-allocation.mjs', 'embedded/runner-capabilities.mjs', '.github/workflows/stage21-chat.yml']
+    paths: ['cloud/**', 'embedded/cloud-chat.mjs', 'embedded/mesh-chat-*.mjs', 'embedded/resource-allocation.mjs', 'embedded/runner-capabilities.mjs', 'embedded/stage25-evidence.mjs', 'research_archive/stage24/**', '.github/workflows/stage21-chat.yml']
   pull_request:
     branches: [main]
 permissions:

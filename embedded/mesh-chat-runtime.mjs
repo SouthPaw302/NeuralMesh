@@ -234,12 +234,16 @@ async function getWorkers(w,p){
 }
 async function reviewContribution(w,p,rows,r,graph,manifestSha,escalation=false){
  const start=Date.now(),slot=r.id;
+ const analytical=p.policy.mode==='analytical';
  const route=reviewRoute(graph,p.tasks,rows,r,p.reviewFocus[slot]);
- const peerData=reviewEvidence(p.records,p.tasks,rows,route,meshTier(p.q)===8?380:500);
- const reviewInstruction=slot==='2'&&exampleRequested(p.q)?'Evaluate the prior example and incoming peer evidence. Correct or replace it with one concrete applicable real example. Explain why it illustrates the question.':r.focus+' Revise the claim under review using the evidence. For a competing claim, identify the source that settles the disagreement or state what remains uncertain.';
+ const peerData=reviewEvidence(p.records,p.tasks,rows,route,analytical?140:meshTier(p.q)===8?380:500);
+ const reviewInstruction=analytical?'Answer the user’s question directly in two or three complete sentences. State a mechanism and relate it to the question.'+(exampleRequested(p.q)?' Give a concrete real example and explain how it works.':''):
+  slot==='2'&&exampleRequested(p.q)?'Evaluate the prior example and incoming peer evidence. Correct or replace it with one concrete applicable real example. Explain why it illustrates the question.':r.focus+' Revise the claim under review using the evidence. For a competing claim, identify the source that settles the disagreement or state what remains uncertain.';
  let text='',vector=null,failed=false;
  try{
-  text=completeText(await generate(r.role,reviewInstruction+' '+safeInstruction,data(p.q,p.records)+'\n\nPeer contributions:\n'+peerData,meshTier(p.q)===8?160:260));
+  const notes=analytical?'Tentative observations. Use useful details and omit discussion of the notes.':'Peer contributions:';
+  text=completeText(await generate(r.role,reviewInstruction+' '+safeInstruction,data(p.q,analytical?[]:p.records)+'\n\n'+notes+'\n'+peerData,analytical?128:meshTier(p.q)===8?160:260));
+  if(analytical&&/^(?:\s*(?:peer contributions|the (?:current |original )?(?:user )?question (?:asks|is asking)|(?:re|sub)mission|review of))\b/i.test(text))text='';
   if(text)vector=await encode(await load('embedding'),text);
  }catch{failed=true;text='';vector=null;}
  const packet=wrap({schema:'neuralmesh-chat-packet-v1',run,commit,runAttempt,request:id,planHash:w.sha256,phase:'review',slot,role:r.role,model:modelId(r.role),accepted:!!text,text,encoder:modelId('embedding'),vector,manifestSha,dependencies:rows.map(x=>x.sha256),selected:route.selected,synapticTarget:route.target,synapticEdges:route.edges,ms:Date.now()-start,failed});
@@ -309,13 +313,13 @@ async function synthesize(){
    catch{missingReviews.push(slot);}
   }
  }
- let quorum=quorumDecision(p.q,rows,reviews,p.vector,p.tasks.length);
+ let quorum=quorumDecision(p.q,rows,reviews,p.vector,p.tasks.length,{analytical});
  while(canAssist&&quorum.next!==null&&p.deadline-Date.now()>180_000){
   const r=reviewersFor(p.q).find(x=>x.id===quorum.next);assert(r);
   const packet=await reviewContribution(w,p,rows,r,graph,manifestSha,true);
   reviews.push(validatedReview(packet,w,p,rows,r,graph,manifestSha));
   escalations.push({slot:r.id,reasons:quorum.reasons});
-  quorum=quorumDecision(p.q,rows,reviews,p.vector,p.tasks.length);
+  quorum=quorumDecision(p.q,rows,reviews,p.vector,p.tasks.length,{analytical});
  }
  let assisted=null,selectedSlots=[],assistFlags=[];
  if(canAssist&&!quorum.reasons.length&&p.deadline-Date.now()>60_000){

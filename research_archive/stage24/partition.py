@@ -154,6 +154,7 @@ def split(model_path, folder, fixtures=None):
         elif item=="token_type_ids":inputs[item]=np.zeros_like(ids)
         else:raise ValueError("Unexpected model input")
     fixture_sha=None
+    fixture_metrics=None
     if fixtures:
         cases=json.loads(fixtures.read_text())
         assert cases["schema"]=="stage25-minilm-fixtures-v1" and cases["revision"]==lock["revision"]
@@ -173,7 +174,10 @@ def split(model_path, folder, fixtures=None):
     if fixtures:
         single={x.name:np.array(cases["single"][x.name],dtype=np.int64) for x in full.get_inputs()}
         unpadded=full.run(outputs,single)[0]
-        np.testing.assert_allclose(pooled(gold[0],inputs["attention_mask"])[0],pooled(unpadded,single["attention_mask"])[0],rtol=1e-4,atol=1e-4)
+        batch_vector=pooled(gold[0],inputs["attention_mask"])[0]
+        single_vector=pooled(unpadded,single["attention_mask"])[0]
+        fixture_metrics={"padding_batch_max_abs_difference":float(np.max(np.abs(batch_vector-single_vector))),
+                         "padding_batch_agreement":bool(np.allclose(batch_vector,single_vector,rtol=1e-4,atol=1e-4))}
     del full
     chosen=None
     for _,cut,name,lb,rb,shared in sorted(candidates)[:16]:
@@ -197,10 +201,19 @@ def split(model_path, folder, fixtures=None):
             sa=session(folder/"left.onnx",backend)
             activation=sa.run(boundary,{x.name:inputs[x.name] for x in sa.get_inputs()})[0]
             assert activation.dtype==np.float32 and activation.shape==(*ids.shape,384)
+            if fixtures:
+                short_activation=sa.run(boundary,{x.name:single[x.name] for x in sa.get_inputs()})[0]
             del sa
             sb=session(folder/"right.onnx",backend)
             feed={**inputs,name:activation}
             result=sb.run(outputs,{x.name:feed[x.name] for x in sb.get_inputs()})
+            if fixtures:
+                short_feed={**single,name:short_activation}
+                short_result=sb.run(outputs,{x.name:short_feed[x.name] for x in sb.get_inputs()})[0]
+                np.testing.assert_allclose(unpadded,short_result,rtol=1e-4,atol=1e-4)
+                short_vector=pooled(short_result,single["attention_mask"])[0]
+                np.testing.assert_allclose(single_vector,short_vector,rtol=1e-4,atol=1e-4)
+                fixture_metrics["single_split_max_abs_difference"]=float(np.max(np.abs(single_vector-short_vector)))
             del sb
             for expected,actual in zip(gold,result):
                 np.testing.assert_allclose(expected,actual,rtol=1e-4,atol=1e-4)
@@ -215,7 +228,7 @@ def split(model_path, folder, fixtures=None):
           "cut":cut,"nodes":len(nodes),"boundary":boundary,"shared_initializer_bytes":shared,"right_inputs":right,"outputs":outputs,
           "left_sha":sha(folder/"left.onnx"),"right_sha":sha(folder/"right.onnx"),"inputs_sha":sha(folder/"inputs.npz"),
           "left_bytes":(folder/"left.onnx").stat().st_size,"right_bytes":(folder/"right.onnx").stat().st_size,
-          "fixture_sha":fixture_sha}
+          "fixture_sha":fixture_sha,"fixture_metrics":fixture_metrics}
     (folder/"partition.json").write_text(json.dumps(meta))
     print(json.dumps(meta))
 

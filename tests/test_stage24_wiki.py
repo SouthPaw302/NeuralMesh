@@ -1,5 +1,6 @@
 import tempfile
 import unittest
+from contextlib import closing
 from pathlib import Path
 from neural_mesh.second_brain import initialize, connect
 from neural_mesh.second_brain.maintenance import writer, graph
@@ -12,7 +13,7 @@ class WikiTest(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         self.path=Path(self.tmp.name)/"brain.sqlite3"
         initialize(self.path)
-        with writer(self.path) as db:
+        with closing(writer(self.path)) as db, db:
             db.execute("INSERT INTO projects VALUES(?,?,?,?,?,?,?,?,?,?)",("p","repo","NeuralMesh","public","main","a"*40,1,"https://github.com/SouthPaw302/NeuralMesh","test","2026-12-06"))
         self.assertEqual(ingest(self.path,commit="a"*40),11)
     def test_versions_scope_and_idempotency(self):

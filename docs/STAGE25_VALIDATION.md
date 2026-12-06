@@ -16,6 +16,8 @@ Use the owner sign-in on the protected preview. Send the public fixtures through
 
 The recovery fixture is confined to the candidate branch. Its first allocated batch fails before uploading. The synthetic push validates the same mechanism with the existing collective-intelligence fixture and measures an unbatched control on the same allocated slots. The partition pilot verifies cross-job recovery on the pinned portable backend and compares pooled vectors on tokenized short, padded, truncated, and batched cases.
 
+Partition parity compares full and split inference at the same input shape. The pilot records the full model's separate padding and batch-shape control, with the same tolerance and its observed agreement, so changes caused by token batching stay visible in the evidence.
+
 ## Evidence
 
 GitHub Actions uploads SHA-256 sidecars with its evidence. The synthetic routing and synthesis reports are partial until authenticated browser results and paired answer ratings are recorded. The cabin journal report is partial until signed-in desktop and mobile cases and isolated database readback are recorded. Attach sanitized observations to the relevant report and retain the verified workflow run and attempt. Keep credentials, private payloads, and source text out of evidence.
