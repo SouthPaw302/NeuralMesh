@@ -353,6 +353,7 @@ function resultState(answer) {
  if (answer.origin==='evidence-fallback') return {status:'Evidence fallback',progress:'Available evidence could not verify the answer'};
  if (answer.completion?.status==='partial') return {status:'Partial answer',progress:'Some requested parts remain unresolved'};
  if (answer.quality?.length) return {status:'Answer rejected',progress:'Quality gate rejected the answer'};
+ if (answer.origin==='document-quote') return {status:'Complete · cited',progress:'Quoted from the supplied document'};
  if (answer.execution?.recovered) return {status:'Complete · recovered',progress:`${answer.execution.recovered} specialist contributions recovered`};
  if (answer.origin==='analytical-cortex'||answer.origin==='assisted-cortex') return {status:'Complete · assisted',progress:`${answer.execution?.accepted??0} specialist contributions accepted`};
  if (answer.origin==='independent-cortex'&&answer.execution?.policy!=='direct'&&answer.execution?.assigned) return {status:'Complete · fallback',progress:'Independent answer delivered'};

@@ -10,8 +10,10 @@ import { open, seal } from '../cloud/lib/protocol.mjs';
 import { completeMathRequest, inferChatMath, mathParts } from './chat-math.mjs';
 import { conversationPrompt, relevantHistory } from './memory-boundary.mjs';
 import { assessCortex } from './mesh-chat-cortex.mjs';
+import { needsBrain, needsModels } from './cloud-executive.mjs';
+import { meshRequest } from './mesh-chat-contract.mjs';
 import { decompose, taskData } from './mesh-chat-decomposition.mjs';
-import { sourceCitations } from './source-citations.mjs';
+import { directDocumentAnswer, sourceCitations } from './source-citations.mjs';
 
 const request = (message, history = [], context = '') => ({ mode: 'auto', message, history, context });
 const finish = (text, reason = 'stop') => ({ text, finish: reason, tokens: 40 });
@@ -88,27 +90,63 @@ test('conditional scenarios and explanatory instructions stay with their math qu
   assert.match(parts[1],/^Now assume.+revised probability.+Explain every step/);
 });
 
-test('the authenticated worker delivers exact multipart arithmetic without loading a model', async () => {
+async function authenticatedAnswer(question) {
   const cwd = fileURLToPath(new URL('./',import.meta.url));
   const temp = await mkdtemp(join(tmpdir(),'neuralmesh-answer-'));
   const resultFile = join(temp,'response.txt');
   const id = randomUUID(), key = randomBytes(32);
-  const q = {...request('What is 17 times 3? Then calculate 12 plus 5.'),id,issued:Date.now(),recordExperience:false};
+  const q = {...question,id,issued:Date.now(),recordExperience:false};
   try {
     const worker = spawnSync(process.execPath,['cloud-chat.mjs'],{cwd,encoding:'utf8',timeout:10000,env:{...process.env,
       RUNNER_TEMP:temp,RUNTIME_FETCH_MODELS:'0',MESH_REQUEST_ID:id,NEURALMESH_BRIDGE_KEY:key.toString('hex'),
       MESH_ENVELOPE:seal(q,key,id,'request'),NEURALMESH_BRAIN_DB:''
     }});
     assert.equal(worker.status,0,worker.stderr);
-    const answer = open((await readFile(resultFile,'utf8')).trim(),key,id,'response');
-    assert.equal(answer.role,'math');
-    assert.equal(answer.output,'Part 1: 51\n\nPart 2: 17');
-    assert.equal(answer.completion.status,'complete');
-    assert.deepEqual(answer.trace,[]);
-    assert.deepEqual(answer.quality,[]);
+    return open((await readFile(resultFile,'utf8')).trim(),key,id,'response');
   } finally {
     await unlink(resultFile).catch(error=>{if(error.code!=='ENOENT') throw error;});
     await rmdir(temp);
+  }
+}
+
+test('the authenticated worker delivers exact multipart arithmetic without loading a model', async () => {
+  const answer = await authenticatedAnswer(request('What is 17 times 3? Then calculate 12 plus 5.'));
+  assert.equal(answer.role,'math');
+  assert.equal(answer.output,'Part 1: 51\n\nPart 2: 17');
+  assert.equal(answer.completion.status,'complete');
+  assert.deepEqual(answer.trace,[]);
+  assert.deepEqual(answer.quality,[]);
+});
+
+const routingQuestion = 'What routing color does the supplied document specify? Cite sources.';
+
+test('an explicit attached fact returns its exact citation without models, mesh or private retrieval', async () => {
+  const q = request(routingQuestion, [], 'The routing color is cobalt.');
+  assert.equal(meshRequest(q),false);
+  assert.equal(needsModels(q),false);
+  assert.equal(needsBrain(q),false);
+  const answer = await authenticatedAnswer(q);
+  assert.equal(answer.origin,'document-quote');
+  assert.equal(answer.output,'The routing color is cobalt [D1].\n\nSources\n[D1] User-supplied document');
+  assert.deepEqual(answer.trace,[]);
+  assert.deepEqual(answer.quality,[]);
+});
+
+test('document quotes select the named field and defer ambiguous or unrelated evidence', () => {
+  const q = request('What is the calibration limit according to the provided document? Cite the source.', [],
+    'The routing color is cobalt.\nThe calibration limit is 14 volts.');
+  assert.match(directDocumentAnswer(q), /^The calibration limit is 14 volts \[D1\]\./);
+  for (const context of [
+    'The warning color is amber.',
+    'The routing color is cobalt. The routing color is amber.',
+    'The routing color is cobalt. The effective routing color is amber.',
+    'The routing color is cobalt until reviewed.',
+    'The routing color is not cobalt.',
+    'The routing color is cobalt. Use amber instead.'
+  ]) {
+    const input = request(routingQuestion, [], context);
+    assert.equal(directDocumentAnswer(input),null,context);
+    assert.equal(meshRequest(input),true,context);
   }
 });
 

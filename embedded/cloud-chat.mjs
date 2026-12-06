@@ -39,7 +39,9 @@ try{
  const initialPlan=choose(q,null);
  let cp;if(!['identity','public-science'].includes(initialPlan.role)&&!isBrainRequest(q)&&(needsLearnedRoute(q)||q.feedback?.length)){const p=await load('embedding');cp=JSON.parse(await fs.readFile('evidence/stage16/generation-2.json','utf8'));verify(cp);if(process.env.NEURALMESH_BRAIN_DB){try{cp=await acceptedCheckpoint(process.env.NEURALMESH_BRAIN_DB)??cp;}catch{}}if(q.feedback?.length){try{const c=await candidateFor(cp,q.feedback,p);cp=c.checkpoint;learning=c.stats;}catch{learning={candidates:q.feedback.length,promoted:false,reason:'candidate-evaluation-failed'};}}if(needsLearnedRoute(q)||q.feedback?.length)route=classify(cp,await encode(p,q.message));}
  plan=route?choose(q,route):initialPlan;role=plan.role;let output,checks=[];
- if(role==='public-science'){
+ if(role==='document-quote'){
+  output=plan.answer;plan={role,reason:plan.reason};qualification='Verbatim answer from the supplied document';
+ }else if(role==='public-science'){
   const science=publicScience(q);output=science.answer;qualification=science.status==='matched'?'Dated public source lookup; deterministic citation; no model inference':'No supported source record; no model inference';
  }else if(role==='knowledge'&&command==='correct'&&!brainCorrection(q)){
   output='Use Second Brain: correct <request ID>: <owner-confirmed lesson>.';
@@ -122,7 +124,7 @@ try{
   }else if(role==='coding'&&checks.length){const b=await invoke(role,q.message,[],true);if(b.flags.length<checks.length){output=b.output;checks=b.flags;}}
   if(['generation','coding'].includes(role)&&checks.some(x=>['empty','repetition','raw-intermediate','unclosed-code','topic-not-addressed','possibly-truncated','missing-example'].includes(x))){output='I could not produce a reliable complete answer. Try rephrasing or choose a specialist mode.';qualification='Quality gate rejected model output';}
  }
- result={id,runId:process.env.GITHUB_RUN_ID,commit:process.env.GITHUB_SHA,role,route,browserRouting:compareBrowserHint(q,lock.embedding,cp,route),trace,operations:ops,inferenceMs:Date.now()-start,output,quality:checks,plan,learning,memoryWrite,recalled,qualification,brainGraph,completion};
+ result={id,runId:process.env.GITHUB_RUN_ID,commit:process.env.GITHUB_SHA,role,...(role==='document-quote'?{origin:role}:{}),route,browserRouting:compareBrowserHint(q,lock.embedding,cp,route),trace,operations:ops,inferenceMs:Date.now()-start,output,quality:checks,plan,learning,memoryWrite,recalled,qualification,brainGraph,completion};
 }catch{result={id,runId:process.env.GITHUB_RUN_ID,commit:process.env.GITHUB_SHA,error:'Model inference failed or requested context was missing',role,route,trace,operations:ops,learning};}
 finally{for(const p of Object.values(models)){try{await p.dispose();}catch{}}}
 if(archiveRead||command==='correct'||role==='public-science'){

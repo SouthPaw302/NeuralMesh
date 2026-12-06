@@ -61,10 +61,11 @@ test('new chat clears both the conversation and its attached document', async ()
   assert.deepEqual(payloads[1].history,[]);
 });
 
-test('the browser shows actual recovered contributions and an evidence fallback', async () => {
+test('the browser shows recovered contributions, direct citations and evidence fallback', async () => {
   const cases=[
     [{origin:'analytical-cortex',execution:{recovered:1,accepted:7},quality:[]},'Complete · recovered'],
     [{origin:'analytical-cortex',execution:{accepted:7},quality:[]},'Complete · assisted'],
+    [{origin:'document-quote',quality:[]},'Complete · cited'],
     [{origin:'evidence-fallback',quality:['missing-source-citation']},'Evidence fallback'],
     [{origin:'independent-cortex',execution:{policy:'analytical',assigned:8},quality:[]},'Complete · fallback']
   ];

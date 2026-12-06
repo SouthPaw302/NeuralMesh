@@ -64,3 +64,30 @@ export function attributedAnswer(q, records, text) {
     `[${id}] ${title}`,revision&&`Revision ${revision}`,locator
   ].filter(Boolean).join(' · ')).join('\n');
 }
+
+// Answer literal field lookups where the attached text is a list of simple,
+// unqualified statements. Context requiring interpretation stays with QA.
+export function directDocumentAnswer(q) {
+  if (!q.context?.trim() || !['auto','reasoning'].includes(q.mode) || q.feedback?.length) return null;
+  const [question, instruction, ...extra] = q.message.trim().split('?');
+  if (extra.length || !instruction || !/^(?:cite (?:the )?(?:sources?|evidence|document)|(?:include|provide) citations)\.?$/i.test(instruction.trim())) return null;
+  const match = question.match(/^(?:what|which) (?:is the )?([a-z][a-z0-9 -]{0,59}) (?:does the (?:supplied|provided|attached) document (?:specify|state|list)|according to the (?:supplied|provided|attached) document)$/i);
+  const source = sourceExcerpts(q).find(item => item.id === 'D1');
+  if (!match || !source) return null;
+
+  const field = match[1].toLowerCase().replace(/^the /,'').replace(/ +/g,' ');
+  if (/\b(?:and|or)\b/.test(field)) return null;
+  const rows = source.body.trim().split(/(?<=\.)[ \t]+|\r?\n+/).map(line => line.trim()).filter(Boolean);
+  const values = new Map();
+  for (const row of rows) {
+    const fact = row.match(/^The ([a-z][a-z0-9 -]{0,59}) is ([a-z0-9]+(?:[- ][a-z0-9]+){0,5})\.$/i);
+    if (!fact || /\b(?:and|or|no|not|never|except|unless|until|if|when|but|only|may|might|must|could|should|pending|unknown|unavailable|currently|formerly|instead|draft|previous|superseded|obsolete)\b/i.test(fact[2])) return null;
+    const subject = fact[1].toLowerCase().replace(/ +/g,' ');
+    if (subject === field) values.set(fact[2].toLowerCase(),row);
+    else if (subject.endsWith(' '+field) || field.endsWith(' '+subject)) return null;
+  }
+  if (values.size !== 1) return null;
+  const [statement] = values.values();
+  const cited = statement.slice(0,-1)+' [D1].';
+  return attributedAnswer(q,[],cited);
+}
