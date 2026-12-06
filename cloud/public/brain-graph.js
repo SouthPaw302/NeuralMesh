@@ -8,6 +8,7 @@
   model: {color:'#5de4ff', anchor:[0,0,0]},
   architecture: {color:'#c694ff', anchor:[-.51,-.20,.16]},
   procedure: {color:'#61fcc0', anchor:[.53,-.19,.10]},
+  'wiki-page': {color:'#ffcd72', anchor:[0,.46,-.24]},
   other: {color:'#ffd085', anchor:[.21,.48,.14]}
  };
  const buttons = [...document.querySelectorAll('[data-graph-view]')];

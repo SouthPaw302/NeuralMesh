@@ -74,6 +74,7 @@ def ingest(path, root=ROOT, commit=None):
             else:
                 locator = "https://github.com/SouthPaw302/NeuralMesh/blob/" + commit + "/" + row["path"]
                 sid = source(db,p,row["title"],locator,rev+"-"+row["digest"],scope="public")
+                db.execute("UPDATE sources SET reviewed_at=? WHERE id=?",(row["reviewed"],sid))
                 kid = knowledge(db,p,sid,"wiki-page",row["title"],row["body"],"manual-review")
                 if row.get("supersedes"):
                     db.execute("UPDATE knowledge SET supersedes=? WHERE id=?",(ids[(slug,row["supersedes"])],kid))

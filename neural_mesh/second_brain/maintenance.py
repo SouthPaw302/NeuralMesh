@@ -146,10 +146,14 @@ def graph(path):
     with connect(path) as db:
         p=project(db)
         ids=[r[0] for r in db.execute("SELECT id FROM knowledge WHERE project_id=? AND kind IN ('architecture','model','procedure') ORDER BY CASE kind WHEN 'model' THEN 0 WHEN 'procedure' THEN 1 ELSE 2 END,title LIMIT 65",(p,))]
+        ids += [r[0] for r in db.execute("""SELECT k.id FROM knowledge k JOIN sources s ON s.id=k.source_id
+            WHERE k.project_id=? AND k.kind='wiki-page' AND k.confidence='manual-review' AND s.scope='public'
+            AND NOT EXISTS(SELECT 1 FROM knowledge newer WHERE newer.supersedes=k.id)
+            ORDER BY k.title,k.id LIMIT 35""",(p,))]
         nodes=[dict(r) for r in db.execute("SELECT id,title,kind FROM knowledge WHERE id IN ("+",".join("?"*len(ids))+")",ids)] if ids else []
         allowed=set(ids)
         edges=[dict(r) for r in db.execute("SELECT left_id AS a,right_id AS b,relation FROM relationships") if r[0] in allowed and r[1] in allowed]
-        return {"nodes":nodes,"edges":edges,"coverage":"bounded self-knowledge subgraph"}
+        return {"nodes":nodes,"edges":edges,"coverage":"bounded self-knowledge and current wiki subgraph"}
 def publish(path,expected):
     # Existing user-owned file only. Single GitHub writer group; compare pre-write checksum.
     from google.oauth2 import service_account

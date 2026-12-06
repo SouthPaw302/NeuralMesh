@@ -66,7 +66,7 @@ jobs:
   restore:
     needs: persist
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -79,5 +79,18 @@ jobs:
         run: |
           python -m neural_mesh.second_brain.live_verify "$RUNNER_TEMP/second-brain.sqlite3"
           python -m neural_mesh.second_brain.wiki verify "$RUNNER_TEMP/second-brain.sqlite3"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Verify actual semantic retrieval and encrypted wiki answer
+        working-directory: embedded
+        env:
+          RUNTIME_FETCH_MODELS: '1'
+          NEURALMESH_BRAIN_DB: ${{ runner.temp }}/second-brain.sqlite3
+        run: |
+          python -m pip install --quiet huggingface_hub==0.34.4
+          npm install --no-audit --no-fund --onnxruntime-node-install-cuda=skip
+          python models.py download --role embedding --lock verified-model-lock.json
+          node wiki-live-proof.mjs
       - if: always()
         run: rm -f "$RUNNER_TEMP/second-brain.sqlite3"

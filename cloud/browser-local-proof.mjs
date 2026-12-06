@@ -47,6 +47,32 @@ try{
  assert.equal(wiki.execution,'browser');assert.equal(wiki.results[0].slug,'browser');
  assert.equal(dispatches,0);assert.equal(external,0);
  console.log(JSON.stringify({wikiLocal:wiki.results[0].slug,wikiMs:wiki.ms,keyword:wiki.keyword}));
+ const corpus=JSON.parse(await fs.readFile(path.join(root,'wiki-snapshot.json'),'utf8'));
+ const questions=[
+  ['Where are approved facts and private database snapshots persisted?','memory'],
+  ['Which mechanism chooses a specialist from normalized semantic vectors?','routing'],
+  ['How do we track the origin and revision of evidence?','provenance'],
+  ['How is a semantic model executed directly on this device?','browser'],
+  ['How are urgent jobs and weight budgets managed?','scheduler'],
+  ['Which model generates the conversational response?','cortex'],
+  ['Where can I display a two-dimensional knowledge map?','cabin'],
+  ['Which models identify people and geographic locations in text?','models']
+ ];
+ const comparisons=[];
+ for(const [question,expected] of questions){
+  const result=await page.evaluate(q=>window.meshLocal.wiki(q),question);
+  for(const row of result.rows){
+   const record=corpus.pages.find(p=>p.slug===row.slug);
+   assert(record&&record.locator===row.locator&&record.revision===row.revision);
+   assert(result.output.includes(record.body)&&result.output.includes(record.locator)&&result.output.includes(record.revision));
+  }
+  comparisons.push({expected,hybrid:result.rows.some(r=>r.slug===expected),keyword:result.keyword.includes(expected),ms:result.ms});
+ }
+ const hybridHits=comparisons.filter(r=>r.hybrid).length,keywordHits=comparisons.filter(r=>r.keyword).length;
+ console.log(JSON.stringify({wikiRanking:{questions:questions.length,hybridHits,keywordHits,comparisons,sourceChecks:true,modelLoad:await page.locator('#localStatus').textContent()}}));
+ assert(hybridHits>=6,'At least six of eight public target pages should rank in the top three');
+ assert.equal(dispatches,0);assert.equal(external,0);
+
  await page.screenshot({path:process.env.RUNNER_TEMP+'/browser-local.png',fullPage:true});
  await page.locator('.nav-item[data-view-target="chat"]').click();
  await page.locator('#mode').selectOption('auto');await page.locator('#prompt').fill('Explain collective intelligence with an example.');await page.locator('#send').click();

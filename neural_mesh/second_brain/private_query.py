@@ -21,6 +21,7 @@ WITH superseded AS (
 ), catalog AS (
     SELECT k.rowid, k.id, k.project_id, k.kind, k.title, k.body,
            k.confidence, s.locator, s.revision, s.scope,
+           CASE WHEN k.kind='wiki-page' THEN s.reviewed_at END AS reviewed,
            CASE
                WHEN k.kind = 'memory-episodic'
                     OR (s.source_type = 'workflow' AND s.title = 'Private interaction journal')
@@ -57,7 +58,7 @@ WITH superseded AS (
 ), eligible AS (
     SELECT id, rowid, project_id, kind, substr(title, 1, 200) AS title,
            substr(body, 1, 2300) AS body, confidence,
-           substr(locator, 1, 600) AS locator, revision, scope, category
+           substr(locator, 1, 600) AS locator, revision, scope, category, reviewed
     FROM catalog
     WHERE (:purpose = 'history' AND category = 'history')
        OR (unsuperseded AND current_source AND (

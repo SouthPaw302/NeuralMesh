@@ -679,13 +679,13 @@ window.meshCabinAsk=node=>{
  if (!node) return;
  window.meshCabin?.show('chat');
  $('mode').value='knowledge';
- $('prompt').value='Second Brain: development: '+node.title;
+ $('prompt').value=(node.kind==='wiki-page'?'Second Brain: wiki-ask: ':'Second Brain: development: ')+node.title;
  $('prompt').focus();
 };
 window.meshCabinSources=node=>{
  if (!node) return;
  window.meshCabin?.show('brain',false);
- $('brainScope').value='development';
+ $('brainScope').value=node.kind==='wiki-page'?'wiki':'development';
  $('brainScope').onchange();
  $('brainQuery').value=node.title;
  $('brainQuery').focus();

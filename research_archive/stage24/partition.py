@@ -24,38 +24,72 @@ def session(model):
 def split(model_path, folder):
     lock=json.loads(Path("embedded/verified-model-lock.json").read_text())["embedding"]
     assert sha(model_path)==lock["sha256"]
+    # The quantized exporter does not guarantee value_info at every internal
+    # node. Select a single residual-stream boundary by graph dependencies,
+    # rather than cutting the serialization order (which strands constants).
     model=onnx.shape_inference.infer_shapes(onnx.load(model_path))
     nodes=list(model.graph.node)
     original=[x.name for x in model.graph.input]
     outputs=[x.name for x in model.graph.output]
     values={x.name:x for x in (*model.graph.value_info,*model.graph.input,*model.graph.output)}
-    init={x.name for x in model.graph.initializer}
-    def typed(name):
-        if name not in values:return False
-        t=values[name].type
-        return t.HasField("tensor_type") and t.tensor_type.elem_type and t.tensor_type.HasField("shape")
+    init={x.name:x.ByteSize() for x in model.graph.initializer}
+    producer={name:i for i,node in enumerate(nodes) for name in node.output if name}
+    def ancestors(targets,stop=()):
+        visited=set()
+        pending=list(targets)
+        stop=set(stop)
+        while pending:
+            name=pending.pop()
+            if name in stop or name not in producer:
+                continue
+            index=producer[name]
+            if index in visited:
+                continue
+            visited.add(index)
+            pending.extend(nodes[index].input)
+        return visited
+    def weights(indices):
+        return {x for i in indices for x in nodes[i].input if x in init}
+    def size(names):
+        return sum(init[n] for n in names)
+    all_nodes=ancestors(outputs)
+    total=size(weights(all_nodes))
     candidates=[]
-    for cut in range(len(nodes)//3,2*len(nodes)//3):
-        produced={s for n in nodes[:cut] for s in n.output if s}
-        consumed={s for n in nodes[cut:] for s in n.input if s}
-        boundary=sorted(produced & consumed)
-        if not boundary or len(boundary)>20 or set(outputs)&produced or not all(typed(x) for x in boundary):
+    for i,node in enumerate(nodes):
+        if i not in all_nodes or node.op_type not in ("Add","LayerNormalization","SkipLayerNormalization","Mul","Identity"):
             continue
-        right=boundary+sorted(set(original)&consumed)
-        if any(x in init for x in right):continue
-        candidates.append((abs(cut-len(nodes)/2)+len(boundary)*5,cut,boundary,right))
-    if not candidates:raise ValueError("No typed boundary in locked graph")
-    # Try balanced boundaries; every extracted model is checked, no synthetic replacement.
-    for _,cut,boundary,right in sorted(candidates)[:12]:
-        try:
-            a=Extractor(model).extract_model(original,boundary)
-            b=Extractor(model).extract_model(right,outputs)
-            onnx.checker.check_model(a);onnx.checker.check_model(b)
-            onnx.save(a,folder/"left.onnx");onnx.save(b,folder/"right.onnx")
-            break
-        except (ValueError,KeyError,onnx.checker.ValidationError):
-            continue
-    else:raise ValueError("No extractable typed boundary")
+        for name in node.output:
+            if not name or name in outputs:
+                continue
+            label=(node.name+"/"+name).lower()
+            norm=any(x in label for x in ("layernorm","layer_norm","layernormalization","layer_normalization"))
+            v=values.get(name)
+            typed=v is not None and v.type.HasField("tensor_type")
+            if typed and v.type.tensor_type.elem_type not in (onnx.TensorProto.UNDEFINED,onnx.TensorProto.FLOAT):
+                continue
+            rank3=typed and v.type.tensor_type.HasField("shape") and len(v.type.tensor_type.shape.dim)==3
+            if rank3:
+                width=v.type.tensor_type.shape.dim[-1]
+                if width.HasField("dim_value") and width.dim_value!=384:
+                    continue
+            elif not norm:
+                continue
+            if not norm and not ("encoder" in label or "layer" in label):
+                continue
+            left=ancestors([name])
+            right_nodes=ancestors(outputs,[name])
+            lw,rw=weights(left),weights(right_nodes)
+            lb,rb=size(lw),size(rw)
+            if not (0.05*total<lb<0.97*total and 0.05*total<rb<0.97*total):
+                continue
+            shared=size(lw & rw)
+            if shared>0.20*total:
+                continue
+            score=max(lb,rb)/total+shared/total+(0 if norm else 0.10)
+            candidates.append((score,i,name,lb,rb,shared))
+    print("Partition graph:",json.dumps({"nodes":len(nodes),"weight_bytes":total,"candidate_count":len(candidates),"top":[[n,lb,rb] for _,_,n,lb,rb,_ in sorted(candidates)[:5]]}))
+    if not candidates:
+        raise ValueError("No nontrivial residual-stream partition")
     inputs={}
     ids=np.array([[101,2023,2003,1037,3231,102],[101,1996,3000,2003,2204,102]],dtype=np.int64)
     for item in original:
@@ -64,8 +98,49 @@ def split(model_path, folder):
         elif item=="token_type_ids":inputs[item]=np.zeros_like(ids)
         else:raise ValueError("Unexpected model input")
     np.savez(folder/"inputs.npz",**inputs)
+    # The locked full-model result remains the reference. A candidate boundary
+    # is only admitted if both actual extracted graphs execute correctly.
+    full=session(model_path)
+    gold=full.run(outputs,{x.name:inputs[x.name] for x in full.get_inputs()})
+    del full
+    chosen=None
+    for _,cut,name,lb,rb,shared in sorted(candidates)[:16]:
+        try:
+            candidate=onnx.ModelProto()
+            candidate.CopyFrom(model)
+            # MiniLM's residual stream is float32 [batch, sequence, 384].
+            # This annotation changes no operator or weight, and is validated
+            # by executing the real prefix and suffix before admission.
+            annotation=onnx.helper.make_tensor_value_info(name,onnx.TensorProto.FLOAT,["batch","sequence",384])
+            old=next((v for v in candidate.graph.value_info if v.name==name),None)
+            if old is None:candidate.graph.value_info.append(annotation)
+            else:old.CopyFrom(annotation)
+            boundary=[name]
+            right=original+boundary
+            a=Extractor(candidate).extract_model(original,boundary)
+            b=Extractor(candidate).extract_model(right,outputs)
+            onnx.checker.check_model(a);onnx.checker.check_model(b)
+            assert a.ByteSize()<lock["bytes"] and b.ByteSize()<lock["bytes"]
+            onnx.save(a,folder/"left.onnx");onnx.save(b,folder/"right.onnx")
+            sa=session(folder/"left.onnx")
+            activation=sa.run(boundary,{x.name:inputs[x.name] for x in sa.get_inputs()})[0]
+            assert activation.dtype==np.float32 and activation.shape==(*ids.shape,384)
+            del sa
+            sb=session(folder/"right.onnx")
+            feed={**inputs,name:activation}
+            result=sb.run(outputs,{x.name:feed[x.name] for x in sb.get_inputs()})
+            del sb
+            for expected,actual in zip(gold,result):
+                np.testing.assert_allclose(expected,actual,rtol=1e-4,atol=1e-4)
+            chosen=(cut,boundary,right,shared)
+            break
+        except Exception as error:
+            print("Rejected boundary:",name,type(error).__name__,str(error)[:300])
+    if chosen is None:
+        raise ValueError("No executable weight-preserving residual-stream partition")
+    cut,boundary,right,shared=chosen
     meta={"run":os.environ["GITHUB_RUN_ID"],"commit":os.environ["GITHUB_SHA"],"model_sha":lock["sha256"],"model_bytes":Path(model_path).stat().st_size,
-          "cut":cut,"nodes":len(nodes),"boundary":boundary,"right_inputs":right,"outputs":outputs,
+          "cut":cut,"nodes":len(nodes),"boundary":boundary,"shared_initializer_bytes":shared,"right_inputs":right,"outputs":outputs,
           "left_sha":sha(folder/"left.onnx"),"right_sha":sha(folder/"right.onnx"),"inputs_sha":sha(folder/"inputs.npz"),
           "left_bytes":(folder/"left.onnx").stat().st_size,"right_bytes":(folder/"right.onnx").stat().st_size}
     (folder/"partition.json").write_text(json.dumps(meta))
@@ -108,7 +183,7 @@ def evaluate(folder):
             np.testing.assert_allclose(full[key],recovered[key],rtol=1e-4,atol=1e-4)
             delta=max(delta,float(np.max(np.abs(full[key]-recovered[key]))))
     report={"schema":"stage24-partition-pilot-v1","partition":meta,"runs":metrics,"max_abs_difference":delta,"output_agreement":True,
-            "recovery":"first downstream job deliberately stopped before inference; replacement uses verified saved activation",
+            "recovery":"first downstream computed completion deliberately discarded; replacement uses verified saved activation",
             "transport":"GitHub Actions artifact transfer, not streaming RPC"}
     (folder/"partition-metrics.json").write_text(json.dumps(report,indent=2))
     print(json.dumps(report))

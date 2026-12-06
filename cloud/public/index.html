@@ -98,7 +98,7 @@
             <section id="brainGraphPanel" aria-label="Knowledge graph">
               <div class="graph-search">
                 <label for="brainFilter" class="sr-only">Find in graph</label><input id="brainFilter" type="search" placeholder="Find in loaded graph">
-                <label for="brainKind" class="sr-only">Record type</label><select id="brainKind"><option value="">All record types</option><option value="model">Models</option><option value="procedure">Procedures</option><option value="architecture">Architecture</option></select>
+                <label for="brainKind" class="sr-only">Record type</label><select id="brainKind"><option value="">All record types</option><option value="model">Models</option><option value="procedure">Procedures</option><option value="architecture">Architecture</option><option value="wiki-page">Wiki pages</option></select>
               </div>
               <div class="view-tabs" role="group" aria-label="Second Brain view">
                 <button type="button" data-graph-view="3d" aria-pressed="true">3D Graph</button><button type="button" data-graph-view="2d" aria-pressed="false">2D Map</button>
@@ -115,7 +115,7 @@
                   <button type="button" id="graphFocus" title="Show selected neighborhood" aria-label="Show selected neighborhood" aria-pressed="false">◎</button>
                   <button type="button" id="graphExpand" title="Expand graph" aria-label="Expand graph" aria-pressed="false">⛶</button>
                 </div>
-                <div class="graph-legend" aria-label="Legend"><span class="aqua">● Models</span><span class="mint">● Procedures</span><span class="violet">● Architecture</span></div>
+                <div class="graph-legend" aria-label="Legend"><span class="aqua">● Models</span><span class="mint">● Procedures</span><span class="violet">● Architecture</span><span class="amber">● Wiki pages</span></div>
               </div>
               <ul id="graphLibrary" class="record-list" aria-label="Graph records" hidden></ul>
               <ol id="graphTimeline" class="record-list" aria-label="Snapshots loaded during this session" hidden></ol>
