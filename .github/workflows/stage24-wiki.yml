@@ -1,0 +1,83 @@
+name: Stage 24 wiki and private restore
+on:
+  push:
+    branches: [main, research/stage24-mesh]
+    paths: ['wiki/**','neural_mesh/second_brain/**','tests/test_stage24_wiki.py','embedded/wiki-persist.mjs','.github/workflows/stage24-wiki.yml','build-wiki.mjs']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: python -m unittest discover -s tests
+      - run: node --test embedded/brain-lookup.test.mjs embedded/cloud-executive.test.mjs embedded/memory-boundary.test.mjs
+      - run: node --check embedded/cloud-chat.mjs && node --check cloud/public/studio.js && node build-wiki.mjs
+  persist:
+    needs: contracts
+    if: github.ref == 'refs/heads/main'
+    concurrency:
+      group: neuralmesh-brain-writer
+      queue: max
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: python -m pip install --quiet google-auth==2.40.3 requests==2.32.5
+      - name: Restore authorized database
+        env:
+          NEURALMESH_DRIVE_SA_JSON: ${{ secrets.NEURALMESH_DRIVE_SA_JSON }}
+          NEURALMESH_BRAIN_FILE_ID: ${{ secrets.NEURALMESH_BRAIN_FILE_ID }}
+        run: |
+          python -m neural_mesh.second_brain.live_verify "$RUNNER_TEMP/second-brain.sqlite3"
+          python -m neural_mesh.second_brain.maintenance hash "$RUNNER_TEMP/second-brain.sqlite3" > "$RUNNER_TEMP/brain-baseline.txt"
+          python -m neural_mesh.second_brain.wiki ingest "$RUNNER_TEMP/second-brain.sqlite3"
+      - name: Index missing wiki vectors with existing MiniLM
+        working-directory: embedded
+        env:
+          RUNTIME_FETCH_MODELS: '1'
+          NEURALMESH_BRAIN_DB: ${{ runner.temp }}/second-brain.sqlite3
+        run: |
+          python -m pip install --quiet huggingface_hub==0.34.4
+          npm install --no-audit --no-fund --onnxruntime-node-install-cuda=skip
+          python models.py download --role embedding --lock verified-model-lock.json
+          node wiki-persist.mjs
+      - name: Verify and publish under the existing writer lock
+        env:
+          NEURALMESH_DRIVE_SA_JSON: ${{ secrets.NEURALMESH_DRIVE_SA_JSON }}
+          NEURALMESH_BRAIN_FILE_ID: ${{ secrets.NEURALMESH_BRAIN_FILE_ID }}
+        run: |
+          python -m neural_mesh.second_brain.wiki verify "$RUNNER_TEMP/second-brain.sqlite3"
+          python -m neural_mesh.second_brain.maintenance publish "$RUNNER_TEMP/second-brain.sqlite3" "$(cat "$RUNNER_TEMP/brain-baseline.txt")"
+      - if: always()
+        run: rm -f "$RUNNER_TEMP/second-brain.sqlite3" "$RUNNER_TEMP/brain-baseline.txt"
+  restore:
+    needs: persist
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python -m pip install --quiet google-auth==2.40.3 requests==2.32.5
+      - name: Independent Drive restore and revision verification
+        env:
+          NEURALMESH_DRIVE_SA_JSON: ${{ secrets.NEURALMESH_DRIVE_SA_JSON }}
+          NEURALMESH_BRAIN_FILE_ID: ${{ secrets.NEURALMESH_BRAIN_FILE_ID }}
+        run: |
+          python -m neural_mesh.second_brain.live_verify "$RUNNER_TEMP/second-brain.sqlite3"
+          python -m neural_mesh.second_brain.wiki verify "$RUNNER_TEMP/second-brain.sqlite3"
+      - if: always()
+        run: rm -f "$RUNNER_TEMP/second-brain.sqlite3"
