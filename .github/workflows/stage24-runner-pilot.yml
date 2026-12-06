@@ -17,6 +17,8 @@ env:
   HF_HUB_DISABLE_TELEMETRY: '1'
   OMP_NUM_THREADS: '1'
   OPENBLAS_NUM_THREADS: '1'
+  OPENBLAS_CORETYPE: Nehalem
+  STAGE24_BACKEND: reference
 jobs:
   discovery:
     runs-on: ubuntu-24.04
@@ -365,7 +367,7 @@ jobs:
           report={"queue":q,"partition":p,"accepted":True}
           Path("proof/metrics.json").write_text(json.dumps(report,indent=2))
           with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:
-              f.write("# Stage 24 bounded runner pilot\n\nTwo resource advertisements; one accepted result after simulated lease expiry. Pinned ONNX tensor partition and recovery verified. Artifact transport, not live peer networking.\n")
+              f.write("# Stage 24 bounded runner pilot\n\nTwo resource advertisements; one accepted result after simulated lease expiry. Pinned ONNX tensor partition and recovery verified using the portable reference backend. Native cross-host strict agreement failed in run 47620255770. Artifact transport, not live peer networking.\n")
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:

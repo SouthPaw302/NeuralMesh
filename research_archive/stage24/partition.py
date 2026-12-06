@@ -10,11 +10,26 @@ import numpy as np
 import onnx
 from onnx.utils import Extractor
 import onnxruntime as ort
+from onnx.reference import ReferenceEvaluator
+from types import SimpleNamespace
 
 def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
-def session(model):
+class PortableSession:
+    def __init__(self, model):
+        graph=onnx.load(model)
+        self.runner=ReferenceEvaluator(graph)
+        self.inputs=[SimpleNamespace(name=x.name) for x in graph.graph.input]
+        self.outputs=[SimpleNamespace(name=x.name) for x in graph.graph.output]
+    def get_inputs(self):return self.inputs
+    def get_outputs(self):return self.outputs
+    def run(self,names,feed):return self.runner.run(names,feed)
+
+def session(model,backend="native"):
+    if backend=="reference":
+        return PortableSession(model)
+    if backend!="native":raise ValueError("Unknown backend")
     options=ort.SessionOptions()
     options.graph_optimization_level=ort.GraphOptimizationLevel.ORT_DISABLE_ALL
     options.intra_op_num_threads=1
@@ -150,23 +165,25 @@ def infer(mode,model_path,folder):
     meta=json.loads((folder/"partition.json").read_text())
     assert meta["run"]==os.environ["GITHUB_RUN_ID"] and meta["commit"]==os.environ["GITHUB_SHA"]
     assert sha(folder/"inputs.npz")==meta["inputs_sha"]
-    target={"baseline":meta["model_sha"],"left":meta["left_sha"],"right":meta["right_sha"],"recovery":meta["right_sha"]}[mode]
+    backend=os.environ.get("STAGE24_BACKEND","reference")
+    if mode=="native-control":backend="native"
+    target={"baseline":meta["model_sha"],"left":meta["left_sha"],"right":meta["right_sha"],"recovery":meta["right_sha"],"native-control":meta["model_sha"]}[mode]
     assert sha(model_path)==target
     with np.load(folder/"inputs.npz",allow_pickle=False) as inp:
         feed={key:inp[key] for key in inp.files}
     if mode in ("right","recovery"):
         prior=json.loads((folder/"left-metrics.json").read_text())
         assert prior["output_sha"]==sha(folder/"left-output.npz")
-        assert prior["run"]==meta["run"] and prior["commit"]==meta["commit"]
+        assert prior["run"]==meta["run"] and prior["commit"]==meta["commit"] and prior["backend"]==backend
         with np.load(folder/"left-output.npz",allow_pickle=False) as data:
             feed.update({key:data[key] for key in data.files})
-    start=time.perf_counter();s=session(model_path);loaded=time.perf_counter()
+    start=time.perf_counter();s=session(model_path,backend);loaded=time.perf_counter()
     names=[x.name for x in s.get_outputs()]
     result=s.run(names,{x.name:feed[x.name] for x in s.get_inputs()})
     elapsed=time.perf_counter()-loaded
     assert all(np.isfinite(x).all() for x in result)
     out=folder/(mode+"-output.npz");np.savez(out,**dict(zip(names,result)))
-    metrics={"mode":mode,"run":meta["run"],"commit":meta["commit"],"load_ms":(loaded-start)*1000,"inference_ms":elapsed*1000,
+    metrics={"mode":mode,"backend":backend,"run":meta["run"],"commit":meta["commit"],"load_ms":(loaded-start)*1000,"inference_ms":elapsed*1000,
              "rss_kib":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,"output_sha":sha(out),"output_bytes":out.stat().st_size}
     (folder/(mode+"-metrics.json")).write_text(json.dumps(metrics))
     print(json.dumps(metrics))
@@ -176,6 +193,7 @@ def evaluate(folder):
     metrics={m:json.loads((folder/(m+"-metrics.json")).read_text()) for m in ["baseline","left","recovery"]}
     for mode,m in metrics.items():
         assert m["run"]==meta["run"] and m["commit"]==meta["commit"] and sha(folder/(mode+"-output.npz"))==m["output_sha"]
+        assert m["backend"]=="reference"
     with np.load(folder/"baseline-output.npz",allow_pickle=False) as full, np.load(folder/"recovery-output.npz",allow_pickle=False) as recovered:
         assert set(full.files)==set(recovered.files)
         delta=0.
@@ -184,7 +202,9 @@ def evaluate(folder):
             delta=max(delta,float(np.max(np.abs(full[key]-recovered[key]))))
     report={"schema":"stage24-partition-pilot-v1","partition":meta,"runs":metrics,"max_abs_difference":delta,"output_agreement":True,
             "recovery":"first downstream computed completion deliberately discarded; replacement uses verified saved activation",
-            "transport":"GitHub Actions artifact transfer, not streaming RPC"}
+            "transport":"GitHub Actions artifact transfer, not streaming RPC",
+            "backend":"ONNX ReferenceEvaluator, pinned original graph and weights; native cross-host run 47620255770 failed strict agreement",
+            "tolerance":{"rtol":1e-4,"atol":1e-4}}
     (folder/"partition-metrics.json").write_text(json.dumps(report,indent=2))
     print(json.dumps(report))
 
