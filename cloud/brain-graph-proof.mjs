@@ -99,6 +99,19 @@ async function newCabin(viewport) {
 const view=(page,name)=>page.locator('.nav-item[data-view-target="'+name+'"]').click();
 const graphView=(page,name)=>page.locator('[data-graph-view="'+name+'"]').click();
 
+// Poll DOM values from Node rather than invoking Playwright's in-page
+// waitForFunction evaluator, which conflicts with the production CSP.
+async function waitForDOM(description,read,accept,timeout=30000) {
+ const deadline=Date.now()+timeout;
+ let value;
+ do {
+  value=await read();
+  if (accept(value)) return value;
+  await new Promise(resolve=>setTimeout(resolve,100));
+ } while (Date.now()<deadline);
+ assert.fail(description+' did not settle; last value: '+String(value).slice(0,400));
+}
+
 try {
  const page=await newCabin({width:1440,height:1000});
  await page.locator('#toggleNav').click();
@@ -112,7 +125,7 @@ try {
  await page.locator('#pauseFeed').click();
  await view(page,'brain');
  await page.locator('#brainGraphLoad').click();
- await page.waitForFunction(()=>document.getElementById('brainGraphStatus').textContent.includes('6 of 6 records'));
+ await waitForDOM('Graph snapshot',()=>page.locator('#brainGraphStatus').textContent(),value=>value?.includes('6 of 6 records'));
  assert.equal(await page.locator('#monitor .feed-list').textContent(),'Workspace connected'+await page.locator('#monitor .feed-list time').textContent());
  await page.locator('#pauseFeed').click();
  assert.match(await page.locator('#monitor .feed-list').textContent(),/Second Brain snapshot loaded/);
@@ -148,7 +161,7 @@ try {
  await graphView(page,'timeline');
  assert.match(await page.locator('#graphTimeline').textContent(),/First loaded snapshot/);
  await page.locator('#brainGraphLoad').click();
- await page.waitForFunction(()=>document.querySelectorAll('#graphTimeline li').length===2);
+ await waitForDOM('Second snapshot timeline',()=>page.locator('#graphTimeline li').count(),count=>count===2);
  assert.match(await page.locator('#graphTimeline').textContent(),/0 added, 0 changed, 0 removed/);
  await graphView(page,'3d');
  await page.locator('#graphFocus').click();
