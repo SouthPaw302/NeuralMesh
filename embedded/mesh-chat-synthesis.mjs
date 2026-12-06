@@ -27,7 +27,7 @@ export function wholeAnswerFlags(q,text){
  // Normalize common lead-ins for validation while preserving the original answer for display.
  const normalized=String(text??'')
   .replace(/^[ \t]*(?:#{1,6}[ \t]+)?(?:\*\*)?(?:example|ejemplo)[ \t]*:[ \t]*(?:\*\*)?/gim,'For example, ')
-  .replace(/\b(?:a|an|one|the)\s+(?:(?:classic|common|concrete|clear|familiar|practical|real(?:-world)?|simple|illustrative)\s+){0,2}example\s+(?:is|would be|comes from)\s+/gi,'For example, ');
+  .replace(/\b(?:a|an|one|the)\s+(?:[\p{L}-]+\s+){0,3}example\b(?:\s+[\p{L}-]+){0,7}?\s+(?:is found in|can be seen in|would be|could be|comes from|is)\s+/giu,'For example, ');
  const flags=[...finalFlags(q,normalized)];
  if(!text)return [...new Set(flags)];
  if(/\b(?:the user (?:asked|wants)|here(?:'s| is) a (?:general )?response|the question is asking|i would like to add another example|provided reference data)\b/i.test(text))flags.push('meta-answer');

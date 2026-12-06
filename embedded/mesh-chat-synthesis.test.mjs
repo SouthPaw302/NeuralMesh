@@ -57,6 +57,7 @@ test('a complete flocking example is accepted with a natural example lead-in',()
  const req=q('Can a system composed of individually unintelligent components exhibit intelligence collectively? Explain with an example.');
  const gained='Yes, interactions between simple parts can produce coordinated behavior. A classic example is a flock of birds: each bird follows local spacing and alignment rules, and those interactions let the flock move together around obstacles.';
  assert.deepEqual(wholeAnswerFlags(req,gained),[]);
+ assert.deepEqual(wholeAnswerFlags(req,gained.replace('classic example is','concrete example often cited in such discussions is')),[]);
  const empty='Yes, interactions between simple parts can produce coordinated behavior. A classic example is a system of components exhibiting intelligence collectively.';
  assert(wholeAnswerFlags(req,empty).includes('missing-substantive-example'));
 });
