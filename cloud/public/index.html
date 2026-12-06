@@ -124,12 +124,12 @@
             <details class="disclosure" open>
               <summary>Search the Second Brain</summary>
               <form id="brainSearchForm" class="tool-form">
-                <label>Scope <select id="brainScope"><option value="">References</option><option value="general">General knowledge</option><option value="development">Development</option><option value="memory">Owner memory</option><option value="history">Conversation history</option><option value="project">Specific project</option></select></label>
+                <label>Scope <select id="brainScope"><option value="">References</option><option value="general">General knowledge</option><option value="development">Development</option><option value="wiki">Public wiki</option><option value="wiki-history">Wiki historical revision</option><option value="wiki-ask">Ask wiki (Cortex)</option><option value="memory">Owner memory</option><option value="history">Conversation history</option><option value="project">Specific project</option></select></label>
                 <label id="brainProjectField" hidden>Project name <input id="brainProject" maxlength="120" placeholder="Project name"></label>
                 <label class="grow">Search terms <input id="brainQuery" type="search" maxlength="1200" required placeholder="Find records and sources"></label>
                 <button type="submit" class="primary" data-run-control>Search</button>
               </form>
-              <div id="brainResults" class="result-text" role="status" hidden></div>
+              <div id="brainResults" class="result-text" role="status" hidden></div><p class="notice">Public wiki: browse linked <a href="https://github.com/SouthPaw302/NeuralMesh/tree/main/wiki" target="_blank" rel="noopener noreferrer">Markdown pages</a>. Historical revisions use slug@revision, for example cabin@v1. Browser-local search uses only the public build snapshot; Ask wiki uses authenticated Drive retrieval.</p>
             </details>
           </section>
 

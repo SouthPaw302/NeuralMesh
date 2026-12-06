@@ -583,9 +583,9 @@ async function runResearch() {
  }
 }
 
-function searchBrain() {
+async function searchBrain() {
  const query=$('brainQuery').value.trim(),scope=$('brainScope').value;
- if (!query) return;
+ if (!query||busy||!token) return;
  const project=$('brainProject').value.trim();
  if (scope==='project'&&!project) {
   const output=$('brainResults');
@@ -603,10 +603,25 @@ function searchBrain() {
  // Reference is the default prefix-free scope. A general query stays scoped
  // as data when its text happens to start with a knowledge command.
  const message=scope?'Second Brain: '+prefix+' '+query:'Second Brain: '+query;
- if (!scope&&/^(?:(?:remember|correct)\b|(?:learn|graph)\s*$|(?:history|general|memory|development)\s*:|project\s+[^:]+:)/i.test(query)) {
+ if (!scope&&/^(?:(?:remember|correct)\b|(?:learn|graph)\s*$|(?:history|general|memory|development|wiki-history|wiki-ask|wiki)\s*:|project\s+[^:]+:)/i.test(query)) {
   $('brainResults').hidden=false;
   $('brainResults').textContent='Choose an explicit search scope to search for command-like text.';
   return;
+ }
+ if(scope==='wiki'&&$('localEnabled').checked&&window.meshLocal?.ready){
+  const current=session,target=$('brainResults');
+  busy=true;syncControls();target.hidden=false;target.textContent='Ranking approved public wiki pages on this device…';
+  try{
+   const result=await window.meshLocal.wiki(query);
+   if(current!==session)return;
+   if($('localEnabled').checked&&result.rows.length){
+    writeText(target,result.output,true);
+    feed('Public wiki retrieved on this device','browser','brain');
+    $('trace').textContent=JSON.stringify({execution:'browser',role:'wiki',ms:result.ms,results:result.rows,keyword:result.keyword},null,2);
+    return;
+   }
+  }catch{}finally{if(current===session){busy=false;syncControls();}}
+  if(current!==session)return;
  }
  return runTool({message,destination:'brainResults',label:'Second Brain search'});
 }

@@ -38,7 +38,17 @@ try{
  const trace=JSON.parse(await page.locator('#trace').textContent()),v=JSON.parse(trace.output);
  assert.equal(v.length,384);assert(Math.abs(v.reduce((s,x)=>s+x*x,0)-1)<.005);assert.equal(dispatches,0);assert.equal(external,0);
  await waitText('#experienceStatus',s=>s.includes('Queued for Drive'));assert.equal(journals.length,2);assert.equal(journals[0].answer,'432');assert.match(journals[1].answer,/raw vector omitted/);
+ await page.locator('.nav-item[data-view-target="brain"]').click();
+ await page.locator('#brainScope').selectOption('wiki');
+ await page.locator('#brainQuery').fill('browser');
+ await page.locator('#brainSearchForm button').click();
+ await waitText('#brainResults',s=>s.includes('Browser-local computation'),90000);
+ const wiki=JSON.parse(await page.locator('#trace').textContent());
+ assert.equal(wiki.execution,'browser');assert.equal(wiki.results[0].slug,'browser');
+ assert.equal(dispatches,0);assert.equal(external,0);
+ console.log(JSON.stringify({wikiLocal:wiki.results[0].slug,wikiMs:wiki.ms,keyword:wiki.keyword}));
  await page.screenshot({path:process.env.RUNNER_TEMP+'/browser-local.png',fullPage:true});
+ await page.locator('.nav-item[data-view-target="chat"]').click();
  await page.locator('#mode').selectOption('auto');await page.locator('#prompt').fill('Explain collective intelligence with an example.');await page.locator('#send').click();
  await waitText('#trace',s=>s.includes('Request test'));assert.equal(dispatches,1);
  console.log(JSON.stringify({browser:'chromium',exact:'432',dimensions:v.length,norm:Math.sqrt(v.reduce((s,x)=>s+x*x,0)),inferenceMs:trace.inferenceMs,model:trace.model,checkpoint:trace.checkpoint,localDispatches:0,localJournals:journals.length,remoteDispatches:dispatches,externalRequests:external}));

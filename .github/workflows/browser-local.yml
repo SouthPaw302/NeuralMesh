@@ -2,7 +2,7 @@ name: Browser local intelligence
 on:
   push:
     branches: [main, optimize/mesh-cognition]
-    paths: ['cloud/public/**', 'cloud/browser-*', 'cloud/brain-graph-proof.mjs', 'cloud/vercel.json', 'build-browser.mjs', 'build-cloud.mjs', 'package.json', 'vercel.json', '.github/workflows/browser-local.yml']
+    paths: ['cloud/public/**', 'cloud/browser-*', 'cloud/brain-graph-proof.mjs', 'cloud/vercel.json', 'build-browser.mjs', 'build-cloud.mjs', 'build-wiki.mjs', 'wiki/**', 'package.json', 'vercel.json', '.github/workflows/browser-local.yml']
   workflow_dispatch:
 permissions:
   contents: read
