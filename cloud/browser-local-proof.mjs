@@ -24,7 +24,15 @@ async function waitText(selector,predicate,timeout=30000){
 try{
  await page.goto(url);await page.locator('#token').fill('synthetic-browser-proof-token');await page.locator('#unlock').click();await page.locator('#chat').waitFor({state:'visible'});
  await page.locator('.nav-item[data-view-target="tools"]').click();
+ assert.equal(await page.locator('#recordExperience').isChecked(),false);
+ await waitText('#experienceStatus',s=>s==='Automatic journaling off');
  await page.locator('#localEnabled').check();
+ await page.locator('.nav-item[data-view-target="chat"]').click();
+ await page.locator('#prompt').fill('What is 11 times 12?');await page.locator('#send').click();
+ await waitText('#messages',s=>s.includes('132'));
+ assert.equal(dispatches,0);assert.equal(journals.length,0);
+ await page.locator('.nav-item[data-view-target="tools"]').click();
+ await page.locator('#recordExperience').check();
  await page.locator('.nav-item[data-view-target="chat"]').click();
  await page.locator('#prompt').fill('What is 18 times 24?');await page.locator('#send').click();
  await waitText('#messages',s=>s.includes('432'));assert.equal(dispatches,0);
@@ -37,7 +45,7 @@ try{
  await waitText('#lastRole',s=>s==='embedding',45000);
  const trace=JSON.parse(await page.locator('#trace').textContent()),v=JSON.parse(trace.output);
  assert.equal(v.length,384);assert(Math.abs(v.reduce((s,x)=>s+x*x,0)-1)<.005);assert.equal(dispatches,0);assert.equal(external,0);
- await waitText('#experienceStatus',s=>s.includes('Queued for Drive'));assert.equal(journals.length,2);assert.equal(journals[0].answer,'432');assert.match(journals[1].answer,/raw vector omitted/);
+ await waitText('#experienceStatus',s=>s.includes('Queued for Drive'));assert.equal(journals.length,2);assert(journals.every(entry=>entry.recordExperience===true));assert.equal(journals[0].answer,'432');assert.match(journals[1].answer,/raw vector omitted/);
  await page.locator('.nav-item[data-view-target="brain"]').click();
  await page.locator('#brainScope').selectOption('wiki');
  await page.locator('#brainQuery').fill('browser');
