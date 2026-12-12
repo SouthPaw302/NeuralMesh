@@ -1,0 +1,66 @@
+name: LDV-RSI Stage 04 - frozen baseline benchmark
+on:
+  push:
+    branches: [experiment/ldv-rsi]
+    paths:
+      - '.github/workflows/ldv-rsi-stage04.yml'
+      - 'research_archive/ldv-rsi/stage04.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  baseline:
+    if: github.ref == 'refs/heads/experiment/ldv-rsi'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      MODEL_SHA256: 7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5
+      HF_HUB_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Import original frozen oracle
+        run: |
+          set -euo pipefail
+          git init upstream
+          git -C upstream remote add origin https://github.com/dahai80/fusion-harness.git
+          git -C upstream fetch --depth=1 origin 3edd18b41dfdba274fb5a4bcb4856f4e01e90964
+          git -C upstream checkout --detach FETCH_HEAD
+          test "$(git -C upstream rev-parse HEAD)" = "3edd18b41dfdba274fb5a4bcb4856f4e01e90964"
+          python3 -m venv "$RUNNER_TEMP/ldv-venv"
+          "$RUNNER_TEMP/ldv-venv/bin/python" -m pip install -e upstream
+      - name: Restore qualified CPU runtime
+        run: |
+          set -euo pipefail
+          mkdir -p stage04 runtime
+          lscpu > stage04/cpu.txt
+          free -m > stage04/memory.txt
+          sha256sum upstream/fusion_harness/{prompt_evolution,selection}.py upstream/evals/compact_bench.py > stage04/oracle-sha256.txt
+          curl -fL --retry 3 https://github.com/ggml-org/llama.cpp/releases/download/b6000/llama-b6000-bin-ubuntu-x64.zip -o runtime/llama.zip
+          sha256sum runtime/llama.zip > stage04/runtime-sha256.txt
+          unzip -q runtime/llama.zip -d runtime
+          SERVER=$(find "$PWD/runtime" -type f -name llama-server -print -quit)
+          test -n "$SERVER"
+          chmod +x "$SERVER"
+          echo "LLAMA_SERVER=$SERVER" >> "$GITHUB_ENV"
+          echo "LD_LIBRARY_PATH=$(dirname "$SERVER")" >> "$GITHUB_ENV"
+      - name: Restore verified 4B executor
+        run: |
+          set -euo pipefail
+          FILE=Qwen3-4B-Q4_K_M.gguf
+          curl -fL --retry 3 --max-time 900 "https://huggingface.co/Qwen/Qwen3-4B-GGUF/resolve/main/$FILE" -o "$RUNNER_TEMP/$FILE"
+          echo "$MODEL_SHA256  $RUNNER_TEMP/$FILE" | sha256sum -c -
+          echo "MODEL_PATH=$RUNNER_TEMP/$FILE" >> "$GITHUB_ENV"
+      - name: Measure baseline without modifying prompt
+        env:
+          PYTHONPATH: ${{ github.workspace }}/upstream/evals
+        run: |
+          "$RUNNER_TEMP/ldv-venv/bin/python" research_archive/ldv-rsi/stage04.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ldv-rsi-stage04-baseline
+          path: stage04/
+          retention-days: 30
+          if-no-files-found: warn
