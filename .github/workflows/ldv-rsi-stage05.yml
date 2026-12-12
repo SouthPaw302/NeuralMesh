@@ -1,0 +1,45 @@
+name: LDV-RSI Stage 05 - deterministic verification
+on:
+  push:
+    branches: [experiment/ldv-rsi]
+    paths:
+      - '.github/workflows/ldv-rsi-stage05.yml'
+      - 'research_archive/ldv-rsi/verifier.py'
+      - 'research_archive/ldv-rsi/stage05.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verifier:
+    if: github.ref == 'refs/heads/experiment/ldv-rsi'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - name: Restore pinned upstream verifier
+        run: |
+          set -euo pipefail
+          mkdir -p stage05
+          git init upstream
+          git -C upstream remote add origin https://github.com/dahai80/fusion-harness.git
+          git -C upstream fetch --depth=1 origin 3edd18b41dfdba274fb5a4bcb4856f4e01e90964
+          git -C upstream checkout --detach FETCH_HEAD
+          test "$(git -C upstream rev-parse HEAD)" = "3edd18b41dfdba274fb5a4bcb4856f4e01e90964"
+          python -m pip install -e upstream
+          sha256sum upstream/fusion_harness/{prompt_evolution,selection,evolution_memory}.py upstream/evals/compact_bench.py research_archive/ldv-rsi/verifier.py > stage05/verifier-sha256.txt
+      - name: Run controlled deterministic challenge suite
+        env:
+          PYTHONPATH: ${{ github.workspace }}/upstream/evals
+        run: python research_archive/ldv-rsi/stage05.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ldv-rsi-stage05-verifier-evidence
+          path: stage05/
+          retention-days: 30
+          if-no-files-found: error
