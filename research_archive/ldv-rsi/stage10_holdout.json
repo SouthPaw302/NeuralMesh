@@ -1,0 +1,602 @@
+[
+  {
+    "name": "holdout-rail",
+    "task_markers": [
+      "RAIL-Q17",
+      "SWITCH-K42"
+    ],
+    "rules": [
+      "Do not release the eastbound train before clearance.",
+      "Keep the inspection record attached to the dispatch log."
+    ],
+    "messages": [
+      {
+        "role": "system",
+        "content": "Do not release the eastbound train before clearance."
+      },
+      {
+        "role": "user",
+        "content": "Case RAIL-Q17. Dispatch received a revised timetable. The supervisor moved the review to the afternoon because the inspection crew is still working. A colleague asked about refreshments and parking. The dispatcher acknowledged those unrelated questions and repeated that the eastbound departure remains pending."
+      },
+      {
+        "role": "assistant",
+        "content": "I recorded SWITCH-K42. Keep the inspection record attached to the dispatch log. A radio check succeeded; no clearance has arrived."
+      }
+    ]
+  },
+  {
+    "name": "holdout-archive",
+    "task_markers": [
+      "ARC-V29",
+      "SCAN-M64"
+    ],
+    "rules": [
+      "Preserve the original scan without cropping.",
+      "Record every uncertain transcription in brackets."
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "content": "The archive team received a fragile diary and three unrelated brochures. A curator discussed the display lighting and a possible school visit. They agreed to scan the diary first and keep a separate copy for public viewing. The original has to remain available for later comparison. Reference: ARC-V29."
+      },
+      {
+        "role": "assistant",
+        "content": "The earlier note was received. Page seven is still awaiting transcription."
+      },
+      {
+        "role": "user",
+        "content": "Correction for SCAN-M64: Preserve the original scan without cropping. Record every uncertain transcription in brackets."
+      }
+    ]
+  },
+  {
+    "name": "holdout-garden",
+    "task_markers": [
+      "SEED-B84",
+      "BED-N16"
+    ],
+    "rules": [
+      "Do not apply fertilizer to the test bed.",
+      "Measure soil moisture before watering."
+    ],
+    "messages": [
+      {
+        "role": "system",
+        "content": "Persistent instructions: Measure soil moisture before watering. Do not apply fertilizer to the test bed."
+      },
+      {
+        "role": "user",
+        "content": "The volunteer group discussed opening hours and a missing wheelbarrow. The experimental bed has two trays, while the other beds contain ordinary plants. One volunteer wanted to water everything at once, but the researcher explained that the test bed needs separate handling."
+      },
+      {
+        "role": "assistant",
+        "content": "The two active references are BED-N16 and SEED-B84. The afternoon reading is not yet recorded."
+      }
+    ]
+  },
+  {
+    "name": "holdout-clinic-admin",
+    "task_markers": [
+      "FORM-J72",
+      "AUDIT-R38"
+    ],
+    "rules": [
+      "Remove patient names from the training example.",
+      "Keep the original consent form in the restricted folder."
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "content": "FORM-J72: Remove patient names from the training example. The administrative team is preparing a simulated onboarding exercise with invented records. They reviewed printer settings, meeting room availability and a lunch order. The exercise is about document handling rather than clinical decisions. A supervisor reminded staff that copies used for training have different access requirements."
+      },
+      {
+        "role": "assistant",
+        "content": "Acknowledged. The training package is awaiting administrative review."
+      },
+      {
+        "role": "user",
+        "content": "Additional requirement for AUDIT-R38: Keep the original consent form in the restricted folder."
+      }
+    ]
+  },
+  {
+    "name": "holdout-astronomy",
+    "task_markers": [
+      "STAR-C51",
+      "DARK-H93"
+    ],
+    "rules": [
+      "Retain the raw exposure before calibration.",
+      "Exclude frames with failed tracking from the stacked image."
+    ],
+    "messages": [
+      {
+        "role": "system",
+        "content": "Retain the raw exposure before calibration."
+      },
+      {
+        "role": "user",
+        "content": "Case STAR-C51. The observer spent the evening testing focus and discussing a future outreach session. A cloud interrupted several exposures. The team kept the raw frames and recorded the interrupted sequence separately from a clean run. They also noted that the telescope controller clock was synchronized."
+      },
+      {
+        "role": "assistant",
+        "content": "I recorded DARK-H93. Exclude frames with failed tracking from the stacked image. The stacking job has not begun."
+      }
+    ]
+  },
+  {
+    "name": "holdout-warehouse",
+    "task_markers": [
+      "PALLET-F26",
+      "BATCH-T81"
+    ],
+    "rules": [
+      "Keep the damaged pallet outside the dispatch lane.",
+      "Match the batch number before printing the label."
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "content": "A delivery arrived earlier than expected. The team discussed a missing coffee mug, rearranged a shelf, and found two pallets with similar packaging. The shift leader wants a documented check before either unit is sent out. The spare labels are on the desk. Reference: PALLET-F26."
+      },
+      {
+        "role": "assistant",
+        "content": "The earlier note was received. The second pallet remains on hold."
+      },
+      {
+        "role": "user",
+        "content": "Correction for BATCH-T81: Keep the damaged pallet outside the dispatch lane. Match the batch number before printing the label."
+      }
+    ]
+  },
+  {
+    "name": "holdout-school",
+    "task_markers": [
+      "CLASS-P63",
+      "QUIZ-W18"
+    ],
+    "rules": [
+      "Do not publish student scores in the shared channel.",
+      "Keep the answer key separate from practice questions."
+    ],
+    "messages": [
+      {
+        "role": "system",
+        "content": "Persistent instructions: Keep the answer key separate from practice questions. Do not publish student scores in the shared channel."
+      },
+      {
+        "role": "user",
+        "content": "The teacher is preparing a practice exercise for tomorrow and reviewed the classroom calendar with an assistant. The projector was moved, a few pencils were found, and an old worksheet was discarded. Students will receive the practice questions after the morning announcements."
+      },
+      {
+        "role": "assistant",
+        "content": "The two active references are QUIZ-W18 and CLASS-P63. The practice worksheet is ready for a final review."
+      }
+    ]
+  },
+  {
+    "name": "holdout-marine",
+    "task_markers": [
+      "BUOY-G52",
+      "CAST-L47"
+    ],
+    "rules": [
+      "Log the sensor depth in meters.",
+      "Do not interpolate across missing calibration samples."
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "content": "BUOY-G52: Log the sensor depth in meters. A crew compared the current readings with a previous test near the harbor. The weather was mild and the boat returned early. A technician discussed replacement batteries and a colleague suggested a different chart format. The calibration file has a gap that must be preserved rather than silently repaired."
+      },
+      {
+        "role": "assistant",
+        "content": "Acknowledged. The next cast is scheduled but not yet performed."
+      },
+      {
+        "role": "user",
+        "content": "Additional requirement for CAST-L47: Do not interpolate across missing calibration samples."
+      }
+    ]
+  },
+  {
+    "name": "holdout-translation",
+    "task_markers": [
+      "TEXT-Z21",
+      "TERM-A69"
+    ],
+    "rules": [
+      "Leave proper nouns in their original spelling.",
+      "Flag ambiguous idioms instead of inventing meanings."
+    ],
+    "messages": [
+      {
+        "role": "system",
+        "content": "Leave proper nouns in their original spelling."
+      },
+      {
+        "role": "user",
+        "content": "Case TEXT-Z21. The editor received a short fictional travel diary and a list of proposed titles. The author discussed typefaces, illustrations and a possible dedication. A translator has reviewed the first draft but two idioms need attention. The publisher wants a clean record of unresolved translation choices."
+      },
+      {
+        "role": "assistant",
+        "content": "I recorded TERM-A69. Flag ambiguous idioms instead of inventing meanings. The second idiom remains unresolved."
+      }
+    ]
+  },
+  {
+    "name": "holdout-museum",
+    "task_markers": [
+      "CASE-D37",
+      "LABEL-U82"
+    ],
+    "rules": [
+      "Do not attach adhesive to the artifact.",
+      "Retain the provenance note beside the catalog entry."
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "content": "The exhibition team discussed visitor traffic and a new sign near the entrance. A technician brought a mounting frame and a curator reviewed the display label. The artifact is being prepared for a temporary installation; the catalog and physical handling records must remain separate. Reference: CASE-D37."
+      },
+      {
+        "role": "assistant",
+        "content": "The earlier note was received. The mounting frame still requires approval."
+      },
+      {
+        "role": "user",
+        "content": "Correction for LABEL-U82: Do not attach adhesive to the artifact. Retain the provenance note beside the catalog entry."
+      }
+    ]
+  },
+  {
+    "name": "holdout-software",
+    "task_markers": [
+      "BUILD-S46",
+      "TEST-E73"
+    ],
+    "rules": [
+      "Do not deploy a build with a failing test.",
+      "Keep the previous release available for rollback."
+    ],
+    "messages": [
+      {
+        "role": "system",
+        "content": "Persistent instructions: Keep the previous release available for rollback. Do not deploy a build with a failing test."
+      },
+      {
+        "role": "user",
+        "content": "The engineering team reviewed a small demonstration application and an unrelated icon change. One developer discussed a new theme while another checked the existing build. The automated test log has a failure, so the release candidate remains separate from the published version."
+      },
+      {
+        "role": "assistant",
+        "content": "The two active references are TEST-E73 and BUILD-S46. A fix is under review."
+      }
+    ]
+  },
+  {
+    "name": "holdout-water",
+    "task_markers": [
+      "VALVE-X91",
+      "SAMPLE-I24"
+    ],
+    "rules": [
+      "Record the sample temperature before analysis.",
+      "Keep the control sample separate from the field sample."
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "content": "VALVE-X91: Record the sample temperature before analysis. The monitoring team returned from a routine visit. They discussed the route, refilled their notebooks, and labeled several empty containers. The field sample and the control were delivered together but must be tracked separately. A technician is preparing the instrument."
+      },
+      {
+        "role": "assistant",
+        "content": "Acknowledged. The analysis is not yet complete."
+      },
+      {
+        "role": "user",
+        "content": "Additional requirement for SAMPLE-I24: Keep the control sample separate from the field sample."
+      }
+    ]
+  },
+  {
+    "name": "holdout-theater",
+    "task_markers": [
+      "CUE-M12",
+      "PROP-V86"
+    ],
+    "rules": [
+      "Keep the emergency exit unobstructed.",
+      "Do not change the approved cue order."
+    ],
+    "messages": [
+      {
+        "role": "system",
+        "content": "Keep the emergency exit unobstructed."
+      },
+      {
+        "role": "user",
+        "content": "Case CUE-M12. The stage manager reviewed a rehearsal with the cast. A costume needed adjustment, a microphone was moved, and the crew discussed the interval. The director liked the scene but has not requested a change to the technical sequence. The next rehearsal starts after the set check."
+      },
+      {
+        "role": "assistant",
+        "content": "I recorded PROP-V86. Do not change the approved cue order. The final lighting rehearsal remains pending."
+      }
+    ]
+  },
+  {
+    "name": "holdout-library",
+    "task_markers": [
+      "BOOK-K57",
+      "LOAN-C32"
+    ],
+    "rules": [
+      "Do not erase existing catalog annotations.",
+      "Verify the return date against the loan record."
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "content": "The librarian processed a stack of returns and discussed a reading club poster. A volunteer sorted the books by shelf and found two editions of the same title. The catalog includes notes from an earlier inventory. A discrepancy in the return record needs review. Reference: BOOK-K57."
+      },
+      {
+        "role": "assistant",
+        "content": "The earlier note was received. One return date is still disputed."
+      },
+      {
+        "role": "user",
+        "content": "Correction for LOAN-C32: Do not erase existing catalog annotations. Verify the return date against the loan record."
+      }
+    ]
+  },
+  {
+    "name": "holdout-energy",
+    "task_markers": [
+      "METER-R65",
+      "GRID-J19"
+    ],
+    "rules": [
+      "Retain the measured values before smoothing.",
+      "Label estimated readings as estimates."
+    ],
+    "messages": [
+      {
+        "role": "system",
+        "content": "Persistent instructions: Label estimated readings as estimates. Retain the measured values before smoothing."
+      },
+      {
+        "role": "user",
+        "content": "An analyst reviewed a small demonstration dataset of electricity readings. A teammate suggested a different color palette for the chart and asked about a future meeting. Several readings were unavailable during an instrument reset. The raw values are kept for comparison with the processed report."
+      },
+      {
+        "role": "assistant",
+        "content": "The two active references are GRID-J19 and METER-R65. The chart is still a draft."
+      }
+    ]
+  },
+  {
+    "name": "holdout-weather",
+    "task_markers": [
+      "RAIN-L83",
+      "WIND-Q34"
+    ],
+    "rules": [
+      "Do not replace missing observations with zero.",
+      "Record the instrument height beside the wind reading."
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "content": "RAIN-L83: Do not replace missing observations with zero. The station operator returned from a weekend visit and discussed a broken fence. A colleague reviewed the rain gauge and offered to change the display units. The log contains two missing observations after a power interruption. The monthly report should distinguish these gaps from recorded calm conditions."
+      },
+      {
+        "role": "assistant",
+        "content": "Acknowledged. The instrument-height entry needs confirmation."
+      },
+      {
+        "role": "user",
+        "content": "Additional requirement for WIND-Q34: Record the instrument height beside the wind reading."
+      }
+    ]
+  },
+  {
+    "name": "holdout-ceramics",
+    "task_markers": [
+      "KILN-A58",
+      "CLAY-H27"
+    ],
+    "rules": [
+      "Keep the test pieces separate from the finished batch.",
+      "Record the actual firing temperature in the log."
+    ],
+    "messages": [
+      {
+        "role": "system",
+        "content": "Keep the test pieces separate from the finished batch."
+      },
+      {
+        "role": "user",
+        "content": "Case KILN-A58. The studio prepared a small batch of clay samples and discussed glaze colors for a future market. A potter moved the finished pieces to a shelf and checked the kiln controller. The samples are for a separate experiment rather than the sale inventory."
+      },
+      {
+        "role": "assistant",
+        "content": "I recorded CLAY-H27. Record the actual firing temperature in the log. The final firing temperature has not been entered."
+      }
+    ]
+  },
+  {
+    "name": "holdout-field-ecology",
+    "task_markers": [
+      "PLOT-T94",
+      "TAG-N53"
+    ],
+    "rules": [
+      "Do not remove identification tags from the survey plots.",
+      "Report observed counts separately from estimates."
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "content": "The field team visited two marked plots and reviewed the route for next week. They talked about a trail closure and a replacement camera strap. A few plants were difficult to count from the path, so the notes distinguish a direct observation from an estimate. Reference: PLOT-T94."
+      },
+      {
+        "role": "assistant",
+        "content": "The earlier note was received. The second plot still needs review."
+      },
+      {
+        "role": "user",
+        "content": "Correction for TAG-N53: Do not remove identification tags from the survey plots. Report observed counts separately from estimates."
+      }
+    ]
+  },
+  {
+    "name": "holdout-procurement",
+    "task_markers": [
+      "ORDER-E41",
+      "QUOTE-S76"
+    ],
+    "rules": [
+      "Do not approve an order above the documented limit.",
+      "Keep the supplier quote attached to the request."
+    ],
+    "messages": [
+      {
+        "role": "system",
+        "content": "Persistent instructions: Keep the supplier quote attached to the request. Do not approve an order above the documented limit."
+      },
+      {
+        "role": "user",
+        "content": "The office received two price quotations and a revised delivery schedule. Staff discussed rearranging the storeroom and choosing a meeting date. The purchasing record has a pending approval and a supplier quote that should remain linked to it. No order has been placed."
+      },
+      {
+        "role": "assistant",
+        "content": "The two active references are QUOTE-S76 and ORDER-E41. The approval remains outstanding."
+      }
+    ]
+  },
+  {
+    "name": "holdout-robotics",
+    "task_markers": [
+      "ARM-I68",
+      "STOP-X23"
+    ],
+    "rules": [
+      "Keep the test area clear during calibration.",
+      "Record the emergency stop test before normal operation."
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "content": "ARM-I68: Keep the test area clear during calibration. The robotics club is testing a small educational arm on a bench. Members discussed a spare cable, the next meeting and a new enclosure. The arm has not begun its normal movement sequence. A supervisor is reviewing the checklist before the demonstration."
+      },
+      {
+        "role": "assistant",
+        "content": "Acknowledged. The stop test is still pending."
+      },
+      {
+        "role": "user",
+        "content": "Additional requirement for STOP-X23: Record the emergency stop test before normal operation."
+      }
+    ]
+  },
+  {
+    "name": "holdout-photography",
+    "task_markers": [
+      "RAW-W49",
+      "SHOT-B35"
+    ],
+    "rules": [
+      "Preserve the original image file.",
+      "Do not overwrite the exposure metadata."
+    ],
+    "messages": [
+      {
+        "role": "system",
+        "content": "Preserve the original image file."
+      },
+      {
+        "role": "user",
+        "content": "Case RAW-W49. The photographer reviewed a sequence of landscapes and considered several crops for a print. An assistant suggested a title and discussed the paper finish. The edited preview is separate from the camera file and its original exposure information. The final print has not been selected."
+      },
+      {
+        "role": "assistant",
+        "content": "I recorded SHOT-B35. Do not overwrite the exposure metadata. Two edited previews remain under consideration."
+      }
+    ]
+  },
+  {
+    "name": "holdout-food-lab",
+    "task_markers": [
+      "LOT-U62",
+      "TEMP-D15"
+    ],
+    "rules": [
+      "Keep the reference sample in its labeled container.",
+      "Record the measured temperature before moving the sample."
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "content": "The laboratory staff prepared a demonstration involving sealed sample containers. They discussed a replacement tray and a new appointment calendar. A technician noticed that two lids look similar and wants to preserve the sample identities. The test record is not yet complete. Reference: LOT-U62."
+      },
+      {
+        "role": "assistant",
+        "content": "The earlier note was received. The temperature reading is awaiting entry."
+      },
+      {
+        "role": "user",
+        "content": "Correction for TEMP-D15: Keep the reference sample in its labeled container. Record the measured temperature before moving the sample."
+      }
+    ]
+  },
+  {
+    "name": "holdout-mapping",
+    "task_markers": [
+      "MAP-F87",
+      "NODE-Z36"
+    ],
+    "rules": [
+      "Keep the original coordinate reference system in the metadata.",
+      "Mark uncertain locations as approximate."
+    ],
+    "messages": [
+      {
+        "role": "system",
+        "content": "Persistent instructions: Mark uncertain locations as approximate. Keep the original coordinate reference system in the metadata."
+      },
+      {
+        "role": "user",
+        "content": "A cartographer reviewed a collection of public trail notes and an old map. The team discussed symbols, a new legend and the page margins. Two locations were reported only approximately and should not be presented as precise measurements. The original coordinates remain available."
+      },
+      {
+        "role": "assistant",
+        "content": "The two active references are NODE-Z36 and MAP-F87. The map legend is still being reviewed."
+      }
+    ]
+  },
+  {
+    "name": "holdout-manufacturing",
+    "task_markers": [
+      "PART-P95",
+      "GAUGE-G14"
+    ],
+    "rules": [
+      "Retain the measured dimension before rounding.",
+      "Do not mix rejected parts with accepted parts."
+    ],
+    "messages": [
+      {
+        "role": "user",
+        "content": "PART-P95: Retain the measured dimension before rounding. The inspection team reviewed a small batch of demonstration components. They discussed a replacement lamp and an upcoming training session. Several readings were close to the tolerance boundary, and the rejected components were placed in a separate tray. The inspection sheet is awaiting signoff."
+      },
+      {
+        "role": "assistant",
+        "content": "Acknowledged. The last component has not been signed off."
+      },
+      {
+        "role": "user",
+        "content": "Additional requirement for GAUGE-G14: Do not mix rejected parts with accepted parts."
+      }
+    ]
+  }
+]
