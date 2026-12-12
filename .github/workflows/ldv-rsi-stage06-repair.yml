@@ -1,0 +1,97 @@
+name: LDV-RSI Stage 06 repair - compression-aware distinct proposals
+on:
+  push:
+    branches: [experiment/ldv-rsi]
+    paths:
+      - '.github/workflows/ldv-rsi-stage06-repair.yml'
+      - 'research_archive/ldv-rsi/stage06_repair.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recursive:
+    if: github.ref == 'refs/heads/experiment/ldv-rsi'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      EXECUTOR_SHA: 7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5
+      PROPOSER_SHA: d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785
+      HF_HUB_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - name: Restore Stage 04 evidence
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ldv-rsi-stage04-baseline
+          run-id: '48905201973'
+          github-token: ${{ github.token }}
+          path: stage04-baseline
+      - name: Restore prior unsuccessful trial evidence
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ldv-rsi-stage06-evidence
+          run-id: '48906758224'
+          github-token: ${{ github.token }}
+          path: stage06-failed
+      - name: Restore rejected high-retention candidate
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ldv-rsi-stage06-retry-evidence
+          run-id: '48909144113'
+          github-token: ${{ github.token }}
+          path: stage06-rejected-compression
+      - name: Restore pinned upstream and frozen verifier
+        run: |
+          set -euo pipefail
+          mkdir -p stage06-repair
+          git init upstream
+          git -C upstream remote add origin https://github.com/dahai80/fusion-harness.git
+          git -C upstream fetch --depth=1 origin 3edd18b41dfdba274fb5a4bcb4856f4e01e90964
+          git -C upstream checkout --detach FETCH_HEAD
+          test "$(git -C upstream rev-parse HEAD)" = "3edd18b41dfdba274fb5a4bcb4856f4e01e90964"
+          python -m pip install -e upstream
+          echo "90340edd8a0f2d081857f583514df10e879b30e223fc15a22968535b51ff2a4a  research_archive/ldv-rsi/verifier.py" | sha256sum -c -
+          sha256sum -c stage04-baseline/oracle-sha256.txt
+      - name: Restore CPU runtime and verified models
+        run: |
+          set -euo pipefail
+          mkdir -p runtime
+          lscpu > stage06-repair/cpu.txt
+          free -m > stage06-repair/memory.txt
+          df -h > stage06-repair/disk.txt
+          curl -fL --retry 3 https://github.com/ggml-org/llama.cpp/releases/download/b6000/llama-b6000-bin-ubuntu-x64.zip -o runtime/llama.zip
+          sha256sum -c stage04-baseline/runtime-sha256.txt
+          unzip -q runtime/llama.zip -d runtime
+          SERVER=$(find "$PWD/runtime" -type f -name llama-server -print -quit)
+          test -n "$SERVER"
+          chmod +x "$SERVER"
+          echo "LLAMA_SERVER=$SERVER" >> "$GITHUB_ENV"
+          echo "LD_LIBRARY_PATH=$(dirname "$SERVER")" >> "$GITHUB_ENV"
+          for SIZE in 4B 8B; do
+            FILE="Qwen3-${SIZE}-Q4_K_M.gguf"
+            curl -fL --retry 3 --max-time 900 "https://huggingface.co/Qwen/Qwen3-${SIZE}-GGUF/resolve/main/$FILE" -o "$RUNNER_TEMP/$FILE"
+            if [ "$SIZE" = 4B ]; then
+              echo "$EXECUTOR_SHA  $RUNNER_TEMP/$FILE" | sha256sum -c -
+              echo "EXECUTOR_MODEL=$RUNNER_TEMP/$FILE" >> "$GITHUB_ENV"
+            else
+              echo "$PROPOSER_SHA  $RUNNER_TEMP/$FILE" | sha256sum -c -
+              echo "PROPOSER_MODEL=$RUNNER_TEMP/$FILE" >> "$GITHUB_ENV"
+            fi
+          done
+      - name: Execute three bounded recursive prompt rounds
+        env:
+          PYTHONPATH: ${{ github.workspace }}/upstream/evals
+        run: python -u research_archive/ldv-rsi/stage06_repair.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ldv-rsi-stage06-repair-evidence
+          path: stage06-repair/
+          retention-days: 30
+          if-no-files-found: warn
