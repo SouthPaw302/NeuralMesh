@@ -1,0 +1,54 @@
+name: RAE Stage 11 - modular harness interfaces
+on:
+  push:
+    branches: [experiment/ldv-rsi]
+    paths:
+      - '.github/workflows/rae-stage11.yml'
+      - 'neural_mesh/rae.py'
+      - 'tests/test_rae_contracts.py'
+      - 'research_archive/rae/stage11.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  interfaces:
+    if: github.ref == 'refs/heads/experiment/ldv-rsi'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - name: Run interface and existing Second Brain regression tests
+        run: |
+          mkdir -p rae-stage11
+          set -o pipefail
+          python -m unittest discover -s tests -p 'test_rae_contracts.py' -v 2>&1 | tee rae-stage11/contracts.log
+          python -m unittest discover -s tests -p 'test_second_brain*.py' -v 2>&1 | tee rae-stage11/second-brain.log
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ldv-rsi-stage04-baseline
+          run-id: '48905201973'
+          github-token: ${{ github.token }}
+          path: stage04-baseline
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ldv-rsi-stage10-result
+          run-id: '48939602008'
+          github-token: ${{ github.token }}
+          path: stage10-evidence
+      - name: Restore pinned CPU runtime
+        run: bash research_archive/ldv-rsi/setup-stage07.sh 4B stage04-baseline/runtime-sha256.txt
+      - name: Execute actual inference through two harness compositions
+        run: python -u research_archive/rae/stage11.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: rae-stage11-evidence
+          path: rae-stage11/
+          retention-days: 30
+          if-no-files-found: warn
