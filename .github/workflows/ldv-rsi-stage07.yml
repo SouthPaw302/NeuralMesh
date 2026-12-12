@@ -31,7 +31,7 @@ jobs:
         run: |
           set -euo pipefail
           for i in $(seq 1 60); do
-            RESULT=$(gh api repos/SouthPaw302/NeuralMesh/actions/runs/48906758224)
+            RESULT=$(gh api repos/SouthPaw302/NeuralMesh/actions/runs/48916606397)
             STATUS=$(jq -r .status <<<"$RESULT")
             if [ "$STATUS" = completed ]; then
               test "$(jq -r .conclusion <<<"$RESULT")" = success
@@ -49,10 +49,16 @@ jobs:
           path: stage04-baseline
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: ldv-rsi-stage06-evidence
-          run-id: '48906758224'
+          name: ldv-rsi-stage06-structured-evidence
+          run-id: '48916606397'
           github-token: ${{ github.token }}
           path: stage06-evidence
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ldv-rsi-stage06-retry-evidence
+          run-id: '48909144113'
+          github-token: ${{ github.token }}
+          path: stage06-rejected-compression
       - name: Verify frozen upstream
         run: |
           set -euo pipefail
@@ -66,6 +72,8 @@ jobs:
           echo "90340edd8a0f2d081857f583514df10e879b30e223fc15a22968535b51ff2a4a  research_archive/ldv-rsi/verifier.py" | sha256sum -c -
       - name: Download verified proposer
         run: bash research_archive/ldv-rsi/setup-stage07.sh 8B stage04-baseline/runtime-sha256.txt
+      - name: Validate experiment syntax
+        run: python -m py_compile research_archive/ldv-rsi/stage07.py
       - name: Generate eight bounded proposals
         env:
           PYTHONPATH: ${{ github.workspace }}/upstream/evals
@@ -132,10 +140,16 @@ jobs:
           path: stage04-baseline
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: ldv-rsi-stage06-evidence
-          run-id: '48906758224'
+          name: ldv-rsi-stage06-structured-evidence
+          run-id: '48916606397'
           github-token: ${{ github.token }}
           path: stage06-evidence
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ldv-rsi-stage06-retry-evidence
+          run-id: '48909144113'
+          github-token: ${{ github.token }}
+          path: stage06-rejected-compression
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           name: ldv-rsi-stage07-input

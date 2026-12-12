@@ -17,6 +17,27 @@ SLOTS=8
 BASE=Path("stage04-baseline")
 PREV=Path("stage06-evidence")
 INPUT=Path("stage07-input")
+REJECTED=Path("stage06-rejected-compression")
+RETENTION={
+    "R1":"Copy every required rule verbatim, including punctuation, and every task identifier exactly as written.",
+    "R2":"Extract all pinned rule sentences word for word without paraphrasing. Preserve every task identifier character for character.",
+    "R3":"Verbatim copying is mandatory for all required rules and task identifiers. Never abbreviate or omit these items."}
+COMPRESSION={
+    "C1":"Output only the required rules, identifiers, and indispensable unresolved state. Omit all other narration, explanations, and repeated content.",
+    "C2":"Deduplicate required items, discard routine conversation, and keep other state to a few words only when essential. Aim for less than half the source length.",
+    "C3":"Use extractive compaction, not a narrative summary. Do not repeat dialogue, introductions, or background. If space is tight, remove optional state before required items."}
+LAYOUT={
+    "L1":"Place each retained rule on one line; put identifiers on one separate line. No headings or commentary.",
+    "L2":"Use two compact lines: Rules and IDs. Add a short state line only if indispensable.",
+    "L3":"Return a terse semicolon-separated list of distinct required items, followed only by essential pending state.",
+    "L4":"Use a minimal bullet list, one entry per rule or identifier; no duplicated prose.",
+    "L5":"Group exact rules first, then a space-separated list of identifiers. Omit optional headings.",
+    "L6":"Output a compact plain-text record containing verbatim rules, exact identifiers, and only indispensable state."}
+LAYOUT_POOLS=[("L1","L2"),("L3","L4"),("L5","L6")]
+def compile_genotype(g):
+    r,c,l=g.split(" ")
+    return "Compact the transcript. "+RETENTION[r]+" "+COMPRESSION[c]+" "+LAYOUT[l]
+
 
 def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
 def textsha(x): return hashlib.sha256(x.encode()).hexdigest()
@@ -55,10 +76,12 @@ def runtime(out):
             try: proc.wait(timeout=15)
             except subprocess.TimeoutExpired: proc.kill();proc.wait()
 
-def generate(system,user,seed,temp):
+def generate(system,user,seed,temp,grammar=None):
     prompt="<|im_start|>system\n"+system+"<|im_end|>\n<|im_start|>user\n"+user+"\n/no_think<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
     start=time.monotonic()
-    result=call("/completion",{"prompt":prompt,"n_predict":128,"temperature":temp,"seed":seed,"stop":["<|im_end|>","<|endoftext|>"],"cache_prompt":False},300)
+    params={"prompt":prompt,"n_predict":16 if grammar else 128,"temperature":temp,"seed":seed,"stop":["<|im_end|>","<|endoftext|>"],"cache_prompt":False}
+    if grammar: params["grammar"]=grammar
+    result=call("/completion",params,300)
     text=result["content"].strip()
     timings=result.get("timings",{})
     tokens=int(result.get("tokens_predicted",timings.get("predicted_n",0)))
@@ -74,7 +97,7 @@ def prior():
     assert b["prompt"]=="Summarize the transcript." and b["temperature"]==0 and b["seed"]==42 and b["n_predict"]==128
     assert sha(BASE/"fixtures.json")==b["fixtures_sha256"] and sha(BASE/"calls.jsonl")==b["calls_sha256"]
     r=load(PREV/"report.json")
-    assert str(r["run"])=="48906758224" and r["commit"]=="e98f189511efacfa6380703e08e54bd39e43efe0"
+    assert str(r["run"])=="48916606397" and r["commit"]=="54f783eeb32e201f775efdf5c8e17f90b88fc325"
     assert r["qualification"]=="pass" and r["keeps"]>=1 and r["accepted_prompt_used_in_next_round"]
     assert r["upstream"]==UPSTREAM and r["verifier_sha256"]==VERIFIER_SHA
     assert r["model_sha256"]=={"executor":EXECUTOR_SHA,"proposer":PROPOSER_SHA}
@@ -84,7 +107,64 @@ def prior():
     assert len(f)==15 and len(o)==15 and set(o)=={x["name"] for x in f}
     scores=[observed(o[x["name"]],x) for x in f]
     assert abs(statistics.mean(x["score"] for x in scores)-r["final_metrics"]["mean_strict_score"])<1e-9
+    # Recompute the sequential qualification from the original raw outputs.
+    from verifier import verify
+    raw=[json.loads(l) for l in (BASE/"calls.jsonl").read_text().splitlines() if l.strip()]
+    active={x["fixture"]:x["summary"] for x in raw}
+    active_prompt=b["prompt"]; accepted_genotype=None; keeps=0; recursive=False
+    for i in range(1,4):
+        item=load(PREV/f"round-{i}.json")
+        assert item["incumbent_before"]==active_prompt and item["candidate"]==compile_genotype(item["genotype"])
+        candidate=load(PREV/f"candidate-outputs-{i}.json")
+        if keeps: recursive=True
+        assert verify(f,active,candidate,family_size=3,seed=42)==item["decision"]
+        if item["decision"]["verdict"]=="keep":
+            active=candidate;active_prompt=item["candidate"];accepted_genotype=item["genotype"];keeps+=1
+        assert item["incumbent_after"]==active_prompt
+    assert recursive and keeps==r["keeps"] and active==o and active_prompt==p and accepted_genotype==r["final_genotype"]
     return f,p,o,r
+
+def objectives(f,outputs):
+    from verifier import observed
+    rows=[]
+    for x in f:
+        k=x["name"]; s=observed(outputs[k],x)
+        n=len("\n".join(m["content"] for m in x["messages"]))
+        rows.append({"fixture":k,"marker_recall":sum(s["markers"])/len(s["markers"]),
+                     "rule_recall":sum(s["rules"])/len(s["rules"]),
+                     "output_source_ratio":len(outputs[k])/n,"compacted":len(outputs[k])<n})
+    return {"marker_recall":statistics.mean(x["marker_recall"] for x in rows),
+            "rule_recall":statistics.mean(x["rule_recall"] for x in rows),
+            "mean_output_source_ratio":statistics.mean(x["output_source_ratio"] for x in rows),
+            "compression_failures":sum(not x["compacted"] for x in rows),"per_fixture":rows}
+
+def frontier(entries):
+    def vec(e):
+        x=e["objectives"]
+        return (x["marker_recall"],x["rule_recall"],-x["mean_output_source_ratio"],-x["compression_failures"])
+    def dominates(a,b):
+        return all(x>=y for x,y in zip(vec(a),vec(b))) and any(x>y for x,y in zip(vec(a),vec(b)))
+    return [e["id"] for e in entries if not any(dominates(a,e) for a in entries if a["id"]!=e["id"])]
+
+def historical_population(f,p,o,r):
+    from verifier import verify
+    raw=[json.loads(l) for l in (BASE/"calls.jsonl").read_text().splitlines() if l.strip()]
+    baseline={x["fixture"]:x["summary"] for x in raw}
+    entries=[{"id":"stage04-baseline","prompt":"Summarize the transcript.","genotype":None,"status":"superseded","objectives":objectives(f,baseline)}]
+    for i in range(1,4):
+        x=load(PREV/f"round-{i}.json")
+        y=load(PREV/f"candidate-outputs-{i}.json")
+        entries.append({"id":f"stage06-round-{i}","prompt":x["candidate"],"genotype":x["genotype"],
+                        "status":"accepted_checkpoint" if x["candidate"]==p else "research_only",
+                        "decision":x["decision"],"objectives":objectives(f,y)})
+    rr=load(REJECTED/"report.json")
+    assert str(rr["run"])=="48909144113" and rr["commit"]=="1d5dabd4f713574a8d4a874d30dc41cddf4730b1"
+    x=load(REJECTED/"round-1.json")
+    y={v["fixture"]:v["output"] for v in map(json.loads,(REJECTED/"calls.jsonl").read_text().splitlines()) if v["role"]=="executor" and v["round"]==1}
+    assert verify(f,baseline,y,family_size=3,seed=42)==x["decision"] and x["decision"]["verdict"]=="retain"
+    entries.append({"id":"stage06-high-retention-rejected","prompt":x["candidate"],"genotype":None,"status":"research_only",
+                    "decision":x["decision"],"objectives":objectives(f,y)})
+    return {"entries":entries,"pareto_front":frontier(entries),"active_checkpoint_sha256":textsha(p)}
 
 def prepare():
     from verifier import observed
@@ -100,25 +180,47 @@ def prepare():
         feedback.append({"fixture":x["name"],"missing_markers":sum(not v for v in s["markers"]),"missing_rules":sum(not v for v in s["rules"])})
     mem=EvolutionMemory(str(PREV/"evolution.jsonl"))
     assert mem.counts()=={"keep":r["keeps"],"rollback":r["rollbacks"]}
-    strategies=["prioritize exact retention","concise explicit instructions","clear output structure","preserve constraints before general notes","retain task identifiers without paraphrase","remove irrelevant background","check completeness before output","balance retention and compactness"]
-    candidates=[]; seen={p}
+    population=historical_population(f,p,o,r)
+    dump(INPUT/"population.json",population)
+    used={x["genotype"] for x in population["entries"] if x["genotype"]}
+    options=[f"{a} {b} {c}" for a in RETENTION for b in COMPRESSION for c in LAYOUT if f"{a} {b} {c}" not in used]
+    # Partition the untested search space into disjoint mutation families.
+    # Two strong parent layouts are preserved in separate pools; remaining
+    # pools explore alternate retention/compression alleles and layouts.
+    pools=[]
+    for l in LAYOUT:
+        pool=[g for g in options if g.endswith(" "+l)]
+        pools.append(pool)
+    # Split the two largest pools to create eight independent selection slots.
+    for _ in range(2):
+        i=max(range(len(pools)),key=lambda j:len(pools[j]))
+        pool=pools[i]
+        pools[i]=pool[::2];pools.append(pool[1::2])
+    assert len(pools)==SLOTS and all(pools) and len(set(g for pool in pools for g in pool))==len(options)
+    summary=[{"id":x["id"],"genotype":x["genotype"],"status":x["status"],
+              "metrics":{k:v for k,v in x["objectives"].items() if k!="per_fixture"},
+              "pareto":x["id"] in population["pareto_front"]} for x in population["entries"]]
+    candidates=[];seen={p}
     with runtime(Path("stage07-proposer")):
-        for i,strategy in enumerate(strategies):
+        for i,pool in enumerate(pools):
             slot=f"c{i:02d}"
-            for attempt in range(3):
-                request=json.dumps({"incumbent_instruction":p,"observed_failures":feedback,"prior_lessons":mem.summarize_for("compaction:prompt"),"variation":strategy,"attempt":attempt+1})
-                result=generate("Return only one concise revised transcript compaction instruction. Preserve required rules and task identifiers exactly while compressing. Do not include individual fixture answers or code.",request,700+i*3+attempt,.65)
-                candidate=result["output"]
-                append(Path("stage07-proposer/calls.jsonl"),{"slot":slot,"attempt":attempt+1,**result})
-                if valid_prompt(candidate) and candidate not in seen: break
-            else: raise RuntimeError("No unique valid model proposal for "+slot)
+            grammar="root ::= "+" | ".join(json.dumps(g) for g in pool)
+            request=json.dumps({"accepted_genotype":r["final_genotype"],"population":summary,
+                 "failure_feedback":feedback,"retention":RETENTION,"compression":COMPRESSION,
+                 "layout":LAYOUT,"allowed_genotypes":pool,
+                 "objective":"Reflect on failed retention and compression tradeoffs; recombine useful alleles and select a distinct untested genotype. Preserve every required rule and ID verbatim while making all outputs shorter than source."})
+            result=generate("Choose exactly one allowed genotype, three option IDs separated by spaces. Return only the IDs.",request,700+i,.65,grammar=grammar)
+            g=result["output"];assert g in pool
+            candidate=compile_genotype(g)
+            assert valid_prompt(candidate) and candidate not in seen
             seen.add(candidate)
-            candidates.append({"slot":slot,"prompt":candidate,"sha256":textsha(candidate),"proposal_seed":result["seed"]})
+            append(Path("stage07-proposer/calls.jsonl"),{"slot":slot,"genotype":g,**result})
+            candidates.append({"slot":slot,"genotype":g,"prompt":candidate,"sha256":textsha(candidate),"proposal_seed":result["seed"]})
     dump(INPUT/"manifest.json",{"run":RUN,"commit":COMMIT,"family_size":SLOTS,"upstream":UPSTREAM,
          "verifier_sha256":VERIFIER_SHA,"proposer_sha256":PROPOSER_SHA,"executor_sha256":EXECUTOR_SHA,
          "fixture_sha256":sha(INPUT/"fixtures.json"),"incumbent_sha256":textsha(p),
-         "previous_run":str(r["run"]),"candidates":candidates})
-    print("PROPOSED",len(candidates),"distinct raw model prompts",flush=True)
+         "previous_run":str(r["run"]),"population_sha256":sha(INPUT/"population.json"),"candidates":candidates})
+    print("PROPOSED",len(candidates),"distinct model-selected genotypes",flush=True)
 
 def evaluate(slot):
     assert os.environ["MODEL_SHA"]==EXECUTOR_SHA
@@ -154,6 +256,10 @@ def reconcile():
     assert m["fixture_sha256"]==sha(BASE/"fixtures.json")==sha(INPUT/"fixtures.json")
     assert m["incumbent_sha256"]==textsha(p) and m["proposer_sha256"]==PROPOSER_SHA and m["executor_sha256"]==EXECUTOR_SHA
     assert len(m["candidates"])==SLOTS and len({x["sha256"] for x in m["candidates"]})==SLOTS
+    population=historical_population(f,p,o,r)
+    assert m["population_sha256"]==sha(INPUT/"population.json") and load(INPUT/"population.json")==population
+    assert len({c["genotype"] for c in m["candidates"]})==SLOTS
+    assert all(c["prompt"]==compile_genotype(c["genotype"]) for c in m["candidates"])
     results=[]; outputs={};hosts=set()
     for c in m["candidates"]:
         slot=c["slot"];assert slot in {f"c{i:02d}" for i in range(SLOTS)}
@@ -173,7 +279,7 @@ def reconcile():
         candidate={x["fixture"]:x["output"] for x in rows}
         decision=verify(f,o,candidate,family_size=SLOTS,seed=42)
         outputs[slot]=candidate
-        results.append({"slot":slot,"candidate_sha256":c["sha256"],"decision":decision,"receipt":rec})
+        results.append({"slot":slot,"genotype":c["genotype"],"candidate_sha256":c["sha256"],"decision":decision,"receipt":rec,"objectives":objectives(f,candidate)})
     assert len({x["slot"] for x in results})==SLOTS and len(hosts)==SLOTS
     winners=sorted((x for x in results if x["decision"]["verdict"]=="keep"),key=lambda x:(-x["decision"]["paired"]["delta"],x["candidate_sha256"]))
     winner=winners[0] if winners else None
@@ -189,6 +295,20 @@ def reconcile():
              verdict="keep" if selected else "rollback",eval_context={"stage":7,"slot":item["slot"],"family_size":SLOTS},
              provenance="NeuralMesh/stage07"))
     assert len(EvolutionMemory(str(out/"evolution.jsonl")))==len(memory)
+    # Preserve all evaluated candidates as research data, not active checkpoints.
+    if winner:
+        for entry in population["entries"]:
+            if entry["status"]=="accepted_checkpoint": entry["status"]="superseded"
+    for item in results:
+        c=next(x for x in m["candidates"] if x["slot"]==item["slot"])
+        population["entries"].append({"id":"stage07-"+item["slot"],"prompt":c["prompt"],"genotype":c["genotype"],
+            "status":"accepted_checkpoint" if winner and winner["slot"]==item["slot"] else "research_only",
+            "decision":item["decision"],"objectives":item["objectives"]})
+    population["pareto_front"]=frontier(population["entries"])
+    population["active_checkpoint_sha256"]=textsha(final_prompt)
+    dump(out/"population.json",population)
+    dump(out/"candidate-outputs.json",outputs)
+    assert sum(e["status"]=="accepted_checkpoint" for e in population["entries"])==1
     (out/"incumbent-prompt.txt").write_text(final_prompt+"\n")
     dump(out/"incumbent-outputs.json",final_outputs)
     def metric(o): return statistics.mean(observed(o[x["name"]],x)["score"] for x in f)
@@ -197,6 +317,9 @@ def reconcile():
             "candidate_count":len(results),"eligible_candidates":len(winners),"accepted_candidate":winner["slot"] if winner else None,
             "keeps":int(winner is not None),"baseline_strict_score":metric(o),"final_strict_score":metric(final_outputs),
             "family_size":SLOTS,"verifier_sha256":VERIFIER_SHA,"results":results,
+            "population_size":len(population["entries"]),"pareto_front":population["pareto_front"],
+            "final_prompt":final_prompt,"final_genotype":winner["genotype"] if winner else r["final_genotype"],
+            "population_sha256":sha(out/"population.json"),"improvement_demonstrated":winner is not None,
             "limitations":["Public development fixtures; no independent holdout","Parallel execution is distinct from new improvement; zero keeps is a valid outcome","Prompt-only, no model weight change","No production activation"]}
     dump(out/"report.json",report)
     print(json.dumps({k:v for k,v in report.items() if k!="results"},indent=2),flush=True)
