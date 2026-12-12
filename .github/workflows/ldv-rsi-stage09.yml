@@ -1,0 +1,599 @@
+name: LDV-RSI Stage 09 - three generation evolution
+on:
+  push:
+    branches: [experiment/ldv-rsi]
+    paths:
+      - '.github/workflows/ldv-rsi-stage09.yml'
+      - 'research_archive/ldv-rsi/stage09.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ldv-rsi-stage09-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  g1-prepare:
+    if: github.ref == 'refs/heads/experiment/ldv-rsi'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      GENERATION: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ldv-rsi-stage04-baseline
+          path: stage04-baseline
+          run-id: '48905201973'
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ldv-rsi-stage06-structured-evidence
+          path: stage06-evidence
+          run-id: '48916606397'
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ldv-rsi-stage06-retry-evidence
+          path: stage06-rejected-compression
+          run-id: '48909144113'
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ldv-rsi-stage07-result
+          path: stage07-qualified
+          run-id: '48925708865'
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ldv-rsi-stage08-result
+          path: stage08-qualified
+          run-id: '48926045146'
+          github-token: ${{ github.token }}
+      - name: Verify frozen upstream
+        run: |
+          set -euo pipefail
+          git init upstream
+          git -C upstream remote add origin https://github.com/dahai80/fusion-harness.git
+          git -C upstream fetch --depth=1 origin 3edd18b41dfdba274fb5a4bcb4856f4e01e90964
+          git -C upstream checkout --detach FETCH_HEAD
+          test "$(git -C upstream rev-parse HEAD)" = 3edd18b41dfdba274fb5a4bcb4856f4e01e90964
+          python -m pip install -e upstream
+          sha256sum -c stage04-baseline/oracle-sha256.txt
+          echo "90340edd8a0f2d081857f583514df10e879b30e223fc15a22968535b51ff2a4a  research_archive/ldv-rsi/verifier.py" | sha256sum -c -
+      - name: Restore verified proposer
+        run: bash research_archive/ldv-rsi/setup-stage07.sh 8B stage04-baseline/runtime-sha256.txt
+      - name: Validate syntax
+        run: python -m py_compile research_archive/ldv-rsi/stage09.py
+      - name: Select six new mutations
+        env:
+          PYTHONPATH: ${{ github.workspace }}/upstream/evals
+        run: python -u research_archive/ldv-rsi/stage09.py prepare
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ldv-rsi-stage09-g1-input
+          path: stage09/g1-input/
+          retention-days: 30
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ldv-rsi-stage09-g1-proposer
+          path: stage09/g1-proposer/
+          retention-days: 30
+          if-no-files-found: warn
+  g1-eval:
+    name: g1-eval-${{ matrix.slot }}
+    needs: g1-prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      GENERATION: '1'
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        slot: [c00,c01,c02,c03,c04,c05]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ldv-rsi-stage09-g1-input
+          path: stage09/g1-input
+      - name: Restore verified executor
+        run: bash research_archive/ldv-rsi/setup-stage07.sh 4B stage09/g1-input/runtime-sha256.txt
+      - name: Evaluate candidate
+        env:
+          SLOT: ${{ matrix.slot }}
+        run: python3 -u research_archive/ldv-rsi/stage09.py evaluate "$SLOT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ldv-rsi-stage09-g1-${{ matrix.slot }}
+          path: stage09/g1-worker/
+          retention-days: 30
+          if-no-files-found: warn
+  g1-reconcile:
+    needs: [g1-prepare,g1-eval]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GENERATION: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ldv-rsi-stage04-baseline
+          path: stage04-baseline
+          run-id: '48905201973'
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ldv-rsi-stage06-structured-evidence
+          path: stage06-evidence
+          run-id: '48916606397'
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ldv-rsi-stage06-retry-evidence
+          path: stage06-rejected-compression
+          run-id: '48909144113'
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ldv-rsi-stage07-result
+          path: stage07-qualified
+          run-id: '48925708865'
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ldv-rsi-stage08-result
+          path: stage08-qualified
+          run-id: '48926045146'
+          github-token: ${{ github.token }}
+      - name: Verify frozen upstream
+        run: |
+          set -euo pipefail
+          git init upstream
+          git -C upstream remote add origin https://github.com/dahai80/fusion-harness.git
+          git -C upstream fetch --depth=1 origin 3edd18b41dfdba274fb5a4bcb4856f4e01e90964
+          git -C upstream checkout --detach FETCH_HEAD
+          test "$(git -C upstream rev-parse HEAD)" = 3edd18b41dfdba274fb5a4bcb4856f4e01e90964
+          python -m pip install -e upstream
+          sha256sum -c stage04-baseline/oracle-sha256.txt
+          echo "90340edd8a0f2d081857f583514df10e879b30e223fc15a22968535b51ff2a4a  research_archive/ldv-rsi/verifier.py" | sha256sum -c -
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ldv-rsi-stage09-g1-input
+          path: stage09/g1-input
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: ldv-rsi-stage09-g1-c*
+          path: stage09/g1-workers
+          merge-multiple: false
+      - name: Fetch runner identities
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api "repos/SouthPaw302/NeuralMesh/actions/runs/$GITHUB_RUN_ID/jobs?per_page=100" > source-jobs.json
+      - name: Verify and preserve next generation
+        env:
+          PYTHONPATH: ${{ github.workspace }}/upstream/evals
+        run: python -u research_archive/ldv-rsi/stage09.py reconcile
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ldv-rsi-stage09-g1-result
+          path: stage09/g1-result/
+          retention-days: 30
+          if-no-files-found: warn
+  g2-prepare:
+    needs: g1-reconcile
+    if: github.ref == 'refs/heads/experiment/ldv-rsi'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      GENERATION: '2'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ldv-rsi-stage04-baseline
+          path: stage04-baseline
+          run-id: '48905201973'
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ldv-rsi-stage06-structured-evidence
+          path: stage06-evidence
+          run-id: '48916606397'
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ldv-rsi-stage06-retry-evidence
+          path: stage06-rejected-compression
+          run-id: '48909144113'
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ldv-rsi-stage07-result
+          path: stage07-qualified
+          run-id: '48925708865'
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ldv-rsi-stage08-result
+          path: stage08-qualified
+          run-id: '48926045146'
+          github-token: ${{ github.token }}
+      - name: Verify frozen upstream
+        run: |
+          set -euo pipefail
+          git init upstream
+          git -C upstream remote add origin https://github.com/dahai80/fusion-harness.git
+          git -C upstream fetch --depth=1 origin 3edd18b41dfdba274fb5a4bcb4856f4e01e90964
+          git -C upstream checkout --detach FETCH_HEAD
+          test "$(git -C upstream rev-parse HEAD)" = 3edd18b41dfdba274fb5a4bcb4856f4e01e90964
+          python -m pip install -e upstream
+          sha256sum -c stage04-baseline/oracle-sha256.txt
+          echo "90340edd8a0f2d081857f583514df10e879b30e223fc15a22968535b51ff2a4a  research_archive/ldv-rsi/verifier.py" | sha256sum -c -
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ldv-rsi-stage09-g1-result
+          path: stage09/g1-result
+      - name: Restore verified proposer
+        run: bash research_archive/ldv-rsi/setup-stage07.sh 8B stage04-baseline/runtime-sha256.txt
+      - name: Validate syntax
+        run: python -m py_compile research_archive/ldv-rsi/stage09.py
+      - name: Select six new mutations
+        env:
+          PYTHONPATH: ${{ github.workspace }}/upstream/evals
+        run: python -u research_archive/ldv-rsi/stage09.py prepare
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ldv-rsi-stage09-g2-input
+          path: stage09/g2-input/
+          retention-days: 30
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ldv-rsi-stage09-g2-proposer
+          path: stage09/g2-proposer/
+          retention-days: 30
+          if-no-files-found: warn
+  g2-eval:
+    name: g2-eval-${{ matrix.slot }}
+    needs: g2-prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      GENERATION: '2'
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        slot: [c00,c01,c02,c03,c04,c05]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ldv-rsi-stage09-g2-input
+          path: stage09/g2-input
+      - name: Restore verified executor
+        run: bash research_archive/ldv-rsi/setup-stage07.sh 4B stage09/g2-input/runtime-sha256.txt
+      - name: Evaluate candidate
+        env:
+          SLOT: ${{ matrix.slot }}
+        run: python3 -u research_archive/ldv-rsi/stage09.py evaluate "$SLOT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ldv-rsi-stage09-g2-${{ matrix.slot }}
+          path: stage09/g2-worker/
+          retention-days: 30
+          if-no-files-found: warn
+  g2-reconcile:
+    needs: [g2-prepare,g2-eval]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GENERATION: '2'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ldv-rsi-stage04-baseline
+          path: stage04-baseline
+          run-id: '48905201973'
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ldv-rsi-stage06-structured-evidence
+          path: stage06-evidence
+          run-id: '48916606397'
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ldv-rsi-stage06-retry-evidence
+          path: stage06-rejected-compression
+          run-id: '48909144113'
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ldv-rsi-stage07-result
+          path: stage07-qualified
+          run-id: '48925708865'
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ldv-rsi-stage08-result
+          path: stage08-qualified
+          run-id: '48926045146'
+          github-token: ${{ github.token }}
+      - name: Verify frozen upstream
+        run: |
+          set -euo pipefail
+          git init upstream
+          git -C upstream remote add origin https://github.com/dahai80/fusion-harness.git
+          git -C upstream fetch --depth=1 origin 3edd18b41dfdba274fb5a4bcb4856f4e01e90964
+          git -C upstream checkout --detach FETCH_HEAD
+          test "$(git -C upstream rev-parse HEAD)" = 3edd18b41dfdba274fb5a4bcb4856f4e01e90964
+          python -m pip install -e upstream
+          sha256sum -c stage04-baseline/oracle-sha256.txt
+          echo "90340edd8a0f2d081857f583514df10e879b30e223fc15a22968535b51ff2a4a  research_archive/ldv-rsi/verifier.py" | sha256sum -c -
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ldv-rsi-stage09-g1-result
+          path: stage09/g1-result
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ldv-rsi-stage09-g2-input
+          path: stage09/g2-input
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: ldv-rsi-stage09-g2-c*
+          path: stage09/g2-workers
+          merge-multiple: false
+      - name: Fetch runner identities
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api "repos/SouthPaw302/NeuralMesh/actions/runs/$GITHUB_RUN_ID/jobs?per_page=100" > source-jobs.json
+      - name: Verify and preserve next generation
+        env:
+          PYTHONPATH: ${{ github.workspace }}/upstream/evals
+        run: python -u research_archive/ldv-rsi/stage09.py reconcile
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ldv-rsi-stage09-g2-result
+          path: stage09/g2-result/
+          retention-days: 30
+          if-no-files-found: warn
+  g3-prepare:
+    needs: g2-reconcile
+    if: github.ref == 'refs/heads/experiment/ldv-rsi'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      GENERATION: '3'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ldv-rsi-stage04-baseline
+          path: stage04-baseline
+          run-id: '48905201973'
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ldv-rsi-stage06-structured-evidence
+          path: stage06-evidence
+          run-id: '48916606397'
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ldv-rsi-stage06-retry-evidence
+          path: stage06-rejected-compression
+          run-id: '48909144113'
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ldv-rsi-stage07-result
+          path: stage07-qualified
+          run-id: '48925708865'
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ldv-rsi-stage08-result
+          path: stage08-qualified
+          run-id: '48926045146'
+          github-token: ${{ github.token }}
+      - name: Verify frozen upstream
+        run: |
+          set -euo pipefail
+          git init upstream
+          git -C upstream remote add origin https://github.com/dahai80/fusion-harness.git
+          git -C upstream fetch --depth=1 origin 3edd18b41dfdba274fb5a4bcb4856f4e01e90964
+          git -C upstream checkout --detach FETCH_HEAD
+          test "$(git -C upstream rev-parse HEAD)" = 3edd18b41dfdba274fb5a4bcb4856f4e01e90964
+          python -m pip install -e upstream
+          sha256sum -c stage04-baseline/oracle-sha256.txt
+          echo "90340edd8a0f2d081857f583514df10e879b30e223fc15a22968535b51ff2a4a  research_archive/ldv-rsi/verifier.py" | sha256sum -c -
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ldv-rsi-stage09-g1-result
+          path: stage09/g1-result
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ldv-rsi-stage09-g2-result
+          path: stage09/g2-result
+      - name: Restore verified proposer
+        run: bash research_archive/ldv-rsi/setup-stage07.sh 8B stage04-baseline/runtime-sha256.txt
+      - name: Validate syntax
+        run: python -m py_compile research_archive/ldv-rsi/stage09.py
+      - name: Select six new mutations
+        env:
+          PYTHONPATH: ${{ github.workspace }}/upstream/evals
+        run: python -u research_archive/ldv-rsi/stage09.py prepare
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ldv-rsi-stage09-g3-input
+          path: stage09/g3-input/
+          retention-days: 30
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ldv-rsi-stage09-g3-proposer
+          path: stage09/g3-proposer/
+          retention-days: 30
+          if-no-files-found: warn
+  g3-eval:
+    name: g3-eval-${{ matrix.slot }}
+    needs: g3-prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      GENERATION: '3'
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        slot: [c00,c01,c02,c03,c04,c05]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ldv-rsi-stage09-g3-input
+          path: stage09/g3-input
+      - name: Restore verified executor
+        run: bash research_archive/ldv-rsi/setup-stage07.sh 4B stage09/g3-input/runtime-sha256.txt
+      - name: Evaluate candidate
+        env:
+          SLOT: ${{ matrix.slot }}
+        run: python3 -u research_archive/ldv-rsi/stage09.py evaluate "$SLOT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ldv-rsi-stage09-g3-${{ matrix.slot }}
+          path: stage09/g3-worker/
+          retention-days: 30
+          if-no-files-found: warn
+  g3-reconcile:
+    needs: [g3-prepare,g3-eval]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GENERATION: '3'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ldv-rsi-stage04-baseline
+          path: stage04-baseline
+          run-id: '48905201973'
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ldv-rsi-stage06-structured-evidence
+          path: stage06-evidence
+          run-id: '48916606397'
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ldv-rsi-stage06-retry-evidence
+          path: stage06-rejected-compression
+          run-id: '48909144113'
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ldv-rsi-stage07-result
+          path: stage07-qualified
+          run-id: '48925708865'
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ldv-rsi-stage08-result
+          path: stage08-qualified
+          run-id: '48926045146'
+          github-token: ${{ github.token }}
+      - name: Verify frozen upstream
+        run: |
+          set -euo pipefail
+          git init upstream
+          git -C upstream remote add origin https://github.com/dahai80/fusion-harness.git
+          git -C upstream fetch --depth=1 origin 3edd18b41dfdba274fb5a4bcb4856f4e01e90964
+          git -C upstream checkout --detach FETCH_HEAD
+          test "$(git -C upstream rev-parse HEAD)" = 3edd18b41dfdba274fb5a4bcb4856f4e01e90964
+          python -m pip install -e upstream
+          sha256sum -c stage04-baseline/oracle-sha256.txt
+          echo "90340edd8a0f2d081857f583514df10e879b30e223fc15a22968535b51ff2a4a  research_archive/ldv-rsi/verifier.py" | sha256sum -c -
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ldv-rsi-stage09-g1-result
+          path: stage09/g1-result
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ldv-rsi-stage09-g2-result
+          path: stage09/g2-result
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ldv-rsi-stage09-g3-input
+          path: stage09/g3-input
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: ldv-rsi-stage09-g3-c*
+          path: stage09/g3-workers
+          merge-multiple: false
+      - name: Fetch runner identities
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api "repos/SouthPaw302/NeuralMesh/actions/runs/$GITHUB_RUN_ID/jobs?per_page=100" > source-jobs.json
+      - name: Verify and preserve next generation
+        env:
+          PYTHONPATH: ${{ github.workspace }}/upstream/evals
+        run: python -u research_archive/ldv-rsi/stage09.py reconcile
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ldv-rsi-stage09-g3-result
+          path: stage09/g3-result/
+          retention-days: 30
+          if-no-files-found: warn
