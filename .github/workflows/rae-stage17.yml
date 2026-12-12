@@ -1,0 +1,116 @@
+name: RAE Stage 17 - equal-budget heterogeneous reasoning
+on:
+  push:
+    branches: [experiment/ldv-rsi]
+    paths:
+      - '.github/workflows/rae-stage17.yml'
+      - 'research_archive/rae/stage17.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: rae-stage17-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  evaluate:
+    if: github.ref == 'refs/heads/experiment/ldv-rsi'
+    name: stage17-eval-${{ matrix.arm }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        arm: [qwen-legacy,qwen-native,nemotron]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: rae-stage16-result
+          run-id: '48946922325'
+          github-token: ${{ github.token }}
+          path: stage16-prior
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ldv-rsi-stage04-baseline
+          run-id: '48905201973'
+          github-token: ${{ github.token }}
+          path: stage04-baseline
+      - name: Verify calculator boundaries
+        run: |
+          python -m py_compile research_archive/rae/stage17.py
+          python -u research_archive/rae/stage17.py selftest
+      - name: Restore verified CPU model
+        env:
+          ARM: ${{ matrix.arm }}
+        run: bash research_archive/rae/stage16_setup.sh "$ARM"
+      - name: Run paired answer and specialist plan calls
+        env:
+          ARM: ${{ matrix.arm }}
+        run: python -u research_archive/rae/stage17.py evaluate "$ARM"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: rae17-${{ matrix.arm }}
+          path: stage17/
+          retention-days: 30
+          if-no-files-found: warn
+  reconcile:
+    needs: evaluate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: rae-stage16-result
+          run-id: '48946922325'
+          github-token: ${{ github.token }}
+          path: stage16-prior
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ldv-rsi-stage04-baseline
+          run-id: '48905201973'
+          github-token: ${{ github.token }}
+          path: stage04-baseline
+      - name: Restore fixed statistical comparator
+        run: |
+          set -euo pipefail
+          git init upstream
+          git -C upstream remote add origin https://github.com/dahai80/fusion-harness.git
+          git -C upstream fetch --depth=1 origin 3edd18b41dfdba274fb5a4bcb4856f4e01e90964
+          git -C upstream checkout --detach FETCH_HEAD
+          test "$(git -C upstream rev-parse HEAD)" = 3edd18b41dfdba274fb5a4bcb4856f4e01e90964
+          python -m pip install -e upstream
+          sha256sum -c stage04-baseline/oracle-sha256.txt
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: rae17-*
+          path: stage17-workers
+          merge-multiple: false
+      - name: Fetch authoritative runner receipts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api "repos/SouthPaw302/NeuralMesh/actions/runs/$GITHUB_RUN_ID/jobs?per_page=100" > stage17-jobs.json
+      - name: Independently score all fixed compositions
+        env:
+          PYTHONPATH: ${{ github.workspace }}/upstream/evals
+        run: python -u research_archive/rae/stage17.py reconcile
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: rae-stage17-result
+          path: stage17/
+          retention-days: 30
+          if-no-files-found: warn
