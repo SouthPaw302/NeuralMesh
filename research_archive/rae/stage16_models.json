@@ -1,0 +1,30 @@
+{
+  "qwen-legacy": {
+    "repo": "Qwen/Qwen3-4B-GGUF",
+    "revision": "main",
+    "file": "Qwen3-4B-Q4_K_M.gguf",
+    "sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+    "runtime": "b6000"
+  },
+  "qwen-native": {
+    "repo": "Qwen/Qwen3-4B-GGUF",
+    "revision": "main",
+    "file": "Qwen3-4B-Q4_K_M.gguf",
+    "sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+    "runtime": "b8355"
+  },
+  "nemotron": {
+    "repo": "nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF",
+    "revision": "bc0c193d70662db4a50897ac0e5baa99de07a132",
+    "file": "NVIDIA-Nemotron3-Nano-4B-Q4_K_M.gguf",
+    "sha256": "be5d9a656a51922f24f1f09a759cebb694e1f5d9728bf0ef9f8c972c5a0b5ef2",
+    "runtime": "b8355"
+  },
+  "phi-mini": {
+    "repo": "lmstudio-community/Phi-4-mini-instruct-GGUF",
+    "revision": "main",
+    "file": "Phi-4-mini-instruct-Q4_K_M.gguf",
+    "sha256": "3c4d3cbdf3006d81444f6c7a5a56eb93d8e0f0e2ba5963b8ab62f9fd42604233",
+    "runtime": "b8355"
+  }
+}
