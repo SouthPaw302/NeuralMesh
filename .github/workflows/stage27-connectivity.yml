@@ -1,0 +1,24 @@
+name: NeuralMesh Stage 27 connectivity qualification
+on:
+  push:
+    branches: ['stage27/**']
+  pull_request:
+    branches: [main]
+    paths: ['api/connect.js','cloud/api/**','cloud/lib/**','sdk/**','.github/workflows/stage27-connectivity.yml']
+permissions:
+  contents: read
+jobs:
+  connectivity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm test
+      - run: node --test sdk/neuralmesh.test.mjs embedded/cloud-executive.test.mjs embedded/brain-lookup.test.mjs embedded/optimization-routing-test.mjs embedded/mesh-chat-*.test.mjs cloud/studio.test.mjs
+      - run: python -m unittest discover -s sdk -p 'test_*.py'
+      - run: node --check cloud/api/connect.mjs && node --check cloud/api/mesh.mjs && node --check embedded/mesh-chat-gate.mjs

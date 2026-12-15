@@ -6,6 +6,6 @@
     "node": "22.x"
   },
   "scripts": {
-    "test": "node --test lib/protocol.test.mjs"
+    "test": "node --test lib/protocol.test.mjs lib/project-connect.test.mjs"
   }
 }

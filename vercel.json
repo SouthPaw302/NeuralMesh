@@ -3,6 +3,9 @@
   "functions": {
     "api/mesh.js": {
       "maxDuration": 60
+    },
+    "api/connect.js": {
+      "maxDuration": 60
     }
   },
   "headers": [

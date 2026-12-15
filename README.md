@@ -210,3 +210,6 @@ Do not add another phase or corrective router in response to a red run. The [can
 ## License
 
 No license has been chosen by the owner. Please select one before soliciting outside contributions.
+
+## External project connectivity (Stage 27 candidate)
+[Version 1 integration contract and client setup](docs/STAGE27_CONNECT.md). Separate per-project credentials, isolated request IDs, stateless inference only. See release status before using production.

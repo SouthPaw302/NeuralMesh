@@ -54,7 +54,7 @@ async function readResult(artifact,run,id,k,kind){
  if(kind==='response-preview'&&(answer.origin!=='independent-cortex'||!Array.isArray(answer.quality)||answer.quality.length||typeof answer.output!=='string'||!answer.output.trim()))throw Error('Invalid preview');
  return answer;
 }
-export default async function handler(req,res){res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');const password=process.env.NEURALMESH_ACCESS_TOKEN;if(!password||password.length<24)return send(res,503,{error:'Owner access is not configured'});if(!auth(req.headers.authorization,password))return send(res,401,{error:'Access denied'});try{
+export async function handleMesh(req,res,project=null){res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');const password=process.env.NEURALMESH_ACCESS_TOKEN;if(!project){if(!password||password.length<24)return send(res,503,{error:'Owner access is not configured'});if(!auth(req.headers.authorization,password))return send(res,401,{error:'Access denied'});}try{
  if(!process.env.NEURALMESH_GITHUB_TOKEN)return send(res,503,{error:'GitHub bridge credentials are not configured'});
  const k=key(process.env.NEURALMESH_BRIDGE_KEY);
  const target=targetRef(),{ref}=target;
@@ -70,7 +70,8 @@ export default async function handler(req,res){res.setHeader('Cache-Control','no
  }if(['distributed-benchmark','stage24-pilot'].includes(body?.kind)){const id=crypto.randomUUID(),kind=body.kind,workflow=kind==='stage24-pilot'?'stage24-runner-pilot.yml':'stage13-reasoning.yml';await gh('/actions/workflows/'+workflow+'/dispatches',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ref,inputs:{research_id:id}})});return send(res,202,{id,status:'submitted',kind});}if(!body||typeof body!=='object')return send(res,400,{error:'Invalid request'});if(JSON.stringify(body).length>9000)return send(res,400,{error:'Request too large'});let q;try{
   const {clientRequestId,...task}=body;
   if(clientRequestId!==undefined&&!uuid(clientRequestId))throw Error('Invalid client request');
-  q=validate({...task,id:clientRequestId??crypto.randomUUID()});
+  delete task.externalProject;
+  q=validate({...task,...(project?{externalProject:project}:{}),id:clientRequestId??crypto.randomUUID()});
  }catch{return send(res,400,{error:'Invalid task or context'});}
  if(ref!=='main'&&isBrainWrite(q))return send(res,409,{error:'Second Brain writes are available on the production cabin'});
  delete q.expectedCommit;
@@ -119,3 +120,5 @@ export default async function handler(req,res){res.setHeader('Cache-Control','no
  }
  return send(res,200,complete?{...info,error:'Runner did not complete successfully'}:info);
  }catch(e){return send(res,e.upstream===403||e.upstream===404?502:503,{error:e.upstream?'GitHub bridge rejected the request ('+e.upstream+')':'Bridge unavailable or misconfigured'});}}
+
+export default function handler(req,res){return handleMesh(req,res);}

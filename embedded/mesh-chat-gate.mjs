@@ -2,7 +2,7 @@ import {appendFileSync} from 'node:fs';
 import {key,open,validate} from '../cloud/lib/protocol.mjs';
 import {isBrainWrite} from './brain-intent.mjs';
 import {meshRequest} from './mesh-chat-contract.mjs';
-let mesh=false;
+let mesh=false,external=false;
 if(process.env.MESH_SYNTHETIC==='true')mesh=true;
 else if(process.env.GITHUB_EVENT_NAME==='workflow_dispatch'){
  const q=validate(open(process.env.MESH_ENVELOPE,key(process.env.NEURALMESH_BRIDGE_KEY),process.env.MESH_REQUEST_ID,'request'));
@@ -16,6 +16,7 @@ else if(process.env.GITHUB_EVENT_NAME==='workflow_dispatch'){
   const {workflow_runs:runs}=await response.json();
   if(runs.some(run=>run.id<Number(process.env.GITHUB_RUN_ID)&&run.display_title==='NeuralMesh chat '+q.id))throw Error('Duplicate request; original run retained');
  }
+ external=!!q.externalProject;
  mesh=meshRequest(q)&&!isBrainWrite(q);
 }
-appendFileSync(process.env.GITHUB_OUTPUT,'mesh='+mesh+'\n');
+appendFileSync(process.env.GITHUB_OUTPUT,'mesh='+mesh+'\nexternal='+external+'\n');
