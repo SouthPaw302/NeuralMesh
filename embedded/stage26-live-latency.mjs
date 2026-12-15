@@ -6,6 +6,7 @@ import path from 'node:path';
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import {key,seal,open,readZip} from '../cloud/lib/protocol.mjs';
+import {latencyReport,liveEligible} from './mesh-chat-live-gate.mjs';
 const exec=promisify(execFile),repository=process.env.GITHUB_REPOSITORY;
 assert.equal(repository,'SouthPaw302/NeuralMesh');
 const token=process.env.GH_TOKEN,k=key(process.env.NEURALMESH_BRIDGE_KEY);
@@ -33,7 +34,7 @@ async function telemetry(artifact){
   const list=await exec('unzip',['-Z1',file]);assert.equal(list.stdout.trim(),'telemetry-summary.json');
   const data=await exec('unzip',['-p',file,'telemetry-summary.json'],{maxBuffer:200000});
   const t=JSON.parse(data.stdout);assert.equal(t.schema,'neuralmesh-stage26-telemetry-v1');
-  return {manifestAvailable:t.manifestAvailable===true,plannedSlots:t.plannedSlots,assignedSlots:t.assignedSlots,acceptedSlots:t.acceptedSlots,missingJobs:t.wave1?.missingJobs??null,recoveredSlots:t.recoveredSlots??null};
+  return {manifestAvailable:t.manifestAvailable===true,plannedSlots:t.plannedSlots,assignedSlots:t.assignedSlots,acceptedSlots:t.acceptedSlots,expectedJobs:t.wave1?.expectedJobs??null,receivedJobs:t.wave1?.receivedJobs??null,missingJobs:t.wave1?.missingJobs??null,receivedPacketFiles:t.wave1?.receivedPacketFiles??null,metricsFiles:t.wave1?.metricsFiles??null,recoveredSlots:t.recoveredSlots??null};
  }finally{await fs.rm(folder,{recursive:true,force:true});}
 }
 async function dispatch(target,label){
@@ -56,7 +57,8 @@ async function dispatch(target,label){
  if(!packet)return {label,runId:run.id,status:'missing-response',conclusion:run.conclusion};
  const answer=open(readZip(await zip(packet)),k,id,'response');
  assert.equal(answer.commit,target.sha);assert.equal(answer.id,id);
- const measured={label,runId:run.id,status:run.conclusion,wallMs:answer.inferenceMs??null,workflowMs:Date.parse(run.updated_at)-Date.parse(run.created_at),qualityPass:Array.isArray(answer.quality)&&answer.quality.length===0,assigned:answer.execution?.assigned??null,accepted:answer.execution?.accepted??null,jobs:answer.execution?.jobs??null,manifest:!!answer.execution?.manifestSha};
+ const e=answer.execution,c=answer.cognition;
+ const measured={label,runId:run.id,status:run.conclusion,wallMs:answer.inferenceMs??null,workflowMs:Date.parse(run.updated_at)-Date.parse(run.created_at),qualityPass:Array.isArray(answer.quality)&&answer.quality.length===0,planned:e?.planned??null,assigned:e?.assigned??null,accepted:e?.accepted??null,jobs:e?.jobs??null,manifest:!!e?.manifestSha,origin:answer.origin??null,groups:c?.groups??null,coverage:c?.communication?.quorum?.coverage?.adequate===true,selected:c?.synthesis?.selectedSlots?.length??0,assistedMs:c?.synthesis?.assistedMs??null,completedSlots:e?.slots?.filter(s=>['accepted','rejected'].includes(s.status)).length??0};
  if(label==='candidate'){
   const item=list.find(x=>x.name==='stage26-telemetry-'+run.run_attempt);
   measured.telemetry=item?await telemetry(item):null;
@@ -64,14 +66,8 @@ async function dispatch(target,label){
  console.log(JSON.stringify(measured));return measured;
 }
 const rows=[],out=path.join(process.env.RUNNER_TEMP,'stage26-live-latency.json');
-function report(){
- const eligible=r=>r.status==='success'&&r.qualityPass&&r.assigned===20&&r.manifest&&Number.isFinite(r.wallMs)&&r.wallMs>0;
- const before=rows.filter(r=>r.label==='baseline'&&eligible(r));
- const after=rows.filter(r=>r.label==='candidate'&&eligible(r)&&r.telemetry?.manifestAvailable&&r.telemetry.assignedSlots===20);
- const mean=x=>x.length?x.reduce((s,r)=>s+r.wallMs,0)/x.length:null;
- const b=mean(before),a=mean(after),reduction=b&&a?(b-a)/b:null;
- return {schema:'neuralmesh-stage26-live-latency-v1',rows,baselineMeanMs:b,candidateMeanMs:a,reduction,pass:before.length===2&&after.length===2&&reduction>=.35,scope:'Two paired authenticated dispatches per revision. Candidate may use warmed caches. Cold setup is observed separately in synthetic logs. No memory writes.'};
-}
+function report(){return latencyReport(rows);}
+
 try{
  for(const [target,label] of [[baseline,'baseline'],[candidate,'candidate'],[candidate,'candidate'],[baseline,'baseline']]){
   try{rows.push(await dispatch(target,label));}catch{rows.push({label,status:'measurement-unavailable'});}

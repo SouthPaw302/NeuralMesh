@@ -122,8 +122,7 @@ async function plan(){
  const browserRouting=compareBrowserHint(q,lock.embedding,cp,learnedRoute);
  const p=wrap({schema:'neuralmesh-chat-plan-v2',run,commit,id,runAttempt,q,vector,route,learnedRoute,browserRouting,tasks,reviewFocus,reviewSlots,synapticPrior,records,memoryStatus:memory.status,learning,policy,resources,allocation,leases,started,deadline});
  await write(path.join(temp,'mesh-plan','plan.txt'),p,'plan');
- const withEmbedding=roles=>[...new Set(['embedding',...roles])];
- await outputs({jobs:allocation.jobs.map(job=>job.id),review_slots:reviewSlots,control_slots:synthetic?leases.map(l=>l.slot):[],warm_roles:warmRoles,prefetch_roles:warmRoles.filter(role=>role!=='embedding'),job_roles:Object.fromEntries(allocation.jobs.map(j=>[j.id,withEmbedding(j.tasks.map(slot=>tasks.find(t=>t.id===slot).role))])),slot_roles:Object.fromEntries(tasks.map(t=>[t.id,withEmbedding([t.role])])),review_roles:Object.fromEntries(reviewersFor(q).map(r=>[r.id,withEmbedding([r.role])])),synthesis_roles:withEmbedding(reviewersFor(q).map(r=>r.role))});
+ await outputs({jobs:allocation.jobs.map(job=>job.id),review_slots:reviewSlots,control_slots:synthetic?leases.map(l=>l.slot):[],warm_roles:warmRoles,prefetch_roles:warmRoles.filter(role=>role!=='embedding')});
  const control=allocationFor(q,records,policy,tasks,resources,1);
  console.log(JSON.stringify({mesh:'plan',policy:policy.mode,slots:tasks.length,jobs:allocation.workerCount,deferred:allocation.deferred.length,lockedBytes:allocation.totalBytes,unbatchedJobs:control.workerCount,unbatchedDeferred:control.deferred.length,unbatchedLockedBytes:control.totalBytes,planSha:p.sha256}));
 }
@@ -400,7 +399,7 @@ async function synthesize(){
   if(excerpts.length)output+='\n\nAvailable excerpts\n'+excerpts.map(s=>'['+s.id+'] '+s.title+[s.revision,s.locator].filter(Boolean).map(value=>' · '+value).join('')+'\n'+s.body.slice(0,650)).join('\n\n');
  }
  const qualification={
-  'independent-cortex':p.policy.mode==='evidence'?'Independent Cortex answer with supplied evidence':'Independent Cortex answer',
+  'independent-cortex':p.policy.mode==='evidence'?'Independent Cortex answer with supplied evidence':analytical?'Independent Cortex fallback; cooperative execution did not qualify':'Independent Cortex answer',
   'assisted-cortex':'Assisted Cortex answer with supplied evidence',
   'analytical-cortex':'Cooperative analysis. Specialist contributions are analytical input.',
   'evidence-fallback':'Evidence insufficient for a verified answer',
@@ -412,6 +411,7 @@ async function synthesize(){
   communication:{encoder:modelId('embedding'),workerVectors:rows.length,reviewVectors:reviews.filter(r=>r.accepted).length,initialReviewers:p.reviewSlots.length,escalations,quorum,reencodedOriginalContributions:0},
   capacity:20,tier:meshTier(p.q),workers:operations.assigned,acceptedWorkers:rows.length,groups:quorum.coverage.groups,reviewers:reviews.length,acceptedReviewers:quorum.accepted,memoryStatus:p.memoryStatus,
   synthesisAttempts:[{part:'independent',flags:checkedBaseline?.flags??['baseline-unavailable']},{part:'assisted',flags:checkedAssisted?.flags??assistFlags}],
+  executionStatus:analytical?(origin==='analytical-cortex'?'cooperative-qualified':'cooperative-degraded'):'not-analytical',
   formalVerification:formal?{domain:formal.domain,status:formal.status,independentValid:baseline?verifyFormalAnswer(formal,baseline.text):null,assistedValid:assisted?verifyFormalAnswer(formal,assisted.text):null,verifiedFallback}:null,
   syntheticGate:synthetic?(fixture?benchmarkScore(fixture,output):syntheticGate(output)):null
  };

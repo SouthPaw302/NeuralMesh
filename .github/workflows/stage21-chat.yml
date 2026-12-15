@@ -201,11 +201,6 @@ jobs:
       jobs: ${{ steps.plan.outputs.jobs }}
       review_slots: ${{ steps.plan.outputs.review_slots }}
       control_slots: ${{ steps.plan.outputs.control_slots }}
-      job_roles: ${{ steps.plan.outputs.job_roles }}
-      slot_roles: ${{ steps.plan.outputs.slot_roles }}
-      review_roles: ${{ steps.plan.outputs.review_roles }}
-      warm_roles: ${{ steps.plan.outputs.warm_roles }}
-      synthesis_roles: ${{ steps.plan.outputs.synthesis_roles }}
     runs-on: ubuntu-24.04
     timeout-minutes: 18
     env:
@@ -291,9 +286,15 @@ jobs:
         with:
           name: 'mesh-plan-${{ github.run_attempt }}${{ env.MESH_ARTIFACT_SUFFIX }}'
           path: ${{ runner.temp }}/mesh-plan
+      - name: Select local authenticated cache roles
+        id: cache_roles
+        env:
+          CACHE_PHASE: worker
+          CACHE_TARGET: ${{ matrix.job }}
+        run: node embedded/mesh-chat-cache-roles.mjs
       - uses: ./.github/actions/stage26-cache
         with:
-          roles: '${{ toJSON(fromJSON(needs.mesh-plan.outputs.job_roles)[matrix.job]) }}'
+          roles: '${{ steps.cache_roles.outputs.roles }}'
       - working-directory: embedded
         env:
           BATCH: ${{ matrix.job }}
@@ -331,9 +332,15 @@ jobs:
         with:
           name: mesh-plan-${{ github.run_attempt }}${{ env.MESH_ARTIFACT_SUFFIX }}
           path: ${{ runner.temp }}/mesh-plan
+      - name: Select local authenticated cache roles
+        id: cache_roles
+        env:
+          CACHE_PHASE: control
+          CACHE_TARGET: ${{ matrix.slot }}
+        run: node embedded/mesh-chat-cache-roles.mjs
       - uses: ./.github/actions/stage26-cache
         with:
-          roles: '${{ toJSON(fromJSON(needs.mesh-plan.outputs.slot_roles)[matrix.slot]) }}'
+          roles: '${{ steps.cache_roles.outputs.roles }}'
       - working-directory: embedded
         env:
           SLOT: ${{ matrix.slot }}
@@ -461,9 +468,15 @@ jobs:
         with:
           name: 'mesh-retry-${{ github.run_attempt }}${{ env.MESH_ARTIFACT_SUFFIX }}'
           path: ${{ runner.temp }}/mesh-retry
+      - name: Select local authenticated cache roles
+        id: cache_roles
+        env:
+          CACHE_PHASE: replacement
+          CACHE_TARGET: ${{ matrix.job }}
+        run: node embedded/mesh-chat-cache-roles.mjs
       - uses: ./.github/actions/stage26-cache
         with:
-          roles: '${{ toJSON(fromJSON(needs.mesh-plan.outputs.job_roles)[matrix.job]) }}'
+          roles: '${{ steps.cache_roles.outputs.roles }}'
       - working-directory: embedded
         env:
           BATCH: ${{ matrix.job }}
@@ -553,9 +566,15 @@ jobs:
         with:
           name: 'mesh-accepted-${{ github.run_attempt }}${{ env.MESH_ARTIFACT_SUFFIX }}'
           path: ${{ runner.temp }}/mesh-accepted
+      - name: Select local authenticated cache roles
+        id: cache_roles
+        env:
+          CACHE_PHASE: review
+          CACHE_TARGET: ${{ matrix.slot }}
+        run: node embedded/mesh-chat-cache-roles.mjs
       - uses: ./.github/actions/stage26-cache
         with:
-          roles: '${{ toJSON(fromJSON(needs.mesh-plan.outputs.review_roles)[matrix.slot]) }}'
+          roles: '${{ steps.cache_roles.outputs.roles }}'
       - working-directory: embedded
         env:
           SLOT: ${{ matrix.slot }}
@@ -627,11 +646,17 @@ jobs:
         with:
           pattern: 'mesh-attempt-${{ github.run_attempt }}${{ env.MESH_ARTIFACT_SUFFIX }}-2-*'
           path: ${{ runner.temp }}/mesh-replacements
+      - name: Select local authenticated synthesis cache roles
+        if: needs.mesh-accept.outputs.review == 'true'
+        id: cache_roles
+        env:
+          CACHE_PHASE: synthesis
+        run: node embedded/mesh-chat-cache-roles.mjs
       - if: needs.mesh-accept.outputs.review == 'true'
         continue-on-error: true
         uses: ./.github/actions/stage26-cache
         with:
-          roles: '${{ needs.mesh-plan.outputs.synthesis_roles }}'
+          roles: '${{ steps.cache_roles.outputs.roles }}'
           cortex: 'true'
       - working-directory: embedded
         run: node mesh-chat-runtime.mjs synthesize

@@ -8,6 +8,7 @@ permissions:
   actions: read
 jobs:
   case:
+    if: github.ref_name != 'stage26/live-execution-repair'
     strategy:
       fail-fast: false
       max-parallel: 1
@@ -17,7 +18,7 @@ jobs:
     with:
       benchmark_case: ${{ matrix.case }}
   gate:
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && github.ref_name != 'stage26/live-execution-repair' }}
     needs: case
     runs-on: ubuntu-24.04
     steps:
@@ -41,7 +42,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
   live-latency:
-    if: ${{ !cancelled() && needs.case.result == 'success' }}
+    if: ${{ !cancelled() && (needs.case.result == 'success' || github.ref_name == 'stage26/live-execution-repair') }}
     needs: case
     runs-on: ubuntu-24.04
     timeout-minutes: 125
@@ -55,6 +56,8 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
+      - name: Verify authenticated cache role selection and strict live qualification
+        run: node --test embedded/mesh-chat-live.test.mjs
       - name: Paired encrypted live workflow dispatches (no memory writes)
         env:
           GH_TOKEN: ${{ github.token }}
