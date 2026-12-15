@@ -32,7 +32,8 @@ export function resolveCacheRoles(plan,phase,target,retry=null){
   assert(p.reviewSlots.includes(target),'Cache reviewer not allocated');
   const reviewer=reviewersFor(p.q).find(x=>x.id===target);assert(reviewer);roles=[reviewer.role];
  }else if(phase==='synthesis'){
-  roles=reviewersFor(p.q).map(x=>x.role);
+  // Escalation and assisted Cortex weights are acquired lazily by load/invokeCortex.
+  roles=[];
  }else throw Error('Unknown cache phase');
  for(const slot of slots){const task=p.tasks.find(t=>t.id===slot);assert(task);roles.push(task.role);}
  assert(roles.every(role=>allowed.has(role)),'Unrecognized cache role');

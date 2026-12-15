@@ -122,3 +122,18 @@ test('bounded semantic scoring accepts correct paraphrases and rejects contradic
   for(const value of sets.no)assert.equal(benchmarkScore(fixture,value),false,id+': '+value);
  }
 });
+
+test('slot timing telemetry preserves measured numbers without copying private text',async()=>{
+ const root=await fs.mkdtemp(path.join(os.tmpdir(),'nm26-slot-'));
+ try{
+  await fs.mkdir(path.join(root,'prefix-a'));
+  await fs.writeFile(path.join(root,'prefix-a','01.txt'),'encrypted');
+  await fs.writeFile(path.join(root,'prefix-a','metrics.json'),JSON.stringify({job:'a',started:1,finished:3,peakRssKiB:12,tokens:9,slotMetrics:[{slot:'01',role:'coding',delivery:1,model_load_ms:7,prompt_tokens:40,completion_tokens:9,generation_ms:2,embedding_ms:1,elapsed_ms:10,accepted:true,failed:false,token_count_method:'retokenized-rendered-prompt-and-raw-completion',prompt:'private'},{slot:'99',prompt_tokens:99}]}));
+  const w=await waveTelemetry(root,[{job:'a',slot:'01'}],'prefix-');
+  assert.equal(w.slotMetrics.length,1);
+  assert.equal(w.slotMetrics[0].model_load_ms,7);
+  assert.equal(w.slotMetrics[0].prompt_tokens,40);
+  assert.equal(w.slotMetrics[0].completion_tokens,9);
+  assert(!Object.hasOwn(w.slotMetrics[0],'prompt'));
+ }finally{await fs.rm(root,{recursive:true,force:true});}
+});

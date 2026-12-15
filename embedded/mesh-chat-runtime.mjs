@@ -37,6 +37,7 @@ const k=synthetic?Buffer.alloc(32,17):key(process.env.NEURALMESH_BRIDGE_KEY),tem
 const fixture=synthetic&&process.env.MESH_BENCHMARK_CASE?benchmarkCase(process.env.MESH_BENCHMARK_CASE):null;
 const artifactSuffix=process.env.MESH_ARTIFACT_SUFFIX??'';
 let generatedTokens=0,unknownTokens=false;
+const slotMetrics=[];
 const modelLock={...lock,...expandedLock},models=new Map(),telemetry=[];
 let mathAllowed=false;
 const kind=(phase,slot='')=>'mesh-chat-'+run+'-'+commit+'-'+runAttempt+'-'+phase+(slot?'-'+slot:'');
@@ -53,11 +54,22 @@ async function write(file,w,phase,slot=''){
 }
 async function read(file,phase,slot=''){return open((await fs.readFile(file,'utf8')).trim(),k,id,kind(phase,slot));}
 const modelId=role=>modelLock[role].repo+'@'+modelLock[role].revision;
-async function generate(role,instruction,text,budget=200,demos=[],profile=null){
+async function generate(role,instruction,text,budget=200,demos=[],profile=null,metrics=null){
  const pipe=await load(role);
  const prompt=pipe.tokenizer.apply_chat_template([{role:'system',content:instruction},...demos,{role:'user',content:text}],{tokenize:false,add_generation_prompt:true});
+ if(metrics)try{
+  const n=pipe.tokenizer.encode(prompt,{add_special_tokens:false}).length;
+  if(Number.isSafeInteger(n)&&n>=0)metrics.prompt_tokens=n;
+ }catch{}
+ const generationStart=performance.now();
  const result=(await pipe(prompt,{max_new_tokens:budget,...generationOptions(profile),repetition_penalty:1.12,no_repeat_ngram_size:4,return_full_text:false}))[0].generated_text;
- try{generatedTokens+=pipe.tokenizer.encode(result,{add_special_tokens:false}).length;}catch{unknownTokens=true;}
+ if(metrics)metrics.generation_ms=Math.round(performance.now()-generationStart);
+ try{
+  const n=pipe.tokenizer.encode(result,{add_special_tokens:false}).length;
+  if(!Number.isSafeInteger(n)||n<0)throw Error('invalid token count');
+  generatedTokens+=n;
+  if(metrics)metrics.completion_tokens=n;
+ }catch{unknownTokens=true;}
  return result;
 }
 const data=conversationPrompt;
@@ -161,21 +173,34 @@ async function refreshPlan(){
 }
 async function runContribution(w,p,t,lease){
  const slot=t.id;
- const start=Date.now();let text='',failed=false;
+ const start=Date.now(),loadIndex=telemetry.length;
+ const metrics={slot,role:t.role,delivery:lease.delivery,model_load_ms:0,prompt_tokens:null,completion_tokens:null,generation_ms:null,embedding_ms:null,token_count_method:'retokenized-rendered-prompt-and-raw-completion'};
+ let text='',failed=false;
  try{
   if(t.role==='reasoning'){
    const context=scopedEvidence(p.q,p.records,t);
-   const native=await inferExpanded('reasoning',{specialist:'reasoning',instruction:t.instruction,text:t.question,context},await load('reasoning'));
+   const pipe=await load('reasoning'),begin=performance.now();
+   metrics.token_count_method='extractive-qa-not-generative';
+   const native=await inferExpanded('reasoning',{specialist:'reasoning',instruction:t.instruction,text:t.question,context},pipe);
+   metrics.generation_ms=Math.round(performance.now()-begin);
+   unknownTokens=true;
    const answer=String(native.answer??'').trim();
    if(answer&&context.includes(answer)&&native.score>=.15)text=answer;
-  }else text=completeText(await generate(t.role,t.instruction+' '+t.decoding.instruction+' Provide one specific useful contribution, not a greeting. '+safeInstruction,taskData(p.q,p.records,t),t.budget,[],t.decoding));
+  }else text=completeText(await generate(t.role,t.instruction+' '+t.decoding.instruction+' Provide one specific useful contribution, not a greeting. '+safeInstruction,taskData(p.q,p.records,t),t.budget,[],t.decoding,metrics));
  }catch{failed=true;}
  text=text.slice(0,1800);let vector=null;
- if(text)try{vector=await encode(await load('embedding'),text);}catch{failed=true;text='';}
+ if(text)try{
+  const pipe=await load('embedding'),begin=performance.now();
+  vector=await encode(pipe,text);metrics.embedding_ms=Math.round(performance.now()-begin);
+ }catch{failed=true;text='';}
+ metrics.model_load_ms=telemetry.slice(loadIndex).reduce((n,x)=>n+x.loadMs,0);
+ metrics.model_loads=telemetry.slice(loadIndex).map(({role,loadMs})=>({role,ms:loadMs}));
  const accepted=!!text;
+ metrics.accepted=accepted;metrics.failed=failed;metrics.elapsed_ms=Date.now()-start;
+ slotMetrics.push(metrics);
  const packet=wrap({schema:'neuralmesh-chat-packet-v1',run,commit,runAttempt,request:id,planHash:w.sha256,phase:'worker',slot,role:t.role,group:t.group,model:t.model,accepted,text,encoder:modelId('embedding'),vector,completedAt:Date.now(),lease,ms:Date.now()-start,failed});
  await write(path.join(temp,'mesh-worker',slot+'.txt'),packet,'worker',slot);
- console.log(JSON.stringify({mesh:'worker',slot,role:t.role,job:lease.job,delivery:lease.delivery,accepted,failed,ms:Date.now()-start,packetSha:packet.sha256}));
+ console.log(JSON.stringify({mesh:'worker',slot,role:t.role,job:lease.job,delivery:lease.delivery,accepted,failed,ms:Date.now()-start,packetSha:packet.sha256,...metrics}));
 }
 async function worker(jobId,delivery){
  const {w,p}=await getPlan();
@@ -190,7 +215,7 @@ async function worker(jobId,delivery){
   if(Date.now()>=lease.expiresAt)break;
   await runContribution(w,p,p.tasks.find(x=>x.id===lease.slot),lease);
  }
- const metrics={mesh:'worker-batch',job:jobId,delivery,models:telemetry,resources,peakRssKiB:process.resourceUsage().maxRSS,started,finished:Date.now(),slots:job.tasks.length,tokens:unknownTokens?null:generatedTokens};
+ const metrics={mesh:'worker-batch',job:jobId,delivery,models:telemetry,resources,peakRssKiB:process.resourceUsage().maxRSS,started,finished:Date.now(),slots:job.tasks.length,tokens:unknownTokens?null:generatedTokens,slotMetrics};
  await fs.mkdir(path.join(temp,'mesh-worker'),{recursive:true});
  await fs.writeFile(path.join(temp,'mesh-worker','metrics.json'),JSON.stringify(metrics));
  console.log(JSON.stringify(metrics));
@@ -228,6 +253,9 @@ async function retryPlan(){
  const state=wrap({schema:'neuralmesh-chat-retry-v1',...binding(w),initial,jobs,leases:issueLeases(jobs,2,issued,p.deadline)});
  await write(file('mesh-retry','retry'),state,'retry');
  await outputs({jobs:jobs.map(j=>j.id)});
+ // Finalize exactly the same manifest on this runner if no replacement
+ // leases were issued. A retry wave still gets its original finalizer.
+ if(!jobs.length)await acceptWorkers();
 }
 
 async function getRetry(w,p){

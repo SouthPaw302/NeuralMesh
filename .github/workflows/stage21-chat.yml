@@ -238,17 +238,12 @@ jobs:
         run: node mesh-chat-runtime.mjs plan
       - if: always()
         run: rm -f "$RUNNER_TEMP/second-brain.sqlite3"
-      - uses: ./.github/actions/stage26-cache
-        with:
-          models-only: 'true'
-          roles: '${{ steps.plan.outputs.prefetch_roles }}'
-      - working-directory: embedded
-        run: node mesh-chat-runtime.mjs warm-plan
+      # The planner only needs embedding; workers resolve their own weight caches.
       - uses: ./.github/actions/stage26-cache
         with:
           models-only: 'true'
           save-models: 'true'
-          roles: '${{ steps.plan.outputs.warm_roles }}'
+          roles: '["embedding"]'
       - working-directory: embedded
         run: node mesh-chat-runtime.mjs refresh-plan
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -403,6 +398,7 @@ jobs:
     if: ${{ !cancelled() && needs.mesh-plan.result == 'success' }}
     outputs:
       jobs: ${{ steps.retry.outputs.jobs }}
+      review: ${{ steps.retry.outputs.review }}
     runs-on: ubuntu-24.04
     timeout-minutes: 4
     env:
@@ -433,6 +429,13 @@ jobs:
         with:
           name: mesh-retry-${{ github.run_attempt }}${{ env.MESH_ARTIFACT_SUFFIX }}
           path: ${{ runner.temp }}/mesh-retry/
+          retention-days: 1
+          if-no-files-found: error
+      - if: steps.retry.outputs.jobs == '[]'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mesh-accepted-${{ github.run_attempt }}${{ env.MESH_ARTIFACT_SUFFIX }}
+          path: ${{ runner.temp }}/mesh-accepted/
           retention-days: 1
           if-no-files-found: error
 
@@ -490,7 +493,8 @@ jobs:
 
   mesh-accept:
     needs: [mesh-plan, mesh-retry-plan, mesh-replacements]
-    if: ${{ !cancelled() && needs.mesh-retry-plan.result == 'success' }}
+    # Only a real retry wave requires a second acceptance runner.
+    if: ${{ !cancelled() && needs.mesh-retry-plan.result == 'success' && needs.mesh-retry-plan.outputs.jobs != '[]' }}
     outputs:
       review: ${{ steps.accept.outputs.review }}
     runs-on: ubuntu-24.04
@@ -531,8 +535,8 @@ jobs:
           if-no-files-found: error
 
   mesh-review:
-    needs: [mesh-plan, mesh-accept]
-    if: ${{ !cancelled() && needs.mesh-accept.outputs.review == 'true' }}
+    needs: [mesh-plan, mesh-retry-plan, mesh-accept]
+    if: ${{ !cancelled() && ((needs.mesh-retry-plan.result == 'success' && needs.mesh-retry-plan.outputs.jobs == '[]' && needs.mesh-retry-plan.outputs.review == 'true') || (needs.mesh-accept.result == 'success' && needs.mesh-accept.outputs.review == 'true')) }}
     name: Semantic peer review / ${{ matrix.slot }}
     continue-on-error: true
     strategy:
@@ -587,7 +591,7 @@ jobs:
           if-no-files-found: error
 
   mesh-synthesis:
-    needs: [protocol-test, mesh-plan, mesh-accept, mesh-review, cortex-baseline, mesh-control]
+    needs: [protocol-test, mesh-plan, mesh-retry-plan, mesh-accept, mesh-review, cortex-baseline, mesh-control]
     if: ${{ !cancelled() && needs.protocol-test.outputs.mesh == 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -646,18 +650,12 @@ jobs:
         with:
           pattern: 'mesh-attempt-${{ github.run_attempt }}${{ env.MESH_ARTIFACT_SUFFIX }}-2-*'
           path: ${{ runner.temp }}/mesh-replacements
-      - name: Select local authenticated synthesis cache roles
-        if: needs.mesh-accept.outputs.review == 'true'
-        id: cache_roles
-        env:
-          CACHE_PHASE: synthesis
-        run: node embedded/mesh-chat-cache-roles.mjs
-      - if: needs.mesh-accept.outputs.review == 'true'
-        continue-on-error: true
+      # No eager Cortex or reviewer weight restore. Existing verified loaders
+      # acquire those weights only if synthesis actually needs their models.
+      - if: (needs.mesh-retry-plan.result == 'success' && needs.mesh-retry-plan.outputs.jobs == '[]' && needs.mesh-retry-plan.outputs.review == 'true') || (needs.mesh-accept.result == 'success' && needs.mesh-accept.outputs.review == 'true')
         uses: ./.github/actions/stage26-cache
         with:
-          roles: '${{ steps.cache_roles.outputs.roles }}'
-          cortex: 'true'
+          roles: '["embedding"]'
       - working-directory: embedded
         run: node mesh-chat-runtime.mjs synthesize
       - if: ${{ !cancelled() }}

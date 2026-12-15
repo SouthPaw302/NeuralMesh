@@ -75,13 +75,18 @@ export async function waveTelemetry(root,leases,artifactPrefix){
   found.push(job);
   try{const m=JSON.parse(await fs.readFile(path.join(dir,'metrics.json'),'utf8'));
    if(m.job===job&&Number.isFinite(m.finished)&&Number.isFinite(m.started)&&m.finished>=m.started)
-    metrics.push({ms:m.finished-m.started,rss:safeNum(m.peakRssKiB),tokens:safeNum(m.tokens)});
+    metrics.push({ms:m.finished-m.started,rss:safeNum(m.peakRssKiB),tokens:safeNum(m.tokens),slots:Array.isArray(m.slotMetrics)?m.slotMetrics.filter(s=>leases.some(l=>l.job===job&&l.slot===s.slot)).map(s=>({
+     job,slot:s.slot,delivery:s.delivery,role:['generation','coding','math','reasoning'].includes(s.role)?s.role:null,
+     model_load_ms:safeNum(s.model_load_ms),prompt_tokens:safeNum(s.prompt_tokens),completion_tokens:safeNum(s.completion_tokens),
+     generation_ms:safeNum(s.generation_ms),embedding_ms:safeNum(s.embedding_ms),elapsed_ms:safeNum(s.elapsed_ms),
+     accepted:s.accepted===true,failed:s.failed===true,token_count_method:s.token_count_method==='retokenized-rendered-prompt-and-raw-completion'?'retokenized-rendered-prompt-and-raw-completion':'not-generative-or-unavailable'
+    })):[]});
   }catch{}
  }
  let packetFiles=0;
  for(const l of leases)if((await fs.stat(path.join(root,artifactPrefix+l.job,l.slot+'.txt')).catch(()=>null))?.isFile())packetFiles++;
  const expectedJobs=jobs.length,expectedSlots=leases.length;
- return {expectedJobs,receivedJobs:found.length,missingJobs:expectedJobs-found.length,artifactDropRate:expectedJobs?(expectedJobs-found.length)/expectedJobs:null,expectedSlots,receivedPacketFiles:packetFiles,missingPacketFiles:expectedSlots-packetFiles,metricsFiles:metrics.length,batchMs:metrics.map(m=>m.ms),peakRssKiB:metrics.reduce((a,m)=>m.rss===null?a:Math.max(a??0,m.rss),null),completionTokens:metrics.length===expectedJobs&&metrics.every(m=>m.tokens!==null)?metrics.reduce((n,m)=>n+m.tokens,0):null};
+ return {expectedJobs,receivedJobs:found.length,missingJobs:expectedJobs-found.length,artifactDropRate:expectedJobs?(expectedJobs-found.length)/expectedJobs:null,expectedSlots,receivedPacketFiles:packetFiles,missingPacketFiles:expectedSlots-packetFiles,metricsFiles:metrics.length,slotMetrics:metrics.flatMap(m=>m.slots),batchMs:metrics.map(m=>m.ms),peakRssKiB:metrics.reduce((a,m)=>m.rss===null?a:Math.max(a??0,m.rss),null),completionTokens:metrics.length===expectedJobs&&metrics.every(m=>m.tokens!==null)?metrics.reduce((n,m)=>n+m.tokens,0):null};
 }
 export function summary({p,operations,initial,retryLeases,wave1,wave2,rows,reviews,audit,baseline,assisted,wallMs,agreement,missingReviews}){
  const attempts=x=>Array.isArray(x?.attempts)?x.attempts.map(a=>({tokens:safeNum(a.tokens),ms:safeNum(a.ms)})):null;

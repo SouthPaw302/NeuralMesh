@@ -57,7 +57,7 @@ jobs:
         with:
           node-version: '22'
       - name: Verify authenticated cache role selection and strict live qualification
-        run: node --test embedded/mesh-chat-live.test.mjs
+        run: node --test embedded/mesh-chat-live.test.mjs embedded/mesh-chat-stage26.test.mjs embedded/mesh-chat-operations.test.mjs embedded/mesh-chat-formal.test.mjs
       - name: Paired encrypted live workflow dispatches (no memory writes)
         env:
           GH_TOKEN: ${{ github.token }}

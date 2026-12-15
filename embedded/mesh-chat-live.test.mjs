@@ -11,7 +11,7 @@ test('local role selection uses authenticated allocation, not a job output',()=>
  assert.deepEqual(resolveCacheRoles(plan,'worker','worker-00'),['embedding','generation','coding']);
  assert.deepEqual(resolveCacheRoles(plan,'control','02'),['embedding','coding']);
  assert.deepEqual(resolveCacheRoles(plan,'review','0'),['embedding','coding']);
- assert.deepEqual(resolveCacheRoles(plan,'synthesis'),['embedding','coding','generation']);
+ assert.deepEqual(resolveCacheRoles(plan,'synthesis'),['embedding']);
  assert.throws(()=>resolveCacheRoles(plan,'worker','worker-99'));
  assert.throws(()=>resolveCacheRoles(plan,'review','1'));
 });
@@ -36,4 +36,23 @@ test('empty swarm, missing packets and independent fallback cannot pass latency 
  assert(latencyReport([baseline,row,row,baseline]).pass);
  const invalid=latencyReport([baseline,{...row,accepted:0},row,baseline]);
  assert.equal(invalid.pass,false);assert.equal(invalid.reduction,null);
+});
+
+test('common path finalizes before review and retry path retains its finalizer',async()=>{
+ const {readFile}=await import('node:fs/promises');
+ const workflow=await readFile(new URL('../.github/workflows/stage21-chat.yml',import.meta.url),'utf8');
+ const rt=await readFile(new URL('./mesh-chat-runtime.mjs',import.meta.url),'utf8');
+ const retry=workflow.slice(workflow.indexOf('  mesh-retry-plan:'),workflow.indexOf('  mesh-replacements:'));
+ const accept=workflow.slice(workflow.indexOf('  mesh-accept:'),workflow.indexOf('  mesh-review:'));
+ const review=workflow.slice(workflow.indexOf('  mesh-review:'),workflow.indexOf('  mesh-synthesis:'));
+ const synthesis=workflow.slice(workflow.indexOf('  mesh-synthesis:'));
+ assert.match(rt,/if\(!jobs\.length\)await acceptWorkers\(\)/);
+ assert.match(retry,/steps\.retry\.outputs\.jobs == '\[\]'/);
+ assert.match(retry,/name: mesh-accepted-/);
+ assert.match(accept,/needs\.mesh-retry-plan\.outputs\.jobs != '\[\]'/);
+ assert.match(review,/needs\.mesh-retry-plan\.outputs\.review == 'true'/);
+ assert.match(review,/needs\.mesh-accept\.outputs\.review == 'true'/);
+ for(const gate of [retry,accept])assert(!gate.includes('stage26-cache'));
+ assert(!synthesis.includes("cortex: 'true'"));
+ assert(!workflow.includes('run: node mesh-chat-runtime.mjs warm-plan'));
 });
