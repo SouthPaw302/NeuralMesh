@@ -1,0 +1,9 @@
+# Operational release candidate — Stage 26 / Stage 27 reconciliation
+
+The Stage 26 cleanup is pinned at c2fcc39b5b9e4293ce6c0db358db101264dc54a2; Stage 27 connectivity at 2da29d9d87121f68cf044077891d9c565230194b; production and rollback anchor remain 35f0d23a4eb0d45d3e423d1c741532cbcb04c719.
+
+The exact scientific record remains unchanged: Stage 26 five final correct, zero strict collective wins; original 35% improvement gate not met. Final ABBA run 49499238154: 25/25 focused tests, Stage 25 249.0925 seconds, Stage 26 237.6595 seconds, 4.5899% improvement, 39/40 accepted contributions. No claim of emergent reasoning or 35% improvement. The intended operational gate is distinct: protocol, privacy/isolation, quality, authenticated real inference, recovery, and deploy/rollback integrity. Historical scientific gates are not rewritten or retroactively passed. No new speed experiment.
+
+This candidate combines both branches, retaining the no-retry acceptance fast path, lazy synthesis model loading, slot telemetry and formal verifier. The new project route rejects missing/mismatched deployment revision and unsupported preview, pins the encrypted request to the exact runner commit, and explicitly disables private memory restore for project requests. Missing isolation output fails closed. Hosted tests include an actual authenticated project dispatch using ephemeral CI-only credentials and confirm private Drive restoration is skipped. It is not an HTTPS deployment smoke test. No project credentials installed, production untouched, Stage 25 rollback intact. The project endpoint must not be enabled on an unqualified runner. Promotion requires operational validation and authorized endpoint smoke testing; preserve earlier failed gates in the research archive.
+
+The compositional demonstration remains on a separate research branch; do not merge research code into production.

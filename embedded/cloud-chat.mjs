@@ -21,6 +21,7 @@ import {conversationPurpose,permittedConversationRecords,conversationPrompt,conv
 import {ipc,acceptedCheckpoint} from './brain-maintenance.mjs';
 const exec=promisify(execFile),id=process.env.MESH_REQUEST_ID,k=key(process.env.NEURALMESH_BRIDGE_KEY);
 const q=validate(open(process.env.MESH_ENVELOPE,k,id,'request'));
+if(q.externalProject)delete process.env.NEURALMESH_BRAIN_DB;
 q.history=workingHistory(q.history);
 if(q.id!==id||!Number.isFinite(q.issued)||Math.abs(Date.now()-q.issued)>7200000)throw Error('Expired or mismatched task');
 const archiveRead=isBrainRequest(q)&&['search','graph'].includes(brainCommand(q));

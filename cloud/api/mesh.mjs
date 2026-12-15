@@ -6,8 +6,17 @@ import {auth,key,seal,open,validate,validId,readZip} from '../lib/protocol.mjs';
 const repo='https://api.github.com/repos/SouthPaw302/NeuralMesh',wf='stage21-chat.yml';
 const stage25Ref='stage25/operational-mesh';
 const submissions=new Map();
-function targetRef(){
+function targetRef(project=null){
  const env=process.env;
+ // Project requests must never run against a deployment lacking stateless isolation.
+ // Pin them to the deployment revision and refuse unrelated previews.
+ if(project){
+  const sha=env.VERCEL_GIT_COMMIT_SHA??'';
+  if(!/^[a-f0-9]{40}$/.test(sha))throw Error('Missing project deployment revision');
+  if(env.VERCEL_ENV==='production'&&env.VERCEL_GIT_COMMIT_REF==='main')return {ref:'main',sha};
+  if(env.VERCEL_ENV==='preview'&&env.VERCEL_GIT_COMMIT_REF==='stage27/operational-release')return {ref:'stage27/operational-release',sha};
+  throw Error('Project connection is unavailable on this deployment');
+ }
  if(env.VERCEL_ENV==='preview'&&env.VERCEL_GIT_COMMIT_REF===stage25Ref){
   if(!/^[a-f0-9]{40}$/.test(env.VERCEL_GIT_COMMIT_SHA??''))throw Error('Missing preview revision');
   return {ref:stage25Ref,sha:env.VERCEL_GIT_COMMIT_SHA};
@@ -54,11 +63,15 @@ async function readResult(artifact,run,id,k,kind){
  if(kind==='response-preview'&&(answer.origin!=='independent-cortex'||!Array.isArray(answer.quality)||answer.quality.length||typeof answer.output!=='string'||!answer.output.trim()))throw Error('Invalid preview');
  return answer;
 }
-export default async function handler(req,res){res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');const password=process.env.NEURALMESH_ACCESS_TOKEN;if(!password||password.length<24)return send(res,503,{error:'Owner access is not configured'});if(!auth(req.headers.authorization,password))return send(res,401,{error:'Access denied'});try{
+export async function handleMesh(req,res,project=null){res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');const password=process.env.NEURALMESH_ACCESS_TOKEN;if(!project){if(!password||password.length<24)return send(res,503,{error:'Owner access is not configured'});if(!auth(req.headers.authorization,password))return send(res,401,{error:'Access denied'});}try{
  if(!process.env.NEURALMESH_GITHUB_TOKEN)return send(res,503,{error:'GitHub bridge credentials are not configured'});
  const k=key(process.env.NEURALMESH_BRIDGE_KEY);
- const target=targetRef(),{ref}=target;
- if(req.method==='POST'){const body=typeof req.body==='string'?JSON.parse(req.body):req.body;if(body?.kind==='experience'){
+ const target=targetRef(project),{ref}=target;
+ if(project&&(req.method==='POST'||req.query?.health==='1')){
+  const current=await gh('/branches/'+encodeURIComponent(ref));
+  if(current.commit?.sha!==target.sha)return send(res,503,{error:'Deployment and runner revisions do not match'});
+ }
+ if(req.method==='POST'){const body=typeof req.body==='string'?JSON.parse(req.body):req.body;if(project&&body?.kind!==undefined)return send(res,400,{error:'Project requests are stateless inference only'});if(body?.kind==='experience'){
   if(ref!=='main')return send(res,409,{error:'Drive journal intake is available on the production cabin'});
   let x;try{
    if(body.recordExperience!==true||JSON.stringify(body).length>9000||!uuid(body.id)||!['arithmetic','local-greeting','embedding'].includes(body.role)||typeof body.message!=='string'||body.message.length>2000||!body.message.trim()||typeof body.answer!=='string'||body.answer.length>5000)throw Error();
@@ -70,7 +83,8 @@ export default async function handler(req,res){res.setHeader('Cache-Control','no
  }if(['distributed-benchmark','stage24-pilot'].includes(body?.kind)){const id=crypto.randomUUID(),kind=body.kind,workflow=kind==='stage24-pilot'?'stage24-runner-pilot.yml':'stage13-reasoning.yml';await gh('/actions/workflows/'+workflow+'/dispatches',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ref,inputs:{research_id:id}})});return send(res,202,{id,status:'submitted',kind});}if(!body||typeof body!=='object')return send(res,400,{error:'Invalid request'});if(JSON.stringify(body).length>9000)return send(res,400,{error:'Request too large'});let q;try{
   const {clientRequestId,...task}=body;
   if(clientRequestId!==undefined&&!uuid(clientRequestId))throw Error('Invalid client request');
-  q=validate({...task,id:clientRequestId??crypto.randomUUID()});
+  delete task.externalProject;
+  q=validate({...task,...(project?{externalProject:project}:{}),id:clientRequestId??crypto.randomUUID()});
  }catch{return send(res,400,{error:'Invalid task or context'});}
  if(ref!=='main'&&isBrainWrite(q))return send(res,409,{error:'Second Brain writes are available on the production cabin'});
  delete q.expectedCommit;
@@ -119,3 +133,5 @@ export default async function handler(req,res){res.setHeader('Cache-Control','no
  }
  return send(res,200,complete?{...info,error:'Runner did not complete successfully'}:info);
  }catch(e){return send(res,e.upstream===403||e.upstream===404?502:503,{error:e.upstream?'GitHub bridge rejected the request ('+e.upstream+')':'Bridge unavailable or misconfigured'});}}
+
+export default function handler(req,res){return handleMesh(req,res);}

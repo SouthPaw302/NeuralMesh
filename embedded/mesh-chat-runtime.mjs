@@ -109,7 +109,7 @@ async function plan(){
  const encoder=await load('embedding'),embed=t=>encode(encoder,t);
  let cp=JSON.parse(await fs.readFile('evidence/stage16/generation-2.json','utf8'));verify(cp);
  let memory={status:'unavailable',records:[]},learning={candidates:0,promoted:false,reason:'no-feedback'};
- const db=process.env.NEURALMESH_BRAIN_DB;
+ const db=q.externalProject?null:process.env.NEURALMESH_BRAIN_DB;
  if(db){
   try{cp=await acceptedCheckpoint(db)??cp;}catch{}
   try{memory=await lookup(db,conversationTopic(q),embed,{purpose:conversationPurpose,strict:true});}catch{}
