@@ -56,78 +56,104 @@ runs:
         path: |
           embedded/node_modules
           embedded/.stage26-python
-        key: nm26-deps-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.runtime.outputs.abi }}-${{ hashFiles('embedded/package.json','embedded/package-lock.json','embedded/stage26-requirements.txt') }}
+        key: ${{ steps.deps.outputs.cache-primary-key }}
     - name: Restore embedding weights
+      id: restore_embedding
       if: inputs.save-models != 'true' && contains(fromJSON(inputs.roles), 'embedding')
       continue-on-error: true
       uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
       with:
         path: embedded/models/Xenova/all-MiniLM-L6-v2
         key: nm26-model-v1-embedding-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('embedded/verified-model-lock.json','embedded/models.json','embedded/expanded-models.json') }}
+    - name: Record embedding cache hit
+      if: steps.restore_embedding.outputs.cache-hit == 'true'
+      shell: bash
+      run: echo "STAGE26_CACHE_HIT_EMBEDDING=true" >> "$GITHUB_ENV"
     - name: Save embedding weights
-      if: inputs.save-models == 'true' && contains(fromJSON(inputs.roles), 'embedding')
+      if: inputs.save-models == 'true' && contains(fromJSON(inputs.roles), 'embedding') && env.STAGE26_CACHE_HIT_EMBEDDING != 'true'
       continue-on-error: true
       uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684
       with:
         path: embedded/models/Xenova/all-MiniLM-L6-v2
         key: nm26-model-v1-embedding-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('embedded/verified-model-lock.json','embedded/models.json','embedded/expanded-models.json') }}
     - name: Restore generation weights
+      id: restore_generation
       if: inputs.save-models != 'true' && contains(fromJSON(inputs.roles), 'generation')
       continue-on-error: true
       uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
       with:
         path: embedded/models/onnx-community/SmolLM2-135M-Instruct-ONNX
         key: nm26-model-v1-generation-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('embedded/verified-model-lock.json','embedded/models.json','embedded/expanded-models.json') }}
+    - name: Record generation cache hit
+      if: steps.restore_generation.outputs.cache-hit == 'true'
+      shell: bash
+      run: echo "STAGE26_CACHE_HIT_GENERATION=true" >> "$GITHUB_ENV"
     - name: Save generation weights
-      if: inputs.save-models == 'true' && contains(fromJSON(inputs.roles), 'generation')
+      if: inputs.save-models == 'true' && contains(fromJSON(inputs.roles), 'generation') && env.STAGE26_CACHE_HIT_GENERATION != 'true'
       continue-on-error: true
       uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684
       with:
         path: embedded/models/onnx-community/SmolLM2-135M-Instruct-ONNX
         key: nm26-model-v1-generation-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('embedded/verified-model-lock.json','embedded/models.json','embedded/expanded-models.json') }}
     - name: Restore coding weights
+      id: restore_coding
       if: inputs.save-models != 'true' && contains(fromJSON(inputs.roles), 'coding')
       continue-on-error: true
       uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
       with:
         path: embedded/models/onnx-community/Qwen2.5-Coder-0.5B-Instruct
         key: nm26-model-v1-coding-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('embedded/expanded-model-lock.json','embedded/models.json','embedded/expanded-models.json') }}
+    - name: Record coding cache hit
+      if: steps.restore_coding.outputs.cache-hit == 'true'
+      shell: bash
+      run: echo "STAGE26_CACHE_HIT_CODING=true" >> "$GITHUB_ENV"
     - name: Save coding weights
-      if: inputs.save-models == 'true' && contains(fromJSON(inputs.roles), 'coding')
+      if: inputs.save-models == 'true' && contains(fromJSON(inputs.roles), 'coding') && env.STAGE26_CACHE_HIT_CODING != 'true'
       continue-on-error: true
       uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684
       with:
         path: embedded/models/onnx-community/Qwen2.5-Coder-0.5B-Instruct
         key: nm26-model-v1-coding-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('embedded/expanded-model-lock.json','embedded/models.json','embedded/expanded-models.json') }}
     - name: Restore reasoning weights
+      id: restore_reasoning
       if: inputs.save-models != 'true' && contains(fromJSON(inputs.roles), 'reasoning')
       continue-on-error: true
       uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
       with:
         path: embedded/models/Xenova/distilbert-base-cased-distilled-squad
         key: nm26-model-v1-reasoning-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('embedded/expanded-model-lock.json','embedded/models.json','embedded/expanded-models.json') }}
+    - name: Record reasoning cache hit
+      if: steps.restore_reasoning.outputs.cache-hit == 'true'
+      shell: bash
+      run: echo "STAGE26_CACHE_HIT_REASONING=true" >> "$GITHUB_ENV"
     - name: Save reasoning weights
-      if: inputs.save-models == 'true' && contains(fromJSON(inputs.roles), 'reasoning')
+      if: inputs.save-models == 'true' && contains(fromJSON(inputs.roles), 'reasoning') && env.STAGE26_CACHE_HIT_REASONING != 'true'
       continue-on-error: true
       uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684
       with:
         path: embedded/models/Xenova/distilbert-base-cased-distilled-squad
         key: nm26-model-v1-reasoning-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('embedded/expanded-model-lock.json','embedded/models.json','embedded/expanded-models.json') }}
     - name: Restore math weights
+      id: restore_math
       if: inputs.save-models != 'true' && contains(fromJSON(inputs.roles), 'math')
       continue-on-error: true
       uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
       with:
         path: embedded/models/onnx-community/Qwen2.5-Math-1.5B-Instruct
         key: nm26-model-v1-math-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('embedded/expanded-model-lock.json','embedded/models.json','embedded/expanded-models.json') }}
+    - name: Record math cache hit
+      if: steps.restore_math.outputs.cache-hit == 'true'
+      shell: bash
+      run: echo "STAGE26_CACHE_HIT_MATH=true" >> "$GITHUB_ENV"
     - name: Save math weights
-      if: inputs.save-models == 'true' && contains(fromJSON(inputs.roles), 'math')
+      if: inputs.save-models == 'true' && contains(fromJSON(inputs.roles), 'math') && env.STAGE26_CACHE_HIT_MATH != 'true'
       continue-on-error: true
       uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684
       with:
         path: embedded/models/onnx-community/Qwen2.5-Math-1.5B-Instruct
         key: nm26-model-v1-math-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('embedded/expanded-model-lock.json','embedded/models.json','embedded/expanded-models.json') }}
     - name: Restore isolated Cortex weights and engine
+      id: restore_cortex
       if: inputs.cortex == 'true' && inputs.save-models != 'true'
       continue-on-error: true
       uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
@@ -136,8 +162,12 @@ runs:
           ~/.cache/huggingface/hub/models--ggml-org--Qwen3.5-4B-GGUF
           ${{ runner.temp }}/cortex-engine/engine.tar.gz
         key: nm26-cortex-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('embedded/cortex-executive-lock.json') }}
+    - name: Record Cortex cache hit
+      if: steps.restore_cortex.outputs.cache-hit == 'true'
+      shell: bash
+      run: echo 'STAGE26_CACHE_HIT_CORTEX=true' >> "$GITHUB_ENV"
     - name: Save isolated Cortex weights and engine
-      if: inputs.cortex == 'true' && inputs.save-models == 'true'
+      if: inputs.cortex == 'true' && inputs.save-models == 'true' && env.STAGE26_CACHE_HIT_CORTEX != 'true'
       continue-on-error: true
       uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684
       with:

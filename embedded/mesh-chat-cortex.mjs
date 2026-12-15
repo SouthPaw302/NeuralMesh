@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
 import {wholeAnswerFlags,stanceSignals} from './mesh-chat-synthesis.mjs';
 import {unitVector} from './mesh-chat-bus.mjs';
+import {explicitFormatFlags} from './mesh-chat-stage26.mjs';
 import {exactReference,referenceHit} from './mesh-chat-plasticity.mjs';
 import {citationPlainText,sourceCitations} from './source-citations.mjs';
 const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
@@ -12,7 +13,7 @@ export function cortexNotes(q,rows,reviews,vector,activation={},options={}){
  const ranked=usable.map(x=>({...x,relevance:dot(vector,x.vector),activation:activation[x.synapticTarget??x.slot]??0})).filter(x=>x.relevance>=.15).sort((a,b)=>(.8*b.relevance+.2*b.activation)-(.8*a.relevance+.2*a.activation)||a.slot.localeCompare(b.slot));
  const chosen=[];
  // Preserve one supported dissent/critique before relevance-based filling; similarity is not truth.
- const dissent=ranked.find(x=>x.group==='critique'&&(options.challenged??[]).includes(x.slot));
+ const dissent=ranked.find(x=>(options.falsifiers??[]).includes(x.slot));
  if(dissent)chosen.push(dissent);
  for(const group of ['knowledge','reason','application','critique','review']){
   const candidate=ranked.find(x=>x.group===group);if(candidate&&!chosen.some(x=>x.slot===candidate.slot))chosen.push(candidate);
@@ -39,7 +40,7 @@ export function invokeCortex(input,timeout=600000){
  });
 }
 export function cortexAnswerFlags(q,result,records=[]){
- const flags=wholeAnswerFlags(q,citationPlainText(result.text));
+ const flags=[...wholeAnswerFlags(q,citationPlainText(result.text)),...explicitFormatFlags(q.message,citationPlainText(result.text))];
  flags.push(...sourceCitations(q,records,result.text).flags);
  if(result.error)flags.push('cortex-inference-failed');
  if(result.finish==='length')flags.push('truncated');

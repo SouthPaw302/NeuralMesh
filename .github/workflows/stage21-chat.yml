@@ -222,7 +222,7 @@ jobs:
           node-version: '22'
       - uses: ./.github/actions/stage26-cache
         with:
-          roles: '["embedding","generation","coding","reasoning","math"]'
+          roles: '["embedding"]'
           writer: 'true'
       - if: github.event_name == 'workflow_dispatch'
         run: python -m pip install --quiet google-auth==2.40.3 requests==2.32.5
@@ -238,7 +238,6 @@ jobs:
         id: plan
         env:
           MESH_ENVELOPE: ${{ inputs.envelope }}
-          STAGE26_WARM_MODELS: '1'
           BRAIN_WRITE: ${{ inputs.brain_write }}
           NEURALMESH_BRAIN_DB: ${{ steps.brain_restore.outcome == 'success' && format('{0}/second-brain.sqlite3', runner.temp) || '' }}
         run: node mesh-chat-runtime.mjs plan
@@ -247,8 +246,16 @@ jobs:
       - uses: ./.github/actions/stage26-cache
         with:
           models-only: 'true'
+          roles: '${{ steps.plan.outputs.prefetch_roles }}'
+      - working-directory: embedded
+        run: node mesh-chat-runtime.mjs warm-plan
+      - uses: ./.github/actions/stage26-cache
+        with:
+          models-only: 'true'
           save-models: 'true'
           roles: '${{ steps.plan.outputs.warm_roles }}'
+      - working-directory: embedded
+        run: node mesh-chat-runtime.mjs refresh-plan
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: mesh-plan-${{ github.run_attempt }}${{ env.MESH_ARTIFACT_SUFFIX }}

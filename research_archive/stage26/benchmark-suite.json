@@ -43,7 +43,7 @@
     },
     {
       "id": "bat",
-      "prompt": "Solve this taxed bat-and-ball problem under these rules: before tax, a bat and ball together cost $1.10. The bat costs $1.00 more than the ball. Sales tax is 10% on each item. What is the ball's price including tax? Reply with one sentence only.",
+      "prompt": "Solve this taxed bat-and-ball problem under these rules: before tax, a bat and ball together cost $1.10. The bat costs $1.00 more than the ball. Sales tax is 10% on each item. Do not round to whole cents. What is the ball's price including tax? Reply with one sentence only.",
       "expected": [
         "The ball costs $0.055 including tax.",
         "The ball costs 5.5 cents including tax.",

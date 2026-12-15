@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import {assignProfiles,profileFor,generationOptions,parseAudit,adjudicate,waveTelemetry,summary} from './mesh-chat-stage26.mjs';
+import {assignProfiles,profileFor,generationOptions,parseAudit,adjudicate,waveTelemetry,summary,explicitFormatFlags} from './mesh-chat-stage26.mjs';
 import {benchmarkCase,benchmarkScore} from './stage26-benchmark.mjs';
 import {meshTier,meshPolicy} from './mesh-chat-contract.mjs';
 test('20-slot overlay preserves group and exact 10/6/4 profile distribution',()=>{
@@ -36,4 +36,10 @@ test('public fixtures route to analytical mesh and strict score rejects extras',
   assert.equal(meshTier(q),20);assert.equal(meshPolicy(q).mode,'analytical');
   assert(benchmarkScore(f,f.expected[0]));assert(!benchmarkScore(f,f.expected[0]+' Extra answer.'));
  }
+});
+test('explicit single sentence contract is checked without treating decimals as sentence breaks',()=>{
+ const q='What is the price? Reply with one sentence only.';
+ assert.deepEqual(explicitFormatFlags(q,'The price is $0.055.'),[]);
+ assert.deepEqual(explicitFormatFlags(q,'The price is $0.055. It is cheap.'),['explicit-sentence-format']);
+ assert.deepEqual(explicitFormatFlags('Explain the price.','The price is $0.055. It is cheap.'),[]);
 });

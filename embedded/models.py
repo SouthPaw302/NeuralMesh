@@ -35,7 +35,10 @@ def download(role,lockfile):
     ready=(role!="vision" and marker.is_file() and marker.read_text()==m["revision"]
            and (root/"config.json").is_file() and (root/"tokenizer.json").is_file()
            and p.is_file() and p.stat().st_size==m["bytes"] and sha(p)==m["sha256"])
-    if not ready:
+    if ready:
+        print("Verified cached weight",m["repo"],m["revision"],m["sha256"])
+        return
+    else:
         snapshot_download(m["repo"],revision=m["revision"],local_dir=root,
             allow_patterns=["*.json","*.txt","*.model","*.tiktoken",m["file"],m["file"]+"_data"],
             max_workers=4)

@@ -37,7 +37,10 @@ def download(role,lockfile):
     def ready():
         return all((root/n).is_file() and (root/n).stat().st_size==f["bytes"] and digest(root/n)==f["sha256"]
                    for n,f in m["artifacts"].items())
-    if not ready():
+    if ready():
+        print("Verified cached model",role,m["revision"],flush=True)
+        return
+    else:
         snapshot_download(m["repo"],revision=m["revision"],local_dir=root,allow_patterns=list(m["artifacts"]),max_workers=4)
     for n,f in m["artifacts"].items():
         p=root/n

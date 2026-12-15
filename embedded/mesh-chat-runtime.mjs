@@ -85,6 +85,9 @@ function allocationFor(q,records,policy,tasks,resources,batch=standard.batch){
  });
  return scheduleMeasured(measured,{...standard,batch,jobBytes:Math.max(1,Math.min(standard.jobBytes,runnerPayloadLimit(resources)))});
 }
+function warmRolesFor(q,tasks,allocation){
+ return [...new Set(['embedding',...allocation.jobs.flatMap(j=>j.tasks.map(slot=>tasks.find(t=>t.id===slot).role)),...(allocation.jobs.length?reviewersFor(q).map(r=>r.role):[])])];
+}
 async function plan(){
  const q=synthetic?{id,mode:'auto',message:fixture?.prompt??syntheticQuestion,context:'',history:[],issued:Date.now()}:validate(open(process.env.MESH_ENVELOPE,k,id,'request'));
  q.history=workingHistory(q.history);
@@ -112,18 +115,14 @@ async function plan(){
  if(db)try{const w=await ipc('plasticity-active',db);if(w){synapticPrior.edgeStats=verifyCheckpoint(w).stats;synapticPrior.plasticityCheckpoint=w.sha256;}}catch{}
  validatePrior(tasks,synapticPrior);
  const policy=meshPolicy(q),resources=await runnerResources(temp),allocation=allocationFor(q,records,policy,tasks,resources);
- const warmRoles=[...new Set(['embedding',...allocation.jobs.flatMap(j=>j.tasks.map(slot=>tasks.find(t=>t.id===slot).role)),...reviewersFor(q).map(r=>r.role)])];
- if(process.env.STAGE26_WARM_MODELS==='1')for(const role of warmRoles){
-  if(role==='embedding')continue;
-  try{await exec('python',expandedLock[role]?['expanded-models.py','download','--role',role]:['models.py','download','--role',role,'--lock','verified-model-lock.json'],{timeout:180000,maxBuffer:4000000});}catch{console.log(JSON.stringify({mesh:'warm-model',role,available:false}));}
- }
+ const warmRoles=warmRolesFor(q,tasks,allocation);
  const started=Date.now(),deadline=q.issued+deadlineMs;
  const leases=issueLeases(allocation.jobs,1,started,deadline);
  const browserRouting=compareBrowserHint(q,lock.embedding,cp,learnedRoute);
  const p=wrap({schema:'neuralmesh-chat-plan-v2',run,commit,id,runAttempt,q,vector,route,learnedRoute,browserRouting,tasks,reviewFocus,reviewSlots,synapticPrior,records,memoryStatus:memory.status,learning,policy,resources,allocation,leases,started,deadline});
  await write(path.join(temp,'mesh-plan','plan.txt'),p,'plan');
  const withEmbedding=roles=>[...new Set(['embedding',...roles])];
- await outputs({jobs:allocation.jobs.map(job=>job.id),review_slots:reviewSlots,control_slots:synthetic?leases.map(l=>l.slot):[],warm_roles:warmRoles,job_roles:Object.fromEntries(allocation.jobs.map(j=>[j.id,withEmbedding(j.tasks.map(slot=>tasks.find(t=>t.id===slot).role))])),slot_roles:Object.fromEntries(tasks.map(t=>[t.id,withEmbedding([t.role])])),review_roles:Object.fromEntries(reviewersFor(q).map(r=>[r.id,withEmbedding([r.role])])),synthesis_roles:withEmbedding(reviewersFor(q).map(r=>r.role))});
+ await outputs({jobs:allocation.jobs.map(job=>job.id),review_slots:reviewSlots,control_slots:synthetic?leases.map(l=>l.slot):[],warm_roles:warmRoles,prefetch_roles:warmRoles.filter(role=>role!=='embedding'),job_roles:Object.fromEntries(allocation.jobs.map(j=>[j.id,withEmbedding(j.tasks.map(slot=>tasks.find(t=>t.id===slot).role))])),slot_roles:Object.fromEntries(tasks.map(t=>[t.id,withEmbedding([t.role])])),review_roles:Object.fromEntries(reviewersFor(q).map(r=>[r.id,withEmbedding([r.role])])),synthesis_roles:withEmbedding(reviewersFor(q).map(r=>r.role))});
  const control=allocationFor(q,records,policy,tasks,resources,1);
  console.log(JSON.stringify({mesh:'plan',policy:policy.mode,slots:tasks.length,jobs:allocation.workerCount,deferred:allocation.deferred.length,lockedBytes:allocation.totalBytes,unbatchedJobs:control.workerCount,unbatchedDeferred:control.deferred.length,unbatchedLockedBytes:control.totalBytes,planSha:p.sha256}));
 }
@@ -141,6 +140,24 @@ async function getPlan(){
  assert.deepEqual(p.allocation,allocationFor(p.q,p.records,p.policy,p.tasks,p.resources));
  verifyLeases(p.leases,p.allocation.jobs,1,p.deadline);
  return {w,p};
+}
+// Same planner VM: warm only selected roles; refresh leases after cache publication.
+async function warmPlan(){
+ const {p}=await getPlan();
+ for(const role of warmRolesFor(p.q,p.tasks,p.allocation)){
+  if(role==='embedding')continue;
+  const remaining=p.deadline-Date.now()-6*60_000;
+  if(remaining<30_000)break;
+  try{await exec('python',expandedLock[role]?['expanded-models.py','download','--role',role]:['models.py','download','--role',role,'--lock','verified-model-lock.json'],{timeout:Math.min(180000,remaining),maxBuffer:4000000});}
+  catch{console.log(JSON.stringify({mesh:'warm-model',role,available:false}));}
+ }
+}
+async function refreshPlan(){
+ const {p}=await getPlan(),started=Date.now();
+ assert(started<p.deadline,'planning deadline elapsed');
+ const final=wrap({...p,started,leases:issueLeases(p.allocation.jobs,1,started,p.deadline)});
+ await write(path.join(temp,'mesh-plan','plan.txt'),final,'plan');
+ console.log(JSON.stringify({mesh:'plan-final',slots:p.tasks.length,jobs:p.allocation.workerCount,planSha:final.sha256}));
 }
 async function runContribution(w,p,t,lease){
  const slot=t.id;
@@ -343,9 +360,11 @@ async function synthesize(){
   quorum=quorumDecision(p.q,rows,reviews,p.vector,p.tasks.length,{analytical});
  }
  const audit=adjudicate(rows,reviews,p.q.message);
+ // Authenticated manifest remains unchanged. Re-evaluate coverage after disqualification.
+ quorum=quorumDecision(p.q,audit.rows,reviews,p.vector,p.tasks.length,{analytical});
  let assisted=null,selectedSlots=[],assistFlags=[];
  if(canAssist&&!quorum.reasons.length&&p.deadline-Date.now()>60_000){
-  const focus=cortexNotes(p.q,audit.rows,reviews,p.vector,graph.states.at(-1),{challenged:audit.challenged});selectedSlots=focus.slots;
+  const focus=cortexNotes(p.q,audit.rows,reviews,p.vector,graph.states.at(-1),{falsifiers:p.tasks.filter(t=>t.decoding.name==='falsifier').map(t=>t.id)});selectedSlots=focus.slots;
   const retained=!analytical&&!synthetic&&baseline&&!baseline.flags.length?baseline.text.slice(0,1800):'';
   if(!focus.slots.length)assistFlags=['no-relevant-contributions'];
   else if(retained&&!hasSupportedObservation(p.q,focus.text,baseline.text,sources))assistFlags=['no-new-supported-observation'];
@@ -440,6 +459,8 @@ async function syntheticEvidence(w,p,result){
 const [phase,slot,delivery]=process.argv.slice(2);
 try{
  if(phase==='plan')await plan();
+ else if(phase==='warm-plan')await warmPlan();
+ else if(phase==='refresh-plan')await refreshPlan();
  else if(phase==='worker')await worker(slot,Number(delivery??1));
  else if(phase==='control')await control(slot);
  else if(phase==='retry-plan')await retryPlan();
@@ -452,5 +473,6 @@ try{
  console.error('Mesh '+phase+' failed; private data suppressed.'+(synthetic?' '+error.message:''));
  if(phase==='synthesize'&&!synthetic){
   await writeResponse({role:'auto',origin:null,error:true,output:'The chat run ended before a reliable answer was ready.',quality:['finalization-unavailable'],experienceJournal:'unavailable'});
+  await fs.writeFile(path.join(temp,'telemetry-summary.json'),JSON.stringify({schema:'neuralmesh-stage26-telemetry-v1',status:'finalization-unavailable',manifestAvailable:false},null,2)+'\n').catch(()=>{});
  }else process.exitCode=1;
 }finally{for(const pipe of models.values())try{await pipe.dispose();}catch{}}

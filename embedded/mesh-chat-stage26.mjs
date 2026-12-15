@@ -90,3 +90,12 @@ export function summary({p,operations,initial,retryLeases,wave1,wave2,rows,revie
  const mean=x=>x.length?x.reduce((a,b)=>a+b,0)/x.length:null;
  return {schema:'neuralmesh-stage26-telemetry-v1',wallMs:safeNum(wallMs),plannedSlots:p.tasks.length,assignedSlots:operations.assigned,acceptedSlots:operations.accepted,retrySlots:operations.retried,recoveredSlots:operations.recovered,recoveryRate:operations.retried?operations.recovered/operations.retried:null,retryTriggers:initial?count(initial.filter(r=>retryLeases.some(l=>l.slot===r.slot)),'status'):null,initialStatuses:initial?count(initial,'status'):null,finalStatuses:operations.slots.length?count(operations.slots,'status'):null,manifestAvailable:operations.slots.length===p.tasks.length,wave1,wave2,review:{received:reviews.length,missing:missingReviews.length,rejected:reviews.filter(r=>!r.accepted).length,challenged:audit.challenged.length,disqualified:audit.rejected.length,disputed:audit.disputed.length,semanticAgreement:agreement??null},similarity:{workerMean:mean(pairs),baselineMean:mean(against),label:'cosine similarity; not correctness'},cortex:{independentMs:safeNum(baseline?.inferenceMs),assistedMs:safeNum(assisted?.inferenceMs),independentAttempts:attempts(baseline),assistedAttempts:attempts(assisted)}};
 }
+
+// Deterministic, deliberately narrow final-output format check; no answer literals.
+export function explicitFormatFlags(question,text){
+ if(!/\b(?:(?:reply|answer|respond|give[^.?!]{0,40})\s+(?:with |in )?one (?:complete )?sentence only|(?:reply|answer|respond)\s+(?:with |in )?only one (?:complete )?sentence)\b/i.test(question))return [];
+ const s=String(text??'').trim();
+ if(!s)return ['explicit-sentence-format'];
+ const segments=[...new Intl.Segmenter('en',{granularity:'sentence'}).segment(s)].filter(x=>x.segment.trim());
+ return segments.length===1&&!/\n\s*(?:[-*]|\d+[.)])\s+/.test(s)?[]:['explicit-sentence-format'];
+}
