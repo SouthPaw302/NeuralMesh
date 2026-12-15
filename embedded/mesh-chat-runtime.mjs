@@ -29,6 +29,7 @@ import {issueLeases,verifyLeases,verifyWorker,admitPackets,replacementJobs,final
 import {writeEvidence,verifyEvidence} from './stage25-evidence.mjs';
 import {assignProfiles,generationOptions,parseAudit,adjudicate,waveTelemetry,summary} from './mesh-chat-stage26.mjs';
 import {benchmarkCase,benchmarkScore,scorerVersion} from './stage26-benchmark.mjs';
+import {formalForRequest,formalNote,verifyFormalAnswer,checkedCandidate} from './mesh-chat-formal.mjs';
 const exec=promisify(execFile),run=process.env.GITHUB_RUN_ID,commit=process.env.GITHUB_SHA;
 const runAttempt=Number(process.env.GITHUB_RUN_ATTEMPT??1);
 const synthetic=process.env.MESH_SYNTHETIC==='true',id=synthetic?'00000000-0000-4000-8000-000000000020':process.env.MESH_REQUEST_ID;
@@ -311,7 +312,8 @@ async function independentCortex(){
  const readyMs=Date.now()-p.started;
  const packet=wrap({schema:'neuralmesh-cortex-baseline-v2',...binding(w),...result,vector,flags,readyMs});
  await write(file('cortex-baseline','baseline'),packet,'cortex-baseline');
- if(!synthetic&&!flags.length){
+ const formal=formalForRequest(p.q);
+ if(!synthetic&&!flags.length&&(!formal||verifyFormalAnswer(formal,result.text))){
   const answer={id,runId:run,commit,runAttempt,role:choose(p.q,null).role,route:p.route,
    output:attributedAnswer(q,p.records,result.text),quality:flags,trace:telemetry,inferenceMs:readyMs,
    qualification:'Independent Cortex preview',origin:'independent-cortex',recalled:p.records.length};
@@ -340,6 +342,7 @@ async function synthesize(){
  const graph=buildSignals(p.q,p.tasks,rows,p.vector,p.synapticPrior);
  const q=evidenceQuestion(p),sources=synthesisSources(p.q,p.records);
  const analytical=p.policy.mode==='analytical';
+ const formal=formalForRequest(p.q);
  const baseline=await getBaseline(w,p).catch(()=>null);
  const supportedBaseline=p.policy.mode==='evidence'&&baseline&&cortexRouting(p.q,baseline,sources).reason==='verified-source-answer';
  const canAssist=analytical||(p.policy.mode==='evidence'&&sources.length>0&&!supportedBaseline);
@@ -369,15 +372,23 @@ async function synthesize(){
   if(!focus.slots.length)assistFlags=['no-relevant-contributions'];
   else if(retained&&!hasSupportedObservation(p.q,focus.text,baseline.text,sources))assistFlags=['no-new-supported-observation'];
   else try{
-   const notes=retained?'Keep the independent answer and add only complete, verbatim statements from the supplied sources if useful.\n'+retained+'\n\n'+focus.text:focus.text;
+   const peerNotes=retained?'Keep the independent answer and add only complete, verbatim statements from the supplied sources if useful.\n'+retained+'\n\n'+focus.text:focus.text;
+   const notes=formal?formalNote(formal)+'\n\n'+peerNotes:peerNotes;
    const a=await invokeCortex({question:data(q,p.records),notes:notes.slice(0,2600),mode:'assisted',answerBudget:completionBudget(p.q),answerStyle:analytical?'analytical':undefined},p.deadline-Date.now()-15_000);
    const vector=a.text?await encode(await load('embedding'),a.text):null;
    assisted={...a,flags:assessCortex(q,a,vector,p.vector,p.records)};
    assistFlags=assisted.flags;
   }catch{assistFlags=['cortex-inference-failed'];}
  }else assistFlags=!canAssist?['cooperation-not-applicable']:quorum.reasons.length?quorum.reasons:['request-deadline'];
- const decision=chooseCortex(p.q,baseline,assisted,{sources,analytical,synthetic});
- let origin=decision.winner?(decision.winner===baseline?'independent-cortex':analytical?'analytical-cortex':'assisted-cortex'):null;
+ // Preserve raw model candidates for scientific comparison; gate delivery separately.
+ const checkedBaseline=checkedCandidate(formal,baseline),checkedAssisted=checkedCandidate(formal,assisted);
+ let decision=chooseCortex(p.q,checkedBaseline,checkedAssisted,{sources,analytical,synthetic});
+ let verifiedFallback=false;
+ if(formal&&!decision.winner&&verifyFormalAnswer(formal,formal.answer)){
+  decision={winner:{text:formal.answer,flags:[]},reason:'bounded-symbolic-computation'};
+  verifiedFallback=true;
+ }
+ let origin=verifiedFallback?'verified-computation':decision.winner?(decision.winner===checkedBaseline?'independent-cortex':analytical?'analytical-cortex':'assisted-cortex'):null;
  const flags=decision.winner?[...decision.winner.flags]:[decision.reason];
  if(synthetic&&!fixture&&(decision.winner!==assisted||!assisted||assisted.flags.length||!syntheticGate(assisted.text)))flags.push('swarm-assisted-regression');
  if(synthetic&&recoveryFixtureRef&&!operations.recovered)flags.push('worker-recovery-unproven');
@@ -392,14 +403,16 @@ async function synthesize(){
   'independent-cortex':p.policy.mode==='evidence'?'Independent Cortex answer with supplied evidence':'Independent Cortex answer',
   'assisted-cortex':'Assisted Cortex answer with supplied evidence',
   'analytical-cortex':'Cooperative analysis. Specialist contributions are analytical input.',
-  'evidence-fallback':'Evidence insufficient for a verified answer'
+  'evidence-fallback':'Evidence insufficient for a verified answer',
+  'verified-computation':'Local deterministic computation; not a model-generated answer'
  }[origin]??'Mesh quality gate rejected output';
  const cognition={
   signaling:{...signalSummary(graph),reactivated:reviews.map(r=>({review:r.slot,target:r.synapticTarget,incoming:r.synapticEdges.length}))},
   synthesis:{mode:'cortex-cascade',selection:decision.reason,selectedSlots,independentMs:baseline?.inferenceMs??null,independentReadyMs:baseline&&!baseline.flags.length?baseline.readyMs:null,assistedMs:assisted?.inferenceMs??null},
   communication:{encoder:modelId('embedding'),workerVectors:rows.length,reviewVectors:reviews.filter(r=>r.accepted).length,initialReviewers:p.reviewSlots.length,escalations,quorum,reencodedOriginalContributions:0},
   capacity:20,tier:meshTier(p.q),workers:operations.assigned,acceptedWorkers:rows.length,groups:quorum.coverage.groups,reviewers:reviews.length,acceptedReviewers:quorum.accepted,memoryStatus:p.memoryStatus,
-  synthesisAttempts:[{part:'independent',flags:baseline?.flags??['baseline-unavailable']},{part:'assisted',flags:assistFlags}],
+  synthesisAttempts:[{part:'independent',flags:checkedBaseline?.flags??['baseline-unavailable']},{part:'assisted',flags:checkedAssisted?.flags??assistFlags}],
+  formalVerification:formal?{domain:formal.domain,status:formal.status,independentValid:baseline?verifyFormalAnswer(formal,baseline.text):null,assistedValid:assisted?verifyFormalAnswer(formal,assisted.text):null,verifiedFallback}:null,
   syntheticGate:synthetic?(fixture?benchmarkScore(fixture,output):syntheticGate(output)):null
  };
  const result={role:choose(p.q,null).role,origin,route:p.route,browserRouting:p.browserRouting,trace:telemetry,
@@ -417,6 +430,7 @@ async function synthesize(){
  const wave1=await waveTelemetry(path.join(temp,'mesh-initial'),p.leases,`mesh-attempt-${runAttempt}${artifactSuffix}-1-`);
  const wave2=retry?await waveTelemetry(path.join(temp,'mesh-replacements'),retry.leases,`mesh-attempt-${runAttempt}${artifactSuffix}-2-`):null;
  const metrics=summary({p,operations,initial:retry?.initial??null,retryLeases:retry?.leases??[],wave1,wave2,rows,reviews,audit,baseline,assisted,wallMs:result.inferenceMs,agreement:quorum.agreement,missingReviews});
+ metrics.formalVerification=cognition.formalVerification;
  await fs.writeFile(path.join(temp,'telemetry-summary.json'),JSON.stringify(metrics,null,2)+'\n');
  if(fixture){
   const independentEligible=!!baseline&&!baseline.flags.length,cooperativeEligible=!!assisted&&!assisted.flags.length;
@@ -425,7 +439,7 @@ async function synthesize(){
   // Only public, fixed synthetic benchmark fixtures reach this branch.
   // Store candidate text and quality eligibility for independent reproducible rescoring.
   const evidence={independent:{text:baseline?.text??'',eligible:independentEligible},cooperative:{text:assisted?.text??'',eligible:cooperativeEligible},final:{text:output,eligible:flags.length===0}};
-  await fs.writeFile(path.join(temp,'stage26-benchmark.json'),JSON.stringify({case:fixture.id,scorerVersion,evidence,independent,cooperative,final:evidence.final.eligible&&benchmarkScore(fixture,output),win:cooperative&&!independent,recovered:operations.recovered,wallMs:result.inferenceMs,assigned:operations.assigned,accepted:operations.accepted},null,2)+'\n');
+  await fs.writeFile(path.join(temp,'stage26-benchmark.json'),JSON.stringify({case:fixture.id,scorerVersion,evidence,verifiedFallback,independent,cooperative,final:evidence.final.eligible&&benchmarkScore(fixture,output),win:cooperative&&!independent,recovered:operations.recovered,wallMs:result.inferenceMs,assigned:operations.assigned,accepted:operations.accepted},null,2)+'\n');
  }
  if(synthetic&&recoveryFixtureRef&&!fixture)await syntheticEvidence(w,p,result);
  console.log(JSON.stringify({mesh:'synthesis',policy:p.policy.mode,origin,planSha:w.sha256,manifestSha,...operations,quality:flags,wallMs:result.inferenceMs,...(synthetic?{output,assistFlags,assistedText:assisted?.text,assistedAttempts:assisted?.attempts}:{})}));

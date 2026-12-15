@@ -1,7 +1,8 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
+import {formalProblem,verifyFormalAnswer} from './mesh-chat-formal.mjs';
 const suite=JSON.parse(fs.readFileSync(new URL('../research_archive/stage26/benchmark-suite.json',import.meta.url),'utf8'));
-export const scorerVersion='stage26-bounded-semantic-v2';
+export const scorerVersion='stage26-bounded-semantic-v3';
 export function benchmarkCase(id){const f=suite.cases.find(x=>x.id===id);assert(f,'unknown public benchmark case');return f;}
 // Domain-specific complete-answer grammars, not substring matching or an LLM judge.
 // Unknown formulations fail closed. Same scorer for independent and assisted output.
@@ -20,6 +21,8 @@ function exactDecimal(value,expectedNumerator,expectedScale){
  return BigInt((whole||'0')+frac)*BigInt(expectedScale)===BigInt(expectedNumerator)*10n**BigInt(frac.length);
 }
 export function benchmarkScore(f,text){
+ const formal=typeof f.prompt==='string'?formalProblem(f.prompt):null;
+ if(formal)return verifyFormalAnswer(formal,text);
  const s=normalize(text);
  if(!s)return false;
  switch(f.id){
