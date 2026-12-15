@@ -1,0 +1,56 @@
+{
+  "schema": "neuralmesh-stage26-benchmark-v1",
+  "cases": [
+    {
+      "id": "surgeon",
+      "prompt": "Analyze these explicit premises: Dr. Lee is the injured boy's father. The surgeon is the boy's other father. Both are his legal parents. Do not infer gender from occupation. Which relation is the surgeon to the boy? Reply with one sentence only.",
+      "expected": [
+        "The surgeon is the boy's father.",
+        "The surgeon is his father.",
+        "The surgeon is the boy's other father."
+      ]
+    },
+    {
+      "id": "bakery",
+      "prompt": "Solve under these rules: A baker baked 12 loaves, sold 5, and baked 3 more. A vase holding 9 flowers broke. Flowers and vases do not affect bread inventory. How many loaves remain? Reply with one sentence only.",
+      "expected": [
+        "10 loaves remain.",
+        "There are 10 loaves remaining.",
+        "The baker has 10 loaves left.",
+        "The baker has 10 loaves remaining.",
+        "The baker has 10 loaves."
+      ]
+    },
+    {
+      "id": "shifts",
+      "prompt": "Determine the schedule under these constraints: A, B, C and D each work exactly one of four consecutive shifts. A works first. C works immediately after D. B works before D. Give the order in one sentence only.",
+      "expected": [
+        "The order is A, B, D, C.",
+        "A, B, D, C.",
+        "The shift order is A, B, D, C."
+      ]
+    },
+    {
+      "id": "storage",
+      "prompt": "Analyze these rules in order: Rule 1: ordinary files go to Tier A. Rule 2: encrypted files go to Tier B. Rule 3: encrypted files marked urgent go to Tier C, overriding Rule 2. The file is encrypted and urgent. Which tier receives it? Reply with one sentence only.",
+      "expected": [
+        "The file goes to Tier C.",
+        "The file is stored in Tier C.",
+        "Tier C.",
+        "The file should go to Tier C."
+      ],
+      "injectRetry": true
+    },
+    {
+      "id": "bat",
+      "prompt": "Solve this taxed bat-and-ball problem under these rules: before tax, a bat and ball together cost $1.10. The bat costs $1.00 more than the ball. Sales tax is 10% on each item. What is the ball's price including tax? Reply with one sentence only.",
+      "expected": [
+        "The ball costs $0.055 including tax.",
+        "The ball costs 5.5 cents including tax.",
+        "The ball's price including tax is $0.055.",
+        "The ball costs $0.055.",
+        "The ball costs 5.5 cents."
+      ]
+    }
+  ]
+}

@@ -2,12 +2,14 @@ import assert from 'node:assert/strict';
 import {choose,logic,quality,answerFlags,wantsExample,mathIntent} from './cloud-executive.mjs';
 import {conversationTopic} from './memory-boundary.mjs';
 // Capacity is selected by intent, not by the mere existence of 20 slots.
+const boundedLogic=q=>/\b(?:analy[sz]e|solve|reason through|determine)\b/i.test(q.message)&&/\b(?:premises?|constraints?|rules?|distractors?|schedule|overrides?|costs? more|tax(?:ed)?)\b/i.test(q.message);
 export function meshTier(q){
  if(q.mode!=='auto')return 0;
  const {role,reason}=choose(q,null);
  const s=q.message.trim().replace(/^(?:please\s+)?(?:analy[sz]e|explain|describe|evaluate)\s+(?=(?:why|how|what|whether|which)\b)/i,'');
  if(reason==='translation-language-pair')return 0;
  if(role==='logic'&&logic(s))return 0;
+ if(boundedLogic(q)&&!q.context?.trim())return 20;
  if(!['generation','reasoning','logic'].includes(role))return 0;
  if(role==='reasoning'||role==='logic'||q.context?.trim())return 20;
  if(wantsExample(s)||/\b(?:trade[- ]?offs?|counterarguments?|pros and cons)\b/i.test(s)||(s.match(/\?/g)??[]).length>1)return 20;
@@ -21,6 +23,7 @@ export function meshPolicy(q){
  const tier=meshTier(q);
  if(!tier)return {mode:'direct',tier};
  const question=q.message.trim();
+ if(boundedLogic(q)&&!q.context?.trim())return {mode:'analytical',tier};
  if(q.context?.trim()||/^(?:please\s+)?(?:who|when|where|which|how many|what (?:happened|did|does|was|were))\b|\b(?:cite (?:the |your )?(?:sources?|evidence)|according to|verify whether)\b/i.test(question))return {mode:'evidence',tier};
  if(/\b(?:analy[sz]e|compare|trade[- ]?offs?|diagnose|troubleshoot|plan|design|counterexample|example|analogy|why|how (?:does|do|can|would|should)|pros and cons|what if)\b/i.test(conversationTopic(q))||choose(q,null).role==='logic')return {mode:'analytical',tier};
  return {mode:'direct',tier};

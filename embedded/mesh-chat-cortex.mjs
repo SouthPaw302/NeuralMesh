@@ -6,13 +6,16 @@ import {exactReference,referenceHit} from './mesh-chat-plasticity.mjs';
 import {citationPlainText,sourceCitations} from './source-citations.mjs';
 const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
 const meta=/\b(?:the user asked|the question is asking|can you provide an example|here(?:'s| is) a general response)\b/i;
-export function cortexNotes(q,rows,reviews,vector,activation={}){
+export function cortexNotes(q,rows,reviews,vector,activation={},options={}){
  // Keep distinct group contributions, prioritizing direct evidence and examples. No majority vote.
  const usable=[...rows,...reviews.map(x=>({...x,group:'review',slot:'r'+x.slot}))].filter(x=>x.accepted&&unitVector(x.vector)&&!meta.test(x.text)&&!/\?\s*$/.test(x.text)&&stanceSignals(q,x.text).length<=1);
  const ranked=usable.map(x=>({...x,relevance:dot(vector,x.vector),activation:activation[x.synapticTarget??x.slot]??0})).filter(x=>x.relevance>=.15).sort((a,b)=>(.8*b.relevance+.2*b.activation)-(.8*a.relevance+.2*a.activation)||a.slot.localeCompare(b.slot));
  const chosen=[];
+ // Preserve one supported dissent/critique before relevance-based filling; similarity is not truth.
+ const dissent=ranked.find(x=>x.group==='critique'&&(options.challenged??[]).includes(x.slot));
+ if(dissent)chosen.push(dissent);
  for(const group of ['knowledge','reason','application','critique','review']){
-  const candidate=ranked.find(x=>x.group===group);if(candidate)chosen.push(candidate);
+  const candidate=ranked.find(x=>x.group===group);if(candidate&&!chosen.some(x=>x.slot===candidate.slot))chosen.push(candidate);
  }
  for(const x of ranked){if(chosen.length>=6)break;if(!chosen.some(y=>y.slot===x.slot||dot(x.vector,y.vector)>.96))chosen.push(x);}
  return {slots:chosen.map(x=>x.slot),text:chosen.map(x=>'['+x.group+' '+x.slot+'] '+x.text.slice(0,350)).join('\n').slice(0,2600)};

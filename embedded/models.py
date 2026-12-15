@@ -30,11 +30,17 @@ def download(role,lockfile):
     m=json.loads(Path(lockfile).read_text())[role]
     assert all(m[k]==v for k,v in MANIFEST["models"][role].items())
     root=ROOT/"models"/m["repo"]
-    snapshot_download(m["repo"],revision=m["revision"],local_dir=root,
-        allow_patterns=["*.json","*.txt","*.model","*.tiktoken",m["file"],m["file"]+"_data"],
-        max_workers=4)
     p=root/m["file"]
+    marker=root/".stage26-verified-revision"
+    ready=(role!="vision" and marker.is_file() and marker.read_text()==m["revision"]
+           and (root/"config.json").is_file() and (root/"tokenizer.json").is_file()
+           and p.is_file() and p.stat().st_size==m["bytes"] and sha(p)==m["sha256"])
+    if not ready:
+        snapshot_download(m["repo"],revision=m["revision"],local_dir=root,
+            allow_patterns=["*.json","*.txt","*.model","*.tiktoken",m["file"],m["file"]+"_data"],
+            max_workers=4)
     assert p.stat().st_size==m["bytes"] and sha(p)==m["sha256"], "Model weight mismatch"
+    marker.write_text(m["revision"])
     if role=="vision":
         from skimage import data
         from PIL import Image

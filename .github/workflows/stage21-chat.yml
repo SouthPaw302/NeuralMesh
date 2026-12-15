@@ -16,6 +16,11 @@ on:
         required: false
         default: 'false'
         type: string
+  workflow_call:
+    inputs:
+      benchmark_case:
+        type: string
+        required: true
   push:
     branches: [deploy/stage21-cloud, fix/connect-mesh-chat, optimize/mesh-cognition, stage25/operational-mesh, finish/cabin-integration]
     paths: ['cloud/**', 'embedded/cloud-chat.mjs', 'embedded/mesh-chat-*.mjs', 'embedded/resource-allocation.mjs', 'embedded/runner-capabilities.mjs', 'embedded/stage25-evidence.mjs', 'research_archive/stage24/**', '.github/workflows/stage21-chat.yml']
@@ -25,8 +30,11 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: stage21-${{ github.event_name }}-${{ inputs.request_id || github.ref }}
+  group: stage21-${{ github.event_name }}-${{ inputs.request_id || github.ref }}-${{ inputs.benchmark_case || 'default' }}
   cancel-in-progress: false
+env:
+  MESH_BENCHMARK_CASE: ${{ inputs.benchmark_case || '' }}
+  MESH_ARTIFACT_SUFFIX: ${{ inputs.benchmark_case && format('-{0}', inputs.benchmark_case) || '' }}
 jobs:
   protocol-test:
     outputs:
@@ -44,6 +52,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p "$RUNNER_TEMP/stage25-checks"
+          set -o pipefail
           npm test | tee "$RUNNER_TEMP/stage25-checks/root-tests.txt"
           node --test embedded/cloud-executive.test.mjs embedded/brain-lookup.test.mjs embedded/optimization-routing-test.mjs embedded/mesh-chat-*.test.mjs cloud/studio.test.mjs | tee "$RUNNER_TEMP/stage25-checks/chat-tests.txt"
           node embedded/stage25-evidence.mjs write "$RUNNER_TEMP/stage25-checks/06-cabin-journal.json" partial "$RUNNER_TEMP/stage25-checks/root-tests.txt" "$RUNNER_TEMP/stage25-checks/chat-tests.txt"
@@ -51,7 +60,7 @@ jobs:
       - if: github.event_name != 'workflow_dispatch' && !cancelled()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: stage25-cabin-checks-${{ github.run_attempt }}
+          name: stage25-cabin-checks-${{ github.run_attempt }}${{ env.MESH_ARTIFACT_SUFFIX }}
           path: ${{ runner.temp }}/stage25-checks/
           retention-days: 14
           if-no-files-found: error
@@ -63,12 +72,12 @@ jobs:
           MESH_ENVELOPE: ${{ inputs.envelope }}
           GH_TOKEN: ${{ github.event_name == 'workflow_dispatch' && github.token || '' }}
           BRAIN_WRITE: ${{ inputs.brain_write }}
-          MESH_SYNTHETIC: ${{ github.event_name == 'push' && (github.ref == 'refs/heads/fix/connect-mesh-chat' || github.ref == 'refs/heads/optimize/mesh-cognition' || (github.ref == 'refs/heads/stage25/operational-mesh' || github.ref == 'refs/heads/finish/cabin-integration')) && 'true' || 'false' }}
+          MESH_SYNTHETIC: ${{ (inputs.benchmark_case != '' || (github.event_name == 'push' && (github.ref == 'refs/heads/fix/connect-mesh-chat' || github.ref == 'refs/heads/optimize/mesh-cognition' || (github.ref == 'refs/heads/stage25/operational-mesh' || github.ref == 'refs/heads/finish/cabin-integration'))) ) && 'true' || 'false' }}
         run: node embedded/mesh-chat-gate.mjs
       - if: github.event_name != 'workflow_dispatch'
         run: node --check cloud/api/mesh.mjs && node --check embedded/cloud-chat.mjs && node --check cloud/public/studio.js
   inference:
-    if: github.event_name == 'workflow_dispatch' && needs.protocol-test.outputs.mesh != 'true'
+    if: github.event_name == 'workflow_dispatch' && inputs.benchmark_case == '' && needs.protocol-test.outputs.mesh != 'true'
     needs: protocol-test
     concurrency:
       group: ${{ inputs.brain_write == 'true' && 'neuralmesh-brain-writer' || format('neuralmesh-chat-{0}', inputs.request_id) }}
@@ -160,7 +169,7 @@ jobs:
           if-no-files-found: ignore
 
   synthetic-inference:
-    if: github.event_name == 'push'
+    if: github.event_name == 'push' && inputs.benchmark_case == ''
     needs: protocol-test
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -192,10 +201,15 @@ jobs:
       jobs: ${{ steps.plan.outputs.jobs }}
       review_slots: ${{ steps.plan.outputs.review_slots }}
       control_slots: ${{ steps.plan.outputs.control_slots }}
+      job_roles: ${{ steps.plan.outputs.job_roles }}
+      slot_roles: ${{ steps.plan.outputs.slot_roles }}
+      review_roles: ${{ steps.plan.outputs.review_roles }}
+      warm_roles: ${{ steps.plan.outputs.warm_roles }}
+      synthesis_roles: ${{ steps.plan.outputs.synthesis_roles }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 18
     env:
-      MESH_SYNTHETIC: ${{ github.event_name == 'push' && 'true' || 'false' }}
+      MESH_SYNTHETIC: ${{ (github.event_name == 'push' || inputs.benchmark_case != '') && 'true' || 'false' }}
       NEURALMESH_BRIDGE_KEY: ${{ github.event_name == 'workflow_dispatch' && secrets.NEURALMESH_BRIDGE_KEY || '' }}
       MESH_REQUEST_ID: ${{ inputs.request_id }}
       RUNTIME_FETCH_MODELS: '1'
@@ -206,10 +220,10 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
-      - working-directory: embedded
-        run: |
-          python -m pip install --quiet huggingface_hub==0.34.4
-          npm install --no-audit --no-fund --onnxruntime-node-install-cuda=skip
+      - uses: ./.github/actions/stage26-cache
+        with:
+          roles: '["embedding","generation","coding","reasoning","math"]'
+          writer: 'true'
       - if: github.event_name == 'workflow_dispatch'
         run: python -m pip install --quiet google-auth==2.40.3 requests==2.32.5
       - name: Restore authorized Second Brain once
@@ -224,14 +238,20 @@ jobs:
         id: plan
         env:
           MESH_ENVELOPE: ${{ inputs.envelope }}
+          STAGE26_WARM_MODELS: '1'
           BRAIN_WRITE: ${{ inputs.brain_write }}
           NEURALMESH_BRAIN_DB: ${{ steps.brain_restore.outcome == 'success' && format('{0}/second-brain.sqlite3', runner.temp) || '' }}
         run: node mesh-chat-runtime.mjs plan
       - if: always()
         run: rm -f "$RUNNER_TEMP/second-brain.sqlite3"
+      - uses: ./.github/actions/stage26-cache
+        with:
+          models-only: 'true'
+          save-models: 'true'
+          roles: '${{ steps.plan.outputs.warm_roles }}'
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: mesh-plan-${{ github.run_attempt }}
+          name: mesh-plan-${{ github.run_attempt }}${{ env.MESH_ARTIFACT_SUFFIX }}
           path: ${{ runner.temp }}/mesh-plan/
           retention-days: 1
           if-no-files-found: error
@@ -249,7 +269,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     env:
-      MESH_SYNTHETIC: ${{ github.event_name == 'push' && 'true' || 'false' }}
+      MESH_SYNTHETIC: ${{ (github.event_name == 'push' || inputs.benchmark_case != '') && 'true' || 'false' }}
       NEURALMESH_BRIDGE_KEY: ${{ github.event_name == 'workflow_dispatch' && secrets.NEURALMESH_BRIDGE_KEY || '' }}
       MESH_REQUEST_ID: ${{ inputs.request_id }}
       RUNTIME_FETCH_MODELS: '1'
@@ -262,19 +282,18 @@ jobs:
           node-version: '22'
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: 'mesh-plan-${{ github.run_attempt }}'
+          name: 'mesh-plan-${{ github.run_attempt }}${{ env.MESH_ARTIFACT_SUFFIX }}'
           path: ${{ runner.temp }}/mesh-plan
-      - working-directory: embedded
-        run: |
-          python -m pip install --quiet huggingface_hub==0.34.4
-          npm install --no-audit --no-fund --onnxruntime-node-install-cuda=skip
+      - uses: ./.github/actions/stage26-cache
+        with:
+          roles: '${{ toJSON(fromJSON(needs.mesh-plan.outputs.job_roles)[matrix.job]) }}'
       - working-directory: embedded
         env:
           BATCH: ${{ matrix.job }}
         run: node mesh-chat-runtime.mjs worker "$BATCH" 1
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: mesh-attempt-${{ github.run_attempt }}-1-${{ matrix.job }}
+          name: mesh-attempt-${{ github.run_attempt }}${{ env.MESH_ARTIFACT_SUFFIX }}-1-${{ matrix.job }}
           path: ${{ runner.temp }}/mesh-worker/
           retention-days: 1
           if-no-files-found: error
@@ -303,19 +322,18 @@ jobs:
           node-version: '22'
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: mesh-plan-${{ github.run_attempt }}
+          name: mesh-plan-${{ github.run_attempt }}${{ env.MESH_ARTIFACT_SUFFIX }}
           path: ${{ runner.temp }}/mesh-plan
-      - working-directory: embedded
-        run: |
-          python -m pip install --quiet huggingface_hub==0.34.4
-          npm install --no-audit --no-fund --onnxruntime-node-install-cuda=skip
+      - uses: ./.github/actions/stage26-cache
+        with:
+          roles: '${{ toJSON(fromJSON(needs.mesh-plan.outputs.slot_roles)[matrix.slot]) }}'
       - working-directory: embedded
         env:
           SLOT: ${{ matrix.slot }}
         run: node mesh-chat-runtime.mjs control "$SLOT"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: mesh-control-${{ github.run_attempt }}-${{ matrix.slot }}
+          name: mesh-control-${{ github.run_attempt }}${{ env.MESH_ARTIFACT_SUFFIX }}-${{ matrix.slot }}
           path: ${{ runner.temp }}/mesh-control/
           retention-days: 1
           if-no-files-found: error
@@ -324,7 +342,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     env:
-      MESH_SYNTHETIC: ${{ github.event_name == 'push' && 'true' || 'false' }}
+      MESH_SYNTHETIC: ${{ (github.event_name == 'push' || inputs.benchmark_case != '') && 'true' || 'false' }}
       NEURALMESH_BRIDGE_KEY: ${{ github.event_name == 'workflow_dispatch' && secrets.NEURALMESH_BRIDGE_KEY || '' }}
       MESH_REQUEST_ID: ${{ inputs.request_id }}
       RUNTIME_FETCH_MODELS: '1'
@@ -337,18 +355,23 @@ jobs:
           node-version: '22'
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: 'mesh-plan-${{ github.run_attempt }}'
+          name: 'mesh-plan-${{ github.run_attempt }}${{ env.MESH_ARTIFACT_SUFFIX }}'
           path: ${{ runner.temp }}/mesh-plan
-      - working-directory: embedded
-        run: |
-          python -m pip install --quiet huggingface_hub==0.34.4
-          npm install --no-audit --no-fund --onnxruntime-node-install-cuda=skip
+      - uses: ./.github/actions/stage26-cache
+        with:
+          roles: '["embedding"]'
+          cortex: 'true'
       - working-directory: embedded
         run: node mesh-chat-runtime.mjs cortex-baseline
+      - uses: ./.github/actions/stage26-cache
+        with:
+          models-only: 'true'
+          save-models: 'true'
+          cortex: 'true'
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         continue-on-error: true
         with:
-          name: cortex-baseline-${{ github.run_attempt }}
+          name: cortex-baseline-${{ github.run_attempt }}${{ env.MESH_ARTIFACT_SUFFIX }}
           path: ${{ runner.temp }}/cortex-baseline/
           retention-days: 1
           if-no-files-found: ignore
@@ -369,7 +392,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 4
     env:
-      MESH_SYNTHETIC: ${{ github.event_name == 'push' && 'true' || 'false' }}
+      MESH_SYNTHETIC: ${{ (github.event_name == 'push' || inputs.benchmark_case != '') && 'true' || 'false' }}
       NEURALMESH_BRIDGE_KEY: ${{ github.event_name == 'workflow_dispatch' && secrets.NEURALMESH_BRIDGE_KEY || '' }}
       MESH_REQUEST_ID: ${{ inputs.request_id }}
       RUNTIME_FETCH_MODELS: '1'
@@ -382,19 +405,19 @@ jobs:
           node-version: '22'
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: 'mesh-plan-${{ github.run_attempt }}'
+          name: 'mesh-plan-${{ github.run_attempt }}${{ env.MESH_ARTIFACT_SUFFIX }}'
           path: ${{ runner.temp }}/mesh-plan
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         continue-on-error: true
         with:
-          pattern: 'mesh-attempt-${{ github.run_attempt }}-1-*'
+          pattern: 'mesh-attempt-${{ github.run_attempt }}${{ env.MESH_ARTIFACT_SUFFIX }}-1-*'
           path: ${{ runner.temp }}/mesh-initial
       - working-directory: embedded
         id: retry
         run: node mesh-chat-runtime.mjs retry-plan
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: mesh-retry-${{ github.run_attempt }}
+          name: mesh-retry-${{ github.run_attempt }}${{ env.MESH_ARTIFACT_SUFFIX }}
           path: ${{ runner.temp }}/mesh-retry/
           retention-days: 1
           if-no-files-found: error
@@ -412,7 +435,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     env:
-      MESH_SYNTHETIC: ${{ github.event_name == 'push' && 'true' || 'false' }}
+      MESH_SYNTHETIC: ${{ (github.event_name == 'push' || inputs.benchmark_case != '') && 'true' || 'false' }}
       NEURALMESH_BRIDGE_KEY: ${{ github.event_name == 'workflow_dispatch' && secrets.NEURALMESH_BRIDGE_KEY || '' }}
       MESH_REQUEST_ID: ${{ inputs.request_id }}
       RUNTIME_FETCH_MODELS: '1'
@@ -425,23 +448,22 @@ jobs:
           node-version: '22'
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: 'mesh-plan-${{ github.run_attempt }}'
+          name: 'mesh-plan-${{ github.run_attempt }}${{ env.MESH_ARTIFACT_SUFFIX }}'
           path: ${{ runner.temp }}/mesh-plan
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: 'mesh-retry-${{ github.run_attempt }}'
+          name: 'mesh-retry-${{ github.run_attempt }}${{ env.MESH_ARTIFACT_SUFFIX }}'
           path: ${{ runner.temp }}/mesh-retry
-      - working-directory: embedded
-        run: |
-          python -m pip install --quiet huggingface_hub==0.34.4
-          npm install --no-audit --no-fund --onnxruntime-node-install-cuda=skip
+      - uses: ./.github/actions/stage26-cache
+        with:
+          roles: '${{ toJSON(fromJSON(needs.mesh-plan.outputs.job_roles)[matrix.job]) }}'
       - working-directory: embedded
         env:
           BATCH: ${{ matrix.job }}
         run: node mesh-chat-runtime.mjs worker "$BATCH" 2
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: mesh-attempt-${{ github.run_attempt }}-2-${{ matrix.job }}
+          name: mesh-attempt-${{ github.run_attempt }}${{ env.MESH_ARTIFACT_SUFFIX }}-2-${{ matrix.job }}
           path: ${{ runner.temp }}/mesh-worker/
           retention-days: 1
           if-no-files-found: error
@@ -454,7 +476,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 4
     env:
-      MESH_SYNTHETIC: ${{ github.event_name == 'push' && 'true' || 'false' }}
+      MESH_SYNTHETIC: ${{ (github.event_name == 'push' || inputs.benchmark_case != '') && 'true' || 'false' }}
       NEURALMESH_BRIDGE_KEY: ${{ github.event_name == 'workflow_dispatch' && secrets.NEURALMESH_BRIDGE_KEY || '' }}
       MESH_REQUEST_ID: ${{ inputs.request_id }}
       RUNTIME_FETCH_MODELS: '1'
@@ -467,23 +489,23 @@ jobs:
           node-version: '22'
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: 'mesh-plan-${{ github.run_attempt }}'
+          name: 'mesh-plan-${{ github.run_attempt }}${{ env.MESH_ARTIFACT_SUFFIX }}'
           path: ${{ runner.temp }}/mesh-plan
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: 'mesh-retry-${{ github.run_attempt }}'
+          name: 'mesh-retry-${{ github.run_attempt }}${{ env.MESH_ARTIFACT_SUFFIX }}'
           path: ${{ runner.temp }}/mesh-retry
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         continue-on-error: true
         with:
-          pattern: 'mesh-attempt-${{ github.run_attempt }}-2-*'
+          pattern: 'mesh-attempt-${{ github.run_attempt }}${{ env.MESH_ARTIFACT_SUFFIX }}-2-*'
           path: ${{ runner.temp }}/mesh-replacements
       - working-directory: embedded
         id: accept
         run: node mesh-chat-runtime.mjs accept
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: mesh-accepted-${{ github.run_attempt }}
+          name: mesh-accepted-${{ github.run_attempt }}${{ env.MESH_ARTIFACT_SUFFIX }}
           path: ${{ runner.temp }}/mesh-accepted/
           retention-days: 1
           if-no-files-found: error
@@ -501,7 +523,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     env:
-      MESH_SYNTHETIC: ${{ github.event_name == 'push' && 'true' || 'false' }}
+      MESH_SYNTHETIC: ${{ (github.event_name == 'push' || inputs.benchmark_case != '') && 'true' || 'false' }}
       NEURALMESH_BRIDGE_KEY: ${{ github.event_name == 'workflow_dispatch' && secrets.NEURALMESH_BRIDGE_KEY || '' }}
       MESH_REQUEST_ID: ${{ inputs.request_id }}
       RUNTIME_FETCH_MODELS: '1'
@@ -514,27 +536,26 @@ jobs:
           node-version: '22'
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: 'mesh-plan-${{ github.run_attempt }}'
+          name: 'mesh-plan-${{ github.run_attempt }}${{ env.MESH_ARTIFACT_SUFFIX }}'
           path: ${{ runner.temp }}/mesh-plan
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: 'mesh-retry-${{ github.run_attempt }}'
+          name: 'mesh-retry-${{ github.run_attempt }}${{ env.MESH_ARTIFACT_SUFFIX }}'
           path: ${{ runner.temp }}/mesh-retry
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: 'mesh-accepted-${{ github.run_attempt }}'
+          name: 'mesh-accepted-${{ github.run_attempt }}${{ env.MESH_ARTIFACT_SUFFIX }}'
           path: ${{ runner.temp }}/mesh-accepted
-      - working-directory: embedded
-        run: |
-          python -m pip install --quiet huggingface_hub==0.34.4
-          npm install --no-audit --no-fund --onnxruntime-node-install-cuda=skip
+      - uses: ./.github/actions/stage26-cache
+        with:
+          roles: '${{ toJSON(fromJSON(needs.mesh-plan.outputs.review_roles)[matrix.slot]) }}'
       - working-directory: embedded
         env:
           SLOT: ${{ matrix.slot }}
         run: node mesh-chat-runtime.mjs review "$SLOT"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: mesh-review-${{ github.run_attempt }}-${{ matrix.slot }}
+          name: mesh-review-${{ github.run_attempt }}${{ env.MESH_ARTIFACT_SUFFIX }}-${{ matrix.slot }}
           path: ${{ runner.temp }}/mesh-review/
           retention-days: 1
           if-no-files-found: error
@@ -545,7 +566,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
-      MESH_SYNTHETIC: ${{ github.event_name == 'push' && 'true' || 'false' }}
+      MESH_SYNTHETIC: ${{ (github.event_name == 'push' || inputs.benchmark_case != '') && 'true' || 'false' }}
       NEURALMESH_BRIDGE_KEY: ${{ github.event_name == 'workflow_dispatch' && secrets.NEURALMESH_BRIDGE_KEY || '' }}
       MESH_REQUEST_ID: ${{ inputs.request_id }}
       RUNTIME_FETCH_MODELS: '1'
@@ -559,67 +580,79 @@ jobs:
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         continue-on-error: true
         with:
-          name: 'mesh-plan-${{ github.run_attempt }}'
+          name: 'mesh-plan-${{ github.run_attempt }}${{ env.MESH_ARTIFACT_SUFFIX }}'
           path: ${{ runner.temp }}/mesh-plan
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         continue-on-error: true
         with:
-          name: 'mesh-retry-${{ github.run_attempt }}'
+          name: 'mesh-retry-${{ github.run_attempt }}${{ env.MESH_ARTIFACT_SUFFIX }}'
           path: ${{ runner.temp }}/mesh-retry
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         continue-on-error: true
         with:
-          name: 'mesh-accepted-${{ github.run_attempt }}'
+          name: 'mesh-accepted-${{ github.run_attempt }}${{ env.MESH_ARTIFACT_SUFFIX }}'
           path: ${{ runner.temp }}/mesh-accepted
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         continue-on-error: true
         with:
-          pattern: 'mesh-review-${{ github.run_attempt }}-*'
+          pattern: 'mesh-review-${{ github.run_attempt }}${{ env.MESH_ARTIFACT_SUFFIX }}-*'
           path: ${{ runner.temp }}/mesh-reviews
           merge-multiple: true
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         continue-on-error: true
         with:
-          name: 'cortex-baseline-${{ github.run_attempt }}'
+          name: 'cortex-baseline-${{ github.run_attempt }}${{ env.MESH_ARTIFACT_SUFFIX }}'
           path: ${{ runner.temp }}/cortex-baseline
       - if: github.event_name == 'push' && (github.ref == 'refs/heads/stage25/operational-mesh' || github.ref == 'refs/heads/finish/cabin-integration')
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         continue-on-error: true
         with:
-          pattern: 'mesh-control-${{ github.run_attempt }}-*'
+          pattern: 'mesh-control-${{ github.run_attempt }}${{ env.MESH_ARTIFACT_SUFFIX }}-*'
           path: ${{ runner.temp }}/mesh-control
           merge-multiple: true
-      - if: github.event_name == 'push' && (github.ref == 'refs/heads/stage25/operational-mesh' || github.ref == 'refs/heads/finish/cabin-integration')
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         continue-on-error: true
         with:
-          pattern: 'mesh-attempt-${{ github.run_attempt }}-1-*'
+          pattern: 'mesh-attempt-${{ github.run_attempt }}${{ env.MESH_ARTIFACT_SUFFIX }}-1-*'
           path: ${{ runner.temp }}/mesh-initial
-      - if: github.event_name == 'push' && (github.ref == 'refs/heads/stage25/operational-mesh' || github.ref == 'refs/heads/finish/cabin-integration')
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         continue-on-error: true
         with:
-          pattern: 'mesh-attempt-${{ github.run_attempt }}-2-*'
+          pattern: 'mesh-attempt-${{ github.run_attempt }}${{ env.MESH_ARTIFACT_SUFFIX }}-2-*'
           path: ${{ runner.temp }}/mesh-replacements
       - if: needs.mesh-accept.outputs.review == 'true'
         continue-on-error: true
-        working-directory: embedded
-        run: |
-          python -m pip install --quiet huggingface_hub==0.34.4
-          npm install --no-audit --no-fund --onnxruntime-node-install-cuda=skip
+        uses: ./.github/actions/stage26-cache
+        with:
+          roles: '${{ needs.mesh-plan.outputs.synthesis_roles }}'
+          cortex: 'true'
       - working-directory: embedded
         run: node mesh-chat-runtime.mjs synthesize
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: stage26-telemetry-${{ github.run_attempt }}${{ env.MESH_ARTIFACT_SUFFIX }}
+          path: ${{ runner.temp }}/telemetry-summary.json
+          retention-days: 14
+          if-no-files-found: ignore
+      - if: ${{ !cancelled() && inputs.benchmark_case != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: stage26-benchmark-${{ inputs.benchmark_case }}
+          path: ${{ runner.temp }}/stage26-benchmark.json
+          retention-days: 14
+          if-no-files-found: error
       - if: ${{ !cancelled() && github.event_name == 'push' && (github.ref == 'refs/heads/stage25/operational-mesh' || github.ref == 'refs/heads/finish/cabin-integration') }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: stage25-observed-${{ github.run_attempt }}
+          name: stage25-observed-${{ github.run_attempt }}${{ env.MESH_ARTIFACT_SUFFIX }}
           path: ${{ runner.temp }}/stage25-observed/
           retention-days: 14
           if-no-files-found: error
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: ${{ !cancelled() }}
         with:
-          name: mesh-chat-${{ github.event_name == 'push' && 'synthetic' || inputs.request_id }}-${{ github.run_attempt }}
+          name: mesh-chat-${{ github.event_name == 'push' && 'synthetic' || inputs.request_id }}-${{ github.run_attempt }}${{ env.MESH_ARTIFACT_SUFFIX }}
           path: ${{ runner.temp }}/response.txt
           retention-days: 1
           if-no-files-found: ignore

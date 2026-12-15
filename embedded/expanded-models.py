@@ -34,7 +34,11 @@ def download(role,lockfile):
     m=json.loads(Path(lockfile).read_text())[role]
     assert all(m[k]==v for k,v in SPEC[role].items())
     root=ROOT/"models"/m["repo"]
-    snapshot_download(m["repo"],revision=m["revision"],local_dir=root,allow_patterns=list(m["artifacts"]),max_workers=4)
+    def ready():
+        return all((root/n).is_file() and (root/n).stat().st_size==f["bytes"] and digest(root/n)==f["sha256"]
+                   for n,f in m["artifacts"].items())
+    if not ready():
+        snapshot_download(m["repo"],revision=m["revision"],local_dir=root,allow_patterns=list(m["artifacts"]),max_workers=4)
     for n,f in m["artifacts"].items():
         p=root/n
         assert p.stat().st_size==f["bytes"] and digest(p)==f["sha256"],n

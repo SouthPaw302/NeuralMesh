@@ -1,0 +1,42 @@
+name: NeuralMesh Stage 26 reasoning qualification
+on:
+  push:
+    branches: ['stage26/**']
+    paths: ['embedded/**', 'research_archive/stage26/**', '.github/actions/stage26-cache/**', '.github/workflows/stage21-chat.yml', '.github/workflows/stage26-benchmark.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  case:
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        case: [surgeon, bakery, shifts, storage, bat]
+    uses: ./.github/workflows/stage21-chat.yml
+    with:
+      benchmark_case: ${{ matrix.case }}
+  gate:
+    if: ${{ !cancelled() }}
+    needs: case
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        continue-on-error: true
+        with:
+          pattern: stage26-benchmark-*
+          path: ${{ runner.temp }}/stage26-results
+      - name: Score independent vs assisted answers, fail closed
+        env:
+          CASE_RESULT: ${{ needs.case.result }}
+        run: node embedded/stage26-score-run.mjs
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: stage26-qualification
+          path: ${{ runner.temp }}/stage26-qualification.json
+          if-no-files-found: error
+          retention-days: 14

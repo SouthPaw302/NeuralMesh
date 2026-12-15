@@ -18,10 +18,16 @@ def run():
  assert isinstance(req['notes'],str) and len(req['notes'])<=2600
  assert req['mode'] in ('independent','assisted')
  start=time.monotonic()
- p=pathlib.Path(hf_hub_download(LOCK['repo'],LOCK['file'],revision=LOCK['revision']))
+ try:
+  p=pathlib.Path(hf_hub_download(LOCK['repo'],LOCK['file'],revision=LOCK['revision'],local_files_only=True))
+ except Exception:
+  p=pathlib.Path(hf_hub_download(LOCK['repo'],LOCK['file'],revision=LOCK['revision']))
  assert p.stat().st_size==LOCK['bytes'] and sha(p)==LOCK['sha256']
  base=pathlib.Path(os.environ['RUNNER_TEMP'])/'cortex-engine';base.mkdir(exist_ok=True)
- archive=base/'engine.tar.gz';urllib.request.urlretrieve(LOCK['engine']['url'],archive);assert sha(archive)==LOCK['engine']['sha256']
+ archive=base/'engine.tar.gz'
+ if not archive.is_file() or sha(archive)!=LOCK['engine']['sha256']:
+  urllib.request.urlretrieve(LOCK['engine']['url'],archive)
+ assert sha(archive)==LOCK['engine']['sha256']
  subprocess.run(['tar','-xzf',str(archive),'-C',str(base)],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
  exe=next((x for x in base.rglob('llama-server') if x.is_file()),None)
  if exe is None:
