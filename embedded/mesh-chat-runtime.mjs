@@ -28,7 +28,7 @@ import {runnerResources,runnerPayloadLimit} from './runner-capabilities.mjs';
 import {issueLeases,verifyLeases,verifyWorker,admitPackets,replacementJobs,finalizedWorkers,deadlineMs} from './mesh-chat-operations.mjs';
 import {writeEvidence,verifyEvidence} from './stage25-evidence.mjs';
 import {assignProfiles,generationOptions,parseAudit,adjudicate,waveTelemetry,summary} from './mesh-chat-stage26.mjs';
-import {benchmarkCase,benchmarkScore} from './stage26-benchmark.mjs';
+import {benchmarkCase,benchmarkScore,scorerVersion} from './stage26-benchmark.mjs';
 const exec=promisify(execFile),run=process.env.GITHUB_RUN_ID,commit=process.env.GITHUB_SHA;
 const runAttempt=Number(process.env.GITHUB_RUN_ATTEMPT??1);
 const synthetic=process.env.MESH_SYNTHETIC==='true',id=synthetic?'00000000-0000-4000-8000-000000000020':process.env.MESH_REQUEST_ID;
@@ -419,9 +419,13 @@ async function synthesize(){
  const metrics=summary({p,operations,initial:retry?.initial??null,retryLeases:retry?.leases??[],wave1,wave2,rows,reviews,audit,baseline,assisted,wallMs:result.inferenceMs,agreement:quorum.agreement,missingReviews});
  await fs.writeFile(path.join(temp,'telemetry-summary.json'),JSON.stringify(metrics,null,2)+'\n');
  if(fixture){
-  const independent=!!baseline&&!baseline.flags.length&&benchmarkScore(fixture,baseline.text);
-  const cooperative=!!assisted&&!assisted.flags.length&&benchmarkScore(fixture,assisted.text);
-  await fs.writeFile(path.join(temp,'stage26-benchmark.json'),JSON.stringify({case:fixture.id,independent,cooperative,final:benchmarkScore(fixture,output),win:cooperative&&!independent,recovered:operations.recovered,wallMs:result.inferenceMs,assigned:operations.assigned,accepted:operations.accepted},null,2)+'\n');
+  const independentEligible=!!baseline&&!baseline.flags.length,cooperativeEligible=!!assisted&&!assisted.flags.length;
+  const independent=independentEligible&&benchmarkScore(fixture,baseline.text);
+  const cooperative=cooperativeEligible&&benchmarkScore(fixture,assisted.text);
+  // Only public, fixed synthetic benchmark fixtures reach this branch.
+  // Store candidate text and quality eligibility for independent reproducible rescoring.
+  const evidence={independent:{text:baseline?.text??'',eligible:independentEligible},cooperative:{text:assisted?.text??'',eligible:cooperativeEligible},final:{text:output,eligible:flags.length===0}};
+  await fs.writeFile(path.join(temp,'stage26-benchmark.json'),JSON.stringify({case:fixture.id,scorerVersion,evidence,independent,cooperative,final:evidence.final.eligible&&benchmarkScore(fixture,output),win:cooperative&&!independent,recovered:operations.recovered,wallMs:result.inferenceMs,assigned:operations.assigned,accepted:operations.accepted},null,2)+'\n');
  }
  if(synthetic&&recoveryFixtureRef&&!fixture)await syntheticEvidence(w,p,result);
  console.log(JSON.stringify({mesh:'synthesis',policy:p.policy.mode,origin,planSha:w.sha256,manifestSha,...operations,quality:flags,wallMs:result.inferenceMs,...(synthetic?{output,assistFlags,assistedText:assisted?.text,assistedAttempts:assisted?.attempts}:{})}));

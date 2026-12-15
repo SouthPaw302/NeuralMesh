@@ -43,3 +43,82 @@ test('explicit single sentence contract is checked without treating decimals as 
  assert.deepEqual(explicitFormatFlags(q,'The price is $0.055. It is cheap.'),['explicit-sentence-format']);
  assert.deepEqual(explicitFormatFlags('Explain the price.','The price is $0.055. It is cheap.'),[]);
 });
+
+test('bounded semantic scoring accepts correct paraphrases and rejects contradictions, extra content and wrong units',()=>{
+ const examples={
+  "surgeon": {
+    "yes": [
+      "The surgeon is the boy's other legal father.",
+      "The surgeon is one of his two fathers.",
+      "His other father is the surgeon.",
+      "The surgeon is the boy’s father."
+    ],
+    "no": [
+      "The surgeon is not the boy's father.",
+      "The surgeon is the boy's mother.",
+      "The surgeon is the boy's father or his mother.",
+      "The surgeon is the boy's father. Extra answer.",
+      "The surgeon is his father's brother."
+    ]
+  },
+  "bakery": {
+    "yes": [
+      "The baker has ten loaves of bread remaining.",
+      "There are 10 loaves left.",
+      "10 loaves remain."
+    ],
+    "no": [
+      "19 loaves remain.",
+      "10 loaves remain and 9 flowers remain.",
+      "There are not 10 loaves.",
+      "The baker has 10 or 11 loaves."
+    ]
+  },
+  "shifts": {
+    "yes": [
+      "The order is A, B, D, C.",
+      "A → B → D → C.",
+      "A works first, B second, D third, and C fourth."
+    ],
+    "no": [
+      "A, B, C, D.",
+      "A, B, D, C, E.",
+      "A, B, D, C or A, D, C, B."
+    ]
+  },
+  "storage": {
+    "yes": [
+      "The file should be stored in Tier C.",
+      "Tier C receives the encrypted and urgent file.",
+      "Tier C."
+    ],
+    "no": [
+      "Tier B.",
+      "The file does not go to Tier C.",
+      "Tier C or Tier B.",
+      "The file goes to Tier C and Tier B."
+    ]
+  },
+  "bat": {
+    "yes": [
+      "The ball costs $0.055 including tax.",
+      "The ball's price including tax is $0.0550.",
+      "The ball costs 5.50 cents.",
+      "5.5¢."
+    ],
+    "no": [
+      "The ball costs $0.05.",
+      "The ball costs $0.06.",
+      "The ball costs $0.55.",
+      "The ball costs 0.055 cents.",
+      "The ball costs $0.055 or $0.06.",
+      "The ball costs $0.055. The bat costs $1.155."
+    ]
+  }
+};
+ for(const [id,sets] of Object.entries(examples)){
+  const fixture=benchmarkCase(id);
+  for(const value of [...fixture.expected,...sets.yes])assert.equal(benchmarkScore(fixture,value),true,id+': '+value);
+  for(const value of sets.no)assert.equal(benchmarkScore(fixture,value),false,id+': '+value);
+ }
+});
