@@ -1,0 +1,3 @@
+{"type":"rule","target":{"entity":"equipment","field":"residual","revision":"r1"},"operator":"subtract","operands":[{"entity":"equipment","field":"reading","revision":"r1"},{"entity":"equipment","field":"reference","revision":"r1"}]}
+{"type":"rule","target":{"entity":"equipment","field":"within","revision":"r1"},"operator":"lte","operands":[{"entity":"equipment","field":"residual","revision":"r1"},{"entity":"equipment","field":"tolerance","revision":"r1"}]}
+{"type":"rule","target":{"entity":"equipment","field":"unrelated","revision":"r1"},"operator":"add","operands":[{"entity":"equipment","field":"unrelated-a","revision":"r1"},{"entity":"equipment","field":"unrelated-b","revision":"r1"}]}

@@ -1,0 +1,2 @@
+{"type":"observation","target":{"entity":"equipment","field":"reference","revision":"r1"},"value":{"kind":"integer","value":10,"unit":"C"}}
+{"type":"observation","target":{"entity":"equipment","field":"tolerance","revision":"r1"},"value":{"kind":"integer","value":2,"unit":"C"}}

@@ -1,0 +1,68 @@
+name: NeuralMesh bounded compositional state demonstration
+on:
+  push:
+    branches: ['research/compositional-state-demonstration']
+    paths: ['embedded/compositional-state-demo.mjs','research_archive/compositional-state-demo/**','.github/workflows/compositional-state-demonstration.yml']
+permissions:
+  contents: read
+jobs:
+  shard:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [observation-a, observation-b, rules]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /embedded/
+            /cloud/lib/
+            /research_archive/compositional-state-demo/shards/${{ matrix.shard }}.jsonl
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Produce authenticated typed packet from the single assigned shard
+        env:
+          NEURALMESH_BRIDGE_KEY: ${{ secrets.NEURALMESH_BRIDGE_KEY }}
+          SHARD: ${{ matrix.shard }}
+        run: node embedded/compositional-state-demo.mjs worker "$SHARD"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: composition-${{ matrix.shard }}
+          path: ${{ runner.temp }}/compositional/packet.txt
+          retention-days: 1
+          if-no-files-found: error
+  derive-and-replay:
+    needs: shard
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /embedded/
+            /cloud/lib/
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: node --test embedded/typed-computation-state.test.mjs embedded/typed-computation-graph.test.mjs embedded/typed-computation-verify.test.mjs
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: composition-*
+          path: ${{ runner.temp }}/compositional-in
+      - name: Derive, withhold, reject corruption, repair and independently replay
+        env:
+          NEURALMESH_BRIDGE_KEY: ${{ secrets.NEURALMESH_BRIDGE_KEY }}
+        run: node embedded/compositional-state-demo.mjs coordinator
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: compositional-state-proof
+          path: ${{ runner.temp }}/compositional-state-proof.json
+          retention-days: 14
+          if-no-files-found: error

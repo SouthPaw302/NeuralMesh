@@ -1,0 +1,3 @@
+{"type":"observation","target":{"entity":"equipment","field":"reading","revision":"r1"},"value":{"kind":"integer","value":14,"unit":"C"}}
+{"type":"observation","target":{"entity":"equipment","field":"unrelated-a","revision":"r1"},"value":{"kind":"integer","value":3,"unit":"C"}}
+{"type":"observation","target":{"entity":"equipment","field":"unrelated-b","revision":"r1"},"value":{"kind":"integer","value":4,"unit":"C"}}
