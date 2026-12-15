@@ -1,0 +1,619 @@
+{
+  "run_id": 49480248405,
+  "source": "Actual JSON records in GitHub Actions worker job logs.",
+  "input_tokens": null,
+  "per_slot_output_tokens": null,
+  "note": "Neither per-slot input nor output tokens were emitted. Stage 25 does not emit worker-batch token counts.",
+  "jobs": [
+    {
+      "job_id": 152321918090,
+      "job_name": "Mesh worker 1 / worker-00",
+      "records": [
+        {
+          "timestamp": "2026-12-15T06:34:25.0296318Z",
+          "mesh": "worker",
+          "slot": "00",
+          "role": "generation",
+          "job": "worker-00",
+          "delivery": 1,
+          "accepted": true,
+          "failed": false,
+          "ms": 8801,
+          "packetSha": "e8303b2e6c10efb167492ce546b3e04bbc580186848ab7706093622b92c19c11"
+        },
+        {
+          "timestamp": "2026-12-15T06:34:29.6766164Z",
+          "mesh": "worker",
+          "slot": "08",
+          "role": "generation",
+          "job": "worker-00",
+          "delivery": 1,
+          "accepted": true,
+          "failed": false,
+          "ms": 4646,
+          "packetSha": "82483fb6dc908828f7e53257495fedb418121c7c3d592cd561a19896cafaab8e"
+        },
+        {
+          "timestamp": "2026-12-15T06:34:29.6849357Z",
+          "mesh": "worker-batch",
+          "job": "worker-00",
+          "delivery": 1,
+          "models": [
+            {
+              "role": "generation",
+              "model": "onnx-community/SmolLM2-135M-Instruct-ONNX",
+              "loadMs": 4442
+            },
+            {
+              "role": "embedding",
+              "model": "Xenova/all-MiniLM-L6-v2",
+              "loadMs": 1759
+            }
+          ],
+          "resources": {
+            "arch": "x64",
+            "platform": "linux",
+            "cpus": 4,
+            "ram": 16464269312,
+            "free": 15271993344,
+            "disk": 93845716992,
+            "measuredAt": 1797316456227
+          },
+          "peakRssKiB": 934032,
+          "started": 1797316456227,
+          "finished": 1797316469676,
+          "slots": 2
+        }
+      ]
+    },
+    {
+      "job_id": 152321918141,
+      "job_name": "Mesh worker 1 / worker-05",
+      "records": [
+        {
+          "timestamp": "2026-12-15T06:34:28.8899897Z",
+          "mesh": "worker",
+          "slot": "06",
+          "role": "generation",
+          "job": "worker-05",
+          "delivery": 1,
+          "accepted": true,
+          "failed": false,
+          "ms": 9338,
+          "packetSha": "4c91cfcde5c4897eb8d572ff30abb14392e9dfc48393e734cc52ee33846810a3"
+        },
+        {
+          "timestamp": "2026-12-15T06:34:32.4781112Z",
+          "mesh": "worker",
+          "slot": "09",
+          "role": "generation",
+          "job": "worker-05",
+          "delivery": 1,
+          "accepted": true,
+          "failed": false,
+          "ms": 3588,
+          "packetSha": "19d8df9c6f66bbd1c5a685f8c9388c22f0dfe24a653ce8960cc07392a1e8ca4a"
+        },
+        {
+          "timestamp": "2026-12-15T06:34:32.4821012Z",
+          "mesh": "worker-batch",
+          "job": "worker-05",
+          "delivery": 1,
+          "models": [
+            {
+              "role": "generation",
+              "model": "onnx-community/SmolLM2-135M-Instruct-ONNX",
+              "loadMs": 4234
+            },
+            {
+              "role": "embedding",
+              "model": "Xenova/all-MiniLM-L6-v2",
+              "loadMs": 1701
+            }
+          ],
+          "resources": {
+            "arch": "x64",
+            "platform": "linux",
+            "cpus": 4,
+            "ram": 16464277504,
+            "free": 15447744512,
+            "disk": 93845708800,
+            "measuredAt": 1797316459550
+          },
+          "peakRssKiB": 930776,
+          "started": 1797316459550,
+          "finished": 1797316472478,
+          "slots": 2
+        }
+      ]
+    },
+    {
+      "job_id": 152321918173,
+      "job_name": "Mesh worker 1 / worker-06",
+      "records": [
+        {
+          "timestamp": "2026-12-15T06:34:24.4363571Z",
+          "mesh": "worker",
+          "slot": "10",
+          "role": "generation",
+          "job": "worker-06",
+          "delivery": 1,
+          "accepted": true,
+          "failed": false,
+          "ms": 7160,
+          "packetSha": "4b6c8faf174e7e465c639fccb6b8cbd50c9062ffb92c6e543851700159930f9d"
+        },
+        {
+          "timestamp": "2026-12-15T06:34:28.3760603Z",
+          "mesh": "worker",
+          "slot": "11",
+          "role": "generation",
+          "job": "worker-06",
+          "delivery": 1,
+          "accepted": true,
+          "failed": false,
+          "ms": 3940,
+          "packetSha": "6457afddab4b3c1bfd4393c3891428ce49cf4cd1f3154be3548ca8720b786239"
+        },
+        {
+          "timestamp": "2026-12-15T06:34:28.3783224Z",
+          "mesh": "worker-batch",
+          "job": "worker-06",
+          "delivery": 1,
+          "models": [
+            {
+              "role": "generation",
+              "model": "onnx-community/SmolLM2-135M-Instruct-ONNX",
+              "loadMs": 2521
+            },
+            {
+              "role": "embedding",
+              "model": "Xenova/all-MiniLM-L6-v2",
+              "loadMs": 911
+            }
+          ],
+          "resources": {
+            "arch": "x64",
+            "platform": "linux",
+            "cpus": 4,
+            "ram": 16464277504,
+            "free": 15357874176,
+            "disk": 93760409600,
+            "measuredAt": 1797316457273
+          },
+          "peakRssKiB": 938904,
+          "started": 1797316457273,
+          "finished": 1797316468375,
+          "slots": 2
+        }
+      ]
+    },
+    {
+      "job_id": 152321918190,
+      "job_name": "Mesh worker 1 / worker-07",
+      "records": [
+        {
+          "timestamp": "2026-12-15T06:34:29.8137354Z",
+          "mesh": "worker",
+          "slot": "13",
+          "role": "generation",
+          "job": "worker-07",
+          "delivery": 1,
+          "accepted": true,
+          "failed": false,
+          "ms": 9826,
+          "packetSha": "cbee17800444eab7756b05de4e1da0b5c3c50e14c222d9494bb6cf7907fce259"
+        },
+        {
+          "timestamp": "2026-12-15T06:34:33.6623059Z",
+          "mesh": "worker",
+          "slot": "14",
+          "role": "generation",
+          "job": "worker-07",
+          "delivery": 1,
+          "accepted": true,
+          "failed": false,
+          "ms": 3849,
+          "packetSha": "848ac2a4617a69b614c50b5827f7d0f2023de376ebc43a88843fb8ca865c8c1b"
+        },
+        {
+          "timestamp": "2026-12-15T06:34:33.6707261Z",
+          "mesh": "worker-batch",
+          "job": "worker-07",
+          "delivery": 1,
+          "models": [
+            {
+              "role": "generation",
+              "model": "onnx-community/SmolLM2-135M-Instruct-ONNX",
+              "loadMs": 3817
+            },
+            {
+              "role": "embedding",
+              "model": "Xenova/all-MiniLM-L6-v2",
+              "loadMs": 1664
+            }
+          ],
+          "resources": {
+            "arch": "x64",
+            "platform": "linux",
+            "cpus": 4,
+            "ram": 16464277504,
+            "free": 15414235136,
+            "disk": 93760413696,
+            "measuredAt": 1797316459985
+          },
+          "peakRssKiB": 942788,
+          "started": 1797316459985,
+          "finished": 1797316473662,
+          "slots": 2
+        }
+      ]
+    },
+    {
+      "job_id": 152321918207,
+      "job_name": "Mesh worker 1 / worker-04",
+      "records": [
+        {
+          "timestamp": "2026-12-15T06:34:35.3427251Z",
+          "mesh": "worker",
+          "slot": "05",
+          "role": "coding",
+          "job": "worker-04",
+          "delivery": 1,
+          "accepted": true,
+          "failed": false,
+          "ms": 15553,
+          "packetSha": "4a592cc8e33921d1694f741e224c08fd34fb2275bc14ab5b6d58eeb23b3e42eb"
+        },
+        {
+          "timestamp": "2026-12-15T06:34:42.9542803Z",
+          "mesh": "worker",
+          "slot": "07",
+          "role": "coding",
+          "job": "worker-04",
+          "delivery": 1,
+          "accepted": true,
+          "failed": false,
+          "ms": 7611,
+          "packetSha": "1b169f1d98cc2074b21a0f54772522a5b61db32aa21daa8735f6a71481fb366b"
+        },
+        {
+          "timestamp": "2026-12-15T06:34:42.9547940Z",
+          "mesh": "worker-batch",
+          "job": "worker-04",
+          "delivery": 1,
+          "models": [
+            {
+              "role": "coding",
+              "model": "onnx-community/Qwen2.5-Coder-0.5B-Instruct",
+              "loadMs": 7895
+            },
+            {
+              "role": "embedding",
+              "model": "Xenova/all-MiniLM-L6-v2",
+              "loadMs": 895
+            }
+          ],
+          "resources": {
+            "arch": "x64",
+            "platform": "linux",
+            "cpus": 4,
+            "ram": 16464273408,
+            "free": 15353409536,
+            "disk": 93760401408,
+            "measuredAt": 1797316459788
+          },
+          "peakRssKiB": 1996408,
+          "started": 1797316459788,
+          "finished": 1797316482954,
+          "slots": 2
+        }
+      ]
+    },
+    {
+      "job_id": 152321918240,
+      "job_name": "Mesh worker 1 / worker-09",
+      "records": [
+        {
+          "timestamp": "2026-12-15T06:34:38.9008185Z",
+          "mesh": "worker",
+          "slot": "17",
+          "role": "coding",
+          "job": "worker-09",
+          "delivery": 1,
+          "accepted": true,
+          "failed": false,
+          "ms": 19341,
+          "packetSha": "7acd2170352e57573dbd489599b438f6ce808a2d2d8cfc6caca8aa21019920df"
+        },
+        {
+          "timestamp": "2026-12-15T06:34:45.4478780Z",
+          "mesh": "worker",
+          "slot": "18",
+          "role": "coding",
+          "job": "worker-09",
+          "delivery": 1,
+          "accepted": true,
+          "failed": false,
+          "ms": 6548,
+          "packetSha": "cac868fb742b9516f3b2a7847723bac814db58c0e1eaa4b624e78c31ebbb9788"
+        },
+        {
+          "timestamp": "2026-12-15T06:34:45.4498814Z",
+          "mesh": "worker-batch",
+          "job": "worker-09",
+          "delivery": 1,
+          "models": [
+            {
+              "role": "coding",
+              "model": "onnx-community/Qwen2.5-Coder-0.5B-Instruct",
+              "loadMs": 9950
+            },
+            {
+              "role": "embedding",
+              "model": "Xenova/all-MiniLM-L6-v2",
+              "loadMs": 1881
+            }
+          ],
+          "resources": {
+            "arch": "x64",
+            "platform": "linux",
+            "cpus": 4,
+            "ram": 16464273408,
+            "free": 15349665792,
+            "disk": 93845704704,
+            "measuredAt": 1797316459557
+          },
+          "peakRssKiB": 2263280,
+          "started": 1797316459557,
+          "finished": 1797316485447,
+          "slots": 2
+        }
+      ]
+    },
+    {
+      "job_id": 152321918244,
+      "job_name": "Mesh worker 1 / worker-02",
+      "records": [
+        {
+          "timestamp": "2026-12-15T06:34:23.4699626Z",
+          "mesh": "worker",
+          "slot": "12",
+          "role": "generation",
+          "job": "worker-02",
+          "delivery": 1,
+          "accepted": true,
+          "failed": false,
+          "ms": 13779,
+          "packetSha": "245b76731ce665214988182622db8d0d55516d0a785cc04cce13adceeb40704c"
+        },
+        {
+          "timestamp": "2026-12-15T06:34:27.6456794Z",
+          "mesh": "worker",
+          "slot": "01",
+          "role": "generation",
+          "job": "worker-02",
+          "delivery": 1,
+          "accepted": true,
+          "failed": false,
+          "ms": 4171,
+          "packetSha": "e0acd3eb7ba77e0f0e256ce9257292ef3d9aa8f2da8dd9aaa4fb8444ef75e4ee"
+        },
+        {
+          "timestamp": "2026-12-15T06:34:27.6497650Z",
+          "mesh": "worker-batch",
+          "job": "worker-02",
+          "delivery": 1,
+          "models": [
+            {
+              "role": "generation",
+              "model": "onnx-community/SmolLM2-135M-Instruct-ONNX",
+              "loadMs": 5489
+            },
+            {
+              "role": "embedding",
+              "model": "Xenova/all-MiniLM-L6-v2",
+              "loadMs": 2833
+            }
+          ],
+          "resources": {
+            "arch": "x64",
+            "platform": "linux",
+            "cpus": 4,
+            "ram": 16760315904,
+            "free": 15588720640,
+            "disk": 90314473472,
+            "measuredAt": 1797316449689
+          },
+          "peakRssKiB": 935472,
+          "started": 1797316449689,
+          "finished": 1797316467641,
+          "slots": 2
+        }
+      ]
+    },
+    {
+      "job_id": 152321918261,
+      "job_name": "Mesh worker 1 / worker-01",
+      "records": [
+        {
+          "timestamp": "2026-12-15T06:34:34.5699361Z",
+          "mesh": "worker",
+          "slot": "04",
+          "role": "coding",
+          "job": "worker-01",
+          "delivery": 1,
+          "accepted": true,
+          "failed": false,
+          "ms": 16215,
+          "packetSha": "810a46363c5c7f86acc5a5e4f5463db8465e40f14609f203ce349bb1c24dd19a"
+        },
+        {
+          "timestamp": "2026-12-15T06:34:40.7468330Z",
+          "mesh": "worker",
+          "slot": "16",
+          "role": "coding",
+          "job": "worker-01",
+          "delivery": 1,
+          "accepted": true,
+          "failed": false,
+          "ms": 6177,
+          "packetSha": "37dcdf323e477b8e696a444be392e0e42c298c25e64aff91ad8c58d7d2800760"
+        },
+        {
+          "timestamp": "2026-12-15T06:34:40.7514459Z",
+          "mesh": "worker-batch",
+          "job": "worker-01",
+          "delivery": 1,
+          "models": [
+            {
+              "role": "coding",
+              "model": "onnx-community/Qwen2.5-Coder-0.5B-Instruct",
+              "loadMs": 8374
+            },
+            {
+              "role": "embedding",
+              "model": "Xenova/all-MiniLM-L6-v2",
+              "loadMs": 866
+            }
+          ],
+          "resources": {
+            "arch": "x64",
+            "platform": "linux",
+            "cpus": 4,
+            "ram": 16464277504,
+            "free": 15346688000,
+            "disk": 93760405504,
+            "measuredAt": 1797316458353
+          },
+          "peakRssKiB": 1957496,
+          "started": 1797316458353,
+          "finished": 1797316480746,
+          "slots": 2
+        }
+      ]
+    },
+    {
+      "job_id": 152321918265,
+      "job_name": "Mesh worker 1 / worker-03",
+      "records": [
+        {
+          "timestamp": "2026-12-15T06:34:28.3049149Z",
+          "mesh": "worker",
+          "slot": "02",
+          "role": "generation",
+          "job": "worker-03",
+          "delivery": 1,
+          "accepted": true,
+          "failed": false,
+          "ms": 7812,
+          "packetSha": "59c875bcc270843627256c25e34c660222da531b583bddc9e4c30478b6519880"
+        },
+        {
+          "timestamp": "2026-12-15T06:34:30.4658058Z",
+          "mesh": "worker",
+          "slot": "03",
+          "role": "generation",
+          "job": "worker-03",
+          "delivery": 1,
+          "accepted": true,
+          "failed": false,
+          "ms": 2158,
+          "packetSha": "257b2ba3dffc754fdeed17c3d7c491fa7457ff01545394bdc88b3875ffca1661"
+        },
+        {
+          "timestamp": "2026-12-15T06:34:30.4687814Z",
+          "mesh": "worker-batch",
+          "job": "worker-03",
+          "delivery": 1,
+          "models": [
+            {
+              "role": "generation",
+              "model": "onnx-community/SmolLM2-135M-Instruct-ONNX",
+              "loadMs": 4181
+            },
+            {
+              "role": "embedding",
+              "model": "Xenova/all-MiniLM-L6-v2",
+              "loadMs": 1645
+            }
+          ],
+          "resources": {
+            "arch": "x64",
+            "platform": "linux",
+            "cpus": 4,
+            "ram": 16464269312,
+            "free": 15398453248,
+            "disk": 93760417792,
+            "measuredAt": 1797316460491
+          },
+          "peakRssKiB": 930376,
+          "started": 1797316460491,
+          "finished": 1797316470463,
+          "slots": 2
+        }
+      ]
+    },
+    {
+      "job_id": 152321918281,
+      "job_name": "Mesh worker 1 / worker-08",
+      "records": [
+        {
+          "timestamp": "2026-12-15T06:34:18.6019969Z",
+          "mesh": "worker",
+          "slot": "15",
+          "role": "generation",
+          "job": "worker-08",
+          "delivery": 1,
+          "accepted": true,
+          "failed": false,
+          "ms": 11566,
+          "packetSha": "17523550076ba99227c63e0f71a31619649382dd7ae3ba76ebad57e73c5a2fd7"
+        },
+        {
+          "timestamp": "2026-12-15T06:34:22.6300117Z",
+          "mesh": "worker",
+          "slot": "19",
+          "role": "generation",
+          "job": "worker-08",
+          "delivery": 1,
+          "accepted": true,
+          "failed": false,
+          "ms": 4028,
+          "packetSha": "b52c11d7770f5d675c0b10664057a808bbc3d5168ce0076d87b9a76ce754a893"
+        },
+        {
+          "timestamp": "2026-12-15T06:34:22.6323089Z",
+          "mesh": "worker-batch",
+          "job": "worker-08",
+          "delivery": 1,
+          "models": [
+            {
+              "role": "generation",
+              "model": "onnx-community/SmolLM2-135M-Instruct-ONNX",
+              "loadMs": 5589
+            },
+            {
+              "role": "embedding",
+              "model": "Xenova/all-MiniLM-L6-v2",
+              "loadMs": 2255
+            }
+          ],
+          "resources": {
+            "arch": "x64",
+            "platform": "linux",
+            "cpus": 4,
+            "ram": 16760320000,
+            "free": 15609126912,
+            "disk": 90315878400,
+            "measuredAt": 1797316447033
+          },
+          "peakRssKiB": 945192,
+          "started": 1797316447033,
+          "finished": 1797316462629,
+          "slots": 2
+        }
+      ]
+    }
+  ]
+}

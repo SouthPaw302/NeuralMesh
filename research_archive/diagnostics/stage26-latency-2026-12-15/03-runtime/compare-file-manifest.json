@@ -1,0 +1,156 @@
+[
+  {
+    "filename": ".github/actions/stage26-cache/action.yml",
+    "status": "added",
+    "additions": 177,
+    "deletions": 0,
+    "sha": "ffddc900cfb0e80f7df1de9e2216ef63f9792772"
+  },
+  {
+    "filename": ".github/workflows/stage21-chat.yml",
+    "status": "modified",
+    "additions": 142,
+    "deletions": 77,
+    "sha": "9d634997088f2d83f5175d6cc37e76ace604adc1"
+  },
+  {
+    "filename": ".github/workflows/stage26-benchmark.yml",
+    "status": "added",
+    "additions": 72,
+    "deletions": 0,
+    "sha": "66c554a7e7073e753ade8b8cc37757592a2e09cb"
+  },
+  {
+    "filename": "embedded/cortex-executive.py",
+    "status": "modified",
+    "additions": 8,
+    "deletions": 2,
+    "sha": "d8dfcbc531a52baf82e3e6021dc1fbd593d145cc"
+  },
+  {
+    "filename": "embedded/expanded-models.py",
+    "status": "modified",
+    "additions": 8,
+    "deletions": 1,
+    "sha": "1ef0dfb0f9ad673bfd6227e0976d590d77d604aa"
+  },
+  {
+    "filename": "embedded/mesh-chat-cache-roles.mjs",
+    "status": "added",
+    "additions": 54,
+    "deletions": 0,
+    "sha": "b67e65052a89c646004340ef981ec4b04d42c1e8"
+  },
+  {
+    "filename": "embedded/mesh-chat-contract.mjs",
+    "status": "modified",
+    "additions": 3,
+    "deletions": 0,
+    "sha": "c8417861b2a85c95c5a745445afdb13a4ae33fc9"
+  },
+  {
+    "filename": "embedded/mesh-chat-cortex.mjs",
+    "status": "modified",
+    "additions": 7,
+    "deletions": 3,
+    "sha": "115ff32df6200c8e9be4fb44ee3b3116f9c38d74"
+  },
+  {
+    "filename": "embedded/mesh-chat-formal.mjs",
+    "status": "added",
+    "additions": 164,
+    "deletions": 0,
+    "sha": "b583dccb0d109f671da60e396506e9aafcedf167"
+  },
+  {
+    "filename": "embedded/mesh-chat-formal.test.mjs",
+    "status": "added",
+    "additions": 63,
+    "deletions": 0,
+    "sha": "e3ce4f006e8813faddef48e18464728d3fcdf929"
+  },
+  {
+    "filename": "embedded/mesh-chat-live-gate.mjs",
+    "status": "added",
+    "additions": 19,
+    "deletions": 0,
+    "sha": "eacc547f087f194eec88af5a5f6a94124aa50b1e"
+  },
+  {
+    "filename": "embedded/mesh-chat-live.test.mjs",
+    "status": "added",
+    "additions": 39,
+    "deletions": 0,
+    "sha": "98d8a49127b850949d2be1b947388383f87552bf"
+  },
+  {
+    "filename": "embedded/mesh-chat-runtime.mjs",
+    "status": "modified",
+    "additions": 95,
+    "deletions": 25,
+    "sha": "c58d11b677d517c1ae7ebbe1d56178cf6556979b"
+  },
+  {
+    "filename": "embedded/mesh-chat-stage26.mjs",
+    "status": "added",
+    "additions": 101,
+    "deletions": 0,
+    "sha": "7b59d0185ae761d133135bf4838639559c0ddc7d"
+  },
+  {
+    "filename": "embedded/mesh-chat-stage26.test.mjs",
+    "status": "added",
+    "additions": 124,
+    "deletions": 0,
+    "sha": "f8719feb04816b8b607fb12c9d76ae3006dfa6d7"
+  },
+  {
+    "filename": "embedded/models.py",
+    "status": "modified",
+    "additions": 12,
+    "deletions": 3,
+    "sha": "aaa3e572d3b04e1d58fa807ab4d16d6fe4348e08"
+  },
+  {
+    "filename": "embedded/stage26-benchmark.mjs",
+    "status": "added",
+    "additions": 55,
+    "deletions": 0,
+    "sha": "c7685c07c77e68a154a1e4d7adb939b8de69a7df"
+  },
+  {
+    "filename": "embedded/stage26-live-latency.mjs",
+    "status": "added",
+    "additions": 78,
+    "deletions": 0,
+    "sha": "5aac70d78986b123d130fa3d3c93ed6645a710bd"
+  },
+  {
+    "filename": "embedded/stage26-requirements.txt",
+    "status": "added",
+    "additions": 1,
+    "deletions": 0,
+    "sha": "baea04d355499d036f7e60ad32d9235b3a15e55b"
+  },
+  {
+    "filename": "embedded/stage26-score-run.mjs",
+    "status": "added",
+    "additions": 22,
+    "deletions": 0,
+    "sha": "02f6ab2a3b5beb84c98dd87ab06c0e2d18a49d9e"
+  },
+  {
+    "filename": "research_archive/stage26/IMPLEMENTATION.md",
+    "status": "added",
+    "additions": 26,
+    "deletions": 0,
+    "sha": "9b652ed91dd99acba2d9b58b33c01f190f2160bd"
+  },
+  {
+    "filename": "research_archive/stage26/benchmark-suite.json",
+    "status": "added",
+    "additions": 56,
+    "deletions": 0,
+    "sha": "d4b2699a652e4ae1dbad3cc5c01e44c910e0b199"
+  }
+]

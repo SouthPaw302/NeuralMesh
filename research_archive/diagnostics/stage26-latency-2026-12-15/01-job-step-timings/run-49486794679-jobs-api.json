@@ -1,0 +1,2140 @@
+{
+  "total_count": 23,
+  "jobs": [
+    {
+      "id": 152343396270,
+      "run_id": 49486794679,
+      "head_sha": "d71eb2f6214d4e5d64f370d52b05a9c06cc2a08a",
+      "name": "protocol-test",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-15T07:18:29Z",
+      "started_at": "2026-12-15T07:18:31Z",
+      "completed_at": "2026-12-15T07:18:36Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-15T07:18:31Z",
+          "completed_at": "2026-12-15T07:18:32Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-15T07:18:32Z",
+          "completed_at": "2026-12-15T07:18:33Z"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-15T07:18:33Z",
+          "completed_at": "2026-12-15T07:18:34Z"
+        },
+        {
+          "name": "Run mkdir -p \"$RUNNER_TEMP/stage25-checks\"",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4,
+          "started_at": "2026-12-15T07:18:34Z",
+          "completed_at": "2026-12-15T07:18:34Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 5,
+          "started_at": "2026-12-15T07:18:34Z",
+          "completed_at": "2026-12-15T07:18:34Z"
+        },
+        {
+          "name": "Select existing mesh or explicit specialist",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-15T07:18:34Z",
+          "completed_at": "2026-12-15T07:18:34Z"
+        },
+        {
+          "name": "Run node --check cloud/api/mesh.mjs && node --check embedded/cloud-chat.mjs && node --check cloud/public/studio.js",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7,
+          "started_at": "2026-12-15T07:18:34Z",
+          "completed_at": "2026-12-15T07:18:34Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-15T07:18:34Z",
+          "completed_at": "2026-12-15T07:18:34Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-15T07:18:34Z",
+          "completed_at": "2026-12-15T07:18:34Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-15T07:18:34Z",
+          "completed_at": "2026-12-15T07:18:34Z"
+        }
+      ]
+    },
+    {
+      "id": 152343450727,
+      "run_id": 49486794679,
+      "head_sha": "d71eb2f6214d4e5d64f370d52b05a9c06cc2a08a",
+      "name": "mesh-plan",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-15T07:18:36Z",
+      "started_at": "2026-12-15T07:18:38Z",
+      "completed_at": "2026-12-15T07:19:37Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-15T07:18:39Z",
+          "completed_at": "2026-12-15T07:18:40Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-15T07:18:40Z",
+          "completed_at": "2026-12-15T07:18:42Z"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-15T07:18:42Z",
+          "completed_at": "2026-12-15T07:18:42Z"
+        },
+        {
+          "name": "Run ./.github/actions/stage26-cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-15T07:18:42Z",
+          "completed_at": "2026-12-15T07:18:56Z"
+        },
+        {
+          "name": "Run python -m pip install --quiet google-auth==2.40.3 requests==2.32.5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-15T07:18:56Z",
+          "completed_at": "2026-12-15T07:18:57Z"
+        },
+        {
+          "name": "Restore authorized Second Brain once",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-15T07:18:57Z",
+          "completed_at": "2026-12-15T07:18:59Z"
+        },
+        {
+          "name": "Run node mesh-chat-runtime.mjs plan",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-15T07:18:59Z",
+          "completed_at": "2026-12-15T07:19:02Z"
+        },
+        {
+          "name": "Run rm -f \"$RUNNER_TEMP/second-brain.sqlite3\"",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-15T07:19:02Z",
+          "completed_at": "2026-12-15T07:19:02Z"
+        },
+        {
+          "name": "Run ./.github/actions/stage26-cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-15T07:19:02Z",
+          "completed_at": "2026-12-15T07:19:03Z"
+        },
+        {
+          "name": "Run node mesh-chat-runtime.mjs warm-plan",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-15T07:19:03Z",
+          "completed_at": "2026-12-15T07:19:22Z"
+        },
+        {
+          "name": "Run ./.github/actions/stage26-cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-15T07:19:22Z",
+          "completed_at": "2026-12-15T07:19:32Z"
+        },
+        {
+          "name": "Run node mesh-chat-runtime.mjs refresh-plan",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-15T07:19:32Z",
+          "completed_at": "2026-12-15T07:19:33Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-15T07:19:33Z",
+          "completed_at": "2026-12-15T07:19:34Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25,
+          "started_at": "2026-12-15T07:19:34Z",
+          "completed_at": "2026-12-15T07:19:34Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26,
+          "started_at": "2026-12-15T07:19:34Z",
+          "completed_at": "2026-12-15T07:19:34Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27,
+          "started_at": "2026-12-15T07:19:34Z",
+          "completed_at": "2026-12-15T07:19:34Z"
+        }
+      ]
+    },
+    {
+      "id": 152343453638,
+      "run_id": 49486794679,
+      "head_sha": "d71eb2f6214d4e5d64f370d52b05a9c06cc2a08a",
+      "name": "synthetic-inference",
+      "status": "completed",
+      "conclusion": "skipped",
+      "created_at": "2026-12-15T07:18:36Z",
+      "started_at": "2026-12-15T07:18:36Z",
+      "completed_at": "2026-12-15T07:18:36Z",
+      "steps": []
+    },
+    {
+      "id": 152343454063,
+      "run_id": 49486794679,
+      "head_sha": "d71eb2f6214d4e5d64f370d52b05a9c06cc2a08a",
+      "name": "inference",
+      "status": "completed",
+      "conclusion": "skipped",
+      "created_at": "2026-12-15T07:18:36Z",
+      "started_at": "2026-12-15T07:18:36Z",
+      "completed_at": "2026-12-15T07:18:36Z",
+      "steps": []
+    },
+    {
+      "id": 152343950946,
+      "run_id": 49486794679,
+      "head_sha": "d71eb2f6214d4e5d64f370d52b05a9c06cc2a08a",
+      "name": "cortex-baseline",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-15T07:19:37Z",
+      "started_at": "2026-12-15T07:19:39Z",
+      "completed_at": "2026-12-15T07:20:45Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-15T07:19:39Z",
+          "completed_at": "2026-12-15T07:19:40Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-15T07:19:40Z",
+          "completed_at": "2026-12-15T07:19:41Z"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-15T07:19:41Z",
+          "completed_at": "2026-12-15T07:19:42Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-15T07:19:42Z",
+          "completed_at": "2026-12-15T07:19:42Z"
+        },
+        {
+          "name": "Run ./.github/actions/stage26-cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-15T07:19:42Z",
+          "completed_at": "2026-12-15T07:19:45Z"
+        },
+        {
+          "name": "Run node mesh-chat-runtime.mjs cortex-baseline",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-15T07:19:45Z",
+          "completed_at": "2026-12-15T07:20:29Z"
+        },
+        {
+          "name": "Run ./.github/actions/stage26-cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-15T07:20:29Z",
+          "completed_at": "2026-12-15T07:20:41Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-15T07:20:41Z",
+          "completed_at": "2026-12-15T07:20:42Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-15T07:20:42Z",
+          "completed_at": "2026-12-15T07:20:43Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-15T07:20:43Z",
+          "completed_at": "2026-12-15T07:20:43Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-15T07:20:43Z",
+          "completed_at": "2026-12-15T07:20:43Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-15T07:20:43Z",
+          "completed_at": "2026-12-15T07:20:43Z"
+        }
+      ]
+    },
+    {
+      "id": 152343951088,
+      "run_id": 49486794679,
+      "head_sha": "d71eb2f6214d4e5d64f370d52b05a9c06cc2a08a",
+      "name": "Mesh worker 1 / worker-00",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-15T07:19:37Z",
+      "started_at": "2026-12-15T07:19:39Z",
+      "completed_at": "2026-12-15T07:20:06Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-15T07:19:40Z",
+          "completed_at": "2026-12-15T07:19:42Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-15T07:19:42Z",
+          "completed_at": "2026-12-15T07:19:44Z"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-15T07:19:44Z",
+          "completed_at": "2026-12-15T07:19:44Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-15T07:19:44Z",
+          "completed_at": "2026-12-15T07:19:45Z"
+        },
+        {
+          "name": "Select local authenticated cache roles",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-15T07:19:45Z",
+          "completed_at": "2026-12-15T07:19:45Z"
+        },
+        {
+          "name": "Run ./.github/actions/stage26-cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-15T07:19:45Z",
+          "completed_at": "2026-12-15T07:19:52Z"
+        },
+        {
+          "name": "Run node mesh-chat-runtime.mjs worker \"$BATCH\" 1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-15T07:19:52Z",
+          "completed_at": "2026-12-15T07:20:02Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-15T07:20:02Z",
+          "completed_at": "2026-12-15T07:20:04Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-15T07:20:04Z",
+          "completed_at": "2026-12-15T07:20:04Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-15T07:20:04Z",
+          "completed_at": "2026-12-15T07:20:04Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-15T07:20:04Z",
+          "completed_at": "2026-12-15T07:20:04Z"
+        }
+      ]
+    },
+    {
+      "id": 152343951103,
+      "run_id": 49486794679,
+      "head_sha": "d71eb2f6214d4e5d64f370d52b05a9c06cc2a08a",
+      "name": "Mesh worker 1 / worker-01",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-15T07:19:37Z",
+      "started_at": "2026-12-15T07:19:39Z",
+      "completed_at": "2026-12-15T07:21:00Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-15T07:19:40Z",
+          "completed_at": "2026-12-15T07:20:16Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-15T07:20:16Z",
+          "completed_at": "2026-12-15T07:20:18Z"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-15T07:20:18Z",
+          "completed_at": "2026-12-15T07:20:19Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-15T07:20:19Z",
+          "completed_at": "2026-12-15T07:20:20Z"
+        },
+        {
+          "name": "Select local authenticated cache roles",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-15T07:20:20Z",
+          "completed_at": "2026-12-15T07:20:20Z"
+        },
+        {
+          "name": "Run ./.github/actions/stage26-cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-15T07:20:20Z",
+          "completed_at": "2026-12-15T07:20:33Z"
+        },
+        {
+          "name": "Run node mesh-chat-runtime.mjs worker \"$BATCH\" 1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-15T07:20:33Z",
+          "completed_at": "2026-12-15T07:20:56Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-15T07:20:56Z",
+          "completed_at": "2026-12-15T07:20:57Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-15T07:20:57Z",
+          "completed_at": "2026-12-15T07:20:57Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-15T07:20:57Z",
+          "completed_at": "2026-12-15T07:20:58Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-15T07:20:58Z",
+          "completed_at": "2026-12-15T07:20:58Z"
+        }
+      ]
+    },
+    {
+      "id": 152343951119,
+      "run_id": 49486794679,
+      "head_sha": "d71eb2f6214d4e5d64f370d52b05a9c06cc2a08a",
+      "name": "Mesh worker 1 / worker-02",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-15T07:19:37Z",
+      "started_at": "2026-12-15T07:19:39Z",
+      "completed_at": "2026-12-15T07:20:46Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-15T07:19:40Z",
+          "completed_at": "2026-12-15T07:20:17Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-15T07:20:17Z",
+          "completed_at": "2026-12-15T07:20:20Z"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-15T07:20:20Z",
+          "completed_at": "2026-12-15T07:20:23Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-15T07:20:23Z",
+          "completed_at": "2026-12-15T07:20:25Z"
+        },
+        {
+          "name": "Select local authenticated cache roles",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-15T07:20:25Z",
+          "completed_at": "2026-12-15T07:20:25Z"
+        },
+        {
+          "name": "Run ./.github/actions/stage26-cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-15T07:20:25Z",
+          "completed_at": "2026-12-15T07:20:35Z"
+        },
+        {
+          "name": "Run node mesh-chat-runtime.mjs worker \"$BATCH\" 1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-15T07:20:35Z",
+          "completed_at": "2026-12-15T07:20:42Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-15T07:20:42Z",
+          "completed_at": "2026-12-15T07:20:44Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-15T07:20:44Z",
+          "completed_at": "2026-12-15T07:20:44Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-15T07:20:44Z",
+          "completed_at": "2026-12-15T07:20:44Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-15T07:20:44Z",
+          "completed_at": "2026-12-15T07:20:44Z"
+        }
+      ]
+    },
+    {
+      "id": 152343951127,
+      "run_id": 49486794679,
+      "head_sha": "d71eb2f6214d4e5d64f370d52b05a9c06cc2a08a",
+      "name": "Mesh worker 1 / worker-05",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-15T07:19:37Z",
+      "started_at": "2026-12-15T07:19:39Z",
+      "completed_at": "2026-12-15T07:19:54Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-15T07:19:39Z",
+          "completed_at": "2026-12-15T07:19:40Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-15T07:19:40Z",
+          "completed_at": "2026-12-15T07:19:41Z"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-15T07:19:41Z",
+          "completed_at": "2026-12-15T07:19:42Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-15T07:19:42Z",
+          "completed_at": "2026-12-15T07:19:42Z"
+        },
+        {
+          "name": "Select local authenticated cache roles",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-15T07:19:42Z",
+          "completed_at": "2026-12-15T07:19:42Z"
+        },
+        {
+          "name": "Run ./.github/actions/stage26-cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-15T07:19:42Z",
+          "completed_at": "2026-12-15T07:19:45Z"
+        },
+        {
+          "name": "Run node mesh-chat-runtime.mjs worker \"$BATCH\" 1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-15T07:19:45Z",
+          "completed_at": "2026-12-15T07:19:51Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-15T07:19:51Z",
+          "completed_at": "2026-12-15T07:19:52Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-15T07:19:52Z",
+          "completed_at": "2026-12-15T07:19:52Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-15T07:19:52Z",
+          "completed_at": "2026-12-15T07:19:52Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-15T07:19:52Z",
+          "completed_at": "2026-12-15T07:19:52Z"
+        }
+      ]
+    },
+    {
+      "id": 152343951134,
+      "run_id": 49486794679,
+      "head_sha": "d71eb2f6214d4e5d64f370d52b05a9c06cc2a08a",
+      "name": "Mesh worker 1 / worker-04",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-15T07:19:37Z",
+      "started_at": "2026-12-15T07:19:39Z",
+      "completed_at": "2026-12-15T07:20:59Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-15T07:19:40Z",
+          "completed_at": "2026-12-15T07:20:07Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-15T07:20:08Z",
+          "completed_at": "2026-12-15T07:20:12Z"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-15T07:20:12Z",
+          "completed_at": "2026-12-15T07:20:16Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-15T07:20:16Z",
+          "completed_at": "2026-12-15T07:20:17Z"
+        },
+        {
+          "name": "Select local authenticated cache roles",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-15T07:20:17Z",
+          "completed_at": "2026-12-15T07:20:18Z"
+        },
+        {
+          "name": "Run ./.github/actions/stage26-cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-15T07:20:18Z",
+          "completed_at": "2026-12-15T07:20:33Z"
+        },
+        {
+          "name": "Run node mesh-chat-runtime.mjs worker \"$BATCH\" 1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-15T07:20:33Z",
+          "completed_at": "2026-12-15T07:20:55Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-15T07:20:55Z",
+          "completed_at": "2026-12-15T07:20:56Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-15T07:20:56Z",
+          "completed_at": "2026-12-15T07:20:56Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-15T07:20:56Z",
+          "completed_at": "2026-12-15T07:20:56Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-15T07:20:56Z",
+          "completed_at": "2026-12-15T07:20:56Z"
+        }
+      ]
+    },
+    {
+      "id": 152343951138,
+      "run_id": 49486794679,
+      "head_sha": "d71eb2f6214d4e5d64f370d52b05a9c06cc2a08a",
+      "name": "Mesh worker 1 / worker-08",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-15T07:19:37Z",
+      "started_at": "2026-12-15T07:19:39Z",
+      "completed_at": "2026-12-15T07:20:14Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-15T07:19:40Z",
+          "completed_at": "2026-12-15T07:19:41Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-15T07:19:41Z",
+          "completed_at": "2026-12-15T07:19:43Z"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-15T07:19:43Z",
+          "completed_at": "2026-12-15T07:19:44Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-15T07:19:44Z",
+          "completed_at": "2026-12-15T07:19:45Z"
+        },
+        {
+          "name": "Select local authenticated cache roles",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-15T07:19:45Z",
+          "completed_at": "2026-12-15T07:19:45Z"
+        },
+        {
+          "name": "Run ./.github/actions/stage26-cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-15T07:19:45Z",
+          "completed_at": "2026-12-15T07:19:53Z"
+        },
+        {
+          "name": "Run node mesh-chat-runtime.mjs worker \"$BATCH\" 1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-15T07:19:53Z",
+          "completed_at": "2026-12-15T07:20:09Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-15T07:20:09Z",
+          "completed_at": "2026-12-15T07:20:10Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-15T07:20:10Z",
+          "completed_at": "2026-12-15T07:20:11Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-15T07:20:11Z",
+          "completed_at": "2026-12-15T07:20:11Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-15T07:20:11Z",
+          "completed_at": "2026-12-15T07:20:11Z"
+        }
+      ]
+    },
+    {
+      "id": 152343951220,
+      "run_id": 49486794679,
+      "head_sha": "d71eb2f6214d4e5d64f370d52b05a9c06cc2a08a",
+      "name": "Mesh worker 1 / worker-06",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-15T07:19:37Z",
+      "started_at": "2026-12-15T07:19:39Z",
+      "completed_at": "2026-12-15T07:20:04Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-15T07:19:40Z",
+          "completed_at": "2026-12-15T07:19:41Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-15T07:19:41Z",
+          "completed_at": "2026-12-15T07:19:43Z"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-15T07:19:43Z",
+          "completed_at": "2026-12-15T07:19:44Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-15T07:19:44Z",
+          "completed_at": "2026-12-15T07:19:44Z"
+        },
+        {
+          "name": "Select local authenticated cache roles",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-15T07:19:44Z",
+          "completed_at": "2026-12-15T07:19:44Z"
+        },
+        {
+          "name": "Run ./.github/actions/stage26-cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-15T07:19:44Z",
+          "completed_at": "2026-12-15T07:19:50Z"
+        },
+        {
+          "name": "Run node mesh-chat-runtime.mjs worker \"$BATCH\" 1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-15T07:19:50Z",
+          "completed_at": "2026-12-15T07:20:00Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-15T07:20:00Z",
+          "completed_at": "2026-12-15T07:20:01Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-15T07:20:01Z",
+          "completed_at": "2026-12-15T07:20:02Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-15T07:20:02Z",
+          "completed_at": "2026-12-15T07:20:02Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-15T07:20:02Z",
+          "completed_at": "2026-12-15T07:20:02Z"
+        }
+      ]
+    },
+    {
+      "id": 152343951228,
+      "run_id": 49486794679,
+      "head_sha": "d71eb2f6214d4e5d64f370d52b05a9c06cc2a08a",
+      "name": "Mesh worker 1 / worker-03",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-15T07:19:37Z",
+      "started_at": "2026-12-15T07:19:39Z",
+      "completed_at": "2026-12-15T07:20:00Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-15T07:19:40Z",
+          "completed_at": "2026-12-15T07:19:41Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-15T07:19:41Z",
+          "completed_at": "2026-12-15T07:19:43Z"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-15T07:19:43Z",
+          "completed_at": "2026-12-15T07:19:43Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-15T07:19:43Z",
+          "completed_at": "2026-12-15T07:19:44Z"
+        },
+        {
+          "name": "Select local authenticated cache roles",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-15T07:19:44Z",
+          "completed_at": "2026-12-15T07:19:44Z"
+        },
+        {
+          "name": "Run ./.github/actions/stage26-cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-15T07:19:44Z",
+          "completed_at": "2026-12-15T07:19:48Z"
+        },
+        {
+          "name": "Run node mesh-chat-runtime.mjs worker \"$BATCH\" 1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-15T07:19:48Z",
+          "completed_at": "2026-12-15T07:19:57Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-15T07:19:57Z",
+          "completed_at": "2026-12-15T07:19:58Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-15T07:19:58Z",
+          "completed_at": "2026-12-15T07:19:58Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-15T07:19:58Z",
+          "completed_at": "2026-12-15T07:19:58Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-15T07:19:58Z",
+          "completed_at": "2026-12-15T07:19:58Z"
+        }
+      ]
+    },
+    {
+      "id": 152343951235,
+      "run_id": 49486794679,
+      "head_sha": "d71eb2f6214d4e5d64f370d52b05a9c06cc2a08a",
+      "name": "Mesh worker 1 / worker-07",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-15T07:19:37Z",
+      "started_at": "2026-12-15T07:19:39Z",
+      "completed_at": "2026-12-15T07:20:03Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-15T07:19:39Z",
+          "completed_at": "2026-12-15T07:19:40Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-15T07:19:40Z",
+          "completed_at": "2026-12-15T07:19:42Z"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-15T07:19:42Z",
+          "completed_at": "2026-12-15T07:19:43Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-15T07:19:43Z",
+          "completed_at": "2026-12-15T07:19:44Z"
+        },
+        {
+          "name": "Select local authenticated cache roles",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-15T07:19:44Z",
+          "completed_at": "2026-12-15T07:19:44Z"
+        },
+        {
+          "name": "Run ./.github/actions/stage26-cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-15T07:19:44Z",
+          "completed_at": "2026-12-15T07:19:47Z"
+        },
+        {
+          "name": "Run node mesh-chat-runtime.mjs worker \"$BATCH\" 1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-15T07:19:47Z",
+          "completed_at": "2026-12-15T07:20:01Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-15T07:20:01Z",
+          "completed_at": "2026-12-15T07:20:02Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-15T07:20:02Z",
+          "completed_at": "2026-12-15T07:20:02Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-15T07:20:02Z",
+          "completed_at": "2026-12-15T07:20:02Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-15T07:20:02Z",
+          "completed_at": "2026-12-15T07:20:02Z"
+        }
+      ]
+    },
+    {
+      "id": 152343951270,
+      "run_id": 49486794679,
+      "head_sha": "d71eb2f6214d4e5d64f370d52b05a9c06cc2a08a",
+      "name": "Mesh worker 1 / worker-09",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-15T07:19:37Z",
+      "started_at": "2026-12-15T07:19:39Z",
+      "completed_at": "2026-12-15T07:20:09Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-15T07:19:39Z",
+          "completed_at": "2026-12-15T07:19:41Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-15T07:19:41Z",
+          "completed_at": "2026-12-15T07:19:42Z"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-15T07:19:42Z",
+          "completed_at": "2026-12-15T07:19:43Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-15T07:19:43Z",
+          "completed_at": "2026-12-15T07:19:43Z"
+        },
+        {
+          "name": "Select local authenticated cache roles",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-15T07:19:43Z",
+          "completed_at": "2026-12-15T07:19:43Z"
+        },
+        {
+          "name": "Run ./.github/actions/stage26-cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-15T07:19:43Z",
+          "completed_at": "2026-12-15T07:19:49Z"
+        },
+        {
+          "name": "Run node mesh-chat-runtime.mjs worker \"$BATCH\" 1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-15T07:19:49Z",
+          "completed_at": "2026-12-15T07:20:07Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-15T07:20:07Z",
+          "completed_at": "2026-12-15T07:20:08Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-15T07:20:08Z",
+          "completed_at": "2026-12-15T07:20:08Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-15T07:20:08Z",
+          "completed_at": "2026-12-15T07:20:08Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-15T07:20:08Z",
+          "completed_at": "2026-12-15T07:20:08Z"
+        }
+      ]
+    },
+    {
+      "id": 152343953841,
+      "run_id": 49486794679,
+      "head_sha": "d71eb2f6214d4e5d64f370d52b05a9c06cc2a08a",
+      "name": "Unbatched control / ${{ matrix.slot }}",
+      "status": "completed",
+      "conclusion": "skipped",
+      "created_at": "2026-12-15T07:19:37Z",
+      "started_at": "2026-12-15T07:19:37Z",
+      "completed_at": "2026-12-15T07:19:37Z",
+      "steps": []
+    },
+    {
+      "id": 152344644026,
+      "run_id": 49486794679,
+      "head_sha": "d71eb2f6214d4e5d64f370d52b05a9c06cc2a08a",
+      "name": "mesh-retry-plan",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-15T07:21:00Z",
+      "started_at": "2026-12-15T07:21:02Z",
+      "completed_at": "2026-12-15T07:21:18Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-15T07:21:03Z",
+          "completed_at": "2026-12-15T07:21:05Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-15T07:21:05Z",
+          "completed_at": "2026-12-15T07:21:09Z"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-15T07:21:09Z",
+          "completed_at": "2026-12-15T07:21:13Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-15T07:21:13Z",
+          "completed_at": "2026-12-15T07:21:13Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-15T07:21:13Z",
+          "completed_at": "2026-12-15T07:21:14Z"
+        },
+        {
+          "name": "Run node mesh-chat-runtime.mjs retry-plan",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-15T07:21:14Z",
+          "completed_at": "2026-12-15T07:21:15Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-15T07:21:15Z",
+          "completed_at": "2026-12-15T07:21:16Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-15T07:21:16Z",
+          "completed_at": "2026-12-15T07:21:16Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-15T07:21:16Z",
+          "completed_at": "2026-12-15T07:21:16Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-15T07:21:16Z",
+          "completed_at": "2026-12-15T07:21:16Z"
+        }
+      ]
+    },
+    {
+      "id": 152344794011,
+      "run_id": 49486794679,
+      "head_sha": "d71eb2f6214d4e5d64f370d52b05a9c06cc2a08a",
+      "name": "mesh-accept",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-15T07:21:18Z",
+      "started_at": "2026-12-15T07:21:20Z",
+      "completed_at": "2026-12-15T07:22:08Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-15T07:21:21Z",
+          "completed_at": "2026-12-15T07:21:52Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-15T07:21:52Z",
+          "completed_at": "2026-12-15T07:21:55Z"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-15T07:21:55Z",
+          "completed_at": "2026-12-15T07:21:59Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-15T07:21:59Z",
+          "completed_at": "2026-12-15T07:22:00Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-15T07:22:00Z",
+          "completed_at": "2026-12-15T07:22:02Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-15T07:22:02Z",
+          "completed_at": "2026-12-15T07:22:02Z"
+        },
+        {
+          "name": "Run node mesh-chat-runtime.mjs accept",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-15T07:22:02Z",
+          "completed_at": "2026-12-15T07:22:03Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-15T07:22:03Z",
+          "completed_at": "2026-12-15T07:22:05Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-15T07:22:05Z",
+          "completed_at": "2026-12-15T07:22:05Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-15T07:22:05Z",
+          "completed_at": "2026-12-15T07:22:05Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-15T07:22:05Z",
+          "completed_at": "2026-12-15T07:22:05Z"
+        }
+      ]
+    },
+    {
+      "id": 152344796770,
+      "run_id": 49486794679,
+      "head_sha": "d71eb2f6214d4e5d64f370d52b05a9c06cc2a08a",
+      "name": "Mesh worker 2 / ${{ matrix.job }}",
+      "status": "completed",
+      "conclusion": "skipped",
+      "created_at": "2026-12-15T07:21:18Z",
+      "started_at": "2026-12-15T07:21:18Z",
+      "completed_at": "2026-12-15T07:21:18Z",
+      "steps": []
+    },
+    {
+      "id": 152345199150,
+      "run_id": 49486794679,
+      "head_sha": "d71eb2f6214d4e5d64f370d52b05a9c06cc2a08a",
+      "name": "Semantic peer review / 3",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-15T07:22:08Z",
+      "started_at": "2026-12-15T07:22:10Z",
+      "completed_at": "2026-12-15T07:22:43Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-15T07:22:10Z",
+          "completed_at": "2026-12-15T07:22:11Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-15T07:22:11Z",
+          "completed_at": "2026-12-15T07:22:13Z"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-15T07:22:13Z",
+          "completed_at": "2026-12-15T07:22:13Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-15T07:22:13Z",
+          "completed_at": "2026-12-15T07:22:14Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-15T07:22:14Z",
+          "completed_at": "2026-12-15T07:22:14Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-15T07:22:14Z",
+          "completed_at": "2026-12-15T07:22:15Z"
+        },
+        {
+          "name": "Select local authenticated cache roles",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-15T07:22:15Z",
+          "completed_at": "2026-12-15T07:22:15Z"
+        },
+        {
+          "name": "Run ./.github/actions/stage26-cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-15T07:22:15Z",
+          "completed_at": "2026-12-15T07:22:19Z"
+        },
+        {
+          "name": "Run node mesh-chat-runtime.mjs review \"$SLOT\"",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-15T07:22:19Z",
+          "completed_at": "2026-12-15T07:22:41Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-15T07:22:41Z",
+          "completed_at": "2026-12-15T07:22:41Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-15T07:22:41Z",
+          "completed_at": "2026-12-15T07:22:42Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-15T07:22:42Z",
+          "completed_at": "2026-12-15T07:22:42Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-15T07:22:42Z",
+          "completed_at": "2026-12-15T07:22:42Z"
+        }
+      ]
+    },
+    {
+      "id": 152345199188,
+      "run_id": 49486794679,
+      "head_sha": "d71eb2f6214d4e5d64f370d52b05a9c06cc2a08a",
+      "name": "Semantic peer review / 2",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-15T07:22:08Z",
+      "started_at": "2026-12-15T07:22:14Z",
+      "completed_at": "2026-12-15T07:22:48Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-15T07:22:15Z",
+          "completed_at": "2026-12-15T07:22:17Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-15T07:22:17Z",
+          "completed_at": "2026-12-15T07:22:18Z"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-15T07:22:18Z",
+          "completed_at": "2026-12-15T07:22:22Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-15T07:22:22Z",
+          "completed_at": "2026-12-15T07:22:22Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-15T07:22:22Z",
+          "completed_at": "2026-12-15T07:22:23Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-15T07:22:23Z",
+          "completed_at": "2026-12-15T07:22:24Z"
+        },
+        {
+          "name": "Select local authenticated cache roles",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-15T07:22:24Z",
+          "completed_at": "2026-12-15T07:22:24Z"
+        },
+        {
+          "name": "Run ./.github/actions/stage26-cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-15T07:22:24Z",
+          "completed_at": "2026-12-15T07:22:32Z"
+        },
+        {
+          "name": "Run node mesh-chat-runtime.mjs review \"$SLOT\"",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-15T07:22:32Z",
+          "completed_at": "2026-12-15T07:22:44Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-15T07:22:44Z",
+          "completed_at": "2026-12-15T07:22:45Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-15T07:22:45Z",
+          "completed_at": "2026-12-15T07:22:45Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-15T07:22:45Z",
+          "completed_at": "2026-12-15T07:22:45Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-15T07:22:45Z",
+          "completed_at": "2026-12-15T07:22:45Z"
+        }
+      ]
+    },
+    {
+      "id": 152345199289,
+      "run_id": 49486794679,
+      "head_sha": "d71eb2f6214d4e5d64f370d52b05a9c06cc2a08a",
+      "name": "Semantic peer review / 0",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-15T07:22:08Z",
+      "started_at": "2026-12-15T07:22:10Z",
+      "completed_at": "2026-12-15T07:23:13Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-15T07:22:11Z",
+          "completed_at": "2026-12-15T07:22:18Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-15T07:22:18Z",
+          "completed_at": "2026-12-15T07:22:22Z"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-15T07:22:22Z",
+          "completed_at": "2026-12-15T07:22:27Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-15T07:22:27Z",
+          "completed_at": "2026-12-15T07:22:29Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-15T07:22:29Z",
+          "completed_at": "2026-12-15T07:22:30Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-15T07:22:30Z",
+          "completed_at": "2026-12-15T07:22:31Z"
+        },
+        {
+          "name": "Select local authenticated cache roles",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-15T07:22:31Z",
+          "completed_at": "2026-12-15T07:22:32Z"
+        },
+        {
+          "name": "Run ./.github/actions/stage26-cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-15T07:22:32Z",
+          "completed_at": "2026-12-15T07:22:46Z"
+        },
+        {
+          "name": "Run node mesh-chat-runtime.mjs review \"$SLOT\"",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-15T07:22:46Z",
+          "completed_at": "2026-12-15T07:23:08Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-15T07:23:08Z",
+          "completed_at": "2026-12-15T07:23:10Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-15T07:23:10Z",
+          "completed_at": "2026-12-15T07:23:10Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-15T07:23:10Z",
+          "completed_at": "2026-12-15T07:23:10Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-15T07:23:10Z",
+          "completed_at": "2026-12-15T07:23:10Z"
+        }
+      ]
+    },
+    {
+      "id": 152345743811,
+      "run_id": 49486794679,
+      "head_sha": "d71eb2f6214d4e5d64f370d52b05a9c06cc2a08a",
+      "name": "mesh-synthesis",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-15T07:23:14Z",
+      "started_at": "2026-12-15T07:23:15Z",
+      "completed_at": "2026-12-15T07:24:33Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-15T07:23:16Z",
+          "completed_at": "2026-12-15T07:23:17Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-15T07:23:17Z",
+          "completed_at": "2026-12-15T07:23:19Z"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-15T07:23:19Z",
+          "completed_at": "2026-12-15T07:23:20Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-15T07:23:20Z",
+          "completed_at": "2026-12-15T07:23:20Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-15T07:23:20Z",
+          "completed_at": "2026-12-15T07:23:21Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-15T07:23:21Z",
+          "completed_at": "2026-12-15T07:23:21Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-15T07:23:21Z",
+          "completed_at": "2026-12-15T07:23:22Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-15T07:23:22Z",
+          "completed_at": "2026-12-15T07:23:22Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 9,
+          "started_at": "2026-12-15T07:23:22Z",
+          "completed_at": "2026-12-15T07:23:22Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-15T07:23:22Z",
+          "completed_at": "2026-12-15T07:23:23Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-15T07:23:23Z",
+          "completed_at": "2026-12-15T07:23:23Z"
+        },
+        {
+          "name": "Select local authenticated synthesis cache roles",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-15T07:23:23Z",
+          "completed_at": "2026-12-15T07:23:23Z"
+        },
+        {
+          "name": "Run ./.github/actions/stage26-cache",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-15T07:23:23Z",
+          "completed_at": "2026-12-15T07:23:56Z"
+        },
+        {
+          "name": "Run node mesh-chat-runtime.mjs synthesize",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-15T07:23:56Z",
+          "completed_at": "2026-12-15T07:24:30Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-15T07:24:30Z",
+          "completed_at": "2026-12-15T07:24:30Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 16,
+          "started_at": "2026-12-15T07:24:30Z",
+          "completed_at": "2026-12-15T07:24:30Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 17,
+          "started_at": "2026-12-15T07:24:30Z",
+          "completed_at": "2026-12-15T07:24:30Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-15T07:24:30Z",
+          "completed_at": "2026-12-15T07:24:31Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 19,
+          "started_at": "2026-12-15T07:24:31Z",
+          "completed_at": "2026-12-15T07:24:31Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 37,
+          "started_at": "2026-12-15T07:24:31Z",
+          "completed_at": "2026-12-15T07:24:31Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 38,
+          "started_at": "2026-12-15T07:24:31Z",
+          "completed_at": "2026-12-15T07:24:32Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 39,
+          "started_at": "2026-12-15T07:24:32Z",
+          "completed_at": "2026-12-15T07:24:32Z"
+        }
+      ]
+    }
+  ]
+}

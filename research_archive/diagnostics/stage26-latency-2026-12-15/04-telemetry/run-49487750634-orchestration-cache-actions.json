@@ -1,0 +1,2271 @@
+{
+  "run_id": 49487750634,
+  "source": "Actual composite start/end action log markers including duration_ms.",
+  "jobs": [
+    {
+      "job_id": 152346557683,
+      "job_name": "protocol-test",
+      "cache_actions": [],
+      "cache_events": []
+    },
+    {
+      "job_id": 152346670558,
+      "job_name": "mesh-plan",
+      "cache_actions": [
+        {
+          "name": "Runtime fingerprint",
+          "id": "__self.runtime",
+          "started_at": "2026-12-15T07:25:13.6160763Z",
+          "completed_at": "2026-12-15T07:25:13.6927740Z",
+          "outcome": "success",
+          "conclusion": "success",
+          "duration_ms": 76
+        },
+        {
+          "name": "Restore exact Node and Python dependencies",
+          "id": "__self.deps",
+          "started_at": "2026-12-15T07:25:13.6933312Z",
+          "completed_at": "2026-12-15T07:25:16.0792879Z",
+          "outcome": "success",
+          "conclusion": "success",
+          "duration_ms": 2385
+        },
+        {
+          "name": "Install only on dependency miss",
+          "id": "__self.__run",
+          "started_at": "2026-12-15T07:25:16.0796236Z",
+          "completed_at": "2026-12-15T07:25:16.0807526Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Enable cached Python libraries",
+          "id": "__self.__run_2",
+          "started_at": "2026-12-15T07:25:16.0810223Z",
+          "completed_at": "2026-12-15T07:25:16.0978506Z",
+          "outcome": "success",
+          "conclusion": "success",
+          "duration_ms": 16
+        },
+        {
+          "name": "Save exact dependency cache",
+          "id": "__self.__actions_cache",
+          "started_at": "2026-12-15T07:25:16.0981016Z",
+          "completed_at": "2026-12-15T07:25:16.0990121Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Restore embedding weights",
+          "id": "__self.restore_embedding",
+          "started_at": "2026-12-15T07:25:16.0992448Z",
+          "completed_at": "2026-12-15T07:25:17.2323161Z",
+          "outcome": "success",
+          "conclusion": "success",
+          "duration_ms": 1132
+        },
+        {
+          "name": "Record embedding cache hit",
+          "id": "__self.__run_3",
+          "started_at": "2026-12-15T07:25:17.2326211Z",
+          "completed_at": "2026-12-15T07:25:17.2490663Z",
+          "outcome": "success",
+          "conclusion": "success",
+          "duration_ms": 16
+        },
+        {
+          "name": "Save embedding weights",
+          "id": "__self.__actions_cache_2",
+          "started_at": "2026-12-15T07:25:17.2493197Z",
+          "completed_at": "2026-12-15T07:25:17.2498786Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Restore generation weights",
+          "id": "__self.restore_generation",
+          "started_at": "2026-12-15T07:25:17.2501063Z",
+          "completed_at": "2026-12-15T07:25:17.2507628Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Record generation cache hit",
+          "id": "__self.__run_4",
+          "started_at": "2026-12-15T07:25:17.2510153Z",
+          "completed_at": "2026-12-15T07:25:17.2521991Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Save generation weights",
+          "id": "__self.__actions_cache_3",
+          "started_at": "2026-12-15T07:25:17.2524205Z",
+          "completed_at": "2026-12-15T07:25:17.2529761Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Restore coding weights",
+          "id": "__self.restore_coding",
+          "started_at": "2026-12-15T07:25:17.2531985Z",
+          "completed_at": "2026-12-15T07:25:17.2538325Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Record coding cache hit",
+          "id": "__self.__run_5",
+          "started_at": "2026-12-15T07:25:17.2540574Z",
+          "completed_at": "2026-12-15T07:25:17.2545574Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Save coding weights",
+          "id": "__self.__actions_cache_4",
+          "started_at": "2026-12-15T07:25:17.2566411Z",
+          "completed_at": "2026-12-15T07:25:17.2571865Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Restore reasoning weights",
+          "id": "__self.restore_reasoning",
+          "started_at": "2026-12-15T07:25:17.2574149Z",
+          "completed_at": "2026-12-15T07:25:17.2580703Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Record reasoning cache hit",
+          "id": "__self.__run_6",
+          "started_at": "2026-12-15T07:25:17.2582869Z",
+          "completed_at": "2026-12-15T07:25:17.2588129Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Save reasoning weights",
+          "id": "__self.__actions_cache_5",
+          "started_at": "2026-12-15T07:25:17.2590365Z",
+          "completed_at": "2026-12-15T07:25:17.2595026Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Restore math weights",
+          "id": "__self.restore_math",
+          "started_at": "2026-12-15T07:25:17.2597046Z",
+          "completed_at": "2026-12-15T07:25:17.2603406Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Record math cache hit",
+          "id": "__self.__run_7",
+          "started_at": "2026-12-15T07:25:17.2605481Z",
+          "completed_at": "2026-12-15T07:25:17.2610724Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Save math weights",
+          "id": "__self.__actions_cache_6",
+          "started_at": "2026-12-15T07:25:17.2612740Z",
+          "completed_at": "2026-12-15T07:25:17.2617172Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Restore isolated Cortex weights and engine",
+          "id": "__self.restore_cortex",
+          "started_at": "2026-12-15T07:25:17.2619706Z",
+          "completed_at": "2026-12-15T07:25:17.2623953Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Record Cortex cache hit",
+          "id": "__self.__run_8",
+          "started_at": "2026-12-15T07:25:17.2625966Z",
+          "completed_at": "2026-12-15T07:25:17.2631343Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Save isolated Cortex weights and engine",
+          "id": "__self.__actions_cache_7",
+          "started_at": "2026-12-15T07:25:17.2633510Z",
+          "completed_at": "2026-12-15T07:25:17.2638971Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Runtime fingerprint",
+          "id": "__self_2.runtime",
+          "started_at": "2026-12-15T07:25:22.9116883Z",
+          "completed_at": "2026-12-15T07:25:22.9807081Z",
+          "outcome": "success",
+          "conclusion": "success",
+          "duration_ms": 68
+        },
+        {
+          "name": "Restore exact Node and Python dependencies",
+          "id": "__self_2.deps",
+          "started_at": "2026-12-15T07:25:22.9810040Z",
+          "completed_at": "2026-12-15T07:25:22.9814642Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Install only on dependency miss",
+          "id": "__self_2.__run",
+          "started_at": "2026-12-15T07:25:22.9816709Z",
+          "completed_at": "2026-12-15T07:25:22.9821489Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Enable cached Python libraries",
+          "id": "__self_2.__run_2",
+          "started_at": "2026-12-15T07:25:22.9823566Z",
+          "completed_at": "2026-12-15T07:25:22.9827419Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Save exact dependency cache",
+          "id": "__self_2.__actions_cache",
+          "started_at": "2026-12-15T07:25:22.9829828Z",
+          "completed_at": "2026-12-15T07:25:22.9834204Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Restore embedding weights",
+          "id": "__self_2.restore_embedding",
+          "started_at": "2026-12-15T07:25:22.9836327Z",
+          "completed_at": "2026-12-15T07:25:22.9842914Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Record embedding cache hit",
+          "id": "__self_2.__run_3",
+          "started_at": "2026-12-15T07:25:22.9845067Z",
+          "completed_at": "2026-12-15T07:25:22.9850553Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Save embedding weights",
+          "id": "__self_2.__actions_cache_2",
+          "started_at": "2026-12-15T07:25:22.9852619Z",
+          "completed_at": "2026-12-15T07:25:22.9860236Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Restore generation weights",
+          "id": "__self_2.restore_generation",
+          "started_at": "2026-12-15T07:25:22.9863717Z",
+          "completed_at": "2026-12-15T07:25:24.9278469Z",
+          "outcome": "success",
+          "conclusion": "success",
+          "duration_ms": 1941
+        },
+        {
+          "name": "Record generation cache hit",
+          "id": "__self_2.__run_4",
+          "started_at": "2026-12-15T07:25:24.9281521Z",
+          "completed_at": "2026-12-15T07:25:24.9429610Z",
+          "outcome": "success",
+          "conclusion": "success",
+          "duration_ms": 14
+        },
+        {
+          "name": "Save generation weights",
+          "id": "__self_2.__actions_cache_3",
+          "started_at": "2026-12-15T07:25:24.9431933Z",
+          "completed_at": "2026-12-15T07:25:24.9437178Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Restore coding weights",
+          "id": "__self_2.restore_coding",
+          "started_at": "2026-12-15T07:25:24.9439858Z",
+          "completed_at": "2026-12-15T07:25:30.5037509Z",
+          "outcome": "success",
+          "conclusion": "success",
+          "duration_ms": 5559
+        },
+        {
+          "name": "Record coding cache hit",
+          "id": "__self_2.__run_5",
+          "started_at": "2026-12-15T07:25:30.5040797Z",
+          "completed_at": "2026-12-15T07:25:30.5448295Z",
+          "outcome": "success",
+          "conclusion": "success",
+          "duration_ms": 40
+        },
+        {
+          "name": "Save coding weights",
+          "id": "__self_2.__actions_cache_4",
+          "started_at": "2026-12-15T07:25:30.5450706Z",
+          "completed_at": "2026-12-15T07:25:30.5455887Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Restore reasoning weights",
+          "id": "__self_2.restore_reasoning",
+          "started_at": "2026-12-15T07:25:30.5458393Z",
+          "completed_at": "2026-12-15T07:25:30.5464769Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Record reasoning cache hit",
+          "id": "__self_2.__run_6",
+          "started_at": "2026-12-15T07:25:30.5467014Z",
+          "completed_at": "2026-12-15T07:25:30.5472489Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Save reasoning weights",
+          "id": "__self_2.__actions_cache_5",
+          "started_at": "2026-12-15T07:25:30.5474630Z",
+          "completed_at": "2026-12-15T07:25:30.5479854Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Restore math weights",
+          "id": "__self_2.restore_math",
+          "started_at": "2026-12-15T07:25:30.5482020Z",
+          "completed_at": "2026-12-15T07:25:30.5488817Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Record math cache hit",
+          "id": "__self_2.__run_7",
+          "started_at": "2026-12-15T07:25:30.5490966Z",
+          "completed_at": "2026-12-15T07:25:30.5496040Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Save math weights",
+          "id": "__self_2.__actions_cache_6",
+          "started_at": "2026-12-15T07:25:30.5498357Z",
+          "completed_at": "2026-12-15T07:25:30.5503009Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Restore isolated Cortex weights and engine",
+          "id": "__self_2.restore_cortex",
+          "started_at": "2026-12-15T07:25:30.5505200Z",
+          "completed_at": "2026-12-15T07:25:30.5509722Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Record Cortex cache hit",
+          "id": "__self_2.__run_8",
+          "started_at": "2026-12-15T07:25:30.5511854Z",
+          "completed_at": "2026-12-15T07:25:30.5516915Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Save isolated Cortex weights and engine",
+          "id": "__self_2.__actions_cache_7",
+          "started_at": "2026-12-15T07:25:30.5519352Z",
+          "completed_at": "2026-12-15T07:25:30.5523930Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Runtime fingerprint",
+          "id": "__self_3.runtime",
+          "started_at": "2026-12-15T07:25:32.2863710Z",
+          "completed_at": "2026-12-15T07:25:32.3555459Z",
+          "outcome": "success",
+          "conclusion": "success",
+          "duration_ms": 69
+        },
+        {
+          "name": "Restore exact Node and Python dependencies",
+          "id": "__self_3.deps",
+          "started_at": "2026-12-15T07:25:32.3571175Z",
+          "completed_at": "2026-12-15T07:25:32.3576326Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Install only on dependency miss",
+          "id": "__self_3.__run",
+          "started_at": "2026-12-15T07:25:32.3579122Z",
+          "completed_at": "2026-12-15T07:25:32.3583751Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Enable cached Python libraries",
+          "id": "__self_3.__run_2",
+          "started_at": "2026-12-15T07:25:32.3585865Z",
+          "completed_at": "2026-12-15T07:25:32.3590152Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Save exact dependency cache",
+          "id": "__self_3.__actions_cache",
+          "started_at": "2026-12-15T07:25:32.3592461Z",
+          "completed_at": "2026-12-15T07:25:32.3598325Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Restore embedding weights",
+          "id": "__self_3.restore_embedding",
+          "started_at": "2026-12-15T07:25:32.3600694Z",
+          "completed_at": "2026-12-15T07:25:32.3605148Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Record embedding cache hit",
+          "id": "__self_3.__run_3",
+          "started_at": "2026-12-15T07:25:32.3607228Z",
+          "completed_at": "2026-12-15T07:25:32.3613075Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Save embedding weights",
+          "id": "__self_3.__actions_cache_2",
+          "started_at": "2026-12-15T07:25:32.3615189Z",
+          "completed_at": "2026-12-15T07:25:32.3625000Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Restore generation weights",
+          "id": "__self_3.restore_generation",
+          "started_at": "2026-12-15T07:25:32.3627225Z",
+          "completed_at": "2026-12-15T07:25:32.3632016Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Record generation cache hit",
+          "id": "__self_3.__run_4",
+          "started_at": "2026-12-15T07:25:32.3634206Z",
+          "completed_at": "2026-12-15T07:25:32.3639628Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Save generation weights",
+          "id": "__self_3.__actions_cache_3",
+          "started_at": "2026-12-15T07:25:32.3641685Z",
+          "completed_at": "2026-12-15T07:25:32.3649917Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Restore coding weights",
+          "id": "__self_3.restore_coding",
+          "started_at": "2026-12-15T07:25:32.3652091Z",
+          "completed_at": "2026-12-15T07:25:32.3656367Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Record coding cache hit",
+          "id": "__self_3.__run_5",
+          "started_at": "2026-12-15T07:25:32.3658737Z",
+          "completed_at": "2026-12-15T07:25:32.3663742Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Save coding weights",
+          "id": "__self_3.__actions_cache_4",
+          "started_at": "2026-12-15T07:25:32.3665755Z",
+          "completed_at": "2026-12-15T07:25:32.3673510Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Restore reasoning weights",
+          "id": "__self_3.restore_reasoning",
+          "started_at": "2026-12-15T07:25:32.3675634Z",
+          "completed_at": "2026-12-15T07:25:32.3680245Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Record reasoning cache hit",
+          "id": "__self_3.__run_6",
+          "started_at": "2026-12-15T07:25:32.3682381Z",
+          "completed_at": "2026-12-15T07:25:32.3687319Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Save reasoning weights",
+          "id": "__self_3.__actions_cache_5",
+          "started_at": "2026-12-15T07:25:32.3689727Z",
+          "completed_at": "2026-12-15T07:25:32.3696014Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Restore math weights",
+          "id": "__self_3.restore_math",
+          "started_at": "2026-12-15T07:25:32.3698315Z",
+          "completed_at": "2026-12-15T07:25:32.3702578Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Record math cache hit",
+          "id": "__self_3.__run_7",
+          "started_at": "2026-12-15T07:25:32.3704610Z",
+          "completed_at": "2026-12-15T07:25:32.3709842Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Save math weights",
+          "id": "__self_3.__actions_cache_6",
+          "started_at": "2026-12-15T07:25:32.3711882Z",
+          "completed_at": "2026-12-15T07:25:32.3718409Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Restore isolated Cortex weights and engine",
+          "id": "__self_3.restore_cortex",
+          "started_at": "2026-12-15T07:25:32.3720681Z",
+          "completed_at": "2026-12-15T07:25:32.3724868Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Record Cortex cache hit",
+          "id": "__self_3.__run_8",
+          "started_at": "2026-12-15T07:25:32.3726892Z",
+          "completed_at": "2026-12-15T07:25:32.3740723Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Save isolated Cortex weights and engine",
+          "id": "__self_3.__actions_cache_7",
+          "started_at": "2026-12-15T07:25:32.3742980Z",
+          "completed_at": "2026-12-15T07:25:32.3747401Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        }
+      ],
+      "cache_events": [
+        {
+          "timestamp": "2026-12-15T07:25:14.0357526Z",
+          "event": "Cache hit for: nm26-deps-v1-Linux-X64-127-3.12-24.04-42d540a60874ffcb276e0c5c8351146634fd0d76380f7bcd6ea2cdee1f31dbfd"
+        },
+        {
+          "timestamp": "2026-12-15T07:25:15.2750539Z",
+          "event": "Cache Size: ~114 MB (119585862 B)"
+        },
+        {
+          "timestamp": "2026-12-15T07:25:16.0437063Z",
+          "event": "Cache restored successfully"
+        },
+        {
+          "timestamp": "2026-12-15T07:25:16.0669139Z",
+          "event": "Cache restored from key: nm26-deps-v1-Linux-X64-127-3.12-24.04-42d540a60874ffcb276e0c5c8351146634fd0d76380f7bcd6ea2cdee1f31dbfd"
+        },
+        {
+          "timestamp": "2026-12-15T07:25:16.4529088Z",
+          "event": "Cache hit for: nm26-model-v1-embedding-Linux-X64-cf3ce8d6938bed33f220a00bdf1f04fd9fa355c090c3212fd13c44b462726c35"
+        },
+        {
+          "timestamp": "2026-12-15T07:25:17.1641413Z",
+          "event": "Cache Size: ~15 MB (16014491 B)"
+        },
+        {
+          "timestamp": "2026-12-15T07:25:17.2132236Z",
+          "event": "Cache restored successfully"
+        },
+        {
+          "timestamp": "2026-12-15T07:25:17.2215693Z",
+          "event": "Cache restored from key: nm26-model-v1-embedding-Linux-X64-cf3ce8d6938bed33f220a00bdf1f04fd9fa355c090c3212fd13c44b462726c35"
+        },
+        {
+          "timestamp": "2026-12-15T07:25:23.3376399Z",
+          "event": "Cache hit for: nm26-model-v1-generation-Linux-X64-cf3ce8d6938bed33f220a00bdf1f04fd9fa355c090c3212fd13c44b462726c35"
+        },
+        {
+          "timestamp": "2026-12-15T07:25:24.5415017Z",
+          "event": "Cache Size: ~104 MB (109032659 B)"
+        },
+        {
+          "timestamp": "2026-12-15T07:25:24.8951999Z",
+          "event": "Cache restored successfully"
+        },
+        {
+          "timestamp": "2026-12-15T07:25:24.9080750Z",
+          "event": "Cache restored from key: nm26-model-v1-generation-Linux-X64-cf3ce8d6938bed33f220a00bdf1f04fd9fa355c090c3212fd13c44b462726c35"
+        },
+        {
+          "timestamp": "2026-12-15T07:25:25.2682343Z",
+          "event": "Cache hit for: nm26-model-v1-coding-Linux-X64-126286b21e17b11b25b3f644b90f66a31e23c9f82a9b3ad33cb0386d118ca4b3"
+        },
+        {
+          "timestamp": "2026-12-15T07:25:28.7002171Z",
+          "event": "Cache Size: ~490 MB (513422486 B)"
+        },
+        {
+          "timestamp": "2026-12-15T07:25:30.3379157Z",
+          "event": "Cache restored successfully"
+        },
+        {
+          "timestamp": "2026-12-15T07:25:30.4892098Z",
+          "event": "Cache restored from key: nm26-model-v1-coding-Linux-X64-126286b21e17b11b25b3f644b90f66a31e23c9f82a9b3ad33cb0386d118ca4b3"
+        }
+      ]
+    },
+    {
+      "job_id": 152346925387,
+      "job_name": "cortex-baseline",
+      "cache_actions": [
+        {
+          "name": "Runtime fingerprint",
+          "id": "__self.runtime",
+          "started_at": "2026-12-15T07:25:52.4380104Z",
+          "completed_at": "2026-12-15T07:25:53.2166494Z",
+          "outcome": "success",
+          "conclusion": "success",
+          "duration_ms": 778
+        },
+        {
+          "name": "Restore exact Node and Python dependencies",
+          "id": "__self.deps",
+          "started_at": "2026-12-15T07:25:53.2170625Z",
+          "completed_at": "2026-12-15T07:25:54.5375643Z",
+          "outcome": "success",
+          "conclusion": "success",
+          "duration_ms": 1320
+        },
+        {
+          "name": "Install only on dependency miss",
+          "id": "__self.__run",
+          "started_at": "2026-12-15T07:25:54.5378022Z",
+          "completed_at": "2026-12-15T07:25:54.5386424Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Enable cached Python libraries",
+          "id": "__self.__run_2",
+          "started_at": "2026-12-15T07:25:54.5388715Z",
+          "completed_at": "2026-12-15T07:25:54.5492678Z",
+          "outcome": "success",
+          "conclusion": "success",
+          "duration_ms": 10
+        },
+        {
+          "name": "Save exact dependency cache",
+          "id": "__self.__actions_cache",
+          "started_at": "2026-12-15T07:25:54.5494698Z",
+          "completed_at": "2026-12-15T07:25:54.5500292Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Restore embedding weights",
+          "id": "__self.restore_embedding",
+          "started_at": "2026-12-15T07:25:54.5502075Z",
+          "completed_at": "2026-12-15T07:25:54.9650655Z",
+          "outcome": "success",
+          "conclusion": "success",
+          "duration_ms": 414
+        },
+        {
+          "name": "Record embedding cache hit",
+          "id": "__self.__run_3",
+          "started_at": "2026-12-15T07:25:54.9653222Z",
+          "completed_at": "2026-12-15T07:25:54.9753180Z",
+          "outcome": "success",
+          "conclusion": "success",
+          "duration_ms": 9
+        },
+        {
+          "name": "Save embedding weights",
+          "id": "__self.__actions_cache_2",
+          "started_at": "2026-12-15T07:25:54.9755241Z",
+          "completed_at": "2026-12-15T07:25:54.9760107Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Restore generation weights",
+          "id": "__self.restore_generation",
+          "started_at": "2026-12-15T07:25:54.9762242Z",
+          "completed_at": "2026-12-15T07:25:54.9768034Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Record generation cache hit",
+          "id": "__self.__run_4",
+          "started_at": "2026-12-15T07:25:54.9770027Z",
+          "completed_at": "2026-12-15T07:25:54.9778982Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Save generation weights",
+          "id": "__self.__actions_cache_3",
+          "started_at": "2026-12-15T07:25:54.9780810Z",
+          "completed_at": "2026-12-15T07:25:54.9785104Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Restore coding weights",
+          "id": "__self.restore_coding",
+          "started_at": "2026-12-15T07:25:54.9786665Z",
+          "completed_at": "2026-12-15T07:25:54.9791925Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Record coding cache hit",
+          "id": "__self.__run_5",
+          "started_at": "2026-12-15T07:25:54.9793598Z",
+          "completed_at": "2026-12-15T07:25:54.9797790Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Save coding weights",
+          "id": "__self.__actions_cache_4",
+          "started_at": "2026-12-15T07:25:54.9799855Z",
+          "completed_at": "2026-12-15T07:25:54.9803732Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Restore reasoning weights",
+          "id": "__self.restore_reasoning",
+          "started_at": "2026-12-15T07:25:54.9805919Z",
+          "completed_at": "2026-12-15T07:25:54.9811237Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Record reasoning cache hit",
+          "id": "__self.__run_6",
+          "started_at": "2026-12-15T07:25:54.9933515Z",
+          "completed_at": "2026-12-15T07:25:54.9938701Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Save reasoning weights",
+          "id": "__self.__actions_cache_5",
+          "started_at": "2026-12-15T07:25:54.9940650Z",
+          "completed_at": "2026-12-15T07:25:54.9944584Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Restore math weights",
+          "id": "__self.restore_math",
+          "started_at": "2026-12-15T07:25:54.9946518Z",
+          "completed_at": "2026-12-15T07:25:54.9951849Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Record math cache hit",
+          "id": "__self.__run_7",
+          "started_at": "2026-12-15T07:25:54.9953641Z",
+          "completed_at": "2026-12-15T07:25:54.9956807Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Save math weights",
+          "id": "__self.__actions_cache_6",
+          "started_at": "2026-12-15T07:25:54.9957983Z",
+          "completed_at": "2026-12-15T07:25:54.9961145Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Restore isolated Cortex weights and engine",
+          "id": "__self.restore_cortex",
+          "started_at": "2026-12-15T07:25:54.9962548Z",
+          "completed_at": "2026-12-15T07:26:16.5727525Z",
+          "outcome": "success",
+          "conclusion": "success",
+          "duration_ms": 21576
+        },
+        {
+          "name": "Record Cortex cache hit",
+          "id": "__self.__run_8",
+          "started_at": "2026-12-15T07:26:16.5729826Z",
+          "completed_at": "2026-12-15T07:26:16.5925263Z",
+          "outcome": "success",
+          "conclusion": "success",
+          "duration_ms": 19
+        },
+        {
+          "name": "Save isolated Cortex weights and engine",
+          "id": "__self.__actions_cache_7",
+          "started_at": "2026-12-15T07:26:16.5927468Z",
+          "completed_at": "2026-12-15T07:26:16.5933144Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Runtime fingerprint",
+          "id": "__self_2.runtime",
+          "started_at": "2026-12-15T07:26:45.4835476Z",
+          "completed_at": "2026-12-15T07:26:45.5335599Z",
+          "outcome": "success",
+          "conclusion": "success",
+          "duration_ms": 49
+        },
+        {
+          "name": "Restore exact Node and Python dependencies",
+          "id": "__self_2.deps",
+          "started_at": "2026-12-15T07:26:45.5337924Z",
+          "completed_at": "2026-12-15T07:26:45.5342281Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Install only on dependency miss",
+          "id": "__self_2.__run",
+          "started_at": "2026-12-15T07:26:45.5344221Z",
+          "completed_at": "2026-12-15T07:26:45.5348020Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Enable cached Python libraries",
+          "id": "__self_2.__run_2",
+          "started_at": "2026-12-15T07:26:45.5350414Z",
+          "completed_at": "2026-12-15T07:26:45.5354006Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Save exact dependency cache",
+          "id": "__self_2.__actions_cache",
+          "started_at": "2026-12-15T07:26:45.5355987Z",
+          "completed_at": "2026-12-15T07:26:45.5360418Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Restore embedding weights",
+          "id": "__self_2.restore_embedding",
+          "started_at": "2026-12-15T07:26:45.5362504Z",
+          "completed_at": "2026-12-15T07:26:45.5366907Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Record embedding cache hit",
+          "id": "__self_2.__run_3",
+          "started_at": "2026-12-15T07:26:45.5369282Z",
+          "completed_at": "2026-12-15T07:26:45.5373935Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Save embedding weights",
+          "id": "__self_2.__actions_cache_2",
+          "started_at": "2026-12-15T07:26:45.5375911Z",
+          "completed_at": "2026-12-15T07:26:45.5382093Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Restore generation weights",
+          "id": "__self_2.restore_generation",
+          "started_at": "2026-12-15T07:26:45.5384202Z",
+          "completed_at": "2026-12-15T07:26:45.5388396Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Record generation cache hit",
+          "id": "__self_2.__run_4",
+          "started_at": "2026-12-15T07:26:45.5390325Z",
+          "completed_at": "2026-12-15T07:26:45.5394862Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Save generation weights",
+          "id": "__self_2.__actions_cache_3",
+          "started_at": "2026-12-15T07:26:45.5396770Z",
+          "completed_at": "2026-12-15T07:26:45.5402659Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Restore coding weights",
+          "id": "__self_2.restore_coding",
+          "started_at": "2026-12-15T07:26:45.5404886Z",
+          "completed_at": "2026-12-15T07:26:45.5409070Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Record coding cache hit",
+          "id": "__self_2.__run_5",
+          "started_at": "2026-12-15T07:26:45.5410974Z",
+          "completed_at": "2026-12-15T07:26:45.5415209Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Save coding weights",
+          "id": "__self_2.__actions_cache_4",
+          "started_at": "2026-12-15T07:26:45.5416992Z",
+          "completed_at": "2026-12-15T07:26:45.5423023Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Restore reasoning weights",
+          "id": "__self_2.restore_reasoning",
+          "started_at": "2026-12-15T07:26:45.5425005Z",
+          "completed_at": "2026-12-15T07:26:45.5429223Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Record reasoning cache hit",
+          "id": "__self_2.__run_6",
+          "started_at": "2026-12-15T07:26:45.5431125Z",
+          "completed_at": "2026-12-15T07:26:45.5435467Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Save reasoning weights",
+          "id": "__self_2.__actions_cache_5",
+          "started_at": "2026-12-15T07:26:45.5437254Z",
+          "completed_at": "2026-12-15T07:26:45.5442879Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Restore math weights",
+          "id": "__self_2.restore_math",
+          "started_at": "2026-12-15T07:26:45.5444751Z",
+          "completed_at": "2026-12-15T07:26:45.5448622Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Record math cache hit",
+          "id": "__self_2.__run_7",
+          "started_at": "2026-12-15T07:26:45.5450488Z",
+          "completed_at": "2026-12-15T07:26:45.5454571Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Save math weights",
+          "id": "__self_2.__actions_cache_6",
+          "started_at": "2026-12-15T07:26:45.5456344Z",
+          "completed_at": "2026-12-15T07:26:45.5461836Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Restore isolated Cortex weights and engine",
+          "id": "__self_2.restore_cortex",
+          "started_at": "2026-12-15T07:26:45.5463841Z",
+          "completed_at": "2026-12-15T07:26:45.5468759Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Record Cortex cache hit",
+          "id": "__self_2.__run_8",
+          "started_at": "2026-12-15T07:26:45.5470732Z",
+          "completed_at": "2026-12-15T07:26:45.5475062Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Save isolated Cortex weights and engine",
+          "id": "__self_2.__actions_cache_7",
+          "started_at": "2026-12-15T07:26:45.5477037Z",
+          "completed_at": "2026-12-15T07:26:45.5483805Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        }
+      ],
+      "cache_events": [
+        {
+          "timestamp": "2026-12-15T07:25:53.4161974Z",
+          "event": "Cache hit for: nm26-deps-v1-Linux-X64-127-3.12-24.04-42d540a60874ffcb276e0c5c8351146634fd0d76380f7bcd6ea2cdee1f31dbfd"
+        },
+        {
+          "timestamp": "2026-12-15T07:25:53.8488964Z",
+          "event": "Cache Size: ~114 MB (119585862 B)"
+        },
+        {
+          "timestamp": "2026-12-15T07:25:54.2827864Z",
+          "event": "Cache restored successfully"
+        },
+        {
+          "timestamp": "2026-12-15T07:25:54.5274641Z",
+          "event": "Cache restored from key: nm26-deps-v1-Linux-X64-127-3.12-24.04-42d540a60874ffcb276e0c5c8351146634fd0d76380f7bcd6ea2cdee1f31dbfd"
+        },
+        {
+          "timestamp": "2026-12-15T07:25:54.7399942Z",
+          "event": "Cache hit for: nm26-model-v1-embedding-Linux-X64-cf3ce8d6938bed33f220a00bdf1f04fd9fa355c090c3212fd13c44b462726c35"
+        },
+        {
+          "timestamp": "2026-12-15T07:25:54.9250101Z",
+          "event": "Cache Size: ~15 MB (16014491 B)"
+        },
+        {
+          "timestamp": "2026-12-15T07:25:54.9532353Z",
+          "event": "Cache restored successfully"
+        },
+        {
+          "timestamp": "2026-12-15T07:25:54.9594375Z",
+          "event": "Cache restored from key: nm26-model-v1-embedding-Linux-X64-cf3ce8d6938bed33f220a00bdf1f04fd9fa355c090c3212fd13c44b462726c35"
+        },
+        {
+          "timestamp": "2026-12-15T07:25:55.1851631Z",
+          "event": "Cache hit for: nm26-cortex-v1-Linux-X64-f9e1d8207f124884100df29e0a484d32cf7f9c513a264a5773b608052458ca32"
+        },
+        {
+          "timestamp": "2026-12-15T07:26:06.6382233Z",
+          "event": "Cache Size: ~2820 MB (2957473504 B)"
+        },
+        {
+          "timestamp": "2026-12-15T07:26:16.4718617Z",
+          "event": "Cache restored successfully"
+        },
+        {
+          "timestamp": "2026-12-15T07:26:16.5641535Z",
+          "event": "Cache restored from key: nm26-cortex-v1-Linux-X64-f9e1d8207f124884100df29e0a484d32cf7f9c513a264a5773b608052458ca32"
+        }
+      ]
+    },
+    {
+      "job_id": 152347354922,
+      "job_name": "mesh-retry-plan",
+      "cache_actions": [],
+      "cache_events": []
+    },
+    {
+      "job_id": 152347531003,
+      "job_name": "mesh-accept",
+      "cache_actions": [],
+      "cache_events": []
+    },
+    {
+      "job_id": 152347669711,
+      "job_name": "Semantic peer review / 2",
+      "cache_actions": [
+        {
+          "name": "Runtime fingerprint",
+          "id": "__self.runtime",
+          "started_at": "2026-12-15T07:27:15.5676294Z",
+          "completed_at": "2026-12-15T07:27:15.6395691Z",
+          "outcome": "success",
+          "conclusion": "success",
+          "duration_ms": 71
+        },
+        {
+          "name": "Restore exact Node and Python dependencies",
+          "id": "__self.deps",
+          "started_at": "2026-12-15T07:27:15.6398514Z",
+          "completed_at": "2026-12-15T07:27:17.6762032Z",
+          "outcome": "success",
+          "conclusion": "success",
+          "duration_ms": 2036
+        },
+        {
+          "name": "Install only on dependency miss",
+          "id": "__self.__run",
+          "started_at": "2026-12-15T07:27:17.6765176Z",
+          "completed_at": "2026-12-15T07:27:17.6774087Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Enable cached Python libraries",
+          "id": "__self.__run_2",
+          "started_at": "2026-12-15T07:27:17.6776167Z",
+          "completed_at": "2026-12-15T07:27:17.6939029Z",
+          "outcome": "success",
+          "conclusion": "success",
+          "duration_ms": 16
+        },
+        {
+          "name": "Save exact dependency cache",
+          "id": "__self.__actions_cache",
+          "started_at": "2026-12-15T07:27:17.6941462Z",
+          "completed_at": "2026-12-15T07:27:17.6947602Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Restore embedding weights",
+          "id": "__self.restore_embedding",
+          "started_at": "2026-12-15T07:27:17.6949616Z",
+          "completed_at": "2026-12-15T07:27:18.4791378Z",
+          "outcome": "success",
+          "conclusion": "success",
+          "duration_ms": 784
+        },
+        {
+          "name": "Record embedding cache hit",
+          "id": "__self.__run_3",
+          "started_at": "2026-12-15T07:27:18.4794419Z",
+          "completed_at": "2026-12-15T07:27:18.4938644Z",
+          "outcome": "success",
+          "conclusion": "success",
+          "duration_ms": 14
+        },
+        {
+          "name": "Save embedding weights",
+          "id": "__self.__actions_cache_2",
+          "started_at": "2026-12-15T07:27:18.4940799Z",
+          "completed_at": "2026-12-15T07:27:18.4945834Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Restore generation weights",
+          "id": "__self.restore_generation",
+          "started_at": "2026-12-15T07:27:18.4948717Z",
+          "completed_at": "2026-12-15T07:27:18.4955068Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Record generation cache hit",
+          "id": "__self.__run_4",
+          "started_at": "2026-12-15T07:27:18.4957133Z",
+          "completed_at": "2026-12-15T07:27:18.4968108Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Save generation weights",
+          "id": "__self.__actions_cache_3",
+          "started_at": "2026-12-15T07:27:18.4970131Z",
+          "completed_at": "2026-12-15T07:27:18.4974877Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Restore coding weights",
+          "id": "__self.restore_coding",
+          "started_at": "2026-12-15T07:27:18.4976860Z",
+          "completed_at": "2026-12-15T07:27:23.0426519Z",
+          "outcome": "success",
+          "conclusion": "success",
+          "duration_ms": 4544
+        },
+        {
+          "name": "Record coding cache hit",
+          "id": "__self.__run_5",
+          "started_at": "2026-12-15T07:27:23.0451432Z",
+          "completed_at": "2026-12-15T07:27:23.0625121Z",
+          "outcome": "success",
+          "conclusion": "success",
+          "duration_ms": 17
+        },
+        {
+          "name": "Save coding weights",
+          "id": "__self.__actions_cache_4",
+          "started_at": "2026-12-15T07:27:23.0627279Z",
+          "completed_at": "2026-12-15T07:27:23.0632306Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Restore reasoning weights",
+          "id": "__self.restore_reasoning",
+          "started_at": "2026-12-15T07:27:23.0634378Z",
+          "completed_at": "2026-12-15T07:27:23.0640692Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Record reasoning cache hit",
+          "id": "__self.__run_6",
+          "started_at": "2026-12-15T07:27:23.0643215Z",
+          "completed_at": "2026-12-15T07:27:23.0647781Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Save reasoning weights",
+          "id": "__self.__actions_cache_5",
+          "started_at": "2026-12-15T07:27:23.0649710Z",
+          "completed_at": "2026-12-15T07:27:23.0654591Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Restore math weights",
+          "id": "__self.restore_math",
+          "started_at": "2026-12-15T07:27:23.0656609Z",
+          "completed_at": "2026-12-15T07:27:23.0662455Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Record math cache hit",
+          "id": "__self.__run_7",
+          "started_at": "2026-12-15T07:27:23.0664421Z",
+          "completed_at": "2026-12-15T07:27:23.0668826Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Save math weights",
+          "id": "__self.__actions_cache_6",
+          "started_at": "2026-12-15T07:27:23.0670804Z",
+          "completed_at": "2026-12-15T07:27:23.0675439Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Restore isolated Cortex weights and engine",
+          "id": "__self.restore_cortex",
+          "started_at": "2026-12-15T07:27:23.0677505Z",
+          "completed_at": "2026-12-15T07:27:23.0681503Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Record Cortex cache hit",
+          "id": "__self.__run_8",
+          "started_at": "2026-12-15T07:27:23.0683672Z",
+          "completed_at": "2026-12-15T07:27:23.0688179Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Save isolated Cortex weights and engine",
+          "id": "__self.__actions_cache_7",
+          "started_at": "2026-12-15T07:27:23.0690115Z",
+          "completed_at": "2026-12-15T07:27:23.0694423Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        }
+      ],
+      "cache_events": [
+        {
+          "timestamp": "2026-12-15T07:27:15.9152560Z",
+          "event": "Cache hit for: nm26-deps-v1-Linux-X64-127-3.12-24.04-42d540a60874ffcb276e0c5c8351146634fd0d76380f7bcd6ea2cdee1f31dbfd"
+        },
+        {
+          "timestamp": "2026-12-15T07:27:16.8166889Z",
+          "event": "Cache Size: ~114 MB (119585862 B)"
+        },
+        {
+          "timestamp": "2026-12-15T07:27:17.6343043Z",
+          "event": "Cache restored successfully"
+        },
+        {
+          "timestamp": "2026-12-15T07:27:17.6559994Z",
+          "event": "Cache restored from key: nm26-deps-v1-Linux-X64-127-3.12-24.04-42d540a60874ffcb276e0c5c8351146634fd0d76380f7bcd6ea2cdee1f31dbfd"
+        },
+        {
+          "timestamp": "2026-12-15T07:27:17.9664058Z",
+          "event": "Cache hit for: nm26-model-v1-embedding-Linux-X64-cf3ce8d6938bed33f220a00bdf1f04fd9fa355c090c3212fd13c44b462726c35"
+        },
+        {
+          "timestamp": "2026-12-15T07:27:18.4156597Z",
+          "event": "Cache Size: ~15 MB (16014491 B)"
+        },
+        {
+          "timestamp": "2026-12-15T07:27:18.4600850Z",
+          "event": "Cache restored successfully"
+        },
+        {
+          "timestamp": "2026-12-15T07:27:18.4684210Z",
+          "event": "Cache restored from key: nm26-model-v1-embedding-Linux-X64-cf3ce8d6938bed33f220a00bdf1f04fd9fa355c090c3212fd13c44b462726c35"
+        },
+        {
+          "timestamp": "2026-12-15T07:27:18.7823484Z",
+          "event": "Cache hit for: nm26-model-v1-coding-Linux-X64-126286b21e17b11b25b3f644b90f66a31e23c9f82a9b3ad33cb0386d118ca4b3"
+        },
+        {
+          "timestamp": "2026-12-15T07:27:21.3848618Z",
+          "event": "Cache Size: ~490 MB (513422486 B)"
+        },
+        {
+          "timestamp": "2026-12-15T07:27:22.9792889Z",
+          "event": "Cache restored successfully"
+        },
+        {
+          "timestamp": "2026-12-15T07:27:23.0077769Z",
+          "event": "Cache restored from key: nm26-model-v1-coding-Linux-X64-126286b21e17b11b25b3f644b90f66a31e23c9f82a9b3ad33cb0386d118ca4b3"
+        }
+      ]
+    },
+    {
+      "job_id": 152347669731,
+      "job_name": "Semantic peer review / 0",
+      "cache_actions": [
+        {
+          "name": "Runtime fingerprint",
+          "id": "__self.runtime",
+          "started_at": "2026-12-15T07:27:14.3288533Z",
+          "completed_at": "2026-12-15T07:27:14.3865820Z",
+          "outcome": "success",
+          "conclusion": "success",
+          "duration_ms": 57
+        },
+        {
+          "name": "Restore exact Node and Python dependencies",
+          "id": "__self.deps",
+          "started_at": "2026-12-15T07:27:14.3868476Z",
+          "completed_at": "2026-12-15T07:27:15.7963919Z",
+          "outcome": "success",
+          "conclusion": "success",
+          "duration_ms": 1409
+        },
+        {
+          "name": "Install only on dependency miss",
+          "id": "__self.__run",
+          "started_at": "2026-12-15T07:27:15.7966811Z",
+          "completed_at": "2026-12-15T07:27:15.7973837Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Enable cached Python libraries",
+          "id": "__self.__run_2",
+          "started_at": "2026-12-15T07:27:15.7975625Z",
+          "completed_at": "2026-12-15T07:27:15.8120292Z",
+          "outcome": "success",
+          "conclusion": "success",
+          "duration_ms": 14
+        },
+        {
+          "name": "Save exact dependency cache",
+          "id": "__self.__actions_cache",
+          "started_at": "2026-12-15T07:27:15.8122019Z",
+          "completed_at": "2026-12-15T07:27:15.8127062Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Restore embedding weights",
+          "id": "__self.restore_embedding",
+          "started_at": "2026-12-15T07:27:15.8128690Z",
+          "completed_at": "2026-12-15T07:27:16.3132518Z",
+          "outcome": "success",
+          "conclusion": "success",
+          "duration_ms": 500
+        },
+        {
+          "name": "Record embedding cache hit",
+          "id": "__self.__run_3",
+          "started_at": "2026-12-15T07:27:16.3134728Z",
+          "completed_at": "2026-12-15T07:27:16.3259290Z",
+          "outcome": "success",
+          "conclusion": "success",
+          "duration_ms": 12
+        },
+        {
+          "name": "Save embedding weights",
+          "id": "__self.__actions_cache_2",
+          "started_at": "2026-12-15T07:27:16.3261094Z",
+          "completed_at": "2026-12-15T07:27:16.3264954Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Restore generation weights",
+          "id": "__self.restore_generation",
+          "started_at": "2026-12-15T07:27:16.3266983Z",
+          "completed_at": "2026-12-15T07:27:16.3271829Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Record generation cache hit",
+          "id": "__self.__run_4",
+          "started_at": "2026-12-15T07:27:16.3273446Z",
+          "completed_at": "2026-12-15T07:27:16.3282454Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Save generation weights",
+          "id": "__self.__actions_cache_3",
+          "started_at": "2026-12-15T07:27:16.3284098Z",
+          "completed_at": "2026-12-15T07:27:16.3287919Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Restore coding weights",
+          "id": "__self.restore_coding",
+          "started_at": "2026-12-15T07:27:16.3289491Z",
+          "completed_at": "2026-12-15T07:27:20.0146681Z",
+          "outcome": "success",
+          "conclusion": "success",
+          "duration_ms": 3685
+        },
+        {
+          "name": "Record coding cache hit",
+          "id": "__self.__run_5",
+          "started_at": "2026-12-15T07:27:20.0150055Z",
+          "completed_at": "2026-12-15T07:27:20.0487576Z",
+          "outcome": "success",
+          "conclusion": "success",
+          "duration_ms": 33
+        },
+        {
+          "name": "Save coding weights",
+          "id": "__self.__actions_cache_4",
+          "started_at": "2026-12-15T07:27:20.0489493Z",
+          "completed_at": "2026-12-15T07:27:20.0493586Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Restore reasoning weights",
+          "id": "__self.restore_reasoning",
+          "started_at": "2026-12-15T07:27:20.0495163Z",
+          "completed_at": "2026-12-15T07:27:20.0500201Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Record reasoning cache hit",
+          "id": "__self.__run_6",
+          "started_at": "2026-12-15T07:27:20.0501753Z",
+          "completed_at": "2026-12-15T07:27:20.0505377Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Save reasoning weights",
+          "id": "__self.__actions_cache_5",
+          "started_at": "2026-12-15T07:27:20.0507044Z",
+          "completed_at": "2026-12-15T07:27:20.0510389Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Restore math weights",
+          "id": "__self.restore_math",
+          "started_at": "2026-12-15T07:27:20.0511864Z",
+          "completed_at": "2026-12-15T07:27:20.0516383Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Record math cache hit",
+          "id": "__self.__run_7",
+          "started_at": "2026-12-15T07:27:20.0517904Z",
+          "completed_at": "2026-12-15T07:27:20.0521423Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Save math weights",
+          "id": "__self.__actions_cache_6",
+          "started_at": "2026-12-15T07:27:20.0522814Z",
+          "completed_at": "2026-12-15T07:27:20.0525974Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Restore isolated Cortex weights and engine",
+          "id": "__self.restore_cortex",
+          "started_at": "2026-12-15T07:27:20.0527754Z",
+          "completed_at": "2026-12-15T07:27:20.0530684Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Record Cortex cache hit",
+          "id": "__self.__run_8",
+          "started_at": "2026-12-15T07:27:20.0532201Z",
+          "completed_at": "2026-12-15T07:27:20.0535856Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Save isolated Cortex weights and engine",
+          "id": "__self.__actions_cache_7",
+          "started_at": "2026-12-15T07:27:20.0537610Z",
+          "completed_at": "2026-12-15T07:27:20.0540789Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        }
+      ],
+      "cache_events": [
+        {
+          "timestamp": "2026-12-15T07:27:14.6012766Z",
+          "event": "Cache hit for: nm26-deps-v1-Linux-X64-127-3.12-24.04-42d540a60874ffcb276e0c5c8351146634fd0d76380f7bcd6ea2cdee1f31dbfd"
+        },
+        {
+          "timestamp": "2026-12-15T07:27:15.1644390Z",
+          "event": "Cache Size: ~114 MB (119585862 B)"
+        },
+        {
+          "timestamp": "2026-12-15T07:27:15.7654472Z",
+          "event": "Cache restored successfully"
+        },
+        {
+          "timestamp": "2026-12-15T07:27:15.7834016Z",
+          "event": "Cache restored from key: nm26-deps-v1-Linux-X64-127-3.12-24.04-42d540a60874ffcb276e0c5c8351146634fd0d76380f7bcd6ea2cdee1f31dbfd"
+        },
+        {
+          "timestamp": "2026-12-15T07:27:16.0267056Z",
+          "event": "Cache hit for: nm26-model-v1-embedding-Linux-X64-cf3ce8d6938bed33f220a00bdf1f04fd9fa355c090c3212fd13c44b462726c35"
+        },
+        {
+          "timestamp": "2026-12-15T07:27:16.2593536Z",
+          "event": "Cache Size: ~15 MB (16014491 B)"
+        },
+        {
+          "timestamp": "2026-12-15T07:27:16.2974408Z",
+          "event": "Cache restored successfully"
+        },
+        {
+          "timestamp": "2026-12-15T07:27:16.3041630Z",
+          "event": "Cache restored from key: nm26-model-v1-embedding-Linux-X64-cf3ce8d6938bed33f220a00bdf1f04fd9fa355c090c3212fd13c44b462726c35"
+        },
+        {
+          "timestamp": "2026-12-15T07:27:16.5405339Z",
+          "event": "Cache hit for: nm26-model-v1-coding-Linux-X64-126286b21e17b11b25b3f644b90f66a31e23c9f82a9b3ad33cb0386d118ca4b3"
+        },
+        {
+          "timestamp": "2026-12-15T07:27:18.5595506Z",
+          "event": "Cache Size: ~490 MB (513422486 B)"
+        },
+        {
+          "timestamp": "2026-12-15T07:27:19.9542656Z",
+          "event": "Cache restored successfully"
+        },
+        {
+          "timestamp": "2026-12-15T07:27:19.9827634Z",
+          "event": "Cache restored from key: nm26-model-v1-coding-Linux-X64-126286b21e17b11b25b3f644b90f66a31e23c9f82a9b3ad33cb0386d118ca4b3"
+        }
+      ]
+    },
+    {
+      "job_id": 152347669777,
+      "job_name": "Semantic peer review / 3",
+      "cache_actions": [
+        {
+          "name": "Runtime fingerprint",
+          "id": "__self.runtime",
+          "started_at": "2026-12-15T07:27:21.5957872Z",
+          "completed_at": "2026-12-15T07:27:21.6633881Z",
+          "outcome": "success",
+          "conclusion": "success",
+          "duration_ms": 67
+        },
+        {
+          "name": "Restore exact Node and Python dependencies",
+          "id": "__self.deps",
+          "started_at": "2026-12-15T07:27:21.6636231Z",
+          "completed_at": "2026-12-15T07:27:24.3561994Z",
+          "outcome": "success",
+          "conclusion": "success",
+          "duration_ms": 2692
+        },
+        {
+          "name": "Install only on dependency miss",
+          "id": "__self.__run",
+          "started_at": "2026-12-15T07:27:24.3565022Z",
+          "completed_at": "2026-12-15T07:27:24.3592896Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Enable cached Python libraries",
+          "id": "__self.__run_2",
+          "started_at": "2026-12-15T07:27:24.3594886Z",
+          "completed_at": "2026-12-15T07:27:24.3721223Z",
+          "outcome": "success",
+          "conclusion": "success",
+          "duration_ms": 12
+        },
+        {
+          "name": "Save exact dependency cache",
+          "id": "__self.__actions_cache",
+          "started_at": "2026-12-15T07:27:24.3723108Z",
+          "completed_at": "2026-12-15T07:27:24.3728120Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Restore embedding weights",
+          "id": "__self.restore_embedding",
+          "started_at": "2026-12-15T07:27:24.3729942Z",
+          "completed_at": "2026-12-15T07:27:25.8270818Z",
+          "outcome": "success",
+          "conclusion": "success",
+          "duration_ms": 1454
+        },
+        {
+          "name": "Record embedding cache hit",
+          "id": "__self.__run_3",
+          "started_at": "2026-12-15T07:27:25.8273136Z",
+          "completed_at": "2026-12-15T07:27:25.8459473Z",
+          "outcome": "success",
+          "conclusion": "success",
+          "duration_ms": 18
+        },
+        {
+          "name": "Save embedding weights",
+          "id": "__self.__actions_cache_2",
+          "started_at": "2026-12-15T07:27:25.8461727Z",
+          "completed_at": "2026-12-15T07:27:25.8466150Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Restore generation weights",
+          "id": "__self.restore_generation",
+          "started_at": "2026-12-15T07:27:25.8467773Z",
+          "completed_at": "2026-12-15T07:27:28.4395854Z",
+          "outcome": "success",
+          "conclusion": "success",
+          "duration_ms": 2592
+        },
+        {
+          "name": "Record generation cache hit",
+          "id": "__self.__run_4",
+          "started_at": "2026-12-15T07:27:28.4398084Z",
+          "completed_at": "2026-12-15T07:27:28.4546624Z",
+          "outcome": "success",
+          "conclusion": "success",
+          "duration_ms": 14
+        },
+        {
+          "name": "Save generation weights",
+          "id": "__self.__actions_cache_3",
+          "started_at": "2026-12-15T07:27:28.4548571Z",
+          "completed_at": "2026-12-15T07:27:28.4553353Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Restore coding weights",
+          "id": "__self.restore_coding",
+          "started_at": "2026-12-15T07:27:28.4554938Z",
+          "completed_at": "2026-12-15T07:27:28.4559568Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Record coding cache hit",
+          "id": "__self.__run_5",
+          "started_at": "2026-12-15T07:27:28.4561364Z",
+          "completed_at": "2026-12-15T07:27:28.4569436Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Save coding weights",
+          "id": "__self.__actions_cache_4",
+          "started_at": "2026-12-15T07:27:28.4571256Z",
+          "completed_at": "2026-12-15T07:27:28.4574650Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Restore reasoning weights",
+          "id": "__self.restore_reasoning",
+          "started_at": "2026-12-15T07:27:28.4576189Z",
+          "completed_at": "2026-12-15T07:27:28.4580683Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Record reasoning cache hit",
+          "id": "__self.__run_6",
+          "started_at": "2026-12-15T07:27:28.4582179Z",
+          "completed_at": "2026-12-15T07:27:28.4585688Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Save reasoning weights",
+          "id": "__self.__actions_cache_5",
+          "started_at": "2026-12-15T07:27:28.4587096Z",
+          "completed_at": "2026-12-15T07:27:28.4590608Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Restore math weights",
+          "id": "__self.restore_math",
+          "started_at": "2026-12-15T07:27:28.4592078Z",
+          "completed_at": "2026-12-15T07:27:28.4596239Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Record math cache hit",
+          "id": "__self.__run_7",
+          "started_at": "2026-12-15T07:27:28.4597673Z",
+          "completed_at": "2026-12-15T07:27:28.4601300Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Save math weights",
+          "id": "__self.__actions_cache_6",
+          "started_at": "2026-12-15T07:27:28.4602757Z",
+          "completed_at": "2026-12-15T07:27:28.4605957Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Restore isolated Cortex weights and engine",
+          "id": "__self.restore_cortex",
+          "started_at": "2026-12-15T07:27:28.4607458Z",
+          "completed_at": "2026-12-15T07:27:28.4610564Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Record Cortex cache hit",
+          "id": "__self.__run_8",
+          "started_at": "2026-12-15T07:27:28.4612191Z",
+          "completed_at": "2026-12-15T07:27:28.4615616Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Save isolated Cortex weights and engine",
+          "id": "__self.__actions_cache_7",
+          "started_at": "2026-12-15T07:27:28.4617094Z",
+          "completed_at": "2026-12-15T07:27:28.4620597Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        }
+      ],
+      "cache_events": [
+        {
+          "timestamp": "2026-12-15T07:27:22.0010389Z",
+          "event": "Cache hit for: nm26-deps-v1-Linux-X64-127-3.12-24.04-42d540a60874ffcb276e0c5c8351146634fd0d76380f7bcd6ea2cdee1f31dbfd"
+        },
+        {
+          "timestamp": "2026-12-15T07:27:23.7381081Z",
+          "event": "Cache Size: ~114 MB (119585862 B)"
+        },
+        {
+          "timestamp": "2026-12-15T07:27:24.3256468Z",
+          "event": "Cache restored successfully"
+        },
+        {
+          "timestamp": "2026-12-15T07:27:24.3463445Z",
+          "event": "Cache restored from key: nm26-deps-v1-Linux-X64-127-3.12-24.04-42d540a60874ffcb276e0c5c8351146634fd0d76380f7bcd6ea2cdee1f31dbfd"
+        },
+        {
+          "timestamp": "2026-12-15T07:27:24.7520639Z",
+          "event": "Cache hit for: nm26-model-v1-embedding-Linux-X64-cf3ce8d6938bed33f220a00bdf1f04fd9fa355c090c3212fd13c44b462726c35"
+        },
+        {
+          "timestamp": "2026-12-15T07:27:25.7731833Z",
+          "event": "Cache Size: ~15 MB (16014491 B)"
+        },
+        {
+          "timestamp": "2026-12-15T07:27:25.8094808Z",
+          "event": "Cache restored successfully"
+        },
+        {
+          "timestamp": "2026-12-15T07:27:25.8166930Z",
+          "event": "Cache restored from key: nm26-model-v1-embedding-Linux-X64-cf3ce8d6938bed33f220a00bdf1f04fd9fa355c090c3212fd13c44b462726c35"
+        },
+        {
+          "timestamp": "2026-12-15T07:27:26.2758603Z",
+          "event": "Cache hit for: nm26-model-v1-generation-Linux-X64-cf3ce8d6938bed33f220a00bdf1f04fd9fa355c090c3212fd13c44b462726c35"
+        },
+        {
+          "timestamp": "2026-12-15T07:27:28.1353871Z",
+          "event": "Cache Size: ~104 MB (109032659 B)"
+        },
+        {
+          "timestamp": "2026-12-15T07:27:28.4082277Z",
+          "event": "Cache restored successfully"
+        },
+        {
+          "timestamp": "2026-12-15T07:27:28.4192598Z",
+          "event": "Cache restored from key: nm26-model-v1-generation-Linux-X64-cf3ce8d6938bed33f220a00bdf1f04fd9fa355c090c3212fd13c44b462726c35"
+        }
+      ]
+    },
+    {
+      "job_id": 152348116168,
+      "job_name": "mesh-synthesis",
+      "cache_actions": [
+        {
+          "name": "Runtime fingerprint",
+          "id": "__self.runtime",
+          "started_at": "2026-12-15T07:28:59.7858397Z",
+          "completed_at": "2026-12-15T07:28:59.8645841Z",
+          "outcome": "success",
+          "conclusion": "success",
+          "duration_ms": 78
+        },
+        {
+          "name": "Restore exact Node and Python dependencies",
+          "id": "__self.deps",
+          "started_at": "2026-12-15T07:28:59.8648800Z",
+          "completed_at": "2026-12-15T07:29:03.1761144Z",
+          "outcome": "success",
+          "conclusion": "success",
+          "duration_ms": 3311
+        },
+        {
+          "name": "Install only on dependency miss",
+          "id": "__self.__run",
+          "started_at": "2026-12-15T07:29:03.1765751Z",
+          "completed_at": "2026-12-15T07:29:03.1780509Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Enable cached Python libraries",
+          "id": "__self.__run_2",
+          "started_at": "2026-12-15T07:29:03.1783711Z",
+          "completed_at": "2026-12-15T07:29:03.1893374Z",
+          "outcome": "success",
+          "conclusion": "success",
+          "duration_ms": 10
+        },
+        {
+          "name": "Save exact dependency cache",
+          "id": "__self.__actions_cache",
+          "started_at": "2026-12-15T07:29:03.1896130Z",
+          "completed_at": "2026-12-15T07:29:03.1902845Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Restore embedding weights",
+          "id": "__self.restore_embedding",
+          "started_at": "2026-12-15T07:29:03.1905497Z",
+          "completed_at": "2026-12-15T07:29:05.0529452Z",
+          "outcome": "success",
+          "conclusion": "success",
+          "duration_ms": 1862
+        },
+        {
+          "name": "Record embedding cache hit",
+          "id": "__self.__run_3",
+          "started_at": "2026-12-15T07:29:05.0532294Z",
+          "completed_at": "2026-12-15T07:29:05.0642553Z",
+          "outcome": "success",
+          "conclusion": "success",
+          "duration_ms": 10
+        },
+        {
+          "name": "Save embedding weights",
+          "id": "__self.__actions_cache_2",
+          "started_at": "2026-12-15T07:29:05.0645371Z",
+          "completed_at": "2026-12-15T07:29:05.0650850Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Restore generation weights",
+          "id": "__self.restore_generation",
+          "started_at": "2026-12-15T07:29:05.0653136Z",
+          "completed_at": "2026-12-15T07:29:07.8169997Z",
+          "outcome": "success",
+          "conclusion": "success",
+          "duration_ms": 2751
+        },
+        {
+          "name": "Record generation cache hit",
+          "id": "__self.__run_4",
+          "started_at": "2026-12-15T07:29:07.8174525Z",
+          "completed_at": "2026-12-15T07:29:07.8289140Z",
+          "outcome": "success",
+          "conclusion": "success",
+          "duration_ms": 11
+        },
+        {
+          "name": "Save generation weights",
+          "id": "__self.__actions_cache_3",
+          "started_at": "2026-12-15T07:29:07.8291566Z",
+          "completed_at": "2026-12-15T07:29:07.8297371Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Restore coding weights",
+          "id": "__self.restore_coding",
+          "started_at": "2026-12-15T07:29:07.8299710Z",
+          "completed_at": "2026-12-15T07:29:15.0523207Z",
+          "outcome": "success",
+          "conclusion": "success",
+          "duration_ms": 7222
+        },
+        {
+          "name": "Record coding cache hit",
+          "id": "__self.__run_5",
+          "started_at": "2026-12-15T07:29:15.0527066Z",
+          "completed_at": "2026-12-15T07:29:15.0654782Z",
+          "outcome": "success",
+          "conclusion": "success",
+          "duration_ms": 12
+        },
+        {
+          "name": "Save coding weights",
+          "id": "__self.__actions_cache_4",
+          "started_at": "2026-12-15T07:29:15.0657527Z",
+          "completed_at": "2026-12-15T07:29:15.0662944Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Restore reasoning weights",
+          "id": "__self.restore_reasoning",
+          "started_at": "2026-12-15T07:29:15.0665378Z",
+          "completed_at": "2026-12-15T07:29:15.0672386Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Record reasoning cache hit",
+          "id": "__self.__run_6",
+          "started_at": "2026-12-15T07:29:15.0674632Z",
+          "completed_at": "2026-12-15T07:29:15.0686237Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Save reasoning weights",
+          "id": "__self.__actions_cache_5",
+          "started_at": "2026-12-15T07:29:15.0688489Z",
+          "completed_at": "2026-12-15T07:29:15.0693538Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Restore math weights",
+          "id": "__self.restore_math",
+          "started_at": "2026-12-15T07:29:15.0695941Z",
+          "completed_at": "2026-12-15T07:29:15.0718887Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Record math cache hit",
+          "id": "__self.__run_7",
+          "started_at": "2026-12-15T07:29:15.0721207Z",
+          "completed_at": "2026-12-15T07:29:15.0727354Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Save math weights",
+          "id": "__self.__actions_cache_6",
+          "started_at": "2026-12-15T07:29:15.0729523Z",
+          "completed_at": "2026-12-15T07:29:15.0734385Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        },
+        {
+          "name": "Restore isolated Cortex weights and engine",
+          "id": "__self.restore_cortex",
+          "started_at": "2026-12-15T07:29:15.0736959Z",
+          "completed_at": "2026-12-15T07:29:37.9350495Z",
+          "outcome": "success",
+          "conclusion": "success",
+          "duration_ms": 22861
+        },
+        {
+          "name": "Record Cortex cache hit",
+          "id": "__self.__run_8",
+          "started_at": "2026-12-15T07:29:37.9353254Z",
+          "completed_at": "2026-12-15T07:29:38.0557047Z",
+          "outcome": "success",
+          "conclusion": "success",
+          "duration_ms": 120
+        },
+        {
+          "name": "Save isolated Cortex weights and engine",
+          "id": "__self.__actions_cache_7",
+          "started_at": "2026-12-15T07:29:38.0559801Z",
+          "completed_at": "2026-12-15T07:29:38.0567253Z",
+          "outcome": "skipped",
+          "conclusion": "skipped",
+          "duration_ms": 0
+        }
+      ],
+      "cache_events": [
+        {
+          "timestamp": "2026-12-15T07:29:00.2825568Z",
+          "event": "Cache hit for: nm26-deps-v1-Linux-X64-127-3.12-24.04-42d540a60874ffcb276e0c5c8351146634fd0d76380f7bcd6ea2cdee1f31dbfd"
+        },
+        {
+          "timestamp": "2026-12-15T07:29:02.3941674Z",
+          "event": "Cache Size: ~114 MB (119585862 B)"
+        },
+        {
+          "timestamp": "2026-12-15T07:29:02.9986661Z",
+          "event": "Cache restored successfully"
+        },
+        {
+          "timestamp": "2026-12-15T07:29:03.1584078Z",
+          "event": "Cache restored from key: nm26-deps-v1-Linux-X64-127-3.12-24.04-42d540a60874ffcb276e0c5c8351146634fd0d76380f7bcd6ea2cdee1f31dbfd"
+        },
+        {
+          "timestamp": "2026-12-15T07:29:03.6198702Z",
+          "event": "Cache hit for: nm26-model-v1-embedding-Linux-X64-cf3ce8d6938bed33f220a00bdf1f04fd9fa355c090c3212fd13c44b462726c35"
+        },
+        {
+          "timestamp": "2026-12-15T07:29:05.0009877Z",
+          "event": "Cache Size: ~15 MB (16014491 B)"
+        },
+        {
+          "timestamp": "2026-12-15T07:29:05.0385663Z",
+          "event": "Cache restored successfully"
+        },
+        {
+          "timestamp": "2026-12-15T07:29:05.0465238Z",
+          "event": "Cache restored from key: nm26-model-v1-embedding-Linux-X64-cf3ce8d6938bed33f220a00bdf1f04fd9fa355c090c3212fd13c44b462726c35"
+        },
+        {
+          "timestamp": "2026-12-15T07:29:05.5190244Z",
+          "event": "Cache hit for: nm26-model-v1-generation-Linux-X64-cf3ce8d6938bed33f220a00bdf1f04fd9fa355c090c3212fd13c44b462726c35"
+        },
+        {
+          "timestamp": "2026-12-15T07:29:07.5072909Z",
+          "event": "Cache Size: ~104 MB (109032659 B)"
+        },
+        {
+          "timestamp": "2026-12-15T07:29:07.7954514Z",
+          "event": "Cache restored successfully"
+        },
+        {
+          "timestamp": "2026-12-15T07:29:07.8065644Z",
+          "event": "Cache restored from key: nm26-model-v1-generation-Linux-X64-cf3ce8d6938bed33f220a00bdf1f04fd9fa355c090c3212fd13c44b462726c35"
+        },
+        {
+          "timestamp": "2026-12-15T07:29:08.2624091Z",
+          "event": "Cache hit for: nm26-model-v1-coding-Linux-X64-126286b21e17b11b25b3f644b90f66a31e23c9f82a9b3ad33cb0386d118ca4b3"
+        },
+        {
+          "timestamp": "2026-12-15T07:29:13.6081741Z",
+          "event": "Cache Size: ~490 MB (513422486 B)"
+        },
+        {
+          "timestamp": "2026-12-15T07:29:15.0149711Z",
+          "event": "Cache restored successfully"
+        },
+        {
+          "timestamp": "2026-12-15T07:29:15.0378127Z",
+          "event": "Cache restored from key: nm26-model-v1-coding-Linux-X64-126286b21e17b11b25b3f644b90f66a31e23c9f82a9b3ad33cb0386d118ca4b3"
+        },
+        {
+          "timestamp": "2026-12-15T07:29:15.5298894Z",
+          "event": "Cache hit for: nm26-cortex-v1-Linux-X64-f9e1d8207f124884100df29e0a484d32cf7f9c513a264a5773b608052458ca32"
+        },
+        {
+          "timestamp": "2026-12-15T07:29:31.7298622Z",
+          "event": "Cache Size: ~2820 MB (2957473504 B)"
+        },
+        {
+          "timestamp": "2026-12-15T07:29:37.0859723Z",
+          "event": "Cache restored successfully"
+        },
+        {
+          "timestamp": "2026-12-15T07:29:37.9243777Z",
+          "event": "Cache restored from key: nm26-cortex-v1-Linux-X64-f9e1d8207f124884100df29e0a484d32cf7f9c513a264a5773b608052458ca32"
+        }
+      ]
+    }
+  ]
+}

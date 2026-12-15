@@ -1,0 +1,1972 @@
+{
+  "total_count": 23,
+  "jobs": [
+    {
+      "id": 152321696220,
+      "run_id": 49480248405,
+      "head_sha": "35f0d23a4eb0d45d3e423d1c741532cbcb04c719",
+      "name": "protocol-test",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-15T06:33:24Z",
+      "started_at": "2026-12-15T06:33:26Z",
+      "completed_at": "2026-12-15T06:33:32Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-15T06:33:27Z",
+          "completed_at": "2026-12-15T06:33:28Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-15T06:33:28Z",
+          "completed_at": "2026-12-15T06:33:29Z"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-15T06:33:29Z",
+          "completed_at": "2026-12-15T06:33:30Z"
+        },
+        {
+          "name": "Run mkdir -p \"$RUNNER_TEMP/stage25-checks\"",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4,
+          "started_at": "2026-12-15T06:33:30Z",
+          "completed_at": "2026-12-15T06:33:30Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 5,
+          "started_at": "2026-12-15T06:33:30Z",
+          "completed_at": "2026-12-15T06:33:30Z"
+        },
+        {
+          "name": "Select existing mesh or explicit specialist",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-15T06:33:30Z",
+          "completed_at": "2026-12-15T06:33:31Z"
+        },
+        {
+          "name": "Run node --check cloud/api/mesh.mjs && node --check embedded/cloud-chat.mjs && node --check cloud/public/studio.js",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7,
+          "started_at": "2026-12-15T06:33:31Z",
+          "completed_at": "2026-12-15T06:33:31Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-15T06:33:31Z",
+          "completed_at": "2026-12-15T06:33:31Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-15T06:33:31Z",
+          "completed_at": "2026-12-15T06:33:31Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-15T06:33:31Z",
+          "completed_at": "2026-12-15T06:33:31Z"
+        }
+      ]
+    },
+    {
+      "id": 152321761453,
+      "run_id": 49480248405,
+      "head_sha": "35f0d23a4eb0d45d3e423d1c741532cbcb04c719",
+      "name": "mesh-plan",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-15T06:33:33Z",
+      "started_at": "2026-12-15T06:33:34Z",
+      "completed_at": "2026-12-15T06:33:52Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-15T06:33:35Z",
+          "completed_at": "2026-12-15T06:33:36Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-15T06:33:36Z",
+          "completed_at": "2026-12-15T06:33:37Z"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-15T06:33:37Z",
+          "completed_at": "2026-12-15T06:33:37Z"
+        },
+        {
+          "name": "Run python -m pip install --quiet huggingface_hub==0.34.4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-15T06:33:37Z",
+          "completed_at": "2026-12-15T06:33:44Z"
+        },
+        {
+          "name": "Run python -m pip install --quiet google-auth==2.40.3 requests==2.32.5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-15T06:33:44Z",
+          "completed_at": "2026-12-15T06:33:46Z"
+        },
+        {
+          "name": "Restore authorized Second Brain once",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-15T06:33:46Z",
+          "completed_at": "2026-12-15T06:33:47Z"
+        },
+        {
+          "name": "Run node mesh-chat-runtime.mjs plan",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-15T06:33:47Z",
+          "completed_at": "2026-12-15T06:33:50Z"
+        },
+        {
+          "name": "Run rm -f \"$RUNNER_TEMP/second-brain.sqlite3\"",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-15T06:33:50Z",
+          "completed_at": "2026-12-15T06:33:50Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-15T06:33:50Z",
+          "completed_at": "2026-12-15T06:33:50Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-15T06:33:50Z",
+          "completed_at": "2026-12-15T06:33:51Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-15T06:33:51Z",
+          "completed_at": "2026-12-15T06:33:51Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-15T06:33:51Z",
+          "completed_at": "2026-12-15T06:33:51Z"
+        }
+      ]
+    },
+    {
+      "id": 152321763706,
+      "run_id": 49480248405,
+      "head_sha": "35f0d23a4eb0d45d3e423d1c741532cbcb04c719",
+      "name": "synthetic-inference",
+      "status": "completed",
+      "conclusion": "skipped",
+      "created_at": "2026-12-15T06:33:33Z",
+      "started_at": "2026-12-15T06:33:33Z",
+      "completed_at": "2026-12-15T06:33:33Z",
+      "steps": []
+    },
+    {
+      "id": 152321764495,
+      "run_id": 49480248405,
+      "head_sha": "35f0d23a4eb0d45d3e423d1c741532cbcb04c719",
+      "name": "inference",
+      "status": "completed",
+      "conclusion": "skipped",
+      "created_at": "2026-12-15T06:33:33Z",
+      "started_at": "2026-12-15T06:33:33Z",
+      "completed_at": "2026-12-15T06:33:33Z",
+      "steps": []
+    },
+    {
+      "id": 152321918043,
+      "run_id": 49480248405,
+      "head_sha": "35f0d23a4eb0d45d3e423d1c741532cbcb04c719",
+      "name": "cortex-baseline",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-15T06:33:52Z",
+      "started_at": "2026-12-15T06:33:54Z",
+      "completed_at": "2026-12-15T06:34:54Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-15T06:33:55Z",
+          "completed_at": "2026-12-15T06:33:56Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-15T06:33:56Z",
+          "completed_at": "2026-12-15T06:33:58Z"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-15T06:33:58Z",
+          "completed_at": "2026-12-15T06:33:58Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-15T06:33:58Z",
+          "completed_at": "2026-12-15T06:33:59Z"
+        },
+        {
+          "name": "Run python -m pip install --quiet huggingface_hub==0.34.4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-15T06:33:59Z",
+          "completed_at": "2026-12-15T06:34:07Z"
+        },
+        {
+          "name": "Run node mesh-chat-runtime.mjs cortex-baseline",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-15T06:34:07Z",
+          "completed_at": "2026-12-15T06:34:49Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-15T06:34:49Z",
+          "completed_at": "2026-12-15T06:34:50Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-15T06:34:50Z",
+          "completed_at": "2026-12-15T06:34:51Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-15T06:34:51Z",
+          "completed_at": "2026-12-15T06:34:52Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-15T06:34:52Z",
+          "completed_at": "2026-12-15T06:34:52Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-15T06:34:52Z",
+          "completed_at": "2026-12-15T06:34:52Z"
+        }
+      ]
+    },
+    {
+      "id": 152321918090,
+      "run_id": 49480248405,
+      "head_sha": "35f0d23a4eb0d45d3e423d1c741532cbcb04c719",
+      "name": "Mesh worker 1 / worker-00",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-15T06:33:52Z",
+      "started_at": "2026-12-15T06:33:55Z",
+      "completed_at": "2026-12-15T06:34:34Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-15T06:33:56Z",
+          "completed_at": "2026-12-15T06:33:58Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-15T06:33:58Z",
+          "completed_at": "2026-12-15T06:34:01Z"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-15T06:34:01Z",
+          "completed_at": "2026-12-15T06:34:04Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-15T06:34:04Z",
+          "completed_at": "2026-12-15T06:34:06Z"
+        },
+        {
+          "name": "Run python -m pip install --quiet huggingface_hub==0.34.4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-15T06:34:06Z",
+          "completed_at": "2026-12-15T06:34:16Z"
+        },
+        {
+          "name": "Run node mesh-chat-runtime.mjs worker \"$BATCH\" 1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-15T06:34:16Z",
+          "completed_at": "2026-12-15T06:34:29Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-15T06:34:29Z",
+          "completed_at": "2026-12-15T06:34:31Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-15T06:34:31Z",
+          "completed_at": "2026-12-15T06:34:31Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-15T06:34:31Z",
+          "completed_at": "2026-12-15T06:34:31Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-15T06:34:31Z",
+          "completed_at": "2026-12-15T06:34:31Z"
+        }
+      ]
+    },
+    {
+      "id": 152321918141,
+      "run_id": 49480248405,
+      "head_sha": "35f0d23a4eb0d45d3e423d1c741532cbcb04c719",
+      "name": "Mesh worker 1 / worker-05",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-15T06:33:52Z",
+      "started_at": "2026-12-15T06:33:55Z",
+      "completed_at": "2026-12-15T06:34:37Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-15T06:33:56Z",
+          "completed_at": "2026-12-15T06:33:59Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-15T06:33:59Z",
+          "completed_at": "2026-12-15T06:34:03Z"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-15T06:34:03Z",
+          "completed_at": "2026-12-15T06:34:07Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-15T06:34:07Z",
+          "completed_at": "2026-12-15T06:34:09Z"
+        },
+        {
+          "name": "Run python -m pip install --quiet huggingface_hub==0.34.4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-15T06:34:09Z",
+          "completed_at": "2026-12-15T06:34:19Z"
+        },
+        {
+          "name": "Run node mesh-chat-runtime.mjs worker \"$BATCH\" 1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-15T06:34:19Z",
+          "completed_at": "2026-12-15T06:34:32Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-15T06:34:32Z",
+          "completed_at": "2026-12-15T06:34:34Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-15T06:34:34Z",
+          "completed_at": "2026-12-15T06:34:34Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-15T06:34:34Z",
+          "completed_at": "2026-12-15T06:34:34Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-15T06:34:34Z",
+          "completed_at": "2026-12-15T06:34:34Z"
+        }
+      ]
+    },
+    {
+      "id": 152321918173,
+      "run_id": 49480248405,
+      "head_sha": "35f0d23a4eb0d45d3e423d1c741532cbcb04c719",
+      "name": "Mesh worker 1 / worker-06",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-15T06:33:52Z",
+      "started_at": "2026-12-15T06:33:54Z",
+      "completed_at": "2026-12-15T06:34:30Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-15T06:33:55Z",
+          "completed_at": "2026-12-15T06:33:57Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-15T06:33:57Z",
+          "completed_at": "2026-12-15T06:34:02Z"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-15T06:34:02Z",
+          "completed_at": "2026-12-15T06:34:06Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-15T06:34:06Z",
+          "completed_at": "2026-12-15T06:34:07Z"
+        },
+        {
+          "name": "Run python -m pip install --quiet huggingface_hub==0.34.4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-15T06:34:07Z",
+          "completed_at": "2026-12-15T06:34:17Z"
+        },
+        {
+          "name": "Run node mesh-chat-runtime.mjs worker \"$BATCH\" 1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-15T06:34:17Z",
+          "completed_at": "2026-12-15T06:34:28Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-15T06:34:28Z",
+          "completed_at": "2026-12-15T06:34:29Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-15T06:34:29Z",
+          "completed_at": "2026-12-15T06:34:29Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-15T06:34:29Z",
+          "completed_at": "2026-12-15T06:34:29Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-15T06:34:29Z",
+          "completed_at": "2026-12-15T06:34:29Z"
+        }
+      ]
+    },
+    {
+      "id": 152321918190,
+      "run_id": 49480248405,
+      "head_sha": "35f0d23a4eb0d45d3e423d1c741532cbcb04c719",
+      "name": "Mesh worker 1 / worker-07",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-15T06:33:52Z",
+      "started_at": "2026-12-15T06:33:55Z",
+      "completed_at": "2026-12-15T06:34:38Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-15T06:33:56Z",
+          "completed_at": "2026-12-15T06:33:59Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-15T06:33:59Z",
+          "completed_at": "2026-12-15T06:34:03Z"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-15T06:34:03Z",
+          "completed_at": "2026-12-15T06:34:07Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-15T06:34:07Z",
+          "completed_at": "2026-12-15T06:34:09Z"
+        },
+        {
+          "name": "Run python -m pip install --quiet huggingface_hub==0.34.4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-15T06:34:09Z",
+          "completed_at": "2026-12-15T06:34:19Z"
+        },
+        {
+          "name": "Run node mesh-chat-runtime.mjs worker \"$BATCH\" 1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-15T06:34:19Z",
+          "completed_at": "2026-12-15T06:34:33Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-15T06:34:33Z",
+          "completed_at": "2026-12-15T06:34:35Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-15T06:34:35Z",
+          "completed_at": "2026-12-15T06:34:35Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-15T06:34:35Z",
+          "completed_at": "2026-12-15T06:34:35Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-15T06:34:35Z",
+          "completed_at": "2026-12-15T06:34:35Z"
+        }
+      ]
+    },
+    {
+      "id": 152321918207,
+      "run_id": 49480248405,
+      "head_sha": "35f0d23a4eb0d45d3e423d1c741532cbcb04c719",
+      "name": "Mesh worker 1 / worker-04",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-15T06:33:52Z",
+      "started_at": "2026-12-15T06:33:55Z",
+      "completed_at": "2026-12-15T06:34:46Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-15T06:33:55Z",
+          "completed_at": "2026-12-15T06:33:58Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-15T06:33:58Z",
+          "completed_at": "2026-12-15T06:34:03Z"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-15T06:34:03Z",
+          "completed_at": "2026-12-15T06:34:08Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-15T06:34:08Z",
+          "completed_at": "2026-12-15T06:34:09Z"
+        },
+        {
+          "name": "Run python -m pip install --quiet huggingface_hub==0.34.4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-15T06:34:09Z",
+          "completed_at": "2026-12-15T06:34:19Z"
+        },
+        {
+          "name": "Run node mesh-chat-runtime.mjs worker \"$BATCH\" 1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-15T06:34:19Z",
+          "completed_at": "2026-12-15T06:34:43Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-15T06:34:43Z",
+          "completed_at": "2026-12-15T06:34:44Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-15T06:34:44Z",
+          "completed_at": "2026-12-15T06:34:44Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-15T06:34:44Z",
+          "completed_at": "2026-12-15T06:34:44Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-15T06:34:44Z",
+          "completed_at": "2026-12-15T06:34:44Z"
+        }
+      ]
+    },
+    {
+      "id": 152321918240,
+      "run_id": 49480248405,
+      "head_sha": "35f0d23a4eb0d45d3e423d1c741532cbcb04c719",
+      "name": "Mesh worker 1 / worker-09",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-15T06:33:52Z",
+      "started_at": "2026-12-15T06:33:55Z",
+      "completed_at": "2026-12-15T06:34:50Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-15T06:33:56Z",
+          "completed_at": "2026-12-15T06:33:58Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-15T06:33:58Z",
+          "completed_at": "2026-12-15T06:34:02Z"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-15T06:34:02Z",
+          "completed_at": "2026-12-15T06:34:07Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-15T06:34:07Z",
+          "completed_at": "2026-12-15T06:34:08Z"
+        },
+        {
+          "name": "Run python -m pip install --quiet huggingface_hub==0.34.4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-15T06:34:08Z",
+          "completed_at": "2026-12-15T06:34:19Z"
+        },
+        {
+          "name": "Run node mesh-chat-runtime.mjs worker \"$BATCH\" 1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-15T06:34:19Z",
+          "completed_at": "2026-12-15T06:34:45Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-15T06:34:45Z",
+          "completed_at": "2026-12-15T06:34:47Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-15T06:34:47Z",
+          "completed_at": "2026-12-15T06:34:47Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-15T06:34:47Z",
+          "completed_at": "2026-12-15T06:34:47Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-15T06:34:47Z",
+          "completed_at": "2026-12-15T06:34:47Z"
+        }
+      ]
+    },
+    {
+      "id": 152321918244,
+      "run_id": 49480248405,
+      "head_sha": "35f0d23a4eb0d45d3e423d1c741532cbcb04c719",
+      "name": "Mesh worker 1 / worker-02",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-15T06:33:52Z",
+      "started_at": "2026-12-15T06:33:55Z",
+      "completed_at": "2026-12-15T06:34:31Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-15T06:33:56Z",
+          "completed_at": "2026-12-15T06:33:57Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-15T06:33:57Z",
+          "completed_at": "2026-12-15T06:33:59Z"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-15T06:33:59Z",
+          "completed_at": "2026-12-15T06:34:00Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-15T06:34:00Z",
+          "completed_at": "2026-12-15T06:34:01Z"
+        },
+        {
+          "name": "Run python -m pip install --quiet huggingface_hub==0.34.4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-15T06:34:01Z",
+          "completed_at": "2026-12-15T06:34:09Z"
+        },
+        {
+          "name": "Run node mesh-chat-runtime.mjs worker \"$BATCH\" 1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-15T06:34:09Z",
+          "completed_at": "2026-12-15T06:34:27Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-15T06:34:27Z",
+          "completed_at": "2026-12-15T06:34:29Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-15T06:34:29Z",
+          "completed_at": "2026-12-15T06:34:29Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-15T06:34:29Z",
+          "completed_at": "2026-12-15T06:34:29Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-15T06:34:29Z",
+          "completed_at": "2026-12-15T06:34:29Z"
+        }
+      ]
+    },
+    {
+      "id": 152321918261,
+      "run_id": 49480248405,
+      "head_sha": "35f0d23a4eb0d45d3e423d1c741532cbcb04c719",
+      "name": "Mesh worker 1 / worker-01",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-15T06:33:52Z",
+      "started_at": "2026-12-15T06:33:55Z",
+      "completed_at": "2026-12-15T06:34:44Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-15T06:33:55Z",
+          "completed_at": "2026-12-15T06:33:58Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-15T06:33:58Z",
+          "completed_at": "2026-12-15T06:34:03Z"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-15T06:34:03Z",
+          "completed_at": "2026-12-15T06:34:08Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-15T06:34:08Z",
+          "completed_at": "2026-12-15T06:34:08Z"
+        },
+        {
+          "name": "Run python -m pip install --quiet huggingface_hub==0.34.4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-15T06:34:08Z",
+          "completed_at": "2026-12-15T06:34:18Z"
+        },
+        {
+          "name": "Run node mesh-chat-runtime.mjs worker \"$BATCH\" 1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-15T06:34:18Z",
+          "completed_at": "2026-12-15T06:34:41Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-15T06:34:41Z",
+          "completed_at": "2026-12-15T06:34:42Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-15T06:34:42Z",
+          "completed_at": "2026-12-15T06:34:42Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-15T06:34:42Z",
+          "completed_at": "2026-12-15T06:34:42Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-15T06:34:42Z",
+          "completed_at": "2026-12-15T06:34:42Z"
+        }
+      ]
+    },
+    {
+      "id": 152321918265,
+      "run_id": 49480248405,
+      "head_sha": "35f0d23a4eb0d45d3e423d1c741532cbcb04c719",
+      "name": "Mesh worker 1 / worker-03",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-15T06:33:52Z",
+      "started_at": "2026-12-15T06:33:55Z",
+      "completed_at": "2026-12-15T06:34:35Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-15T06:33:56Z",
+          "completed_at": "2026-12-15T06:33:59Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-15T06:33:59Z",
+          "completed_at": "2026-12-15T06:34:04Z"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-15T06:34:04Z",
+          "completed_at": "2026-12-15T06:34:08Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-15T06:34:08Z",
+          "completed_at": "2026-12-15T06:34:09Z"
+        },
+        {
+          "name": "Run python -m pip install --quiet huggingface_hub==0.34.4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-15T06:34:09Z",
+          "completed_at": "2026-12-15T06:34:20Z"
+        },
+        {
+          "name": "Run node mesh-chat-runtime.mjs worker \"$BATCH\" 1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-15T06:34:20Z",
+          "completed_at": "2026-12-15T06:34:30Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-15T06:34:30Z",
+          "completed_at": "2026-12-15T06:34:32Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-15T06:34:32Z",
+          "completed_at": "2026-12-15T06:34:32Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-15T06:34:32Z",
+          "completed_at": "2026-12-15T06:34:32Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-15T06:34:32Z",
+          "completed_at": "2026-12-15T06:34:32Z"
+        }
+      ]
+    },
+    {
+      "id": 152321918281,
+      "run_id": 49480248405,
+      "head_sha": "35f0d23a4eb0d45d3e423d1c741532cbcb04c719",
+      "name": "Mesh worker 1 / worker-08",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-15T06:33:52Z",
+      "started_at": "2026-12-15T06:33:55Z",
+      "completed_at": "2026-12-15T06:34:26Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-15T06:33:55Z",
+          "completed_at": "2026-12-15T06:33:57Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-15T06:33:57Z",
+          "completed_at": "2026-12-15T06:33:59Z"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-15T06:33:59Z",
+          "completed_at": "2026-12-15T06:33:59Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-15T06:33:59Z",
+          "completed_at": "2026-12-15T06:34:00Z"
+        },
+        {
+          "name": "Run python -m pip install --quiet huggingface_hub==0.34.4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-15T06:34:00Z",
+          "completed_at": "2026-12-15T06:34:06Z"
+        },
+        {
+          "name": "Run node mesh-chat-runtime.mjs worker \"$BATCH\" 1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-15T06:34:06Z",
+          "completed_at": "2026-12-15T06:34:22Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-15T06:34:22Z",
+          "completed_at": "2026-12-15T06:34:23Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-15T06:34:23Z",
+          "completed_at": "2026-12-15T06:34:24Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-15T06:34:24Z",
+          "completed_at": "2026-12-15T06:34:24Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-15T06:34:24Z",
+          "completed_at": "2026-12-15T06:34:24Z"
+        }
+      ]
+    },
+    {
+      "id": 152321920339,
+      "run_id": 49480248405,
+      "head_sha": "35f0d23a4eb0d45d3e423d1c741532cbcb04c719",
+      "name": "Unbatched control / ${{ matrix.slot }}",
+      "status": "completed",
+      "conclusion": "skipped",
+      "created_at": "2026-12-15T06:33:53Z",
+      "started_at": "2026-12-15T06:33:53Z",
+      "completed_at": "2026-12-15T06:33:52Z",
+      "steps": []
+    },
+    {
+      "id": 152322372202,
+      "run_id": 49480248405,
+      "head_sha": "35f0d23a4eb0d45d3e423d1c741532cbcb04c719",
+      "name": "mesh-retry-plan",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-15T06:34:50Z",
+      "started_at": "2026-12-15T06:34:52Z",
+      "completed_at": "2026-12-15T06:35:02Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-15T06:34:53Z",
+          "completed_at": "2026-12-15T06:34:54Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-15T06:34:54Z",
+          "completed_at": "2026-12-15T06:34:56Z"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-15T06:34:56Z",
+          "completed_at": "2026-12-15T06:34:56Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-15T06:34:56Z",
+          "completed_at": "2026-12-15T06:34:57Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-15T06:34:57Z",
+          "completed_at": "2026-12-15T06:34:58Z"
+        },
+        {
+          "name": "Run node mesh-chat-runtime.mjs retry-plan",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-15T06:34:58Z",
+          "completed_at": "2026-12-15T06:34:58Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-15T06:34:58Z",
+          "completed_at": "2026-12-15T06:34:59Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-15T06:34:59Z",
+          "completed_at": "2026-12-15T06:34:59Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-15T06:34:59Z",
+          "completed_at": "2026-12-15T06:34:59Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-15T06:34:59Z",
+          "completed_at": "2026-12-15T06:34:59Z"
+        }
+      ]
+    },
+    {
+      "id": 152322460510,
+      "run_id": 49480248405,
+      "head_sha": "35f0d23a4eb0d45d3e423d1c741532cbcb04c719",
+      "name": "mesh-accept",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-15T06:35:02Z",
+      "started_at": "2026-12-15T06:35:04Z",
+      "completed_at": "2026-12-15T06:35:18Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-15T06:35:05Z",
+          "completed_at": "2026-12-15T06:35:07Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-15T06:35:07Z",
+          "completed_at": "2026-12-15T06:35:09Z"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-15T06:35:09Z",
+          "completed_at": "2026-12-15T06:35:10Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-15T06:35:10Z",
+          "completed_at": "2026-12-15T06:35:12Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-15T06:35:12Z",
+          "completed_at": "2026-12-15T06:35:13Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-15T06:35:13Z",
+          "completed_at": "2026-12-15T06:35:13Z"
+        },
+        {
+          "name": "Run node mesh-chat-runtime.mjs accept",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-15T06:35:13Z",
+          "completed_at": "2026-12-15T06:35:13Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-15T06:35:13Z",
+          "completed_at": "2026-12-15T06:35:15Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-15T06:35:15Z",
+          "completed_at": "2026-12-15T06:35:15Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-15T06:35:15Z",
+          "completed_at": "2026-12-15T06:35:15Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-15T06:35:15Z",
+          "completed_at": "2026-12-15T06:35:15Z"
+        }
+      ]
+    },
+    {
+      "id": 152322463116,
+      "run_id": 49480248405,
+      "head_sha": "35f0d23a4eb0d45d3e423d1c741532cbcb04c719",
+      "name": "Mesh worker 2 / ${{ matrix.job }}",
+      "status": "completed",
+      "conclusion": "skipped",
+      "created_at": "2026-12-15T06:35:02Z",
+      "started_at": "2026-12-15T06:35:02Z",
+      "completed_at": "2026-12-15T06:35:02Z",
+      "steps": []
+    },
+    {
+      "id": 152322588314,
+      "run_id": 49480248405,
+      "head_sha": "35f0d23a4eb0d45d3e423d1c741532cbcb04c719",
+      "name": "Semantic peer review / 2",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-15T06:35:18Z",
+      "started_at": "2026-12-15T06:35:20Z",
+      "completed_at": "2026-12-15T06:36:05Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-15T06:35:20Z",
+          "completed_at": "2026-12-15T06:35:23Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-15T06:35:23Z",
+          "completed_at": "2026-12-15T06:35:29Z"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-15T06:35:29Z",
+          "completed_at": "2026-12-15T06:35:33Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-15T06:35:33Z",
+          "completed_at": "2026-12-15T06:35:34Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-15T06:35:34Z",
+          "completed_at": "2026-12-15T06:35:35Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-15T06:35:35Z",
+          "completed_at": "2026-12-15T06:35:35Z"
+        },
+        {
+          "name": "Run python -m pip install --quiet huggingface_hub==0.34.4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-15T06:35:35Z",
+          "completed_at": "2026-12-15T06:35:45Z"
+        },
+        {
+          "name": "Run node mesh-chat-runtime.mjs review \"$SLOT\"",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-15T06:35:45Z",
+          "completed_at": "2026-12-15T06:36:03Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-15T06:36:03Z",
+          "completed_at": "2026-12-15T06:36:04Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-15T06:36:04Z",
+          "completed_at": "2026-12-15T06:36:04Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-15T06:36:04Z",
+          "completed_at": "2026-12-15T06:36:04Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-15T06:36:04Z",
+          "completed_at": "2026-12-15T06:36:04Z"
+        }
+      ]
+    },
+    {
+      "id": 152322588335,
+      "run_id": 49480248405,
+      "head_sha": "35f0d23a4eb0d45d3e423d1c741532cbcb04c719",
+      "name": "Semantic peer review / 3",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-15T06:35:18Z",
+      "started_at": "2026-12-15T06:35:20Z",
+      "completed_at": "2026-12-15T06:35:57Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-15T06:35:21Z",
+          "completed_at": "2026-12-15T06:35:23Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-15T06:35:23Z",
+          "completed_at": "2026-12-15T06:35:25Z"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-15T06:35:25Z",
+          "completed_at": "2026-12-15T06:35:25Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-15T06:35:25Z",
+          "completed_at": "2026-12-15T06:35:27Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-15T06:35:27Z",
+          "completed_at": "2026-12-15T06:35:28Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-15T06:35:28Z",
+          "completed_at": "2026-12-15T06:35:29Z"
+        },
+        {
+          "name": "Run python -m pip install --quiet huggingface_hub==0.34.4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-15T06:35:29Z",
+          "completed_at": "2026-12-15T06:35:39Z"
+        },
+        {
+          "name": "Run node mesh-chat-runtime.mjs review \"$SLOT\"",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-15T06:35:39Z",
+          "completed_at": "2026-12-15T06:35:53Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-15T06:35:53Z",
+          "completed_at": "2026-12-15T06:35:55Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-15T06:35:55Z",
+          "completed_at": "2026-12-15T06:35:55Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-15T06:35:55Z",
+          "completed_at": "2026-12-15T06:35:55Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-15T06:35:55Z",
+          "completed_at": "2026-12-15T06:35:55Z"
+        }
+      ]
+    },
+    {
+      "id": 152322588345,
+      "run_id": 49480248405,
+      "head_sha": "35f0d23a4eb0d45d3e423d1c741532cbcb04c719",
+      "name": "Semantic peer review / 0",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-15T06:35:18Z",
+      "started_at": "2026-12-15T06:35:20Z",
+      "completed_at": "2026-12-15T06:36:03Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-15T06:35:20Z",
+          "completed_at": "2026-12-15T06:35:22Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-15T06:35:22Z",
+          "completed_at": "2026-12-15T06:35:23Z"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-15T06:35:23Z",
+          "completed_at": "2026-12-15T06:35:24Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-15T06:35:24Z",
+          "completed_at": "2026-12-15T06:35:25Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-15T06:35:25Z",
+          "completed_at": "2026-12-15T06:35:25Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-15T06:35:25Z",
+          "completed_at": "2026-12-15T06:35:26Z"
+        },
+        {
+          "name": "Run python -m pip install --quiet huggingface_hub==0.34.4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-15T06:35:26Z",
+          "completed_at": "2026-12-15T06:35:35Z"
+        },
+        {
+          "name": "Run node mesh-chat-runtime.mjs review \"$SLOT\"",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-15T06:35:35Z",
+          "completed_at": "2026-12-15T06:36:00Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-15T06:36:00Z",
+          "completed_at": "2026-12-15T06:36:01Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-15T06:36:01Z",
+          "completed_at": "2026-12-15T06:36:01Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-15T06:36:01Z",
+          "completed_at": "2026-12-15T06:36:01Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-15T06:36:01Z",
+          "completed_at": "2026-12-15T06:36:01Z"
+        }
+      ]
+    },
+    {
+      "id": 152322962859,
+      "run_id": 49480248405,
+      "head_sha": "35f0d23a4eb0d45d3e423d1c741532cbcb04c719",
+      "name": "mesh-synthesis",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-15T06:36:06Z",
+      "started_at": "2026-12-15T06:36:08Z",
+      "completed_at": "2026-12-15T06:37:24Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-15T06:36:09Z",
+          "completed_at": "2026-12-15T06:36:11Z"
+        },
+        {
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-15T06:36:11Z",
+          "completed_at": "2026-12-15T06:36:15Z"
+        },
+        {
+          "name": "Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-15T06:36:15Z",
+          "completed_at": "2026-12-15T06:36:18Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-15T06:36:18Z",
+          "completed_at": "2026-12-15T06:36:20Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-15T06:36:20Z",
+          "completed_at": "2026-12-15T06:36:21Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-15T06:36:21Z",
+          "completed_at": "2026-12-15T06:36:23Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-15T06:36:23Z",
+          "completed_at": "2026-12-15T06:36:24Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-15T06:36:24Z",
+          "completed_at": "2026-12-15T06:36:25Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 9,
+          "started_at": "2026-12-15T06:36:25Z",
+          "completed_at": "2026-12-15T06:36:25Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 10,
+          "started_at": "2026-12-15T06:36:25Z",
+          "completed_at": "2026-12-15T06:36:25Z"
+        },
+        {
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 11,
+          "started_at": "2026-12-15T06:36:25Z",
+          "completed_at": "2026-12-15T06:36:25Z"
+        },
+        {
+          "name": "Run python -m pip install --quiet huggingface_hub==0.34.4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-15T06:36:25Z",
+          "completed_at": "2026-12-15T06:36:34Z"
+        },
+        {
+          "name": "Run node mesh-chat-runtime.mjs synthesize",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-15T06:36:34Z",
+          "completed_at": "2026-12-15T06:37:19Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 14,
+          "started_at": "2026-12-15T06:37:19Z",
+          "completed_at": "2026-12-15T06:37:19Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-15T06:37:19Z",
+          "completed_at": "2026-12-15T06:37:20Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 16,
+          "started_at": "2026-12-15T06:37:20Z",
+          "completed_at": "2026-12-15T06:37:20Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 31,
+          "started_at": "2026-12-15T06:37:20Z",
+          "completed_at": "2026-12-15T06:37:21Z"
+        },
+        {
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 32,
+          "started_at": "2026-12-15T06:37:21Z",
+          "completed_at": "2026-12-15T06:37:21Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 33,
+          "started_at": "2026-12-15T06:37:21Z",
+          "completed_at": "2026-12-15T06:37:21Z"
+        }
+      ]
+    }
+  ]
+}

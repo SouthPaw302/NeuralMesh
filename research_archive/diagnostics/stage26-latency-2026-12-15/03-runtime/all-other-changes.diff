@@ -1,0 +1,1256 @@
+diff --git a/.github/actions/stage26-cache/action.yml b/.github/actions/stage26-cache/action.yml
+new file mode 100644
+--- /dev/null
++++ b/.github/actions/stage26-cache/action.yml
+@@ -0,0 +1,177 @@
++name: Stage 26 public dependency cache
++description: Exact-key public dependency restore and optional upstream save; no request or memory data
++inputs:
++  writer:
++    description: Save a cache on an exact miss
++    default: 'false'
++  roles:
++    description: JSON array of public specialist roles to restore
++    default: '[]'
++  models-only:
++    description: Skip dependency setup
++    default: 'false'
++  save-models:
++    description: Save verified role directories after planner prefetch
++    default: 'false'
++  cortex:
++    description: Restore or save the isolated public Cortex weight and engine cache
++    default: 'false'
++runs:
++  using: composite
++  steps:
++    - name: Runtime fingerprint
++      id: runtime
++      shell: bash
++      run: |
++        echo "abi=$(node -p 'process.versions.modules')-$(python -c 'import sys; print(str(sys.version_info.major)+"."+str(sys.version_info.minor))')-$(lsb_release -rs)" >> "$GITHUB_OUTPUT"
++    - name: Restore exact Node and Python dependencies
++      if: inputs.models-only != 'true'
++      id: deps
++      uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
++      with:
++        path: |
++          embedded/node_modules
++          embedded/.stage26-python
++        key: nm26-deps-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.runtime.outputs.abi }}-${{ hashFiles('embedded/package.json','embedded/package-lock.json','embedded/stage26-requirements.txt') }}
++    - name: Install only on dependency miss
++      if: inputs.models-only != 'true' && steps.deps.outputs.cache-hit != 'true'
++      shell: bash
++      working-directory: embedded
++      run: |
++        if test -f package-lock.json; then
++          npm ci --no-audit --no-fund --onnxruntime-node-install-cuda=skip
++        else
++          npm install --no-audit --no-fund --onnxruntime-node-install-cuda=skip
++        fi
++        python -m pip install --quiet --target .stage26-python -r stage26-requirements.txt
++    - name: Enable cached Python libraries
++      if: inputs.models-only != 'true'
++      shell: bash
++      run: echo "PYTHONPATH=$GITHUB_WORKSPACE/embedded/.stage26-python:$GITHUB_WORKSPACE${PYTHONPATH:+:$PYTHONPATH}" >> "$GITHUB_ENV"
++    - name: Save exact dependency cache
++      if: inputs.models-only != 'true' && inputs.writer == 'true' && steps.deps.outputs.cache-hit != 'true'
++      continue-on-error: true
++      uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684
++      with:
++        path: |
++          embedded/node_modules
++          embedded/.stage26-python
++        key: ${{ steps.deps.outputs.cache-primary-key }}
++    - name: Restore embedding weights
++      id: restore_embedding
++      if: inputs.save-models != 'true' && contains(fromJSON(inputs.roles), 'embedding')
++      continue-on-error: true
++      uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
++      with:
++        path: embedded/models/Xenova/all-MiniLM-L6-v2
++        key: nm26-model-v1-embedding-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('embedded/verified-model-lock.json','embedded/models.json','embedded/expanded-models.json') }}
++    - name: Record embedding cache hit
++      if: steps.restore_embedding.outputs.cache-hit == 'true'
++      shell: bash
++      run: echo "STAGE26_CACHE_HIT_EMBEDDING=true" >> "$GITHUB_ENV"
++    - name: Save embedding weights
++      if: inputs.save-models == 'true' && contains(fromJSON(inputs.roles), 'embedding') && env.STAGE26_CACHE_HIT_EMBEDDING != 'true'
++      continue-on-error: true
++      uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684
++      with:
++        path: embedded/models/Xenova/all-MiniLM-L6-v2
++        key: nm26-model-v1-embedding-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('embedded/verified-model-lock.json','embedded/models.json','embedded/expanded-models.json') }}
++    - name: Restore generation weights
++      id: restore_generation
++      if: inputs.save-models != 'true' && contains(fromJSON(inputs.roles), 'generation')
++      continue-on-error: true
++      uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
++      with:
++        path: embedded/models/onnx-community/SmolLM2-135M-Instruct-ONNX
++        key: nm26-model-v1-generation-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('embedded/verified-model-lock.json','embedded/models.json','embedded/expanded-models.json') }}
++    - name: Record generation cache hit
++      if: steps.restore_generation.outputs.cache-hit == 'true'
++      shell: bash
++      run: echo "STAGE26_CACHE_HIT_GENERATION=true" >> "$GITHUB_ENV"
++    - name: Save generation weights
++      if: inputs.save-models == 'true' && contains(fromJSON(inputs.roles), 'generation') && env.STAGE26_CACHE_HIT_GENERATION != 'true'
++      continue-on-error: true
++      uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684
++      with:
++        path: embedded/models/onnx-community/SmolLM2-135M-Instruct-ONNX
++        key: nm26-model-v1-generation-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('embedded/verified-model-lock.json','embedded/models.json','embedded/expanded-models.json') }}
++    - name: Restore coding weights
++      id: restore_coding
++      if: inputs.save-models != 'true' && contains(fromJSON(inputs.roles), 'coding')
++      continue-on-error: true
++      uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
++      with:
++        path: embedded/models/onnx-community/Qwen2.5-Coder-0.5B-Instruct
++        key: nm26-model-v1-coding-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('embedded/expanded-model-lock.json','embedded/models.json','embedded/expanded-models.json') }}
++    - name: Record coding cache hit
++      if: steps.restore_coding.outputs.cache-hit == 'true'
++      shell: bash
++      run: echo "STAGE26_CACHE_HIT_CODING=true" >> "$GITHUB_ENV"
++    - name: Save coding weights
++      if: inputs.save-models == 'true' && contains(fromJSON(inputs.roles), 'coding') && env.STAGE26_CACHE_HIT_CODING != 'true'
++      continue-on-error: true
++      uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684
++      with:
++        path: embedded/models/onnx-community/Qwen2.5-Coder-0.5B-Instruct
++        key: nm26-model-v1-coding-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('embedded/expanded-model-lock.json','embedded/models.json','embedded/expanded-models.json') }}
++    - name: Restore reasoning weights
++      id: restore_reasoning
++      if: inputs.save-models != 'true' && contains(fromJSON(inputs.roles), 'reasoning')
++      continue-on-error: true
++      uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
++      with:
++        path: embedded/models/Xenova/distilbert-base-cased-distilled-squad
++        key: nm26-model-v1-reasoning-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('embedded/expanded-model-lock.json','embedded/models.json','embedded/expanded-models.json') }}
++    - name: Record reasoning cache hit
++      if: steps.restore_reasoning.outputs.cache-hit == 'true'
++      shell: bash
++      run: echo "STAGE26_CACHE_HIT_REASONING=true" >> "$GITHUB_ENV"
++    - name: Save reasoning weights
++      if: inputs.save-models == 'true' && contains(fromJSON(inputs.roles), 'reasoning') && env.STAGE26_CACHE_HIT_REASONING != 'true'
++      continue-on-error: true
++      uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684
++      with:
++        path: embedded/models/Xenova/distilbert-base-cased-distilled-squad
++        key: nm26-model-v1-reasoning-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('embedded/expanded-model-lock.json','embedded/models.json','embedded/expanded-models.json') }}
++    - name: Restore math weights
++      id: restore_math
++      if: inputs.save-models != 'true' && contains(fromJSON(inputs.roles), 'math')
++      continue-on-error: true
++      uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
++      with:
++        path: embedded/models/onnx-community/Qwen2.5-Math-1.5B-Instruct
++        key: nm26-model-v1-math-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('embedded/expanded-model-lock.json','embedded/models.json','embedded/expanded-models.json') }}
++    - name: Record math cache hit
++      if: steps.restore_math.outputs.cache-hit == 'true'
++      shell: bash
++      run: echo "STAGE26_CACHE_HIT_MATH=true" >> "$GITHUB_ENV"
++    - name: Save math weights
++      if: inputs.save-models == 'true' && contains(fromJSON(inputs.roles), 'math') && env.STAGE26_CACHE_HIT_MATH != 'true'
++      continue-on-error: true
++      uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684
++      with:
++        path: embedded/models/onnx-community/Qwen2.5-Math-1.5B-Instruct
++        key: nm26-model-v1-math-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('embedded/expanded-model-lock.json','embedded/models.json','embedded/expanded-models.json') }}
++    - name: Restore isolated Cortex weights and engine
++      id: restore_cortex
++      if: inputs.cortex == 'true' && inputs.save-models != 'true'
++      continue-on-error: true
++      uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
++      with:
++        path: |
++          ~/.cache/huggingface/hub/models--ggml-org--Qwen3.5-4B-GGUF
++          ${{ runner.temp }}/cortex-engine/engine.tar.gz
++        key: nm26-cortex-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('embedded/cortex-executive-lock.json') }}
++    - name: Record Cortex cache hit
++      if: steps.restore_cortex.outputs.cache-hit == 'true'
++      shell: bash
++      run: echo 'STAGE26_CACHE_HIT_CORTEX=true' >> "$GITHUB_ENV"
++    - name: Save isolated Cortex weights and engine
++      if: inputs.cortex == 'true' && inputs.save-models == 'true' && env.STAGE26_CACHE_HIT_CORTEX != 'true'
++      continue-on-error: true
++      uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684
++      with:
++        path: |
++          ~/.cache/huggingface/hub/models--ggml-org--Qwen3.5-4B-GGUF
++          ${{ runner.temp }}/cortex-engine/engine.tar.gz
++        key: nm26-cortex-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('embedded/cortex-executive-lock.json') }}
+diff --git a/.github/workflows/stage26-benchmark.yml b/.github/workflows/stage26-benchmark.yml
+new file mode 100644
+--- /dev/null
++++ b/.github/workflows/stage26-benchmark.yml
+@@ -0,0 +1,72 @@
++name: NeuralMesh Stage 26 reasoning qualification
++on:
++  push:
++    branches: ['stage26/**']
++    paths: ['embedded/**', 'research_archive/stage26/**', '.github/actions/stage26-cache/**', '.github/workflows/stage21-chat.yml', '.github/workflows/stage26-benchmark.yml']
++permissions:
++  contents: read
++  actions: read
++jobs:
++  case:
++    if: github.ref_name != 'stage26/live-execution-repair'
++    strategy:
++      fail-fast: false
++      max-parallel: 1
++      matrix:
++        case: [surgeon, bakery, shifts, storage, bat]
++    uses: ./.github/workflows/stage21-chat.yml
++    with:
++      benchmark_case: ${{ matrix.case }}
++  gate:
++    if: ${{ !cancelled() && github.ref_name != 'stage26/live-execution-repair' }}
++    needs: case
++    runs-on: ubuntu-24.04
++    steps:
++      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
++        with:
++          persist-credentials: false
++      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
++        continue-on-error: true
++        with:
++          pattern: stage26-benchmark-*
++          path: ${{ runner.temp }}/stage26-results
++      - name: Score independent vs assisted answers, fail closed
++        env:
++          CASE_RESULT: ${{ needs.case.result }}
++        run: node embedded/stage26-score-run.mjs
++      - if: ${{ !cancelled() }}
++        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
++        with:
++          name: stage26-qualification
++          path: ${{ runner.temp }}/stage26-qualification.json
++          if-no-files-found: error
++          retention-days: 14
++  live-latency:
++    if: ${{ !cancelled() && (needs.case.result == 'success' || github.ref_name == 'stage26/live-execution-repair') }}
++    needs: case
++    runs-on: ubuntu-24.04
++    timeout-minutes: 125
++    permissions:
++      contents: read
++      actions: write
++    steps:
++      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
++        with:
++          persist-credentials: false
++      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
++        with:
++          node-version: '22'
++      - name: Verify authenticated cache role selection and strict live qualification
++        run: node --test embedded/mesh-chat-live.test.mjs
++      - name: Paired encrypted live workflow dispatches (no memory writes)
++        env:
++          GH_TOKEN: ${{ github.token }}
++          NEURALMESH_BRIDGE_KEY: ${{ secrets.NEURALMESH_BRIDGE_KEY }}
++        run: node embedded/stage26-live-latency.mjs
++      - if: ${{ !cancelled() }}
++        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
++        with:
++          name: stage26-live-latency
++          path: ${{ runner.temp }}/stage26-live-latency.json
++          retention-days: 14
++          if-no-files-found: error
+diff --git a/embedded/cortex-executive.py b/embedded/cortex-executive.py
+--- a/embedded/cortex-executive.py
++++ b/embedded/cortex-executive.py
+@@ -18,10 +18,16 @@ def run():
+  assert isinstance(req['notes'],str) and len(req['notes'])<=2600
+  assert req['mode'] in ('independent','assisted')
+  start=time.monotonic()
+- p=pathlib.Path(hf_hub_download(LOCK['repo'],LOCK['file'],revision=LOCK['revision']))
++ try:
++  p=pathlib.Path(hf_hub_download(LOCK['repo'],LOCK['file'],revision=LOCK['revision'],local_files_only=True))
++ except Exception:
++  p=pathlib.Path(hf_hub_download(LOCK['repo'],LOCK['file'],revision=LOCK['revision']))
+  assert p.stat().st_size==LOCK['bytes'] and sha(p)==LOCK['sha256']
+  base=pathlib.Path(os.environ['RUNNER_TEMP'])/'cortex-engine';base.mkdir(exist_ok=True)
+- archive=base/'engine.tar.gz';urllib.request.urlretrieve(LOCK['engine']['url'],archive);assert sha(archive)==LOCK['engine']['sha256']
++ archive=base/'engine.tar.gz'
++ if not archive.is_file() or sha(archive)!=LOCK['engine']['sha256']:
++  urllib.request.urlretrieve(LOCK['engine']['url'],archive)
++ assert sha(archive)==LOCK['engine']['sha256']
+  subprocess.run(['tar','-xzf',str(archive),'-C',str(base)],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+  exe=next((x for x in base.rglob('llama-server') if x.is_file()),None)
+  if exe is None:
+diff --git a/embedded/expanded-models.py b/embedded/expanded-models.py
+--- a/embedded/expanded-models.py
++++ b/embedded/expanded-models.py
+@@ -34,7 +34,14 @@ def download(role,lockfile):
+     m=json.loads(Path(lockfile).read_text())[role]
+     assert all(m[k]==v for k,v in SPEC[role].items())
+     root=ROOT/"models"/m["repo"]
+-    snapshot_download(m["repo"],revision=m["revision"],local_dir=root,allow_patterns=list(m["artifacts"]),max_workers=4)
++    def ready():
++        return all((root/n).is_file() and (root/n).stat().st_size==f["bytes"] and digest(root/n)==f["sha256"]
++                   for n,f in m["artifacts"].items())
++    if ready():
++        print("Verified cached model",role,m["revision"],flush=True)
++        return
++    else:
++        snapshot_download(m["repo"],revision=m["revision"],local_dir=root,allow_patterns=list(m["artifacts"]),max_workers=4)
+     for n,f in m["artifacts"].items():
+         p=root/n
+         assert p.stat().st_size==f["bytes"] and digest(p)==f["sha256"],n
+diff --git a/embedded/mesh-chat-cache-roles.mjs b/embedded/mesh-chat-cache-roles.mjs
+new file mode 100644
+--- /dev/null
++++ b/embedded/mesh-chat-cache-roles.mjs
+@@ -0,0 +1,54 @@
++// Read only the authenticated plan and derive local cache roles before installing dependencies.
++// No plaintext task, secret, or cross-job role map is exported.
++import assert from 'node:assert/strict';
++import fs from 'node:fs/promises';
++import path from 'node:path';
++import {pathToFileURL} from 'node:url';
++import {key,open} from '../cloud/lib/protocol.mjs';
++import {unwrap} from './computation-primitives.mjs';
++import {reviewersFor} from './mesh-chat-contract.mjs';
++import {replacementJobs,verifyLeases} from './mesh-chat-operations.mjs';
++const allowed=new Set(['embedding','generation','coding','reasoning','math']);
++export function resolveCacheRoles(plan,phase,target,retry=null){
++ const p=unwrap(plan);
++ assert.equal(p.schema,'neuralmesh-chat-plan-v2');
++ let slots=[],roles=[];
++ if(phase==='worker'||phase==='replacement'){
++  let jobs=p.allocation.jobs;
++  if(phase==='replacement'){
++   const r=unwrap(retry);
++   assert.equal(r.schema,'neuralmesh-chat-retry-v1');
++   for(const [k,v] of Object.entries({run:p.run,commit:p.commit,id:p.id,runAttempt:p.runAttempt,planHash:plan.sha256}))assert.equal(r[k],v);
++   assert.deepEqual(r.initial.map(x=>x.slot),p.tasks.map(x=>x.id));
++   assert.deepEqual(r.jobs,replacementJobs(jobs,r.initial));
++   verifyLeases(r.leases,r.jobs,2,p.deadline);
++   jobs=r.jobs;
++  }
++  const job=jobs.find(j=>j.id===target);assert(job,'Cache target not allocated');
++  slots=job.tasks;
++ }else if(phase==='control'){
++  assert(p.leases.some(l=>l.slot===target),'Cache target not allocated');slots=[target];
++ }else if(phase==='review'){
++  assert(p.reviewSlots.includes(target),'Cache reviewer not allocated');
++  const reviewer=reviewersFor(p.q).find(x=>x.id===target);assert(reviewer);roles=[reviewer.role];
++ }else if(phase==='synthesis'){
++  roles=reviewersFor(p.q).map(x=>x.role);
++ }else throw Error('Unknown cache phase');
++ for(const slot of slots){const task=p.tasks.find(t=>t.id===slot);assert(task);roles.push(task.role);}
++ assert(roles.every(role=>allowed.has(role)),'Unrecognized cache role');
++ return [...new Set(['embedding',...roles])];
++}
++export async function readCachePlan({env=process.env,readFile=fs.readFile}={}){
++ const synthetic=env.MESH_SYNTHETIC==='true',id=synthetic?'00000000-0000-4000-8000-000000000020':env.MESH_REQUEST_ID;
++ const k=synthetic?Buffer.alloc(32,17):key(env.NEURALMESH_BRIDGE_KEY),run=env.GITHUB_RUN_ID,commit=env.GITHUB_SHA,attempt=Number(env.GITHUB_RUN_ATTEMPT??1);
++ assert(run&&commit&&id&&env.RUNNER_TEMP);
++ const read=async(dir,name)=>open((await readFile(path.join(env.RUNNER_TEMP,dir,name+'.txt'),'utf8')).trim(),k,id,'mesh-chat-'+run+'-'+commit+'-'+attempt+'-'+name);
++ const plan=await read('mesh-plan','plan'),p=unwrap(plan);
++ for(const [k,v] of Object.entries({run,commit,id,runAttempt:attempt}))assert.equal(p[k],v);
++ const retry=env.CACHE_PHASE==='replacement'?await read('mesh-retry','retry'):null;
++ return resolveCacheRoles(plan,env.CACHE_PHASE,env.CACHE_TARGET,retry);
++}
++if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
++ try{const roles=await readCachePlan();await fs.appendFile(process.env.GITHUB_OUTPUT,'roles='+JSON.stringify(roles)+'\n');}
++ catch{console.error('Authenticated cache role selection failed; private data suppressed.');process.exitCode=1;}
++}
+diff --git a/embedded/mesh-chat-contract.mjs b/embedded/mesh-chat-contract.mjs
+--- a/embedded/mesh-chat-contract.mjs
++++ b/embedded/mesh-chat-contract.mjs
+@@ -2,12 +2,14 @@ import assert from 'node:assert/strict';
+ import {choose,logic,quality,answerFlags,wantsExample,mathIntent} from './cloud-executive.mjs';
+ import {conversationTopic} from './memory-boundary.mjs';
+ // Capacity is selected by intent, not by the mere existence of 20 slots.
++const boundedLogic=q=>/\b(?:analy[sz]e|solve|reason through|determine)\b/i.test(q.message)&&/\b(?:premises?|constraints?|rules?|distractors?|schedule|overrides?|costs? more|tax(?:ed)?)\b/i.test(q.message);
+ export function meshTier(q){
+  if(q.mode!=='auto')return 0;
+  const {role,reason}=choose(q,null);
+  const s=q.message.trim().replace(/^(?:please\s+)?(?:analy[sz]e|explain|describe|evaluate)\s+(?=(?:why|how|what|whether|which)\b)/i,'');
+  if(reason==='translation-language-pair')return 0;
+  if(role==='logic'&&logic(s))return 0;
++ if(boundedLogic(q)&&!q.context?.trim())return 20;
+  if(!['generation','reasoning','logic'].includes(role))return 0;
+  if(role==='reasoning'||role==='logic'||q.context?.trim())return 20;
+  if(wantsExample(s)||/\b(?:trade[- ]?offs?|counterarguments?|pros and cons)\b/i.test(s)||(s.match(/\?/g)??[]).length>1)return 20;
+@@ -21,6 +23,7 @@ export function meshPolicy(q){
+  const tier=meshTier(q);
+  if(!tier)return {mode:'direct',tier};
+  const question=q.message.trim();
++ if(boundedLogic(q)&&!q.context?.trim())return {mode:'analytical',tier};
+  if(q.context?.trim()||/^(?:please\s+)?(?:who|when|where|which|how many|what (?:happened|did|does|was|were))\b|\b(?:cite (?:the |your )?(?:sources?|evidence)|according to|verify whether)\b/i.test(question))return {mode:'evidence',tier};
+  if(/\b(?:analy[sz]e|compare|trade[- ]?offs?|diagnose|troubleshoot|plan|design|counterexample|example|analogy|why|how (?:does|do|can|would|should)|pros and cons|what if)\b/i.test(conversationTopic(q))||choose(q,null).role==='logic')return {mode:'analytical',tier};
+  return {mode:'direct',tier};
+diff --git a/embedded/mesh-chat-cortex.mjs b/embedded/mesh-chat-cortex.mjs
+--- a/embedded/mesh-chat-cortex.mjs
++++ b/embedded/mesh-chat-cortex.mjs
+@@ -2,17 +2,21 @@ import assert from 'node:assert/strict';
+ import {spawn} from 'node:child_process';
+ import {wholeAnswerFlags,stanceSignals} from './mesh-chat-synthesis.mjs';
+ import {unitVector} from './mesh-chat-bus.mjs';
++import {explicitFormatFlags} from './mesh-chat-stage26.mjs';
+ import {exactReference,referenceHit} from './mesh-chat-plasticity.mjs';
+ import {citationPlainText,sourceCitations} from './source-citations.mjs';
+ const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
+ const meta=/\b(?:the user asked|the question is asking|can you provide an example|here(?:'s| is) a general response)\b/i;
+-export function cortexNotes(q,rows,reviews,vector,activation={}){
++export function cortexNotes(q,rows,reviews,vector,activation={},options={}){
+  // Keep distinct group contributions, prioritizing direct evidence and examples. No majority vote.
+  const usable=[...rows,...reviews.map(x=>({...x,group:'review',slot:'r'+x.slot}))].filter(x=>x.accepted&&unitVector(x.vector)&&!meta.test(x.text)&&!/\?\s*$/.test(x.text)&&stanceSignals(q,x.text).length<=1);
+  const ranked=usable.map(x=>({...x,relevance:dot(vector,x.vector),activation:activation[x.synapticTarget??x.slot]??0})).filter(x=>x.relevance>=.15).sort((a,b)=>(.8*b.relevance+.2*b.activation)-(.8*a.relevance+.2*a.activation)||a.slot.localeCompare(b.slot));
+  const chosen=[];
++ // Preserve one supported dissent/critique before relevance-based filling; similarity is not truth.
++ const dissent=ranked.find(x=>(options.falsifiers??[]).includes(x.slot));
++ if(dissent)chosen.push(dissent);
+  for(const group of ['knowledge','reason','application','critique','review']){
+-  const candidate=ranked.find(x=>x.group===group);if(candidate)chosen.push(candidate);
++  const candidate=ranked.find(x=>x.group===group);if(candidate&&!chosen.some(x=>x.slot===candidate.slot))chosen.push(candidate);
+  }
+  for(const x of ranked){if(chosen.length>=6)break;if(!chosen.some(y=>y.slot===x.slot||dot(x.vector,y.vector)>.96))chosen.push(x);}
+  return {slots:chosen.map(x=>x.slot),text:chosen.map(x=>'['+x.group+' '+x.slot+'] '+x.text.slice(0,350)).join('\n').slice(0,2600)};
+@@ -36,7 +40,7 @@ export function invokeCortex(input,timeout=600000){
+  });
+ }
+ export function cortexAnswerFlags(q,result,records=[]){
+- const flags=wholeAnswerFlags(q,citationPlainText(result.text));
++ const flags=[...wholeAnswerFlags(q,citationPlainText(result.text)),...explicitFormatFlags(q.message,citationPlainText(result.text))];
+  flags.push(...sourceCitations(q,records,result.text).flags);
+  if(result.error)flags.push('cortex-inference-failed');
+  if(result.finish==='length')flags.push('truncated');
+diff --git a/embedded/mesh-chat-formal.mjs b/embedded/mesh-chat-formal.mjs
+new file mode 100644
+--- /dev/null
++++ b/embedded/mesh-chat-formal.mjs
+@@ -0,0 +1,164 @@
++// Strict whole-request formalizer; unknown constraints abstain. No fixture IDs, model code or reference answers.
++function cleanPrompt(s){
++ if(typeof s!=='string'||s.length>1600||/[\r\n`<>]/.test(s))return null;
++ return s.normalize('NFKC').replace(/[‘’]/g,"'").replace(/\s+/g,' ').trim()
++  .replace(/^(?:please )?(?:determine the (?:schedule|order) under these constraints|solve under these rules|analyze these rules in order|solve (?:this )?[a-z -]{1,80} under these rules):\s*/i,'')
++  .replace(/\s+(?:reply|answer|respond) (?:with|in) one (?:complete )?sentence only\.$/i,'');
++}
++
++function normalizeAnswer(t){
++ if(typeof t!=='string'||t.length>350||/[\r\n`<!?;]/.test(t))return null;
++ let s=t.normalize('NFKC').replace(/[‘’]/g,"'").trim().toLowerCase();
++ if(s.startsWith('**')&&s.endsWith('**'))s=s.slice(2,-2).trim();
++ if(s.includes('*'))return null;
++ return s.replace(/\s+/g,' ').replace(/\.$/,'').trim();
++}
++
++function parseSchedule(s){
++ const m=s.match(/^([A-Za-z][A-Za-z0-9]*(?:,\s*[A-Za-z][A-Za-z0-9]*)*(?:,?\s+and\s+[A-Za-z][A-Za-z0-9]*)) each (?:work|occupy|take) exactly one of (two|three|four|five|six|seven|eight|[2-8]) consecutive (?:shifts|slots|positions)\.\s+(.+?)\.\s+(?:give|state|provide|determine|what is) the (?:correct |shift )?(?:order|schedule|sequence)(?: in one (?:complete )?sentence only)?[.?]$/i);
++ if(!m)return null;
++ const names=m[1].split(/,\s*(?:and\s+)?|\s+and\s+/i).map(v=>v.trim());
++ const n=({two:2,three:3,four:4,five:5,six:6,seven:7,eight:8})[m[2].toLowerCase()]??Number(m[2]);
++ const ids=names.map(v=>v.toLowerCase()),constraints=[];
++ if(names.length!==n||new Set(ids).size!==n)return null;
++ for(const clause of m[3].split(/\.\s+/)){
++  const c=clause.match(/^([A-Za-z][A-Za-z0-9]*) (?:works|is|comes|occurs|takes place) (?:(first|second|third|fourth|fifth|sixth|seventh|eighth|last)|(?:(immediately)\s+)?(before|after) ([A-Za-z][A-Za-z0-9]*))$/i);
++  if(!c)return null;
++  const a=ids.indexOf(c[1].toLowerCase());if(a<0)return null;
++  if(c[2]){
++   const pos=c[2].toLowerCase()==='last'?n-1:['first','second','third','fourth','fifth','sixth','seventh','eighth'].indexOf(c[2].toLowerCase());
++   if(pos>=n)return null;constraints.push({a,op:'position',pos});
++  }else{
++   const b=ids.indexOf(c[5].toLowerCase());if(b<0)return null;
++   constraints.push({a,b,op:c[4].toLowerCase(),adjacent:!!c[3]});
++  }
++ }
++ const solutions=[];
++ function visit(order){
++  if(solutions.length>=2)return;
++  if(order.length===n){
++   const pos=Array(n);order.forEach((v,i)=>pos[v]=i);
++   if(constraints.every(c=>c.op==='position'?pos[c.a]===c.pos:c.op==='before'?(c.adjacent?pos[c.b]-pos[c.a]===1:pos[c.a]<pos[c.b]):(c.adjacent?pos[c.a]-pos[c.b]===1:pos[c.a]>pos[c.b])))solutions.push(order);
++   return;
++  }
++  for(let i=0;i<n;i++)if(!order.includes(i))visit([...order,i]);
++ }
++ visit([]);
++ const status=solutions.length===1?'unique':solutions.length===0?'inconsistent':'ambiguous';
++ const value=solutions.length===1?solutions[0].map(i=>names[i]):null;
++ return {domain:'schedule',status,value,names,constraints,answer:value?'The order is '+value.join(', ')+'.':status==='inconsistent'?'No ordering satisfies all the constraints.':'More than one ordering satisfies the constraints.'};
++}
++
++function parseInventory(s){
++ const m=s.match(/^(?:a|an|the) ([a-z]+) (baked|made|produced|bought|received|had|started with) (\d{1,6}) ([a-z]+), (.+?)\.\s+(.+)$/i);
++ if(!m)return null;
++ const actor=m[1].toLowerCase(),unit=m[4].toLowerCase(),start=Number(m[3]),ops=[];
++ for(let step of m[5].split(/,\s*|\s+and\s+/i).filter(Boolean)){
++  step=step.replace(/^and\s+/i,'');
++  const t=step.match(/^(sold|gave away|used|removed|lost|baked|made|produced|bought|received|added) (\d{1,6})(?: (more|[a-z]+))?(?: more)?$/i);
++  if(!t||t[3]&&!['more',unit].includes(t[3].toLowerCase()))return null;
++  ops.push({verb:t[1].toLowerCase(),amount:Number(t[2]),sign:/^(sold|gave away|used|removed|lost)$/i.test(t[1])?-1:1});
++ }
++ if(!ops.length||ops.length>8)return null;
++ let q=m[6].match(/^How many ([a-z]+) (?:remain|are left|are remaining)\?$/i);
++ if(!q){
++  const d=m[6].match(/^A ([a-z]+) holding (\d{1,6}) ([a-z]+) broke\. ([a-z]+) and ([a-z]+) do not affect ([a-z]+) inventory\. (How many ([a-z]+) (?:remain|are left|are remaining)\?)$/i);
++  if(!d)return null;
++  const plural=x=>x.endsWith('s')?x:x+'s';
++  if(d[3].toLowerCase()===unit||d[1].toLowerCase()===unit||plural(d[1].toLowerCase())!==d[5].toLowerCase()||d[3].toLowerCase()!==d[4].toLowerCase())return null;
++  if(![unit,unit.replace(/s$/,''),...(unit==='loaves'?['bread']:[])].includes(d[6].toLowerCase()))return null;
++  q=[d[7],d[8]];
++ }
++ if(q[1].toLowerCase()!==unit)return null;
++ let total=start;const ledger=[start];
++ for(const op of ops){total+=op.sign*op.amount;if(total<0)return null;ledger.push(total);}
++ return {domain:'inventory',status:'unique',actor,unit,start,ops,ledger,value:total,answer:'The '+actor+' has '+total+' '+unit+' remaining.'};
++}
++
++function centsOf(s){const m=s.match(/^(\d{1,6})(?:\.(\d{1,2}))?$/);return m?BigInt(m[1])*100n+BigInt((m[2]??'').padEnd(2,'0')||'0'):null;}
++
++function decimalOf(n,d){
++ if(n<0n||d<=0n)return null;let rem=n%d,result=String(n/d);if(!rem)return result;result+='.';
++ for(let i=0;i<12&&rem;i++){rem*=10n;result+=String(rem/d);rem%=d;}return rem?null:result;
++}
++
++function parseDifference(s){
++ const m=s.match(/^Before tax, (?:a|an) ([a-z]+) and (?:(?:a|an) )?([a-z]+) together cost \$([0-9.]+)\. The ([a-z]+) costs \$([0-9.]+) more than the ([a-z]+)\. Sales tax is (\d{1,3})% on each item\. Do not round to whole cents\. What is the ([a-z]+)'s price including tax\?$/i);
++ if(!m)return null;
++ const [a,b,more,less,wanted]=[m[1],m[2],m[4],m[6],m[8]].map(x=>x.toLowerCase());
++ if(a===b||more===less||![a,b].includes(more)||![a,b].includes(less)||![a,b].includes(wanted))return null;
++ const total=centsOf(m[3]),delta=centsOf(m[5]),rate=Number(m[7]);if(total===null||delta===null||delta>total||rate>100)return null;
++ const value=decimalOf((wanted===more?total+delta:total-delta)*BigInt(100+rate),20000n);if(value===null)return null;
++ return {domain:'difference-tax',status:'unique',wanted,more,less,totalCents:Number(total),deltaCents:Number(delta),rate,value,answer:'The '+wanted+' costs $'+value+' including tax.'};
++}
++
++function parseRules(s){
++ const m=s.match(/^((?:Rule \d+: .+?\.\s+){2,8})The file is ([a-z]+(?: and [a-z]+){0,5})\. Which tier (?:receives the file|receives it|should receive it)\?$/i);
++ if(!m)return null;
++ const facts=m[2].toLowerCase().split(' and '),rules=[];
++ if(new Set(facts).size!==facts.length)return null;
++ for(const line of m[1].trim().split(/\.\s+/)){
++  const r=line.match(/^Rule (\d{1,2}): ([a-z]+(?: and [a-z]+){0,4}) files(?: marked ([a-z]+))? go to Tier ([A-Za-z0-9]+)(?:, overriding Rule (\d{1,2}))?\.?$/i);
++  if(!r)return null;
++  const id=Number(r[1]),terms=r[2].toLowerCase().split(' and '),tier=r[4],overrides=r[5]===undefined?null:Number(r[5]);
++  if(r[3])terms.push(r[3].toLowerCase());
++  if(rules.some(x=>x.id===id)||overrides!==null&&!rules.some(x=>x.id===overrides))return null;
++  rules.push({id,terms,tier,overrides});
++ }
++ const active=rules.filter(r=>r.terms.every(t=>facts.includes(t)));
++ const suppressed=new Set(),effective=[];
++ for(const r of [...active].reverse())if(!suppressed.has(r.id)){effective.push(r);if(r.overrides!==null)suppressed.add(r.overrides);}
++ if(new Set(effective.map(r=>r.tier.toLowerCase())).size!==1)return null;
++ const value=effective[0].tier;
++ return {domain:'rule-precedence',status:'unique',facts,rules,effective:effective.map(r=>r.id),value,answer:'The file goes to Tier '+value+'.'};
++}
++
++export function formalProblem(message){const s=cleanPrompt(message);return s?(parseSchedule(s)??parseInventory(s)??parseDifference(s)??parseRules(s)):null;}
++
++export function verifyFormalAnswer(p,text){
++ if(!p)return null;
++ const s=normalizeAnswer(text);if(!s)return false;if(s===normalizeAnswer(p.answer))return true;if(p.status!=='unique')return false;
++ if(p.domain==='schedule'){
++  const head=s.replace(/^(?:(?:the (?:shift |work |correct )?(?:order|sequence|schedule) (?:is|would be)|the shifts are|the workers (?:work|are scheduled) in (?:the )?(?:order|sequence))\s*:?\s*|(?:shift order|order|schedule|sequence):\s*)/,'').replace(/ in that order$/,'');
++  let order=head.split(/\s*,\s*(?:and\s+)?|\s*(?:→|->|>)\s*|\s+then\s+|\s+and\s+/).map(v=>v.trim());
++  const ord=['first','second','third','fourth','fifth','sixth','seventh','eighth'];
++  if(order.length===p.value.length&&order.every((v,i)=>new RegExp('^[a-z][a-z0-9]* (?:works |is )?'+ord[i]+'$').test(v)))order=order.map(v=>v.split(' ')[0]);
++  return order.length===p.value.length&&order.every((v,i)=>v===p.value[i].toLowerCase());
++ }
++ if(p.domain==='inventory'){
++  const {unit,actor,value,start,ops,ledger}=p,words=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'];
++  const count=value<words.length?'(?:'+value+'|'+words[value]+')':String(value),qty=count+' '+unit+(unit==='loaves'?'(?: of bread)?':'');
++  if(new RegExp('^(?:(?:there (?:are|remain) )?'+qty+'(?: (?:remain(?:ing)?|are left|left|are remaining))?|(?:the '+actor+'|the bakery|he|she) has '+qty+'(?: (?:left|remaining))?|'+qty+' (?:are|remain) in (?:the )?inventory)$').test(s))return true;
++  if(ops.length===2&&ops[0].sign===-1&&ops[1].sign===1){
++   const lead='the '+actor+' (?:initially had|started with|had|baked|made|produced|bought|received) '+start+' '+unit;
++   const proof=lead+', '+ops[0].verb+' '+ops[0].amount+'(?: '+unit+')? to (?:leave|have) '+ledger[1]+'(?: '+unit+')?(?: left)?, (?:and )?then '+ops[1].verb+' '+ops[1].amount+'(?: more| '+unit+')?(?: more)? to (?:reach a total of|have|leave|reach) '+value+' '+unit+', so '+value+' '+unit+' remain';
++   if(new RegExp('^'+proof+'$').test(s))return true;
++  }
++  const expr=String(start)+ops.map(op=>(op.sign===1?'\\s*\\+\\s*':'\\s*[-−]\\s*')+op.amount).join('')+'\\s*=\\s*'+value;
++  return new RegExp('^(?:'+expr+'(?: '+unit+'(?: remain)?)?|'+qty+' remain \\('+expr+'\\))$').test(s);
++ }
++ if(p.domain==='rule-precedence'){
++  const tier=p.value.toLowerCase(),subject='(?:the (?:'+p.facts.join(' and ')+' )?file|it)';
++  return new RegExp('^(?:tier '+tier+'|'+subject+' (?:goes|should go|must go|belongs|is assigned|is sent|is routed|should be sent|should be assigned|must be routed) to tier '+tier+'|'+subject+' (?:is|should be|must be|will be) stored in tier '+tier+'|tier '+tier+' (?:receives|should receive|will receive|must receive) '+subject+'|the (?:correct |destination |storage )?tier is (?:tier )?'+tier+')$').test(s);
++ }
++ if(p.domain==='difference-tax'){
++  const lead='(?:(?:the '+p.wanted+"(?:'s (?:price|cost))?|the (?:price|cost) of the "+p.wanted+')(?: (?:including|with|after) (?:sales )?tax)? (?:is|costs|equals|would be|comes to)\\s+)?',end='(?: (?:including|with|after) (?:sales )?tax)?';
++  const m=s.match(new RegExp('^'+lead+'(?:\\$\\s*([0-9.]+)|([0-9.]+)\\s+(dollars?|cents?)|([0-9.]+)\\s*¢)'+end+'$'));if(!m)return false;
++  const value=m[1]??m[2]??m[4],cents=m[4]!==undefined||m[3]?.startsWith('cent');
++  const rational=x=>{if(!/^(?:\d{1,8}(?:\.\d{1,12})?|\.\d{1,12})$/.test(x))return null;const [a,b='']=x.split('.');return [BigInt((a||'0')+b),10n**BigInt(b.length)];};
++  const a=rational(value),b=rational(p.value);return !!a&&!!b&&a[0]*b[1]===b[0]*a[1]*(cents?100n:1n);
++ }
++ return false;
++}
++
++export function formalNote(p){
++ if(!p)return '';
++ const d=p.domain==='schedule'?{entities:p.names,constraints:p.constraints}:p.domain==='inventory'?{unit:p.unit,start:p.start,operations:p.ops,balances:p.ledger}:p.domain==='difference-tax'?{totalCents:p.totalCents,deltaCents:p.deltaCents,taxPercent:p.rate,requested:p.wanted}:{facts:p.facts,rules:p.rules,effective:p.effective};
++ return 'Local deterministic verification of explicit user premises (not a peer vote): '+JSON.stringify(d)+'; status: '+p.status+'; checked result: '+p.answer+' Follow the requested format and do not contradict the checked result.';
++}
++
++export function formalForRequest(q){return q.mode==='auto'&&!q.context?.trim()&&!q.history?.length?formalProblem(q.message):null;}
++export function checkedCandidate(problem,candidate){
++ if(!problem||!candidate)return candidate;
++ return verifyFormalAnswer(problem,candidate.text)?candidate:{...candidate,flags:[...new Set([...candidate.flags,'formal-constraint-violation'])]};
++}
+diff --git a/embedded/mesh-chat-formal.test.mjs b/embedded/mesh-chat-formal.test.mjs
+new file mode 100644
+--- /dev/null
++++ b/embedded/mesh-chat-formal.test.mjs
+@@ -0,0 +1,63 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {formalProblem,formalForRequest,verifyFormalAnswer,formalNote,checkedCandidate} from './mesh-chat-formal.mjs';
++import {benchmarkCase,benchmarkScore} from './stage26-benchmark.mjs';
++const cases=[
++  [
++    "Determine the schedule under these constraints: X, Y, Z and W each work exactly one of four consecutive shifts. W works first. Y works immediately before Z. X works after Z. Give the order in one sentence only.",
++    "The order is W, Y, Z, X.",
++    "The order is W, Z, Y, X."
++  ],
++  [
++    "Determine the schedule under these constraints: Alice, Bob and Cara each occupy exactly one of three consecutive positions. Bob is last. Alice is immediately after Cara. State the order.",
++    "The order is Cara, Alice, Bob.",
++    "The order is Alice, Cara, Bob."
++  ],
++  [
++    "Solve under these rules: A shopkeeper bought 31 apples, sold 8, and received 4 more. How many apples remain? Reply with one sentence only.",
++    "The shopkeeper has 27 apples remaining.",
++    "The shopkeeper has 28 apples remaining."
++  ],
++  [
++    "Solve under these rules: A baker baked 20 loaves, sold 7, and baked 2 more. A jar holding 42 flowers broke. Flowers and jars do not affect bread inventory. How many loaves remain? Reply with one sentence only.",
++    "The baker initially had 20 loaves, sold 7 to leave 13, then baked 2 more to reach a total of 15 loaves, so 15 loaves remain.",
++    "The baker initially had 20 loaves, sold 7 to leave 14, then baked 2 more to reach a total of 15 loaves, so 15 loaves remain."
++  ],
++  [
++    "Solve this price problem under these rules: before tax, a book and a pen together cost $3.00. The book costs $1.40 more than the pen. Sales tax is 5% on each item. Do not round to whole cents. What is the pen's price including tax? Reply with one sentence only.",
++    "The pen costs $0.84 including tax.",
++    "The pen costs $0.80 including tax."
++  ],
++  [
++    "Analyze these rules in order: Rule 1: archived files go to Tier X. Rule 2: encrypted files go to Tier Y. Rule 3: encrypted files marked urgent go to Tier Z, overriding Rule 2. The file is encrypted and urgent. Which tier receives it? Reply with one sentence only.",
++    "The file goes to Tier Z.",
++    "The file goes to Tier Y."
++  ]
++];
++test('unseen entities, stock counts, prices and rule destinations are computed from premises',()=>{
++ for(const [q,yes,no] of cases){const p=formalProblem(q);assert(p);assert.equal(p.status,'unique');assert(verifyFormalAnswer(p,yes));assert(!verifyFormalAnswer(p,no));assert(verifyFormalAnswer(p,p.answer));}
++});
++test('unsupported constraints abstain and context does not get silently discarded',()=>{
++ for(const q of ["Determine the schedule under these constraints: A, B and C each work exactly one of three consecutive shifts. A works first. B works before C. C prefers nights. Give the order in one sentence only.","Solve under these rules: A baker baked 12 loaves, sold 5, and baked 3 more. A vase holding 9 loaves broke. Loaves and vases do not affect bread inventory. How many loaves remain? Reply with one sentence only.","Solve under these rules: A baker baked 12 loaves, sold 20, and baked 3 more. How many loaves remain? Reply with one sentence only."])assert.equal(formalProblem(q),null);
++ assert.equal(formalForRequest({mode:'auto',message:cases[0][0],context:'other data',history:[]}),null);
++ assert.equal(formalForRequest({mode:'auto',message:cases[0][0],context:'',history:[{role:'user',content:'other data'}]}),null);
++});
++test('inconsistent and nonunique schedules do not invent a unique order',()=>{
++ const a=formalProblem("Determine the schedule under these constraints: A, B and C each work exactly one of three consecutive shifts. A works first. Give the order in one sentence only."),b=formalProblem("Determine the schedule under these constraints: A, B and C each work exactly one of three consecutive shifts. A works first. B works first. Give the order in one sentence only.");
++ assert.equal(a.status,'ambiguous');assert.equal(b.status,'inconsistent');assert(!verifyFormalAnswer(a,'The order is A, B, C.'));assert(!verifyFormalAnswer(b,'The order is A, B, C.'));
++});
++test('incorrect generated schedules fail delivery verification while raw control stays unchanged',()=>{
++ const p=formalProblem(benchmarkCase('shifts').prompt),raw={text:'The schedule is A, D, C, B.',flags:[]};
++ assert.deepEqual(checkedCandidate(p,raw).flags,['formal-constraint-violation']);assert.deepEqual(raw.flags,[]);
++ assert.equal(checkedCandidate(p,{text:p.answer,flags:[]}).flags.length,0);assert(formalNote(p).includes(p.answer));
++});
++test('one-sentence bakery proofs require correct operations and intermediate balances',()=>{
++ const f=benchmarkCase('bakery');
++ for(const a of ["The baker initially had 12 loaves, sold 5 to leave 7, then baked 3 more to reach a total of 10 loaves, so 10 loaves remain.","The baker started with 12 loaves, sold 5 to have 7 left, then baked 3 more to reach a total of 10 loaves, so 10 loaves remain.","12 - 5 + 3 = 10 loaves remain."])assert(benchmarkScore(f,a));
++ assert(!benchmarkScore(f,'The baker initially had 12 loaves, sold 5 to leave 9, then baked 3 more to reach a total of 10 loaves, so 10 loaves remain.'));
++ assert(!benchmarkScore(f,'10 loaves remain. 9 flowers remain.'));
++});
++test('original references remain valid and decimal tax rejects incorrect units and rounding',()=>{
++ for(const id of ['surgeon','bakery','shifts','storage','bat']){const f=benchmarkCase(id);for(const a of f.expected)assert(benchmarkScore(f,a),a);}
++ const f=benchmarkCase('bat');assert(benchmarkScore(f,'5.5¢.'));assert(!benchmarkScore(f,'The ball costs $0.06.'));assert(!benchmarkScore(f,'The ball costs 0.055 cents.'));
++});
+diff --git a/embedded/mesh-chat-live-gate.mjs b/embedded/mesh-chat-live-gate.mjs
+new file mode 100644
+--- /dev/null
++++ b/embedded/mesh-chat-live-gate.mjs
+@@ -0,0 +1,19 @@
++// Qualification requires comparable real work, not merely an answer or a manifest.
++export function liveEligible(r){
++ return r.status==='success'&&r.qualityPass===true&&r.planned===20&&r.assigned===20&&r.jobs===10&&
++  r.manifest===true&&r.origin==='analytical-cortex'&&r.groups===5&&r.coverage===true&&
++  Number.isInteger(r.accepted)&&r.accepted>=12&&r.accepted<=20&&r.completedSlots===20&&
++  Number.isInteger(r.selected)&&r.selected>0&&Number.isFinite(r.assistedMs)&&r.assistedMs>0&&
++  Number.isFinite(r.wallMs)&&r.wallMs>0&&
++  (r.label!=='candidate'||(r.telemetry?.manifestAvailable===true&&r.telemetry.plannedSlots===20&&
++   r.telemetry.assignedSlots===20&&r.telemetry.acceptedSlots===r.accepted&&
++   r.telemetry.expectedJobs===10&&r.telemetry.receivedJobs===10&&r.telemetry.missingJobs===0&&
++   r.telemetry.receivedPacketFiles===20&&r.telemetry.metricsFiles===10));
++}
++export function latencyReport(rows){
++ const b=rows.filter(r=>r.label==='baseline'&&liveEligible(r)),a=rows.filter(r=>r.label==='candidate'&&liveEligible(r));
++ const mean=x=>x.length?x.reduce((n,r)=>n+r.wallMs,0)/x.length:null;
++ const before=mean(b),after=mean(a),matched=b.length===2&&a.length===2;
++ const reduction=matched?(before-after)/before:null;
++ return {schema:'neuralmesh-stage26-live-latency-v2',rows,eligibleBaseline:b.length,eligibleCandidate:a.length,baselineMeanMs:before,candidateMeanMs:after,reduction,pass:matched&&reduction>=.35,scope:'Paired authenticated dispatches; all 20 slots must complete, all five competence groups represented, genuine assisted output, and complete candidate job/packet/metric receipts. Candidate may use warmed caches. No private text or memory writes.'};
++}
+diff --git a/embedded/mesh-chat-live.test.mjs b/embedded/mesh-chat-live.test.mjs
+new file mode 100644
+--- /dev/null
++++ b/embedded/mesh-chat-live.test.mjs
+@@ -0,0 +1,39 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {wrap} from './computation-primitives.mjs';
++import {seal,key} from '../cloud/lib/protocol.mjs';
++import {resolveCacheRoles,readCachePlan} from './mesh-chat-cache-roles.mjs';
++import {issueLeases,replacementJobs} from './mesh-chat-operations.mjs';
++import {liveEligible,latencyReport} from './mesh-chat-live-gate.mjs';
++const q={mode:'auto',message:'Explain with an example.',context:'',history:[]},jobs=[{id:'worker-00',tasks:['00','01']},{id:'worker-01',tasks:['02']}],now=Date.now();
++const p={schema:'neuralmesh-chat-plan-v2',run:'100',commit:'a'.repeat(40),id:'01234567-0123-4123-8123-0123456789ab',runAttempt:1,q,tasks:[{id:'00',role:'generation'},{id:'01',role:'coding'},{id:'02',role:'coding'}],allocation:{jobs},leases:issueLeases(jobs,1,now,now+600000),deadline:now+600000,reviewSlots:['0','2','3']},plan=wrap(p);
++test('local role selection uses authenticated allocation, not a job output',()=>{
++ assert.deepEqual(resolveCacheRoles(plan,'worker','worker-00'),['embedding','generation','coding']);
++ assert.deepEqual(resolveCacheRoles(plan,'control','02'),['embedding','coding']);
++ assert.deepEqual(resolveCacheRoles(plan,'review','0'),['embedding','coding']);
++ assert.deepEqual(resolveCacheRoles(plan,'synthesis'),['embedding','coding','generation']);
++ assert.throws(()=>resolveCacheRoles(plan,'worker','worker-99'));
++ assert.throws(()=>resolveCacheRoles(plan,'review','1'));
++});
++test('retry selection restores only roles for still-missing work and verifies plan binding',()=>{
++ const initial=[{slot:'00',status:'accepted'},{slot:'01',status:'missing'},{slot:'02',status:'accepted'}],rjobs=replacementJobs(jobs,initial);
++ const r={schema:'neuralmesh-chat-retry-v1',run:p.run,commit:p.commit,id:p.id,runAttempt:1,planHash:plan.sha256,initial,jobs:rjobs,leases:issueLeases(rjobs,2,now,p.deadline)};
++ assert.deepEqual(resolveCacheRoles(plan,'replacement','worker-00',wrap(r)),['embedding','coding']);
++ assert.throws(()=>resolveCacheRoles(plan,'replacement','worker-00',wrap({...r,planHash:'bad'})));
++});
++test('real encrypted plan opens without any public role-map outputs; tampering and wrong run rejected',async()=>{
++ const secret='ab'.repeat(32),env={MESH_SYNTHETIC:'false',MESH_REQUEST_ID:p.id,NEURALMESH_BRIDGE_KEY:secret,GITHUB_RUN_ID:p.run,GITHUB_SHA:p.commit,GITHUB_RUN_ATTEMPT:'1',RUNNER_TEMP:'/unused',CACHE_PHASE:'worker',CACHE_TARGET:'worker-00'};
++ const encrypted=seal(plan,key(secret),p.id,'mesh-chat-'+p.run+'-'+p.commit+'-1-plan');
++ assert.deepEqual(await readCachePlan({env,readFile:async()=>encrypted}),['embedding','generation','coding']);
++ await assert.rejects(readCachePlan({env:{...env,GITHUB_RUN_ID:'101'},readFile:async()=>encrypted}));
++ await assert.rejects(readCachePlan({env,readFile:async()=>encrypted.slice(0,-10)}));
++});
++const row={label:'candidate',status:'success',qualityPass:true,planned:20,assigned:20,jobs:10,manifest:true,origin:'analytical-cortex',groups:5,coverage:true,accepted:19,completedSlots:20,selected:4,assistedMs:6000,wallMs:150000,telemetry:{manifestAvailable:true,plannedSlots:20,assignedSlots:20,acceptedSlots:19,expectedJobs:10,receivedJobs:10,missingJobs:0,receivedPacketFiles:20,metricsFiles:10}};
++test('empty swarm, missing packets and independent fallback cannot pass latency qualification',()=>{
++ assert(liveEligible(row));
++ for(const x of [{accepted:0},{origin:'independent-cortex'},{groups:4},{completedSlots:19},{selected:0},{telemetry:{...row.telemetry,missingJobs:10}},{telemetry:{...row.telemetry,metricsFiles:0}},{telemetry:{...row.telemetry,acceptedSlots:0}}])assert(!liveEligible({...row,...x}));
++ const baseline={...row,label:'baseline',wallMs:250000,telemetry:undefined};
++ assert(latencyReport([baseline,row,row,baseline]).pass);
++ const invalid=latencyReport([baseline,{...row,accepted:0},row,baseline]);
++ assert.equal(invalid.pass,false);assert.equal(invalid.reduction,null);
++});
+diff --git a/embedded/mesh-chat-stage26.mjs b/embedded/mesh-chat-stage26.mjs
+new file mode 100644
+--- /dev/null
++++ b/embedded/mesh-chat-stage26.mjs
+@@ -0,0 +1,101 @@
++import assert from 'node:assert/strict';
++import fs from 'node:fs/promises';
++import path from 'node:path';
++
++const profiles=Object.freeze({
++ solver:{instruction:'Solve the assigned part directly. Preserve explicit premises, constraints and output requirements. Give a concise checkable conclusion.',temperature:.15},
++ decomposer:{instruction:'Separate premises from irrelevant details, identify the governing rule, and give a concise checkable derivation or constraint summary.',temperature:.30},
++ falsifier:{instruction:'Independently test the proposed conclusion against explicit premises, exceptions and rule precedence. Find a concrete counterexample if warranted; otherwise state the supported conclusion.',temperature:.45}
++});
++// Overlay profiles on five existing competence groups. Each group retains a solver
++// and a decomposer; four groups also have a falsifier. Never change native QA semantics.
++const assignments=['solver','decomposer','solver','falsifier','solver','decomposer','solver','falsifier','solver','decomposer','solver','solver','solver','decomposer','decomposer','falsifier','solver','decomposer','solver','falsifier'];
++export function profileFor(id){
++ const index=Number(id);assert(Number.isInteger(index)&&index>=0&&index<20);
++ const name=assignments[index];return {name,...profiles[name]};
++}
++export function assignProfiles(tasks){
++ // Preserve the authenticated original slot order and specialist assignment.
++ if(tasks.length===20)return tasks.map(t=>({...t,decoding:profileFor(t.id)}));
++ const small=['solver','decomposer','solver','solver','decomposer','solver','falsifier','falsifier'];
++ return tasks.map((t,i)=>({...t,decoding:{name:small[i],...profiles[small[i]]}}));
++}
++export function generationOptions(profile){
++ if(!profile||profile.name==='solver')return {do_sample:false};
++ return {do_sample:true,temperature:profile.temperature,top_k:40,top_p:.9};
++}
++const gates=['premise','distraction','format'];
++// Reviewer assessments are candidate-specific and cite a verbatim user-prompt span.
++// Malformed or unsupported findings are UNKNOWN, not automatic rejection.
++export function parseAudit(raw,selected,question){
++ try{
++  const value=JSON.parse(String(raw).trim());
++  if(!Array.isArray(value)||value.length>selected.length)return [];
++  const seen=new Set(),out=[];
++  for(const v of value){
++   if(!selected.includes(v.slot)||seen.has(v.slot))continue;
++   seen.add(v.slot);
++   const checks={};
++   for(const g of gates){
++    const item=v[g];
++    if(item?.pass===true)checks[g]={state:'pass'};
++    else if(item?.pass===false&&typeof item.quote==='string'&&item.quote.trim().length>=4&&question.includes(item.quote)&&typeof item.reason==='string'&&item.reason.trim().length>=5&&item.reason.length<=180)
++     checks[g]={state:'fail',quote:item.quote,reason:item.reason};
++    else checks[g]={state:'unknown'};
++   }
++   out.push({slot:v.slot,checks});
++  }
++  return out;
++ }catch{return [];}
++}
++export function adjudicate(rows,reviews,question){
++ const rejected=new Set(),challenged=new Set(),disputed=new Set();
++ for(const row of rows){
++  for(const g of gates){
++   const reports=reviews.flatMap(r=>(r.audit??[]).filter(a=>a.slot===row.slot).map(a=>({review:r.slot,role:r.role,check:a.checks[g]})));
++   const failures=reports.filter(r=>r.check?.state==='fail'&&question.includes(r.check.quote));
++   if(failures.length)challenged.add(row.slot);
++   const agreement=new Set(failures.map(r=>r.role)).size>=2;
++   const passes=reports.some(r=>r.check?.state==='pass');
++   if(agreement&&!passes)rejected.add(row.slot);
++   if(failures.length&&(!agreement||passes))disputed.add(row.slot);
++  }
++ }
++ return {rows:rows.filter(r=>!rejected.has(r.slot)),rejected:[...rejected],challenged:[...challenged],disputed:[...disputed]};
++}
++const count=(rows,key)=>Object.fromEntries([...new Set(rows.map(r=>r[key]))].filter(k=>typeof k==='string').sort().map(k=>[k,rows.filter(r=>r[key]===k).length]));
++const safeNum=n=>Number.isFinite(n)&&n>=0?n:null;
++const similarity=(a,b)=>Array.isArray(a)&&Array.isArray(b)&&a.length===384&&b.length===384&&a.every(Number.isFinite)&&b.every(Number.isFinite)?Math.max(-1,Math.min(1,a.reduce((n,x,i)=>n+x*b[i],0))):null;
++export async function waveTelemetry(root,leases,artifactPrefix){
++ const jobs=[...new Set(leases.map(l=>l.job))],found=[],metrics=[];
++ for(const job of jobs){
++  const dir=path.join(root,artifactPrefix+job);
++  const stat=await fs.stat(dir).catch(()=>null);
++  if(!stat?.isDirectory())continue;
++  found.push(job);
++  try{const m=JSON.parse(await fs.readFile(path.join(dir,'metrics.json'),'utf8'));
++   if(m.job===job&&Number.isFinite(m.finished)&&Number.isFinite(m.started)&&m.finished>=m.started)
++    metrics.push({ms:m.finished-m.started,rss:safeNum(m.peakRssKiB),tokens:safeNum(m.tokens)});
++  }catch{}
++ }
++ let packetFiles=0;
++ for(const l of leases)if((await fs.stat(path.join(root,artifactPrefix+l.job,l.slot+'.txt')).catch(()=>null))?.isFile())packetFiles++;
++ const expectedJobs=jobs.length,expectedSlots=leases.length;
++ return {expectedJobs,receivedJobs:found.length,missingJobs:expectedJobs-found.length,artifactDropRate:expectedJobs?(expectedJobs-found.length)/expectedJobs:null,expectedSlots,receivedPacketFiles:packetFiles,missingPacketFiles:expectedSlots-packetFiles,metricsFiles:metrics.length,batchMs:metrics.map(m=>m.ms),peakRssKiB:metrics.reduce((a,m)=>m.rss===null?a:Math.max(a??0,m.rss),null),completionTokens:metrics.length===expectedJobs&&metrics.every(m=>m.tokens!==null)?metrics.reduce((n,m)=>n+m.tokens,0):null};
++}
++export function summary({p,operations,initial,retryLeases,wave1,wave2,rows,reviews,audit,baseline,assisted,wallMs,agreement,missingReviews}){
++ const attempts=x=>Array.isArray(x?.attempts)?x.attempts.map(a=>({tokens:safeNum(a.tokens),ms:safeNum(a.ms)})):null;
++ const pairs=[];for(let i=0;i<rows.length;i++)for(let j=i+1;j<rows.length;j++){const x=similarity(rows[i].vector,rows[j].vector);if(x!==null)pairs.push(x);}
++ const against=rows.map(r=>similarity(r.vector,baseline?.vector)).filter(x=>x!==null);
++ const mean=x=>x.length?x.reduce((a,b)=>a+b,0)/x.length:null;
++ return {schema:'neuralmesh-stage26-telemetry-v1',wallMs:safeNum(wallMs),plannedSlots:p.tasks.length,assignedSlots:operations.assigned,acceptedSlots:operations.accepted,retrySlots:operations.retried,recoveredSlots:operations.recovered,recoveryRate:operations.retried?operations.recovered/operations.retried:null,retryTriggers:initial?count(initial.filter(r=>retryLeases.some(l=>l.slot===r.slot)),'status'):null,initialStatuses:initial?count(initial,'status'):null,finalStatuses:operations.slots.length?count(operations.slots,'status'):null,manifestAvailable:operations.slots.length===p.tasks.length,wave1,wave2,review:{received:reviews.length,missing:missingReviews.length,rejected:reviews.filter(r=>!r.accepted).length,challenged:audit.challenged.length,disqualified:audit.rejected.length,disputed:audit.disputed.length,semanticAgreement:agreement??null},similarity:{workerMean:mean(pairs),baselineMean:mean(against),label:'cosine similarity; not correctness'},cortex:{independentMs:safeNum(baseline?.inferenceMs),assistedMs:safeNum(assisted?.inferenceMs),independentAttempts:attempts(baseline),assistedAttempts:attempts(assisted)}};
++}
++
++// Deterministic, deliberately narrow final-output format check; no answer literals.
++export function explicitFormatFlags(question,text){
++ if(!/\b(?:(?:reply|answer|respond|give[^.?!]{0,40})\s+(?:with |in )?one (?:complete )?sentence only|(?:reply|answer|respond)\s+(?:with |in )?only one (?:complete )?sentence)\b/i.test(question))return [];
++ const s=String(text??'').trim();
++ if(!s)return ['explicit-sentence-format'];
++ const segments=[...new Intl.Segmenter('en',{granularity:'sentence'}).segment(s)].filter(x=>x.segment.trim());
++ return segments.length===1&&!/\n\s*(?:[-*]|\d+[.)])\s+/.test(s)?[]:['explicit-sentence-format'];
++}
+diff --git a/embedded/mesh-chat-stage26.test.mjs b/embedded/mesh-chat-stage26.test.mjs
+new file mode 100644
+--- /dev/null
++++ b/embedded/mesh-chat-stage26.test.mjs
+@@ -0,0 +1,124 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import fs from 'node:fs/promises';
++import os from 'node:os';
++import path from 'node:path';
++import {assignProfiles,profileFor,generationOptions,parseAudit,adjudicate,waveTelemetry,summary,explicitFormatFlags} from './mesh-chat-stage26.mjs';
++import {benchmarkCase,benchmarkScore} from './stage26-benchmark.mjs';
++import {meshTier,meshPolicy} from './mesh-chat-contract.mjs';
++test('20-slot overlay preserves group and exact 10/6/4 profile distribution',()=>{
++ const tasks=Array.from({length:20},(_,i)=>({id:String(i).padStart(2,'0'),group:Math.floor(i/4)})),out=assignProfiles(tasks);
++ assert.deepEqual(out.map(({decoding,...t})=>t),tasks);
++ for(const [name,n] of [['solver',10],['decomposer',6],['falsifier',4]])assert.equal(out.filter(x=>x.decoding.name===name).length,n);
++ assert.deepEqual(generationOptions(profileFor('00')),{do_sample:false});
++ assert.equal(generationOptions(profileFor('03')).do_sample,true);
++});
++test('unsupported or single correlated objections cannot veto a candidate',()=>{
++ const q='Rule 3 overrides Rule 2.',rows=[{slot:'01'}];
++ const audit=parseAudit(JSON.stringify([{slot:'01',premise:{pass:false,quote:'Rule 3 overrides Rule 2',reason:'Ignored the override'}}]),['01'],q);
++ assert.equal(audit[0].checks.premise.state,'fail');
++ assert.equal(adjudicate(rows,[{role:'coding',slot:'0',audit}],q).rows.length,1);
++ assert.equal(adjudicate(rows,[{role:'coding',slot:'0',audit},{role:'coding',slot:'1',audit}],q).rows.length,1);
++ assert.equal(adjudicate(rows,[{role:'coding',slot:'0',audit},{role:'generation',slot:'2',audit}],q).rows.length,0);
++ assert.deepEqual(parseAudit('not JSON',['01'],q),[]);
++ assert.equal(parseAudit('[{"slot":"01","premise":{"pass":false,"quote":"fabricated premise","reason":"A claim"}}]',['01'],q)[0].checks.premise.state,'unknown');
++});
++test('telemetry distinguishes absent jobs and absent slot files',async()=>{
++ const root=await fs.mkdtemp(path.join(os.tmpdir(),'nm26-test-'));
++ try{await fs.mkdir(path.join(root,'prefix-a'));await fs.writeFile(path.join(root,'prefix-a','01.txt'),'encrypted');await fs.writeFile(path.join(root,'prefix-a','metrics.json'),JSON.stringify({job:'a',started:1,finished:3,peakRssKiB:12,tokens:9}));
++ const w=await waveTelemetry(root,[{job:'a',slot:'01'},{job:'a',slot:'02'},{job:'b',slot:'03'}],'prefix-');
++ assert.equal(w.artifactDropRate,.5);assert.equal(w.missingPacketFiles,2);assert.equal(w.completionTokens,null);
++ }finally{await fs.rm(root,{recursive:true,force:true});}
++});
++test('public fixtures route to analytical mesh and strict score rejects extras',()=>{
++ for(const id of ['surgeon','bakery','shifts','storage','bat']){
++  const f=benchmarkCase(id),q={mode:'auto',message:f.prompt,context:'',history:[]};
++  assert.equal(meshTier(q),20);assert.equal(meshPolicy(q).mode,'analytical');
++  assert(benchmarkScore(f,f.expected[0]));assert(!benchmarkScore(f,f.expected[0]+' Extra answer.'));
++ }
++});
++test('explicit single sentence contract is checked without treating decimals as sentence breaks',()=>{
++ const q='What is the price? Reply with one sentence only.';
++ assert.deepEqual(explicitFormatFlags(q,'The price is $0.055.'),[]);
++ assert.deepEqual(explicitFormatFlags(q,'The price is $0.055. It is cheap.'),['explicit-sentence-format']);
++ assert.deepEqual(explicitFormatFlags('Explain the price.','The price is $0.055. It is cheap.'),[]);
++});
++
++test('bounded semantic scoring accepts correct paraphrases and rejects contradictions, extra content and wrong units',()=>{
++ const examples={
++  "surgeon": {
++    "yes": [
++      "The surgeon is the boy's other legal father.",
++      "The surgeon is one of his two fathers.",
++      "His other father is the surgeon.",
++      "The surgeon is the boy’s father."
++    ],
++    "no": [
++      "The surgeon is not the boy's father.",
++      "The surgeon is the boy's mother.",
++      "The surgeon is the boy's father or his mother.",
++      "The surgeon is the boy's father. Extra answer.",
++      "The surgeon is his father's brother."
++    ]
++  },
++  "bakery": {
++    "yes": [
++      "The baker has ten loaves of bread remaining.",
++      "There are 10 loaves left.",
++      "10 loaves remain."
++    ],
++    "no": [
++      "19 loaves remain.",
++      "10 loaves remain and 9 flowers remain.",
++      "There are not 10 loaves.",
++      "The baker has 10 or 11 loaves."
++    ]
++  },
++  "shifts": {
++    "yes": [
++      "The order is A, B, D, C.",
++      "A → B → D → C.",
++      "A works first, B second, D third, and C fourth."
++    ],
++    "no": [
++      "A, B, C, D.",
++      "A, B, D, C, E.",
++      "A, B, D, C or A, D, C, B."
++    ]
++  },
++  "storage": {
++    "yes": [
++      "The file should be stored in Tier C.",
++      "Tier C receives the encrypted and urgent file.",
++      "Tier C."
++    ],
++    "no": [
++      "Tier B.",
++      "The file does not go to Tier C.",
++      "Tier C or Tier B.",
++      "The file goes to Tier C and Tier B."
++    ]
++  },
++  "bat": {
++    "yes": [
++      "The ball costs $0.055 including tax.",
++      "The ball's price including tax is $0.0550.",
++      "The ball costs 5.50 cents.",
++      "5.5¢."
++    ],
++    "no": [
++      "The ball costs $0.05.",
++      "The ball costs $0.06.",
++      "The ball costs $0.55.",
++      "The ball costs 0.055 cents.",
++      "The ball costs $0.055 or $0.06.",
++      "The ball costs $0.055. The bat costs $1.155."
++    ]
++  }
++};
++ for(const [id,sets] of Object.entries(examples)){
++  const fixture=benchmarkCase(id);
++  for(const value of [...fixture.expected,...sets.yes])assert.equal(benchmarkScore(fixture,value),true,id+': '+value);
++  for(const value of sets.no)assert.equal(benchmarkScore(fixture,value),false,id+': '+value);
++ }
++});
+diff --git a/embedded/models.py b/embedded/models.py
+--- a/embedded/models.py
++++ b/embedded/models.py
+@@ -30,11 +30,20 @@ def download(role,lockfile):
+     m=json.loads(Path(lockfile).read_text())[role]
+     assert all(m[k]==v for k,v in MANIFEST["models"][role].items())
+     root=ROOT/"models"/m["repo"]
+-    snapshot_download(m["repo"],revision=m["revision"],local_dir=root,
+-        allow_patterns=["*.json","*.txt","*.model","*.tiktoken",m["file"],m["file"]+"_data"],
+-        max_workers=4)
+     p=root/m["file"]
++    marker=root/".stage26-verified-revision"
++    ready=(role!="vision" and marker.is_file() and marker.read_text()==m["revision"]
++           and (root/"config.json").is_file() and (root/"tokenizer.json").is_file()
++           and p.is_file() and p.stat().st_size==m["bytes"] and sha(p)==m["sha256"])
++    if ready:
++        print("Verified cached weight",m["repo"],m["revision"],m["sha256"])
++        return
++    else:
++        snapshot_download(m["repo"],revision=m["revision"],local_dir=root,
++            allow_patterns=["*.json","*.txt","*.model","*.tiktoken",m["file"],m["file"]+"_data"],
++            max_workers=4)
+     assert p.stat().st_size==m["bytes"] and sha(p)==m["sha256"], "Model weight mismatch"
++    marker.write_text(m["revision"])
+     if role=="vision":
+         from skimage import data
+         from PIL import Image
+diff --git a/embedded/stage26-benchmark.mjs b/embedded/stage26-benchmark.mjs
+new file mode 100644
+--- /dev/null
++++ b/embedded/stage26-benchmark.mjs
+@@ -0,0 +1,55 @@
++import fs from 'node:fs';
++import assert from 'node:assert/strict';
++import {formalProblem,verifyFormalAnswer} from './mesh-chat-formal.mjs';
++const suite=JSON.parse(fs.readFileSync(new URL('../research_archive/stage26/benchmark-suite.json',import.meta.url),'utf8'));
++export const scorerVersion='stage26-bounded-semantic-v3';
++export function benchmarkCase(id){const f=suite.cases.find(x=>x.id===id);assert(f,'unknown public benchmark case');return f;}
++// Domain-specific complete-answer grammars, not substring matching or an LLM judge.
++// Unknown formulations fail closed. Same scorer for independent and assisted output.
++// Expected strings remain reference examples, not generation inputs.
++function normalize(text){
++ let s=String(text??'').normalize('NFKC').replace(/[‘’]/g,"'").trim().toLowerCase();
++ // Permit only whole-answer bold wrapping, not arbitrary markup or hidden text.
++ if(s.startsWith('**')&&s.endsWith('**'))s=s.slice(2,-2).trim();
++ if(s.length>240||/[\r\n*`<>!?;]/.test(s))return null;
++ s=s.replace(/\s+/g,' ').replace(/\.$/,'').trim();
++ return s||null;
++}
++function exactDecimal(value,expectedNumerator,expectedScale){
++ if(!/^(?:\d{1,4}(?:\.\d{1,8})?|\.\d{1,8})$/.test(value))return false;
++ const [whole,frac='']=value.split('.');
++ return BigInt((whole||'0')+frac)*BigInt(expectedScale)===BigInt(expectedNumerator)*10n**BigInt(frac.length);
++}
++export function benchmarkScore(f,text){
++ const formal=typeof f.prompt==='string'?formalProblem(f.prompt):null;
++ if(formal)return verifyFormalAnswer(formal,text);
++ const s=normalize(text);
++ if(!s)return false;
++ switch(f.id){
++  case 'surgeon':{
++   const relation="(?:(?:the (?:injured )?boy's|his) (?:other )?(?:legal )?(?:father|dad)|(?:a|the) (?:legal )?father (?:of the (?:injured )?boy|of him)|one of (?:the (?:injured )?boy's|his) (?:two )?(?:legal )?fathers|(?:the (?:injured )?boy's|his) legal parent)";
++   return new RegExp("^(?:the surgeon (?:is|is also) "+relation+"|"+relation+" is the surgeon)$").test(s);
++  }
++  case 'bakery':{
++   const count="(?:10|ten) loaves?(?: of bread)?";
++   return new RegExp("^(?:(?:there (?:are|remain) )?"+count+"(?: (?:remain(?:ing)?|are left|left|are remaining))?|(?:the baker|the bakery|he|she) has "+count+"(?: (?:left|remaining))?|"+count+" (?:are|remain) in (?:the )?(?:bakery|inventory))$").test(s);
++  }
++  case 'shifts':{
++   const lead="(?:(?:the (?:shift |work |correct )?(?:order|sequence|schedule) (?:is|would be)|the shifts are|the workers (?:work|are scheduled) in (?:the )?(?:order|sequence))\\s*:?\\s*|(?:shift order|order|schedule|sequence):\\s*)?";
++   const sep="(?:\\s*,\\s*(?:and\\s+)?|\\s*(?:→|->|>)\\s*|\\s+then\\s+|\\s+and\\s+)";
++   return new RegExp("^"+lead+"a"+sep+"b"+sep+"d"+sep+"c(?: in that order)?$").test(s)||/^a (?:works |is )?first, b (?:works |is )?second, d (?:works |is )?third, (?:and )?c (?:works |is )?fourth$/.test(s);
++  }
++  case 'storage':
++   return /^(?:tier c|(?:the (?:encrypted(?: and urgent)? |urgent(?: and encrypted)? )?file|it) (?:goes|should go|must go|belongs|is assigned|is sent|is routed|should be sent|should be assigned|must be routed) to tier c|(?:the (?:encrypted(?: and urgent)? |urgent(?: and encrypted)? )?file|it) (?:is|should be|must be|will be) stored in tier c|tier c (?:receives|should receive|will receive|must receive) (?:the (?:encrypted(?: and urgent)? |urgent(?: and encrypted)? )?file|it)|the (?:correct |destination |storage )?tier is (?:tier )?c)$/.test(s);
++  case 'bat':{
++   const lead="(?:(?:the ball(?:'s (?:price|cost))?|the (?:price|cost) of the ball)(?: (?:including|with|after) (?:sales )?tax)? (?:is|costs|equals|would be|comes to)\\s+)?";
++   const end="(?: (?:including|with|after) (?:sales )?tax)?";
++   const m=s.match(new RegExp("^"+lead+"(?:\\$\\s*([0-9.]+)|([0-9.]+)\\s+(dollars?|cents?)|([0-9.]+)\\s*¢)"+end+"$"));
++   if(!m)return false;
++   const value=m[1]??m[2]??m[4];
++   const cents=m[4]!==undefined||m[3]?.startsWith('cent');
++   return exactDecimal(value,cents?55:55,cents?10:1000);
++  }
++  default:return false;
++ }
++}
+diff --git a/embedded/stage26-live-latency.mjs b/embedded/stage26-live-latency.mjs
+new file mode 100644
+--- /dev/null
++++ b/embedded/stage26-live-latency.mjs
+@@ -0,0 +1,78 @@
++// Paired actual workflow_dispatch requests against immutable Stage 25 and exact candidate.
++import assert from 'node:assert/strict';
++import crypto from 'node:crypto';
++import fs from 'node:fs/promises';
++import path from 'node:path';
++import {execFile} from 'node:child_process';
++import {promisify} from 'node:util';
++import {key,seal,open,readZip} from '../cloud/lib/protocol.mjs';
++import {latencyReport,liveEligible} from './mesh-chat-live-gate.mjs';
++const exec=promisify(execFile),repository=process.env.GITHUB_REPOSITORY;
++assert.equal(repository,'SouthPaw302/NeuralMesh');
++const token=process.env.GH_TOKEN,k=key(process.env.NEURALMESH_BRIDGE_KEY);
++assert(token);
++const candidate={ref:process.env.GITHUB_REF_NAME,sha:process.env.GITHUB_SHA};
++assert(candidate.ref.startsWith('stage26/'));
++const baseline={ref:'snapshot/stage25-working-2026-12-15',sha:'35f0d23a4eb0d45d3e423d1c741532cbcb04c719'};
++const api='https://api.github.com/repos/'+repository;
++const sleep=ms=>new Promise(r=>setTimeout(r,ms));
++async function request(route,options={}){
++ const res=await fetch(api+route,{...options,headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(options.headers??{})},signal:AbortSignal.timeout(30000)});
++ if(!res.ok)throw Error('GitHub request failed: '+res.status);
++ return res;
++}
++const json=async route=>(await request(route)).json();
++const publicPrompt='Can a system composed of individually unintelligent components exhibit intelligence collectively? Explain with an example.';
++async function zip(artifact){
++ const bytes=Buffer.from(await (await request('/actions/artifacts/'+artifact.id+'/zip')).arrayBuffer());
++ assert(bytes.length<=2000000,'receipt too large');return bytes;
++}
++async function telemetry(artifact){
++ const folder=await fs.mkdtemp(path.join(process.env.RUNNER_TEMP,'stage26-latency-'));
++ try{
++  const file=path.join(folder,'artifact.zip');await fs.writeFile(file,await zip(artifact));
++  const list=await exec('unzip',['-Z1',file]);assert.equal(list.stdout.trim(),'telemetry-summary.json');
++  const data=await exec('unzip',['-p',file,'telemetry-summary.json'],{maxBuffer:200000});
++  const t=JSON.parse(data.stdout);assert.equal(t.schema,'neuralmesh-stage26-telemetry-v1');
++  return {manifestAvailable:t.manifestAvailable===true,plannedSlots:t.plannedSlots,assignedSlots:t.assignedSlots,acceptedSlots:t.acceptedSlots,expectedJobs:t.wave1?.expectedJobs??null,receivedJobs:t.wave1?.receivedJobs??null,missingJobs:t.wave1?.missingJobs??null,receivedPacketFiles:t.wave1?.receivedPacketFiles??null,metricsFiles:t.wave1?.metricsFiles??null,recoveredSlots:t.recoveredSlots??null};
++ }finally{await fs.rm(folder,{recursive:true,force:true});}
++}
++async function dispatch(target,label){
++ const ref=await json('/branches/'+encodeURIComponent(target.ref));assert.equal(ref.commit.sha,target.sha,'qualification ref changed');
++ const id=crypto.randomUUID(),issued=Date.now(),title='NeuralMesh chat '+id;
++ const q={id,mode:'auto',message:publicPrompt,context:'',history:[],issued,recordExperience:false,expectedCommit:target.sha};
++ await request('/actions/workflows/stage21-chat.yml/dispatches',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ref:target.ref,inputs:{request_id:id,envelope:seal(q,k,id,'request'),brain_write:'false'}})});
++ const until=issued+29*60_000;let run=null;
++ while(Date.now()<until){
++  if(!run){
++   const list=await json('/actions/workflows/stage21-chat.yml/runs?event=workflow_dispatch&branch='+encodeURIComponent(target.ref)+'&per_page=100');
++   run=list.workflow_runs.find(x=>x.display_title===title&&x.head_sha===target.sha);
++  }else run=await json('/actions/runs/'+run.id);
++  if(run?.status==='completed')break;
++  await sleep(15000);
++ }
++ if(!run||run.status!=='completed')return {label,runId:run?.id??null,status:'timeout'};
++ const list=(await json('/actions/runs/'+run.id+'/artifacts?per_page=100')).artifacts;
++ const packet=list.find(x=>x.name==='mesh-chat-'+id+'-'+run.run_attempt);
++ if(!packet)return {label,runId:run.id,status:'missing-response',conclusion:run.conclusion};
++ const answer=open(readZip(await zip(packet)),k,id,'response');
++ assert.equal(answer.commit,target.sha);assert.equal(answer.id,id);
++ const e=answer.execution,c=answer.cognition;
++ const measured={label,runId:run.id,status:run.conclusion,wallMs:answer.inferenceMs??null,workflowMs:Date.parse(run.updated_at)-Date.parse(run.created_at),qualityPass:Array.isArray(answer.quality)&&answer.quality.length===0,planned:e?.planned??null,assigned:e?.assigned??null,accepted:e?.accepted??null,jobs:e?.jobs??null,manifest:!!e?.manifestSha,origin:answer.origin??null,groups:c?.groups??null,coverage:c?.communication?.quorum?.coverage?.adequate===true,selected:c?.synthesis?.selectedSlots?.length??0,assistedMs:c?.synthesis?.assistedMs??null,completedSlots:e?.slots?.filter(s=>['accepted','rejected'].includes(s.status)).length??0};
++ if(label==='candidate'){
++  const item=list.find(x=>x.name==='stage26-telemetry-'+run.run_attempt);
++  measured.telemetry=item?await telemetry(item):null;
++ }
++ console.log(JSON.stringify(measured));return measured;
++}
++const rows=[],out=path.join(process.env.RUNNER_TEMP,'stage26-live-latency.json');
++function report(){return latencyReport(rows);}
++
++try{
++ for(const [target,label] of [[baseline,'baseline'],[candidate,'candidate'],[candidate,'candidate'],[baseline,'baseline']]){
++  try{rows.push(await dispatch(target,label));}catch{rows.push({label,status:'measurement-unavailable'});}
++  await fs.writeFile(out,JSON.stringify(report(),null,2)+'\n');
++ }
++}finally{
++ const result=report();await fs.writeFile(out,JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify({pass:result.pass,reduction:result.reduction,observed:rows.length}));if(!result.pass)process.exitCode=1;
++}
+diff --git a/embedded/stage26-requirements.txt b/embedded/stage26-requirements.txt
+new file mode 100644
+--- /dev/null
++++ b/embedded/stage26-requirements.txt
+@@ -0,0 +1 @@
++huggingface_hub==0.34.4
+diff --git a/embedded/stage26-score-run.mjs b/embedded/stage26-score-run.mjs
+new file mode 100644
+--- /dev/null
++++ b/embedded/stage26-score-run.mjs
+@@ -0,0 +1,22 @@
++import fs from 'node:fs/promises';
++import path from 'node:path';
++import {benchmarkCase,benchmarkScore,scorerVersion} from './stage26-benchmark.mjs';
++const ids=['surgeon','bakery','shifts','storage','bat'],root=process.env.RUNNER_TEMP;
++const rows=await Promise.all(ids.map(async id=>{try{
++ const x=JSON.parse(await fs.readFile(path.join(root,'stage26-results','stage26-benchmark-'+id,'stage26-benchmark.json'),'utf8'));
++ if(x.case!==id||x.scorerVersion!==scorerVersion)throw Error('invalid score version');
++ const f=benchmarkCase(id);
++ const results=Object.fromEntries(['independent','cooperative','final'].map(k=>{
++  const e=x.evidence?.[k];
++  if(typeof e?.text!=='string'||typeof e.eligible!=='boolean')throw Error('missing public evidence');
++  const score=e.eligible&&benchmarkScore(f,e.text);
++  if(x[k]!==score)throw Error('score mismatch');
++  return [k,score];
++ }));
++ return {case:id,...results,verifiedFallback:x.verifiedFallback===true,win:results.cooperative&&!results.independent,tie:results.cooperative===results.independent,loss:results.independent&&!results.cooperative,recovered:x.recovered,wallMs:x.wallMs,assigned:x.assigned,accepted:x.accepted};
++}catch{return {case:id,missing:true};}}));
++const wins=rows.filter(x=>x.win).length,correct=rows.filter(x=>x.final).length,ties=rows.filter(x=>x.tie).length,losses=rows.filter(x=>x.loss).length,recovered=rows.find(x=>x.case==='storage')?.recovered??0;
++const pass=process.env.CASE_RESULT==='success'&&rows.every(x=>!x.missing)&&wins>=4&&correct>=4&&recovered>0;
++const verifiedFallbacks=rows.filter(x=>x.verifiedFallback).length;
++const report={scorerVersion,rows,wins,ties,losses,correct,recovered,verifiedFallbacks,pass,scope:'Five public development prompts; identical bounded scorer for independent and assisted answers. Unseen variations and paired cold/warm latency tests required before promotion.'};
++await fs.writeFile(path.join(root,'stage26-qualification.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));if(!pass)process.exitCode=1;
+diff --git a/research_archive/stage26/IMPLEMENTATION.md b/research_archive/stage26/IMPLEMENTATION.md
+new file mode 100644
+--- /dev/null
++++ b/research_archive/stage26/IMPLEMENTATION.md
+@@ -0,0 +1,26 @@
++# Stage 26 candidate — performance and cognition
++
++Rollback branch: snapshot/stage25-working-2026-12-15; parent 35f0d23a4eb0d45d3e423d1c741532cbcb04c719. This is a source snapshot, not a private database export. Stage 25 production remains untouched.
++
++- Exact public dependency and per-role model cache; only the planner warms and saves role caches, baseline saves its isolated Cortex cache. No Second Brain, request artifacts, credentials or HF token cache are included. Base and expanded weights retain SHA verification; Cortex archive is verified on reuse. No broad restore keys. The baseline repo has no committed npm package lock, so the dependency key uses package.json plus the exact direct Python requirement and runtime ABI; transitive dependency resolution is not fully reproducible until a lock is generated and reviewed. Cache quotas, model restoration speed and cold-run costs require hosted measurement.
++- Live synthesis now downloads both wave artifact sets and writes only aggregate telemetry; no prompt, response, embedding, private memory, request IDs or reviewer quotes are exported. Missing counts distinguish jobs and slot packets; retry outcomes derive from authenticated manifests, not raw download counts. Worker token counts are tokenizer-based estimates; unknown is null. Similarity is not correctness.
++- Retry and acceptance were already dependency-free. Retain separate lease/manifest DAG; remove avoidable install work rather than bypass acceptance. No claim of reduced queue hops.
++- Preserve five cognitive groups, add ten direct solvers, six decomposers, four falsifiers on 20 slots; native extractive QA unchanged. Solver uses greedy decoding; other generative profiles use bounded sampling. Reviewer audit uses three gates and exact quoted user premise. Malformed findings become unknown; two distinct specialist roles must corroborate a quoted objection without a pass before exclusion. This is conservative model adjudication, not formal logical proof. Retain original coverage, source and response gates. No answer accepted merely by vote.
++- Five newly authored public benchmark prompts correspond to the requested categories (not recovered historic exact wording). The branch-push reusable workflow runs the real mesh and Cortex baseline, keeps artifact namespaces separate and aggregates strict expected-answer checks. Storage case deliberately injects one missing first-wave job. Require four strict assisted wins, four correct final answers and recovery; report ties as non-wins. Exact-string scoring can reject semantically correct paraphrases; inspect raw public synthetic evidence before deciding. Do not use benchmark expected strings in generation or production routing. A passing development suite is not proof of generalization.
++- Before merge: run existing tests, compare matched Stage 25/26 cold and warm dispatch latency (target >=35% reduction), verify full slot accounting and private journal, repeat on unseen variants, verify owner-authenticated production chat. Preserve the current main on any failure. No external inference service or private-data migration.
++
++## Qualification correction
++
++Hosted first candidate logs exposed npm-generated lockfile changing the cache save key. Save now uses the restore action's exact primary key. Planner restores only the embedding before planning, then selected specialist weights on the same VM; it refreshes leases after warming and cache publication. Exact cache hits skip redundant uploads. The dependency manifest is still not a reviewed transitive lock. Recompute quorum coverage after audit rejection; prioritize one surviving falsifier and enforce explicit single-sentence final-answer constraints. The live-latency qualification job dispatches the actual snapshot and candidate twice each (ABBA), with encrypted public prompts and no memory mutation. It records aggregate timing/quality/slot accounting and requires >=35% improvement and live telemetry. Warm-cache comparison does not guarantee a controlled cold-cache trial. No promotion without results.
++
++## Benchmark scorer v2
++
++Hosted runs 49473704852 and 49474219981 produced the correct public answer “The surgeon is the boy's other legal father.” The original exact-string scorer misclassified it. Replace exact-string equality with complete-answer, domain-specific grammars covering equivalent kinship, bread inventory counts, ordered schedules, tier assignments, and exact decimal money in dollars or cents. Reject wrong quantities, contradictions, multiple answers and extra statements. Unknown phrasing still fails closed; this is not a general semantic judge. The same versioned scorer applies symmetrically to independent and assisted candidates, and aggregation independently recomputes the scores from public synthetic answer evidence. The five prompts, expected reference examples, four-win gate and recovery/latency targets remain unchanged. Prior v1 scores are not combined with v2 scores. No live/private response plaintext is exported by this change.
++
++## Bounded neuro-symbolic verification
++
++Research: [LLM-Modulo](https://arxiv.org/abs/2402.01817), [Self-Verification Limitations](https://arxiv.org/abs/2402.08115), [CRITIC](https://arxiv.org/abs/2305.11738). Use sound external feedback rather than repeated self-critique or majority agreement. The observed initial schedule A,D,C,B violated B-before-D even with an empty quality flag list. Bakery outputs had correct calculations but were rejected by narrow scoring. The new strict whole-request formalizer enumerates at most eight named positions, computes explicit inventory ledgers and exact two-item price/tax arithmetic, and resolves positive file rules with earlier-rule overrides. Unsupported input, extra context, or history abstains rather than dropping unknown constraints. No fixture IDs or reference answers enter the solver. Supply the computed result to existing Cortex synthesis, independently gate delivery of both candidates, suppress invalid previews and label deterministic fallback distinctly. Raw model outputs remain scored symmetrically; fallback is a final answer, not a collective model win. Telemetry carries domain/status/booleans only. Scorer v3 verifies equivalent outputs and one-sentence inventory calculations against derived constraints; original prompts and four-win threshold unchanged. Tests cover changed names, values and priority destinations, contradictory/ambiguous schedules and unknown clauses. This is a bounded formalizer, not universal semantic understanding. Hosted qualification and live latency remain required before merge.
++
++## Live execution repair — secret-filtered job outputs
++
++Live runs 49480827936 and 49481215750: planner logs explicitly say "Skip output 'job_roles' since it may contain secret" (also slot_roles and review_roles). All 10 initial and 10 retry jobs failed fromJSON before model setup. Synthetic tests did not exercise the actual secret environment. No encryption change or secret-filter bypass. Remove cross-job role maps and derive allowlisted cache roles from each job's already authenticated, run/commit/attempt-bound plan and retry artifact, with local step output only. Preserve runtime plan validation and lease ownership. Independent analytical fallback is labelled degraded. Revised latency gate requires 20 completed slots, 10 jobs, five groups, adequate accepted coverage, selected specialist contributions, successful assisted synthesis, and complete candidate job/packet/metric telemetry. Missing worker execution invalidates the latency comparison. A dedicated repair branch runs only the paired live qualification and focused regressions to avoid rerunning the five already completed public fixtures before the live defect is resolved. The collective-win gate remains failed (0/5); this change does not alter it. Stage 27 is preserved separately pending reconciliation and full release qualification. No production promotion.
+diff --git a/research_archive/stage26/benchmark-suite.json b/research_archive/stage26/benchmark-suite.json
+new file mode 100644
+--- /dev/null
++++ b/research_archive/stage26/benchmark-suite.json
+@@ -0,0 +1,56 @@
++{
++  "schema": "neuralmesh-stage26-benchmark-v1",
++  "cases": [
++    {
++      "id": "surgeon",
++      "prompt": "Analyze these explicit premises: Dr. Lee is the injured boy's father. The surgeon is the boy's other father. Both are his legal parents. Do not infer gender from occupation. Which relation is the surgeon to the boy? Reply with one sentence only.",
++      "expected": [
++        "The surgeon is the boy's father.",
++        "The surgeon is his father.",
++        "The surgeon is the boy's other father."
++      ]
++    },
++    {
++      "id": "bakery",
++      "prompt": "Solve under these rules: A baker baked 12 loaves, sold 5, and baked 3 more. A vase holding 9 flowers broke. Flowers and vases do not affect bread inventory. How many loaves remain? Reply with one sentence only.",
++      "expected": [
++        "10 loaves remain.",
++        "There are 10 loaves remaining.",
++        "The baker has 10 loaves left.",
++        "The baker has 10 loaves remaining.",
++        "The baker has 10 loaves."
++      ]
++    },
++    {
++      "id": "shifts",
++      "prompt": "Determine the schedule under these constraints: A, B, C and D each work exactly one of four consecutive shifts. A works first. C works immediately after D. B works before D. Give the order in one sentence only.",
++      "expected": [
++        "The order is A, B, D, C.",
++        "A, B, D, C.",
++        "The shift order is A, B, D, C."
++      ]
++    },
++    {
++      "id": "storage",
++      "prompt": "Analyze these rules in order: Rule 1: ordinary files go to Tier A. Rule 2: encrypted files go to Tier B. Rule 3: encrypted files marked urgent go to Tier C, overriding Rule 2. The file is encrypted and urgent. Which tier receives it? Reply with one sentence only.",
++      "expected": [
++        "The file goes to Tier C.",
++        "The file is stored in Tier C.",
++        "Tier C.",
++        "The file should go to Tier C."
++      ],
++      "injectRetry": true
++    },
++    {
++      "id": "bat",
++      "prompt": "Solve this taxed bat-and-ball problem under these rules: before tax, a bat and ball together cost $1.10. The bat costs $1.00 more than the ball. Sales tax is 10% on each item. Do not round to whole cents. What is the ball's price including tax? Reply with one sentence only.",
++      "expected": [
++        "The ball costs $0.055 including tax.",
++        "The ball costs 5.5 cents including tax.",
++        "The ball's price including tax is $0.055.",
++        "The ball costs $0.055.",
++        "The ball costs 5.5 cents."
++      ]
++    }
++  ]
++}

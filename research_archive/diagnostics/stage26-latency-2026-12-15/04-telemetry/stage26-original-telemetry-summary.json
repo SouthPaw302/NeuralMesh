@@ -1,0 +1,86 @@
+{
+  "schema": "neuralmesh-stage26-telemetry-v1",
+  "wallMs": 336205,
+  "plannedSlots": 20,
+  "assignedSlots": 20,
+  "acceptedSlots": 20,
+  "retrySlots": 0,
+  "recoveredSlots": 0,
+  "recoveryRate": null,
+  "retryTriggers": {},
+  "initialStatuses": {
+    "accepted": 20
+  },
+  "finalStatuses": {
+    "accepted": 20
+  },
+  "manifestAvailable": true,
+  "wave1": {
+    "expectedJobs": 10,
+    "receivedJobs": 10,
+    "missingJobs": 0,
+    "artifactDropRate": 0,
+    "expectedSlots": 20,
+    "receivedPacketFiles": 20,
+    "missingPacketFiles": 0,
+    "metricsFiles": 10,
+    "batchMs": [
+      10399,
+      18023,
+      4495,
+      4959,
+      18746,
+      10189,
+      9760,
+      17324,
+      15145,
+      10027
+    ],
+    "peakRssKiB": 1739564,
+    "completionTokens": 2597
+  },
+  "wave2": {
+    "expectedJobs": 0,
+    "receivedJobs": 0,
+    "missingJobs": 0,
+    "artifactDropRate": null,
+    "expectedSlots": 0,
+    "receivedPacketFiles": 0,
+    "missingPacketFiles": 0,
+    "metricsFiles": 0,
+    "batchMs": [],
+    "peakRssKiB": null,
+    "completionTokens": 0
+  },
+  "review": {
+    "received": 3,
+    "missing": 0,
+    "rejected": 0,
+    "challenged": 0,
+    "disqualified": 0,
+    "disputed": 0,
+    "semanticAgreement": 0.5832017502294824
+  },
+  "similarity": {
+    "workerMean": 0.4297057649082619,
+    "baselineMean": 0.42434395224878363,
+    "label": "cosine similarity; not correctness"
+  },
+  "cortex": {
+    "independentMs": 22856,
+    "assistedMs": 39476,
+    "independentAttempts": [
+      {
+        "tokens": 171,
+        "ms": 22856
+      }
+    ],
+    "assistedAttempts": [
+      {
+        "tokens": 98,
+        "ms": 39475
+      }
+    ]
+  },
+  "formalVerification": null
+}

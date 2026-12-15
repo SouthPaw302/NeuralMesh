@@ -1,0 +1,517 @@
+{
+  "run_id": 49480248405,
+  "source": "Allowlisted public numeric/provenance JSON from actual orchestration logs; not an original stage25-observed artifact.",
+  "jobs": [
+    {
+      "job_id": 152321696220,
+      "job_name": "protocol-test",
+      "records": [],
+      "command_markers": []
+    },
+    {
+      "job_id": 152321761453,
+      "job_name": "mesh-plan",
+      "records": [],
+      "command_markers": [
+        {
+          "timestamp": "2026-12-15T06:33:37.9994521Z",
+          "event": "##[group]Run python -m pip install --quiet huggingface_hub==0.34.4"
+        },
+        {
+          "timestamp": "2026-12-15T06:33:44.6483535Z",
+          "event": "##[group]Run python -m pip install --quiet google-auth==2.40.3 requests==2.32.5"
+        },
+        {
+          "timestamp": "2026-12-15T06:33:47.6056591Z",
+          "event": "##[group]Run node mesh-chat-runtime.mjs plan"
+        },
+        {
+          "timestamp": "2026-12-15T06:33:50.1157284Z",
+          "event": "##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
+        }
+      ]
+    },
+    {
+      "job_id": 152321918043,
+      "job_name": "cortex-baseline",
+      "records": [
+        {
+          "timestamp": "2026-12-15T06:34:49.8942062Z",
+          "mesh": "cortex-baseline",
+          "model": "ggml-org/Qwen3.5-4B-GGUF@8d43d974efc48399cb58957ad49c8b26bf5a109c",
+          "flags": [],
+          "inferenceMs": 23219,
+          "readyMs": 59814,
+          "packetSha": "25c586592a6260acd8f091ce48e8004c51d4290b5e44a4d2f210fde10a03f5db"
+        }
+      ],
+      "command_markers": [
+        {
+          "timestamp": "2026-12-15T06:33:59.0095787Z",
+          "event": "##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093"
+        },
+        {
+          "timestamp": "2026-12-15T06:33:59.6988085Z",
+          "event": "##[group]Run python -m pip install --quiet huggingface_hub==0.34.4"
+        },
+        {
+          "timestamp": "2026-12-15T06:34:07.6420922Z",
+          "event": "##[group]Run node mesh-chat-runtime.mjs cortex-baseline"
+        },
+        {
+          "timestamp": "2026-12-15T06:34:49.9390127Z",
+          "event": "##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
+        },
+        {
+          "timestamp": "2026-12-15T06:34:50.9324753Z",
+          "event": "##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
+        }
+      ]
+    },
+    {
+      "job_id": 152322372202,
+      "job_name": "mesh-retry-plan",
+      "records": [],
+      "command_markers": [
+        {
+          "timestamp": "2026-12-15T06:34:56.7062860Z",
+          "event": "##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093"
+        },
+        {
+          "timestamp": "2026-12-15T06:34:57.4432209Z",
+          "event": "##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093"
+        },
+        {
+          "timestamp": "2026-12-15T06:34:58.2073701Z",
+          "event": "##[group]Run node mesh-chat-runtime.mjs retry-plan"
+        },
+        {
+          "timestamp": "2026-12-15T06:34:58.3589318Z",
+          "event": "##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
+        }
+      ]
+    },
+    {
+      "job_id": 152322460510,
+      "job_name": "mesh-accept",
+      "records": [
+        {
+          "timestamp": "2026-12-15T06:35:13.6677196Z",
+          "mesh": "accepted",
+          "manifestSha": "3eed633d56196c0e253d6065b3000016dd622e551cc8f793750b14db701e52dd",
+          "planned": 20,
+          "assigned": 20,
+          "accepted": 20,
+          "retried": 0,
+          "recovered": 0,
+          "slots": [
+            {
+              "slot": "00",
+              "status": "accepted",
+              "delivery": 1
+            },
+            {
+              "slot": "01",
+              "status": "accepted",
+              "delivery": 1
+            },
+            {
+              "slot": "02",
+              "status": "accepted",
+              "delivery": 1
+            },
+            {
+              "slot": "03",
+              "status": "accepted",
+              "delivery": 1
+            },
+            {
+              "slot": "04",
+              "status": "accepted",
+              "delivery": 1
+            },
+            {
+              "slot": "05",
+              "status": "accepted",
+              "delivery": 1
+            },
+            {
+              "slot": "06",
+              "status": "accepted",
+              "delivery": 1
+            },
+            {
+              "slot": "07",
+              "status": "accepted",
+              "delivery": 1
+            },
+            {
+              "slot": "08",
+              "status": "accepted",
+              "delivery": 1
+            },
+            {
+              "slot": "09",
+              "status": "accepted",
+              "delivery": 1
+            },
+            {
+              "slot": "10",
+              "status": "accepted",
+              "delivery": 1
+            },
+            {
+              "slot": "11",
+              "status": "accepted",
+              "delivery": 1
+            },
+            {
+              "slot": "12",
+              "status": "accepted",
+              "delivery": 1
+            },
+            {
+              "slot": "13",
+              "status": "accepted",
+              "delivery": 1
+            },
+            {
+              "slot": "14",
+              "status": "accepted",
+              "delivery": 1
+            },
+            {
+              "slot": "15",
+              "status": "accepted",
+              "delivery": 1
+            },
+            {
+              "slot": "16",
+              "status": "accepted",
+              "delivery": 1
+            },
+            {
+              "slot": "17",
+              "status": "accepted",
+              "delivery": 1
+            },
+            {
+              "slot": "18",
+              "status": "accepted",
+              "delivery": 1
+            },
+            {
+              "slot": "19",
+              "status": "accepted",
+              "delivery": 1
+            }
+          ]
+        }
+      ],
+      "command_markers": [
+        {
+          "timestamp": "2026-12-15T06:35:10.9021728Z",
+          "event": "##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093"
+        },
+        {
+          "timestamp": "2026-12-15T06:35:12.0159359Z",
+          "event": "##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093"
+        },
+        {
+          "timestamp": "2026-12-15T06:35:13.1305852Z",
+          "event": "##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093"
+        },
+        {
+          "timestamp": "2026-12-15T06:35:13.5542294Z",
+          "event": "##[group]Run node mesh-chat-runtime.mjs accept"
+        },
+        {
+          "timestamp": "2026-12-15T06:35:13.6794462Z",
+          "event": "##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
+        }
+      ]
+    },
+    {
+      "job_id": 152322588314,
+      "job_name": "Semantic peer review / 2",
+      "records": [
+        {
+          "timestamp": "2026-12-15T06:36:02.5068727Z",
+          "mesh": "review",
+          "slot": "2",
+          "role": "coding",
+          "accepted": true,
+          "failed": false,
+          "ms": 16504
+        }
+      ],
+      "command_markers": [
+        {
+          "timestamp": "2026-12-15T06:35:33.8330077Z",
+          "event": "##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093"
+        },
+        {
+          "timestamp": "2026-12-15T06:35:34.5823177Z",
+          "event": "##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093"
+        },
+        {
+          "timestamp": "2026-12-15T06:35:35.0348128Z",
+          "event": "##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093"
+        },
+        {
+          "timestamp": "2026-12-15T06:35:35.4416423Z",
+          "event": "##[group]Run python -m pip install --quiet huggingface_hub==0.34.4"
+        },
+        {
+          "timestamp": "2026-12-15T06:35:45.9108619Z",
+          "event": "##[group]Run node mesh-chat-runtime.mjs review \"$SLOT\""
+        },
+        {
+          "timestamp": "2026-12-15T06:36:03.1385156Z",
+          "event": "##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
+        }
+      ]
+    },
+    {
+      "job_id": 152322588335,
+      "job_name": "Semantic peer review / 3",
+      "records": [
+        {
+          "timestamp": "2026-12-15T06:35:53.7229741Z",
+          "mesh": "review",
+          "slot": "3",
+          "role": "generation",
+          "accepted": true,
+          "failed": false,
+          "ms": 14225
+        }
+      ],
+      "command_markers": [
+        {
+          "timestamp": "2026-12-15T06:35:25.8624070Z",
+          "event": "##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093"
+        },
+        {
+          "timestamp": "2026-12-15T06:35:27.0786084Z",
+          "event": "##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093"
+        },
+        {
+          "timestamp": "2026-12-15T06:35:28.3097375Z",
+          "event": "##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093"
+        },
+        {
+          "timestamp": "2026-12-15T06:35:29.5371298Z",
+          "event": "##[group]Run python -m pip install --quiet huggingface_hub==0.34.4"
+        },
+        {
+          "timestamp": "2026-12-15T06:35:39.3745298Z",
+          "event": "##[group]Run node mesh-chat-runtime.mjs review \"$SLOT\""
+        },
+        {
+          "timestamp": "2026-12-15T06:35:53.8857698Z",
+          "event": "##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
+        }
+      ]
+    },
+    {
+      "job_id": 152322588345,
+      "job_name": "Semantic peer review / 0",
+      "records": [
+        {
+          "timestamp": "2026-12-15T06:35:59.5382868Z",
+          "mesh": "review",
+          "slot": "0",
+          "role": "coding",
+          "accepted": true,
+          "failed": false,
+          "ms": 23872
+        }
+      ],
+      "command_markers": [
+        {
+          "timestamp": "2026-12-15T06:35:24.6028336Z",
+          "event": "##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093"
+        },
+        {
+          "timestamp": "2026-12-15T06:35:25.2083047Z",
+          "event": "##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093"
+        },
+        {
+          "timestamp": "2026-12-15T06:35:25.7852006Z",
+          "event": "##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093"
+        },
+        {
+          "timestamp": "2026-12-15T06:35:26.3418388Z",
+          "event": "##[group]Run python -m pip install --quiet huggingface_hub==0.34.4"
+        },
+        {
+          "timestamp": "2026-12-15T06:35:35.5370064Z",
+          "event": "##[group]Run node mesh-chat-runtime.mjs review \"$SLOT\""
+        },
+        {
+          "timestamp": "2026-12-15T06:36:00.4375696Z",
+          "event": "##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
+        }
+      ]
+    },
+    {
+      "job_id": 152322962859,
+      "job_name": "mesh-synthesis",
+      "records": [
+        {
+          "timestamp": "2026-12-15T06:37:19.4992530Z",
+          "mesh": "synthesis",
+          "policy": "analytical",
+          "origin": "analytical-cortex",
+          "planSha": "fd7dfadfcd8166c53e176e4dc4d57b68f56ec7d078cdc887ea67d117f53ffe31",
+          "manifestSha": "3eed633d56196c0e253d6065b3000016dd622e551cc8f793750b14db701e52dd",
+          "planned": 20,
+          "assigned": 20,
+          "accepted": 20,
+          "retried": 0,
+          "recovered": 0,
+          "slots": [
+            {
+              "slot": "00",
+              "status": "accepted",
+              "delivery": 1
+            },
+            {
+              "slot": "01",
+              "status": "accepted",
+              "delivery": 1
+            },
+            {
+              "slot": "02",
+              "status": "accepted",
+              "delivery": 1
+            },
+            {
+              "slot": "03",
+              "status": "accepted",
+              "delivery": 1
+            },
+            {
+              "slot": "04",
+              "status": "accepted",
+              "delivery": 1
+            },
+            {
+              "slot": "05",
+              "status": "accepted",
+              "delivery": 1
+            },
+            {
+              "slot": "06",
+              "status": "accepted",
+              "delivery": 1
+            },
+            {
+              "slot": "07",
+              "status": "accepted",
+              "delivery": 1
+            },
+            {
+              "slot": "08",
+              "status": "accepted",
+              "delivery": 1
+            },
+            {
+              "slot": "09",
+              "status": "accepted",
+              "delivery": 1
+            },
+            {
+              "slot": "10",
+              "status": "accepted",
+              "delivery": 1
+            },
+            {
+              "slot": "11",
+              "status": "accepted",
+              "delivery": 1
+            },
+            {
+              "slot": "12",
+              "status": "accepted",
+              "delivery": 1
+            },
+            {
+              "slot": "13",
+              "status": "accepted",
+              "delivery": 1
+            },
+            {
+              "slot": "14",
+              "status": "accepted",
+              "delivery": 1
+            },
+            {
+              "slot": "15",
+              "status": "accepted",
+              "delivery": 1
+            },
+            {
+              "slot": "16",
+              "status": "accepted",
+              "delivery": 1
+            },
+            {
+              "slot": "17",
+              "status": "accepted",
+              "delivery": 1
+            },
+            {
+              "slot": "18",
+              "status": "accepted",
+              "delivery": 1
+            },
+            {
+              "slot": "19",
+              "status": "accepted",
+              "delivery": 1
+            }
+          ],
+          "quality": [],
+          "wallMs": 237346
+        }
+      ],
+      "command_markers": [
+        {
+          "timestamp": "2026-12-15T06:36:18.9101752Z",
+          "event": "##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093"
+        },
+        {
+          "timestamp": "2026-12-15T06:36:20.3963736Z",
+          "event": "##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093"
+        },
+        {
+          "timestamp": "2026-12-15T06:36:21.7107357Z",
+          "event": "##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093"
+        },
+        {
+          "timestamp": "2026-12-15T06:36:23.0656538Z",
+          "event": "##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093"
+        },
+        {
+          "timestamp": "2026-12-15T06:36:24.2890451Z",
+          "event": "##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093"
+        },
+        {
+          "timestamp": "2026-12-15T06:36:25.4439424Z",
+          "event": "##[group]Run python -m pip install --quiet huggingface_hub==0.34.4"
+        },
+        {
+          "timestamp": "2026-12-15T06:36:34.3109386Z",
+          "event": "##[group]Run node mesh-chat-runtime.mjs synthesize"
+        },
+        {
+          "timestamp": "2026-12-15T06:37:19.5325781Z",
+          "event": "##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02"
+        }
+      ]
+    }
+  ],
+  "wave1_failed_jobs": 0,
+  "wave2_started_jobs": 0
+}
