@@ -31,7 +31,8 @@ jobs:
           set -euo pipefail
           curl -fL --retry 3 'https://github.com/GeniusDevam/littlebit-gguf/releases/download/littlebit-qwen3-0.6b-v1/littlebit-qwen3-0.6b-q4_k.gguf' -o models/littlebit.gguf
           curl -fL --retry 3 'https://huggingface.co/bartowski/Qwen_Qwen3-0.6B-GGUF/resolve/main/Qwen_Qwen3-0.6B-Q4_K_M.gguf' -o models/qwen-q4.gguf
-          curl -fL --retry 3 'https://huggingface.co/tensorblock/SmolLM2-135M-Instruct-GGUF/resolve/main/SmolLM2-135M-Instruct-Q8_0.gguf' -o models/smol-q8.gguf
+          curl -fL --retry 3 'https://huggingface.co/bartowski/SmolLM2-135M-Instruct-GGUF/resolve/main/SmolLM2-135M-Instruct-Q8_0.gguf' -o models/smol-q8.gguf
+          echo "5a1395716f7913741cc51d98581b9b1228d80987a9f7d3664106742eb06bba83  models/smol-q8.gguf" | sha256sum -c -
           sha256sum models/*.gguf | tee results/sha256.txt
           for m in models/*.gguf; do test "$(head -c 4 "$m")" = GGUF; done
       - name: Measure sequential CPU inference and task accuracy
