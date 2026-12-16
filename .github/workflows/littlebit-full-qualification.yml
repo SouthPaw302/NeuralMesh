@@ -1,0 +1,207 @@
+name: LittleBit official full evaluation and extended CPU training
+on:
+  push:
+    branches: ['research/littlebit-2']
+    paths: ['.github/workflows/littlebit-full-qualification.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  train:
+    strategy:
+      fail-fast: false
+      matrix:
+        initialization: [teacher, svd, joint-itq]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    env:
+      INIT: ${{ matrix.initialization }}
+      CUDA_VISIBLE_DEVICES: ''
+      OMP_NUM_THREADS: '4'
+      MKL_NUM_THREADS: '4'
+      TOKENIZERS_PARALLELISM: 'false'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - name: Install official source and CPU dependencies
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          lscpu > results/cpu.txt
+          free -h > results/memory.txt
+          git clone https://github.com/SamsungLabs/LittleBit.git official
+          git -C official checkout f06278d60ecb04bc9ba5740c4a5150158240f1da
+          git -C official rev-parse HEAD > results/source.txt
+          python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install 'numpy==2.2.4' 'transformers==4.51.3' 'datasets==3.4.1' 'accelerate>=1.6,<2' 'lm-eval==0.4.8' sentencepiece tqdm
+          python -m pip freeze > results/dependencies.txt
+      - name: Train on mixed corpus and run official unrestricted evaluation
+        run: |
+          set -euo pipefail
+          export PYTHONPATH="$PWD/official"
+          python - <<'PY' 2>&1 | tee results/training.log
+          import argparse, gc, json, math, os, pathlib, resource, time, hashlib, random
+          from itertools import islice
+          import torch
+          import torch.nn.functional as F
+          from datasets import load_dataset
+          from huggingface_hub import HfApi
+          from transformers import AutoModelForCausalLM, AutoTokenizer
+          from quantization.utils import apply_littlebit_patch
+          from quantization.modules import LittleBitLinear
+          from utils.kd_utils import KDTrainer
+          from eval import evaluate_model
+          R=pathlib.Path("results")
+          torch.set_num_threads(4)
+          torch.set_num_interop_threads(1)
+          assert not torch.cuda.is_available()
+          torch.manual_seed(42)
+          model_id="Qwen/Qwen3-0.6B"
+          revision="c1899de289a04d12100db370d81485cdf75e47ca"
+          dataset_id="Salesforce/wikitext"
+          dataset_revision="b08601e04326c79dfdd32d625aee71d232d685c3"
+          c4_revision=HfApi().dataset_info("allenai/c4").sha
+          report=dict(initialization=os.environ["INIT"],model=model_id,revision=revision,dataset=dataset_id,dataset_revision=dataset_revision,seed=42,seq_len=64,steps=512,eff_bit=1.0,itq_iterations=50,training_tokens=0,metrics={},c4_revision=c4_revision,training_scope="512 mixed 64-token blocks; not a full corpus epoch",evaluation_scope="official unlimited zero-shot tasks and official perplexity loaders at 2048 tokens")
+          def save():
+              report["process_peak_rss_kib"]=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+              (R/"report.json").write_text(json.dumps(report,indent=2,allow_nan=False))
+              print(json.dumps({k:v for k,v in report.items() if k!="losses"},allow_nan=False),flush=True)
+          save()
+          tok=AutoTokenizer.from_pretrained(model_id,revision=revision,trust_remote_code=False)
+          def blocks(split,count):
+              ds=load_dataset(dataset_id,"wikitext-2-raw-v1",split=split,revision=dataset_revision)
+              ids=[]
+              for row in ds:
+                  if row["text"].strip():
+                      ids.extend(tok.encode(row["text"],add_special_tokens=False))
+                      ids.append(tok.eos_token_id)
+                  if len(ids)>=64*count: break
+              assert len(ids)>=64*count
+              return torch.tensor(ids[:64*count]).reshape(count,64)
+          held=blocks("validation",32)
+          report["data_sha256"]={"validation":hashlib.sha256(held.numpy().tobytes()).hexdigest()}
+          if os.environ["INIT"]!="teacher":
+              # Index all WikiText training rows; sample a deterministic subset of token blocks.
+              ds=load_dataset(dataset_id,"wikitext-2-raw-v1",split="train",revision=dataset_revision)
+              ids=tok("\n\n".join(ds["text"]),add_special_tokens=False,verbose=False).input_ids
+              report["wiki_train_tokens_available"]=len(ids)
+              rng=random.Random(42)
+              chosen=rng.sample(range(len(ids)//64),256)
+              wiki=[ids[i*64:(i+1)*64] for i in chosen]
+              del ids, ds
+              # Same C4 training shard as upstream, streamed with fixed shuffle; no validation data.
+              c4=load_dataset("allenai/c4",data_files={"train":"en/c4-train.00000-of-01024.json.gz"},split="train",revision=c4_revision,streaming=True).shuffle(seed=42,buffer_size=4096)
+              c4ids=[]
+              for row in c4:
+                  c4ids.extend(tok(row["text"],add_special_tokens=False,verbose=False).input_ids)
+                  if len(c4ids)>=256*64: break
+              assert len(c4ids)>=256*64
+              mix=wiki+[c4ids[i*64:(i+1)*64] for i in range(256)]
+              rng.shuffle(mix)
+              train=torch.tensor(mix)
+              report["data_sha256"]["train"]=hashlib.sha256(train.numpy().tobytes()).hexdigest()
+              report["training_mix"]={"wikitext2_tokens":16384,"c4_tokens":16384}
+              del c4ids,c4,mix,wiki
+          save()
+          teacher=AutoModelForCausalLM.from_pretrained(model_id,revision=revision,torch_dtype=torch.float32,trust_remote_code=False).eval()
+          teacher.requires_grad_(False)
+          teacher.config.use_cache=False
+          # Exact upstream KDTrainer loss; bypass Trainer setup/DeepSpeed, not its loss.
+          kd=object.__new__(KDTrainer)
+          kd.teacher_model=teacher
+          kd.l2l_loss_scale=10.0
+          kd._kd_log_sums=None
+          kd._kd_log_count=0
+          @torch.no_grad()
+          def evaluate(model, rows):
+              model.eval()
+              nll=0.0
+              kl=0.0
+              for batch in rows:
+                  x=batch.unsqueeze(0)
+                  logits=model(input_ids=x,use_cache=False).logits.float()
+                  ref=teacher(input_ids=x,use_cache=False).logits.float()
+                  nll+=F.cross_entropy(logits[:,:-1,:].reshape(-1,logits.shape[-1]),x[:,1:].reshape(-1),reduction="sum").item()
+                  kl+=F.kl_div(F.log_softmax(logits,dim=-1),F.softmax(ref,dim=-1),reduction="batchmean").item()/x.numel()
+              mean=nll/(len(rows)*63)
+              assert math.isfinite(mean) and math.isfinite(kl)
+              return dict(nll=mean,ppl=math.exp(mean),teacher_kl_per_token=kl/len(rows))
+          report["metrics"]["teacher_validation"]=evaluate(teacher,held)
+          save()
+          if os.environ["INIT"]=="teacher":
+              final_model=teacher
+          else:
+              final_model=None
+          if os.environ["INIT"]!="teacher":
+              student=AutoModelForCausalLM.from_pretrained(model_id,revision=revision,torch_dtype=torch.float32,trust_remote_code=False)
+              student.config.use_cache=False
+              for name,p in student.named_parameters():
+                  if "lm_head" in name or "embed" in name: p.requires_grad_(False)
+              args=argparse.Namespace(model_id=model_id,quant_func="SmoothSign",quant_mod="LittleBitLinear",residual=True,eff_bit=1.0,kv_factor=1.0,min_split_dim=8,split_dim=1024,use_itq=os.environ["INIT"]=="joint-itq",itq_n_iter=50)
+              t=time.monotonic()
+              student=apply_littlebit_patch(student,args,do_train=True)
+              layers=[m for m in student.modules() if isinstance(m,LittleBitLinear)]
+              assert len(layers)>0
+              report["quantized_layers"]=len(layers)
+              report["initialization_seconds"]=time.monotonic()-t
+              report["projection_effective_bpw"]=sum(m.total_bit_usage for m in layers)/sum(m.in_features*m.out_features for m in layers)
+              report["trainable_parameters"]=sum(p.numel() for p in student.parameters() if p.requires_grad)
+              report["metrics"]["initial_validation"]=evaluate(student,held)
+              save()
+              opt=torch.optim.AdamW([p for p in student.parameters() if p.requires_grad],lr=4e-5)
+              report["losses"]=[]
+              t=time.monotonic()
+              for i,row in enumerate(train):
+                  student.train()
+                  opt.zero_grad(set_to_none=True)
+                  loss=kd.compute_loss(student,{"input_ids":row.unsqueeze(0),"use_cache":False})
+                  assert torch.isfinite(loss).item()
+                  loss.backward()
+                  grad=torch.nn.utils.clip_grad_norm_(student.parameters(),1.0,error_if_nonfinite=True)
+                  opt.step()
+                  report["losses"].append(dict(step=i+1,loss=loss.item(),grad_norm=grad.item()))
+                  report["training_tokens"]=(i+1)*64
+                  if (i+1)%64==0:
+                      report["metrics"][f"validation_step_{i+1}"]=evaluate(student,held)
+                      save()
+                  if (i+1)%16==0: print("TRAIN",report["losses"][-1],flush=True)
+              report["training_seconds"]=time.monotonic()-t
+              del opt
+              gc.collect()
+              report["metrics"]["final_validation"]=evaluate(student,held)
+              report["status"]="extended_training_complete"
+              final_model=student
+              save()
+          # Remove teacher/optimizer references before official evaluation.
+          del kd, teacher
+          gc.collect()
+          final_model.eval()
+          if os.environ["INIT"]!="teacher":
+              for layer in final_model.modules():
+                  if isinstance(layer,LittleBitLinear): layer.fold_for_inference()
+          # Save results individually so a late timeout cannot erase completed tasks.
+          report["official_eval"]={}
+          for dataset in ["wikitext2","c4"]:
+              result=evaluate_model(final_model,tok,"",eval_ppl=dataset,seqlen=2048,batch_size=1)
+              assert dataset in result, "Missing perplexity result: "+dataset
+              report["official_eval"].update(result)
+              save()
+          for task in ["boolq","piqa","hellaswag","winogrande","arc_easy","arc_challenge","openbookqa"]:
+              result=evaluate_model(final_model,tok,task,eval_ppl="",num_fewshot=0,limit=-1,seqlen=2048,batch_size=1)
+              assert task in result, "Missing zero-shot result: "+task
+              report["official_eval"].update(result)
+              save()
+          assert len(report["official_eval"])==9
+          report["status"]="full_official_evaluation_complete"
+          save()
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:
+              f.write("## Extended CPU qualification "+os.environ["INIT"]+"\n\n"+'    '+json.dumps(report,indent=2).replace('\n','\n    ')+'\n')
+          PY
+      - name: Upload small research evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: official-full-eval-${{ matrix.initialization }}
+          path: results/
+          retention-days: 14
+          if-no-files-found: warn
