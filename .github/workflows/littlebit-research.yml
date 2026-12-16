@@ -1,0 +1,122 @@
+name: LittleBit CPU research benchmark
+on:
+  push:
+    branches: ['research/littlebit-2']
+    paths: ['.github/workflows/littlebit-research.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Build pinned CPU runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results models
+          lscpu > results/cpu.txt
+          free -h > results/memory.txt
+          git clone https://github.com/GeniusDevam/littlebit-gguf.git runtime
+          git -C runtime checkout 9b0078bc7514182fae98bd3fa6dd874ff0d2ec1c
+          git -C runtime rev-parse HEAD > results/runtime.txt
+          cd runtime
+          LITTLEBIT_JOBS=4 bash scripts/build.sh
+          cmake --build build --parallel 4 --target llama-server
+          git -C third_party/llama.cpp rev-parse HEAD >> ../results/runtime.txt
+      - name: Download actual trained weights
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 'https://github.com/GeniusDevam/littlebit-gguf/releases/download/littlebit-qwen3-0.6b-v1/littlebit-qwen3-0.6b-q4_k.gguf' -o models/littlebit.gguf
+          curl -fL --retry 3 'https://huggingface.co/bartowski/Qwen_Qwen3-0.6B-GGUF/resolve/main/Qwen_Qwen3-0.6B-Q4_K_M.gguf' -o models/qwen-q4.gguf
+          curl -fL --retry 3 'https://huggingface.co/tensorblock/SmolLM2-135M-Instruct-GGUF/resolve/main/SmolLM2-135M-Instruct-Q8_0.gguf' -o models/smol-q8.gguf
+          sha256sum models/*.gguf | tee results/sha256.txt
+          for m in models/*.gguf; do test "$(head -c 4 "$m")" = GGUF; done
+      - name: Measure sequential CPU inference and task accuracy
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, pathlib, re, subprocess, time, urllib.request, statistics
+          R=pathlib.Path('results')
+          B=pathlib.Path('runtime/build/bin').resolve()
+          # Fresh, fixed multiple-choice smoke cases; raw completion, not chat.
+          cases=[
+            ("A task needs 7 workers for 3 minutes each. Total worker-minutes? A) 10 B) 21 C) 4 D) 28","B"),
+            ("Atlas has 60 units, Orion 110, Vega offline (0). Total? A) 170 B) 110 C) 60 D) 180","A"),
+            ("All red nodes are active. Node X is red. Is X active? A) no B) unknown C) yes D) contradictory","C"),
+            ("A job depends on B and B depends on C. What runs first? A) A B) B C) any D) C","D"),
+            ("Python: len([3, 8, 2]) equals? A) 13 B) 2 C) 3 D) 8","C"),
+            ("Python: 17 % 5 equals? A) 2 B) 3 C) 5 D) 12","A"),
+            ("Log: worker=4 status=failed retry=2. Which worker failed? A) 2 B) 4 C) 0 D) unknown","B"),
+            ("Record: id=17 region=west state=queued. State? A) running B) west C) 17 D) queued","D"),
+            ("Select the valid JSON object. A) {x:2} B) {'x':2} C) {\"x\":2} D) [x=2]","C"),
+            ("If a 100 MB file shrinks to 25 MB, reduction? A) 25% B) 4% C) 50% D) 75%","D"),
+            ("A queue has 9 jobs. 4 complete, 2 arrive. Jobs left? A) 7 B) 3 C) 15 D) 5","A"),
+            ("An API returns HTTP 404. Most likely meaning? A) success B) not found C) unauthorized D) rate limited","B"),
+          ]
+          def request(path, data=None, timeout=10):
+              body=None if data is None else json.dumps(data).encode()
+              req=urllib.request.Request('http://127.0.0.1:8091'+path, data=body, headers={'Content-Type':'application/json'})
+              with urllib.request.urlopen(req,timeout=timeout) as f: return json.load(f)
+          summary=[]
+          for name in ['littlebit','qwen-q4','smol-q8']:
+              m=pathlib.Path('models')/(name+'.gguf')
+              bench=R/(name+'-bench.json')
+              with bench.open('w') as out, (R/(name+'-bench.stderr')).open('w') as err:
+                  subprocess.run([str(B/'llama-bench'),'-m',str(m),'-ngl','0','-t','4','-p','128','-n','32','-r','5','-o','json'],stdout=out,stderr=err,check=True,timeout=600)
+              records=json.loads(bench.read_text())
+              row={'model':name,'file_bytes':m.stat().st_size,'benchmark':records}
+              start=time.monotonic()
+              with (R/(name+'-server.log')).open('w') as log:
+                  proc=subprocess.Popen([str(B/'llama-server'),'-m',str(m),'-ngl','0','-t','4','-c','1024','-np','1','--host','127.0.0.1','--port','8091'],stdout=log,stderr=log)
+                  try:
+                      while True:
+                          if proc.poll() is not None: raise RuntimeError('server exited')
+                          try:
+                              if request('/health',timeout=2).get('status')=='ok': break
+                          except (OSError,ValueError): pass
+                          if time.monotonic()-start>120: raise TimeoutError('server startup')
+                          time.sleep(.2)
+                      row['warm_files_server_ready_seconds']=time.monotonic()-start
+                      answers=[]
+                      for q, expected in cases:
+                          t=time.monotonic()
+                          data=request('/completion',{'prompt':'Choose the correct answer. Reply with one letter A, B, C or D.\n'+q+'\nAnswer:','n_predict':12,'temperature':0,'seed':42,'cache_prompt':False},timeout=90)
+                          raw=data.get('content','')
+                          match=re.fullmatch(r'\s*([ABCD])(?:[.)])?\s*',raw)
+                          answers.append({'question':q,'expected':expected,'raw':raw,'correct':bool(match and match.group(1)==expected),'seconds':time.monotonic()-t,'timings':data.get('timings')})
+                      row['correct']=sum(a['correct'] for a in answers)
+                      row['total']=len(cases)
+                      row['answers']=answers
+                      row['median_task_seconds']=statistics.median(a['seconds'] for a in answers)
+                      status=pathlib.Path('/proc')/str(proc.pid)/'status'
+                      row['memory_status']=[s for s in status.read_text().splitlines() if s.startswith(('VmHWM:','VmRSS:'))]
+                  finally:
+                      proc.terminate()
+                      try: proc.wait(timeout=10)
+                      except subprocess.TimeoutExpired: proc.kill(); proc.wait()
+              summary.append(row)
+              (R/'summary.json').write_text(json.dumps(summary,indent=2))
+          lines=['| Model | File MB | Prefill tok/s | Decode tok/s | Strict answers | Server ready s | Peak RSS |','|---|---:|---:|---:|---:|---:|---|']
+          for row in summary:
+              pp=next(x for x in row['benchmark'] if x['n_prompt']==128 and x['n_gen']==0)
+              tg=next(x for x in row['benchmark'] if x['n_gen']==32 and x['n_prompt']==0)
+              peak=next(x for x in row['memory_status'] if x.startswith('VmHWM:')).split(':',1)[1].strip()
+              lines.append(f"| {row['model']} | {row['file_bytes']/1e6:.2f} | {pp['avg_ts']:.2f} | {tg['avg_ts']:.2f} | {row['correct']}/{row['total']} | {row['warm_files_server_ready_seconds']:.2f} | {peak} |")
+          report='\n'.join(lines)+'\n\nSingle hosted runner, 4 threads, five speed repetitions. Server readiness measured after model file was read by throughput benchmark (warm filesystem). Strict smoke accuracy is not a general reasoning benchmark.\n'
+          (R/'report.md').write_text(report)
+          print(report)
+          import os
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f: f.write(report)
+          PY
+      - name: Save only small result files
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: littlebit-cpu-results
+          path: results/
+          retention-days: 3
+          if-no-files-found: warn
