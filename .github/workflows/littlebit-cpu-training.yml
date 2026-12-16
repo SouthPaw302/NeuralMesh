@@ -1,0 +1,155 @@
+name: LittleBit official CPU training pilot
+on:
+  push:
+    branches: ['research/littlebit-2']
+    paths: ['.github/workflows/littlebit-cpu-training.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  train:
+    strategy:
+      fail-fast: false
+      matrix:
+        initialization: [svd, joint-itq]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      INIT: ${{ matrix.initialization }}
+      CUDA_VISIBLE_DEVICES: ''
+      OMP_NUM_THREADS: '4'
+      MKL_NUM_THREADS: '4'
+      TOKENIZERS_PARALLELISM: 'false'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - name: Install official source and CPU dependencies
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          lscpu > results/cpu.txt
+          free -h > results/memory.txt
+          git clone https://github.com/SamsungLabs/LittleBit.git official
+          git -C official checkout f06278d60ecb04bc9ba5740c4a5150158240f1da
+          git -C official rev-parse HEAD > results/source.txt
+          python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install 'numpy==2.2.4' 'transformers==4.51.3' 'datasets==3.4.1' 'accelerate>=1.6,<2' sentencepiece tqdm
+          python -m pip freeze > results/dependencies.txt
+      - name: Initialize and distill Qwen3 0.6B with Samsung layers
+        run: |
+          set -euo pipefail
+          export PYTHONPATH="$PWD/official"
+          python - <<'PY' 2>&1 | tee results/training.log
+          import argparse, gc, json, math, os, pathlib, resource, time, hashlib
+          import torch
+          import torch.nn.functional as F
+          from datasets import load_dataset
+          from huggingface_hub import HfApi
+          from transformers import AutoModelForCausalLM, AutoTokenizer
+          from quantization.utils import apply_littlebit_patch
+          from quantization.modules import LittleBitLinear
+          from utils.kd_utils import KDTrainer
+          R=pathlib.Path("results")
+          torch.set_num_threads(4)
+          torch.set_num_interop_threads(1)
+          assert not torch.cuda.is_available()
+          torch.manual_seed(42)
+          model_id="Qwen/Qwen3-0.6B"
+          revision=HfApi().model_info(model_id).sha
+          dataset_id="Salesforce/wikitext"
+          dataset_revision=HfApi().dataset_info(dataset_id).sha
+          report=dict(initialization=os.environ["INIT"],model=model_id,revision=revision,dataset=dataset_id,dataset_revision=dataset_revision,seed=42,seq_len=64,steps=12,eff_bit=1.0,itq_iterations=5,training_tokens=768,metrics={})
+          def save():
+              report["process_peak_rss_kib"]=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+              (R/"report.json").write_text(json.dumps(report,indent=2,allow_nan=False))
+              print(json.dumps(report,allow_nan=False),flush=True)
+          save()
+          tok=AutoTokenizer.from_pretrained(model_id,revision=revision,trust_remote_code=False)
+          def blocks(split,count):
+              ds=load_dataset(dataset_id,"wikitext-2-raw-v1",split=split,revision=dataset_revision)
+              ids=[]
+              for row in ds:
+                  if row["text"].strip():
+                      ids.extend(tok.encode(row["text"],add_special_tokens=False))
+                      ids.append(tok.eos_token_id)
+                  if len(ids)>=64*count: break
+              assert len(ids)>=64*count
+              return torch.tensor(ids[:64*count]).reshape(count,64)
+          train=blocks("train",12)
+          held=blocks("validation",8)
+          test=blocks("test",8)
+          report["data_sha256"]={k:hashlib.sha256(v.numpy().tobytes()).hexdigest() for k,v in [("train",train),("validation",held),("test",test)]}
+          teacher=AutoModelForCausalLM.from_pretrained(model_id,revision=revision,torch_dtype=torch.float32,trust_remote_code=False).eval()
+          teacher.requires_grad_(False)
+          teacher.config.use_cache=False
+          # Exact upstream KDTrainer loss; bypass Trainer setup/DeepSpeed, not its loss.
+          kd=object.__new__(KDTrainer)
+          kd.teacher_model=teacher
+          kd.l2l_loss_scale=10.0
+          kd._kd_log_sums=None
+          kd._kd_log_count=0
+          @torch.no_grad()
+          def evaluate(model, rows):
+              model.eval()
+              nll=0.0
+              kl=0.0
+              for batch in rows:
+                  x=batch.unsqueeze(0)
+                  logits=model(input_ids=x,use_cache=False).logits.float()
+                  ref=teacher(input_ids=x,use_cache=False).logits.float()
+                  nll+=F.cross_entropy(logits[:,:-1,:].reshape(-1,logits.shape[-1]),x[:,1:].reshape(-1),reduction="sum").item()
+                  kl+=F.kl_div(F.log_softmax(logits,dim=-1),F.softmax(ref,dim=-1),reduction="batchmean").item()/x.numel()
+              mean=nll/(len(rows)*63)
+              assert math.isfinite(mean) and math.isfinite(kl)
+              return dict(nll=mean,ppl=math.exp(mean),teacher_kl_per_token=kl/len(rows))
+          report["metrics"]["teacher_validation"]=evaluate(teacher,held)
+          report["metrics"]["teacher_test"]=evaluate(teacher,test)
+          save()
+          student=AutoModelForCausalLM.from_pretrained(model_id,revision=revision,torch_dtype=torch.float32,trust_remote_code=False)
+          student.config.use_cache=False
+          for name,p in student.named_parameters():
+              if "lm_head" in name or "embed" in name: p.requires_grad_(False)
+          args=argparse.Namespace(model_id=model_id,quant_func="SmoothSign",quant_mod="LittleBitLinear",residual=True,eff_bit=1.0,kv_factor=1.0,min_split_dim=8,split_dim=1024,use_itq=os.environ["INIT"]=="joint-itq",itq_n_iter=5)
+          t=time.monotonic()
+          student=apply_littlebit_patch(student,args,do_train=True)
+          layers=[m for m in student.modules() if isinstance(m,LittleBitLinear)]
+          assert len(layers)>0
+          report["quantized_layers"]=len(layers)
+          report["initialization_seconds"]=time.monotonic()-t
+          report["projection_effective_bpw"]=sum(m.total_bit_usage for m in layers)/sum(m.in_features*m.out_features for m in layers)
+          report["trainable_parameters"]=sum(p.numel() for p in student.parameters() if p.requires_grad)
+          report["metrics"]["initial_validation"]=evaluate(student,held)
+          report["metrics"]["initial_test"]=evaluate(student,test)
+          save()
+          opt=torch.optim.AdamW([p for p in student.parameters() if p.requires_grad],lr=4e-5)
+          report["losses"]=[]
+          t=time.monotonic()
+          for i,row in enumerate(train):
+              student.train()
+              opt.zero_grad(set_to_none=True)
+              loss=kd.compute_loss(student,{"input_ids":row.unsqueeze(0),"use_cache":False})
+              assert torch.isfinite(loss).item()
+              loss.backward()
+              grad=torch.nn.utils.clip_grad_norm_(student.parameters(),1.0,error_if_nonfinite=True)
+              opt.step()
+              report["losses"].append(dict(step=i+1,loss=loss.item(),grad_norm=grad.item()))
+              print("TRAIN",report["losses"][-1],flush=True)
+              save()
+          report["training_seconds"]=time.monotonic()-t
+          del opt
+          gc.collect()
+          report["metrics"]["final_validation"]=evaluate(student,held)
+          report["metrics"]["final_test"]=evaluate(student,test)
+          report["status"]="bounded_training_complete"
+          save()
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:
+              f.write("## CPU training pilot "+os.environ["INIT"]+"\n\n"+'    '+json.dumps(report,indent=2).replace('\n','\n    ')+'\n')
+          PY
+      - name: Upload small research evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: official-cpu-training-${{ matrix.initialization }}
+          path: results/
+          retention-days: 14
+          if-no-files-found: warn
