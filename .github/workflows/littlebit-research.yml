@@ -1,4 +1,4 @@
-name: LittleBit CPU research benchmark
+name: LittleBit CPU reasoning qualification
 on:
   push:
     branches: ['research/littlebit-2']
@@ -9,7 +9,7 @@ permissions:
 jobs:
   benchmark:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 50
     steps:
       - name: Build pinned CPU runtime
         shell: bash
@@ -35,6 +35,30 @@ jobs:
           echo "5a1395716f7913741cc51d98581b9b1228d80987a9f7d3664106742eb06bba83  models/smol-q8.gguf" | sha256sum -c -
           sha256sum models/*.gguf | tee results/sha256.txt
           for m in models/*.gguf; do test "$(head -c 4 "$m")" = GGUF; done
+      - name: Download larger matched baseline and coding specialist
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 'https://huggingface.co/bartowski/Qwen_Qwen3-1.7B-GGUF/resolve/main/Qwen_Qwen3-1.7B-Q4_K_M.gguf' -o models/qwen-1.7b.gguf
+          curl -fL --retry 3 'https://huggingface.co/bartowski/Qwen2.5-Coder-1.5B-Instruct-GGUF/resolve/main/Qwen2.5-Coder-1.5B-Instruct-Q4_K_M.gguf' -o models/qwen-coder.gguf
+      - name: Convert trained LittleBit-2 8B checkpoint on CPU
+        id: conversion
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          exec > >(tee results/conversion.log) 2>&1
+          python -m venv runtime/.venv
+          source runtime/.venv/bin/activate
+          python -m pip install 'torch>=2.6' --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -r runtime/requirements.txt huggingface_hub
+          python -c "from huggingface_hub import snapshot_download; snapshot_download(repo_id='LittleBitLLM/littlebit-qwen3-8b-0.55bpw', revision='6b2c47aa9707e624e2e737d16d64a66be8090ae9',local_dir='checkpoint',allow_patterns=['*.json','*.safetensors','*.model','*.txt','*.jinja'])"
+          export PYTHONPATH="$PWD/runtime/third_party/llama.cpp/gguf-py"
+          export LD_LIBRARY_PATH="$PWD/runtime/build/bin"
+          cd runtime
+          python convert_littlebit_to_gguf.py ../checkpoint --outfile ../models/littlebit8b.partial --embd-type q4_k --output-type q6_k --unpadded-v --validate 3
+          test "$(head -c 4 ../models/littlebit8b.partial)" = GGUF
+          mv ../models/littlebit8b.partial ../models/littlebit8b.gguf
       - name: Measure sequential CPU inference and task accuracy
         shell: bash
         run: |
@@ -62,9 +86,31 @@ jobs:
               body=None if data is None else json.dumps(data).encode()
               req=urllib.request.Request('http://127.0.0.1:8091'+path, data=body, headers={'Content-Type':'application/json'})
               with urllib.request.urlopen(req,timeout=timeout) as f: return json.load(f)
+          # Extract only an explicit leading choice, not any letter in an explanation.
+          def extract(raw):
+              m=re.match(r'^\s*(?:the correct answer is\s+|answer\s*:\s*)?([ABCD])(?=$|[\s.)])',raw,re.I)
+              return m.group(1).upper() if m else None
+          assert extract("The correct answer is B) 21.")=="B"
+          assert extract(" A\nExplanation")=="A"
+          assert extract(" 10 B, 21 C") is None
+          assert extract("") is None
+          # New cases keep this round from being solely a retest of inspected outputs.
+          cases += [
+              ("A worker handles 8 tasks per minute for 3 minutes. Total? A) 11 B) 24 C) 5 D) 32","B"),
+              ("If X implies Y and X is true, what follows? A) Y false B) X false C) unknown D) Y true","D"),
+              ("Python: sorted([9,1,4])[0] is? A) 1 B) 4 C) 9 D) 0","A"),
+              ("Job A takes 4 minutes and job B takes 6. They run concurrently. Earliest both finish? A) 10 B) 4 C) 6 D) 2","C"),
+              ("Which key is missing from {\"id\":4,\"state\":\"ready\"}? A) id B) state C) ready D) timestamp","D"),
+              ("If 3 of 12 workers fail, percentage failed? A) 25% B) 75% C) 3% D) 40%","A"),
+              ("Python: bool([]) is? A) True B) None C) False D) error","C"),
+              ("A request returns HTTP 401. Most likely meaning? A) timeout B) authentication required C) created D) not found","B"),
+          ]
           summary=[]
-          for name in ['littlebit','qwen-q4','smol-q8']:
+          for name in ['littlebit','qwen-q4','smol-q8','qwen-1.7b','qwen-coder','littlebit8b']:
               m=pathlib.Path('models')/(name+'.gguf')
+              if not m.exists():
+                  print("MODEL UNAVAILABLE:",name,flush=True)
+                  continue
               bench=R/(name+'-bench.json')
               with bench.open('w') as out, (R/(name+'-bench.stderr')).open('w') as err:
                   subprocess.run([str(B/'llama-bench'),'-m',str(m),'-ngl','0','-t','4','-p','128','-n','32','-r','5','-o','json'],stdout=out,stderr=err,check=True,timeout=600)
@@ -85,11 +131,23 @@ jobs:
                       answers=[]
                       for q, expected in cases:
                           t=time.monotonic()
-                          data=request('/completion',{'prompt':'Choose the correct answer. Reply with one letter A, B, C or D.\n'+q+'\nAnswer:','n_predict':12,'temperature':0,'seed':42,'cache_prompt':False},timeout=90)
+                          question='Choose the correct answer. Reply with one letter A, B, C or D.\n'+q
+                          prompt='<|im_start|>user\n'+question+'<|im_end|>\n<|im_start|>assistant\n'
+                          if name in ['littlebit','qwen-q4','qwen-1.7b','littlebit8b']:
+                              prompt+='<think>\n\n</think>\n\n'
+                          args={'prompt':prompt,'n_predict':48,'temperature':0,'seed':42,'cache_prompt':False,'stop':['<|im_end|>']}
+                          data=request('/completion',args,timeout=120)
                           raw=data.get('content','')
-                          match=re.fullmatch(r'\s*([ABCD])(?:[.)])?\s*',raw)
-                          answers.append({'question':q,'expected':expected,'raw':raw,'correct':bool(match and match.group(1)==expected),'seconds':time.monotonic()-t,'timings':data.get('timings')})
+                          elapsed=time.monotonic()-t
+                          forced=request('/completion',{**args,'n_predict':4,'grammar':'root ::= [ABCD]'},timeout=120)
+                          choice=forced.get('content','').strip()
+                          strict=bool(re.fullmatch(r'[ABCD][.)]?',raw.strip())) and raw.strip()[0]==expected
+                          answers.append({'question':q,'expected':expected,'raw':raw,'extracted':extract(raw),'correct':extract(raw)==expected,'strict_correct':strict,'forced_raw':choice,'forced_correct':choice==expected,'seconds':elapsed,'timings':data.get('timings')})
                       row['correct']=sum(a['correct'] for a in answers)
+                      row['strict_correct']=sum(a['strict_correct'] for a in answers)
+                      row['forced_correct']=sum(a['forced_correct'] for a in answers)
+                      row['holdout_correct']=sum(a['correct'] for a in answers[12:])
+                      row['holdout_forced']=sum(a['forced_correct'] for a in answers[12:])
                       row['total']=len(cases)
                       row['answers']=answers
                       row['median_task_seconds']=statistics.median(a['seconds'] for a in answers)
@@ -101,18 +159,24 @@ jobs:
                       except subprocess.TimeoutExpired: proc.kill(); proc.wait()
               summary.append(row)
               (R/'summary.json').write_text(json.dumps(summary,indent=2))
-          lines=['| Model | File MB | Prefill tok/s | Decode tok/s | Strict answers | Server ready s | Peak RSS |','|---|---:|---:|---:|---:|---:|---|']
+          lines=['| Model | File MB | Prefill tok/s | Decode tok/s | Free extracted | Strict | Forced choice | New free / forced | Server ready s | Peak RSS |','|---|---:|---:|---:|---:|---:|---:|---|---:|---|']
           for row in summary:
               pp=next(x for x in row['benchmark'] if x['n_prompt']==128 and x['n_gen']==0)
               tg=next(x for x in row['benchmark'] if x['n_gen']==32 and x['n_prompt']==0)
               peak=next(x for x in row['memory_status'] if x.startswith('VmHWM:')).split(':',1)[1].strip()
-              lines.append(f"| {row['model']} | {row['file_bytes']/1e6:.2f} | {pp['avg_ts']:.2f} | {tg['avg_ts']:.2f} | {row['correct']}/{row['total']} | {row['warm_files_server_ready_seconds']:.2f} | {peak} |")
-          report='\n'.join(lines)+'\n\nSingle hosted runner, 4 threads, five speed repetitions. Server readiness measured after model file was read by throughput benchmark (warm filesystem). Strict smoke accuracy is not a general reasoning benchmark.\n'
+              lines.append(f"| {row['model']} | {row['file_bytes']/1e6:.2f} | {pp['avg_ts']:.2f} | {tg['avg_ts']:.2f} | {row['correct']}/{row['total']} | {row['strict_correct']}/{row['total']} | {row['forced_correct']}/{row['total']} | {row['holdout_correct']}/8 / {row['holdout_forced']}/8 | {row['warm_files_server_ready_seconds']:.2f} | {peak} |")
+          report='\n'.join(lines)+'\n\nSingle hosted runner, 4 threads, five speed repetitions. Server readiness measured after model file was read by throughput benchmark (warm filesystem). Free extraction and grammar-constrained selection are distinct metrics. Twenty smoke cases include eight new cases; not a general reasoning benchmark. Missing models are not qualified.\n'
           (R/'report.md').write_text(report)
           print(report)
+          print('Models completed:', [r['model'] for r in summary], flush=True)
           import os
           with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f: f.write(report)
           PY
+      - name: Require full qualification coverage
+        if: always()
+        shell: bash
+        run: |
+          python -c "import json; a=json.load(open('results/summary.json')); assert len(a)==6, 'Incomplete model coverage; inspect conversion or inference logs'"
       - name: Save only small result files
         if: always()
         uses: actions/upload-artifact@v4
