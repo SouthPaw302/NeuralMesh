@@ -5,6 +5,8 @@
   "op": "refresh",
   "signal": 50243543384,
   "source": "5c060665708fea8fa64e0cd78da10a15e3a22ee4",
-  "status": "reserved",
+  "status": "processed",
+  "target": "a6f4c3b209e847d18a6c5f2b903e714d",
+  "target_status": "success",
   "v": 1
 }
