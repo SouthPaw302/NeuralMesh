@@ -3,8 +3,10 @@
   "broker": "50242471408",
   "id": "a6f4c3b209e847d18a6c5f2b903e714d",
   "op": "reasoning-fixture",
+  "run": 50242507988,
   "signal": 50242448781,
   "source": "d8bf6285f61c2abca89c7c786a9ce69b23f9d28f",
-  "status": "reserved",
+  "status": "submitted",
+  "url": "https://github.com/SouthPaw302/NeuralMesh/actions/runs/50242507988",
   "v": 1
 }
