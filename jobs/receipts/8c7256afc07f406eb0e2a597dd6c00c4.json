@@ -1,4 +1,5 @@
 {
+  "attempt": 1,
   "base": "2cc95a1c5c25aca308c67ea9b61054e68b409461",
   "broker": "50252399673",
   "id": "8c7256afc07f406eb0e2a597dd6c00c4",
@@ -6,7 +7,8 @@
   "run": 50252416743,
   "signal": 50252383788,
   "source": "e30c2836818a7801d3bdc4ebf5150c60d15ce94d",
-  "status": "submitted",
+  "status": "queued",
+  "updated": "2026-12-18T07:57:23Z",
   "url": "https://github.com/SouthPaw302/NeuralMesh/actions/runs/50252416743",
   "v": 1
 }
