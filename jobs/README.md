@@ -24,9 +24,14 @@ An agent with repository read and branch push access can request an approved che
 | reasoning-fixture | SouthPaw302/NeuralMesh | Fixed public shifts reasoning benchmark through the existing distributed mesh; no private memory or secrets. |
 | brain-verify | SouthPaw302/NeuralMesh | Read-only authorized Drive restore, SQLite integrity, source relations and private search checks. Boolean results only. |
 | brain-context-verify | SouthPaw302/NeuralMesh | Verify scoped search across two existing projects, source provenance and unknown-project isolation; boolean output only. No private context returned. |
+| brain-result-fixture | SouthPaw302/NeuralMesh | Fill a preallocated, owner-owned JSON file for the request with a synthetic NeuralMesh result. Only the request ID is dispatched. |
 | refresh / cancel | Existing linked jobs | Recheck a known bot dispatch or request its cancellation. |
 
-This interface exercises reviewed main. It does not execute proposed branch code. No production render, promotion, push to main, release, secret-bearing job other than the explicitly bounded read-only brain-verify and brain-context-verify operations, arbitrary shell command or cross-repository credential is enabled. GodRender's production boot, validation and Director review still apply. The score fixture can consume substantial compute. Start with check.
+This interface exercises reviewed main. It does not execute proposed branch code. No production render, promotion, push to main, release, secret-bearing job other than the explicitly bounded brain-verify, brain-context-verify and synthetic brain-result-fixture operations, arbitrary shell command or cross-repository credential is enabled. GodRender's production boot, validation and Director review still apply. The score fixture can consume substantial compute. Start with check.
+
+## Private result fixture
+
+Before submitting the request, use the owner account to upload `<id>.json` as application/json in NeuralMesh-Private-Results. Its initial bytes are Python `json.dumps({"request_id": id, "state": "pending", "project": "NeuralMesh"}).encode()` (no newline). The writer checks both ACLs and updates that existing file. The owner supplies storage in My Drive. Read it through the connected Drive account and match the request ID, project, commit and run to the execution receipt. This operation never opens the database.
 
 ## Installation and verification
 

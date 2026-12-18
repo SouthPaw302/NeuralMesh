@@ -24,6 +24,7 @@ jobs:
         if: github.repository == 'SouthPaw302/NeuralMesh'
         run: |
           python3 -m unittest discover -s sdk -p 'test_*.py'
+          python3 -m unittest neural_mesh.second_brain.test_private_result
           node --check cloud/api/connect.mjs
           node --check cloud/api/mesh.mjs
       - name: LibertyDJ sync regression tests
