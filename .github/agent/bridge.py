@@ -18,6 +18,7 @@ def routes(repo):
     table = {"check": ("agent-check.yml", {})}
     if repo == "SouthPaw302/NeuralMesh":
         table["reasoning-fixture"] = ("agent-reasoning.yml", {})
+        table["brain-verify"] = ("agent-brain-verify.yml", {})
     if repo == "SouthPaw302/GodRender":
         table["score-fixture"] = ("godrender-score-specialist.yml", {"fixture": True})
     if repo == "SouthPaw302/Libertas0":

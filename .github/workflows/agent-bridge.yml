@@ -1,7 +1,7 @@
 name: Agent request broker
 on:
   workflow_run:
-    workflows: ['Agent request signal', 'Agent repository check', 'Agent NeuralMesh reasoning', 'GodRender ACE-Step specialist', 'Libertas0 SYNC Soak v3', 'Module 18 AutoMix Gate']
+    workflows: ['Agent request signal', 'Agent repository check', 'Agent NeuralMesh reasoning', 'Agent Second Brain verification', 'GodRender ACE-Step specialist', 'Libertas0 SYNC Soak v3', 'Module 18 AutoMix Gate']
     types: [completed]
 permissions: {}
 jobs:
