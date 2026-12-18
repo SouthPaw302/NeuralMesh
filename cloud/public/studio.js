@@ -532,6 +532,62 @@ async function addBrowserHint(payload) {
  if (role&&$('localEnabled').checked) payload.browserHint={version:1,role,revision:suggestion.revision,checkpoint:suggestion.checkpoint};
 }
 
+// Chat controls expose only the existing, supported execution routes.
+const executionChoice=document.createElement('select');
+executionChoice.id='chatExecution';
+executionChoice.setAttribute('aria-label','Chat execution environment');
+for(const [value,label] of [['existing','Existing settings'],['remote','GitHub runners'],['local','On-device only'],['hybrid','Local first / GitHub fallback']]){
+ const option=document.createElement('option');option.value=value;option.textContent=label;executionChoice.append(option);
+}
+$('mode').after(executionChoice);
+const modelInfo=document.createElement('small');
+modelInfo.setAttribute('role','status');
+modelInfo.className='notice';
+const modelDetails=document.createElement('details');
+const modelSummary=document.createElement('summary');
+modelSummary.textContent='Models and benchmark evidence';
+modelDetails.append(modelSummary,modelInfo);
+const evidence=document.createElement('a');
+evidence.href='https://github.com/SouthPaw302/NeuralMesh/blob/main/docs/STAGE12_COGNITIVE_EXPANSION.md';
+evidence.target='_blank';evidence.rel='noopener noreferrer';evidence.textContent='Existing specialist benchmarks ↗';
+modelDetails.append(document.createElement('br'),evidence);
+$('contextDetails').before(modelDetails);
+const modelLabels={auto:'Automatic routing / existing collective policy',generation:'Conversation — configured Cortex',translation:'Marian OPUS',sentiment:'DistilBERT SST-2',entities:'BERT NER',math:'Exact arithmetic or Qwen2.5 Math',coding:'Qwen2.5 Coder',reasoning:'DistilBERT SQuAD',embedding:'MiniLM L6 v2',knowledge:'Second Brain'};
+const checkpointCatalogue={"embedding":{"repo":"Xenova/all-MiniLM-L6-v2","revision":"751bff37182d3f1213fa05d7196b954e230abad9","format":"q8","benchmark":null},"sentiment":{"repo":"Xenova/distilbert-base-uncased-finetuned-sst-2-english","revision":"0b6928efcb76139cae2c6881d49cda67fe119f42","format":"q8","benchmark":null},"entities":{"repo":"Xenova/bert-base-NER","revision":"8e892123e8b7c2c0c2bd1dcb598b7d244c4e53aa","format":"q8","benchmark":null},"generation":{"repo":"onnx-community/SmolLM2-135M-Instruct-ONNX","revision":"b8a5c0f183b78c55955a5364f610c36668b5e681","format":"q4","benchmark":null},"vision":{"repo":"Xenova/vit-base-patch16-224","revision":"66fef688e8dbe77dd9d5aa256353f9ad8b0ef799","format":"q8","benchmark":null},"math":{"repo":"onnx-community/Qwen2.5-Math-1.5B-Instruct","revision":"29b745e87b28faa666ea598ee43b4db439144be6","format":"q4","benchmark":"4/4 Stage 12 fixtures"},"coding":{"repo":"onnx-community/Qwen2.5-Coder-0.5B-Instruct","revision":"604bb1988ff789d5024d589c63cf9ae81c0c8ab5","format":"q4","benchmark":"4/4 Stage 12 fixtures"},"reasoning":{"repo":"Xenova/distilbert-base-cased-distilled-squad","revision":"bdbb0a5e9c617c3c7ea9f3cbaf2be3ad871bcd7d","format":"q8","benchmark":"4/4 Stage 12 fixtures"},"translation":{"repo":"Xenova/opus-mt-es-en","revision":"eadfd7c658a9d8929ac3b8e996b68a68e2c7d480","format":"q8","benchmark":"4/4 Stage 12 fixtures"},"audio":{"repo":"Xenova/whisper-tiny.en","revision":"79fb389fc764e7c395bd330e9531d9d32ada7049","format":"q8","benchmark":"3/4 Stage 12 fixtures"},"cortex":{"repo":"ggml-org/Qwen3.5-4B-GGUF","revision":"8d43d974efc48399cb58957ad49c8b26bf5a109c","format":"Q4_K_M","benchmark":null}};
+const catalogueList=document.createElement('ul');
+for(const [role,entry] of Object.entries(checkpointCatalogue)){
+ const item=document.createElement('li');
+ item.textContent=role+' · '+entry.repo+' · '+entry.format+' · '+entry.revision+' · '+(entry.benchmark||'See repository evidence')+(['vision','audio'].includes(role)?' · Separate runtime or internal worker; not independently selectable in hosted chat':'');
+ catalogueList.append(item);
+}
+modelDetails.append(catalogueList);
+const checkpointChoice=document.createElement('select');
+checkpointChoice.setAttribute('aria-label','Conversation checkpoint');
+for(const [value,label] of [['default','Configured model'],['cortex','Qwen3.5-4B Q4_K_M'],['smollm','SmolLM2-135M q4']]){
+ const option=document.createElement('option');option.value=value;option.textContent=label;checkpointChoice.append(option);
+}
+modelDetails.append(checkpointChoice);
+checkpointChoice.addEventListener('change',()=>{if(checkpointChoice.value!=='default'){$('mode').value='generation';executionChoice.value='remote';}showModelChoice();});
+const collectiveChoice=document.createElement('select');
+collectiveChoice.setAttribute('aria-label','Collective agent combination');
+for(const [value,label] of [['auto','Automatic collective'],['generation','Generation agents'],['coding','Coding agents'],['generation,coding','Generation + coding agents']]){
+ const option=document.createElement('option');option.value=value;option.textContent=label;collectiveChoice.append(option);
+}
+const slotChoice=document.createElement('select');
+slotChoice.setAttribute('aria-label','Collective contribution slots');
+for(const value of ['8','20']){const option=document.createElement('option');option.value=value;option.textContent=value+' contribution slots';slotChoice.append(option);}
+modelDetails.append(collectiveChoice,slotChoice);
+collectiveChoice.addEventListener('change',()=>{if(collectiveChoice.value!=='auto'){$('mode').value='auto';executionChoice.value='remote';}showModelChoice();});
+function showModelChoice(){
+ collectiveChoice.disabled=$('mode').value!=='auto'||executionChoice.value==='local';
+ slotChoice.disabled=collectiveChoice.disabled||collectiveChoice.value==='auto';
+ checkpointChoice.disabled=$('mode').value!=='generation'||executionChoice.value==='local';
+ modelInfo.textContent=(modelLabels[$('mode').value]||'Configured specialist')+'. Browser inference supports MiniLM and bounded exact operations only. Collective controls select contribution slots; the scheduler groups actual runner jobs.';
+}
+$('mode').addEventListener('change',showModelChoice);
+executionChoice.addEventListener('change',showModelChoice);
+showModelChoice();
+
 async function sendChat() {
  if (busy||!token) return;
  const message=$('prompt').value.trim();
@@ -539,6 +595,8 @@ async function sendChat() {
  const current=session, mode=$('mode').value;
  const history=messages.filter(item=>!item.diagnosticOnly).slice(-6).map(item=>({role:item.role,content:item.content.slice(0,600)}));
  const payload={message,mode,context:$('context').value,history,memory:[...memory],feedback:[...feedback],recordExperience:$('recordExperience').checked};
+ if(mode==='auto'&&executionChoice.value!=='local'&&['generation','coding','generation,coding'].includes(collectiveChoice.value))payload.collective={roles:collectiveChoice.value.split(','),slots:Number(slotChoice.value)};
+ if(mode==='generation'&&['cortex','smollm'].includes(checkpointChoice.value))payload.checkpoint=checkpointChoice.value;
  for (const rows of [payload.history,payload.memory,payload.feedback]) {
   while (JSON.stringify(payload).length>8500&&rows.length) rows.shift();
  }
@@ -550,10 +608,17 @@ async function sendChat() {
  status('Submitting',true);
  $('progress').textContent='Dispatching the request…';
  try {
-  const start=performance.now(),local=await localChat(payload,current);
+  const execution=(payload.checkpoint||payload.collective)&&executionChoice.value!=='local'?'remote':executionChoice.value;
+  if(execution==='local'||execution==='hybrid'){
+   if(!$('localEnabled').checked){$('localEnabled').checked=true;toggleLocal();}
+   if(payload.mode==='embedding'&&!window.meshLocal?.ready) await loadMiniLM();
+  }
+  if(current!==session)return;
+  const start=performance.now(),local=execution==='remote'?null:await localChat(payload,current);
   if (current!==session) return;
   if (local) {localResult(local,message,performance.now()-start);return;}
-  await addBrowserHint(payload);
+  if(execution==='local')throw Object.assign(Error('This request is not supported by the embedded browser runtime; no remote request was sent.'),{terminal:true});
+  if(execution!=='remote')await addBrowserHint(payload);
   if (current!==session) return;
   const job={id:crypto.randomUUID(),started:Date.now()};
   payload.clientRequestId=job.id;
