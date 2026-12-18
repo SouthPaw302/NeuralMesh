@@ -126,6 +126,14 @@ class Contract(unittest.TestCase):
         self.assertEqual(set(b.routes("different/repo")), {"check"})
         self.assertEqual(set(b.routes("SouthPaw302/Libertas0")), {"check","sync-soak","automix-test"})
 
+    def test_neuralmesh_route(self):
+        repo = 'SouthPaw302/NeuralMesh'
+        self.assertEqual(b.routes(repo)['reasoning-fixture'], ('agent-reasoning.yml', {}))
+        raw = json.dumps(dict(v=1, id=KEY, base=BASE, op='reasoning-fixture')).encode()
+        self.assertEqual(b.validate(raw, KEY, BASE, repo)['op'], 'reasoning-fixture')
+        with self.assertRaises(ValueError):
+            b.validate(raw, KEY, BASE, REPO)
+
     def test_fork(self):
         with self.assertRaises(ValueError):
             b.handle(Fake(), REPO, BASE, "main", {"head_repository": {"full_name": "fork/repo"}})

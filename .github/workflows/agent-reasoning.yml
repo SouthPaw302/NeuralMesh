@@ -1,0 +1,27 @@
+name: Agent NeuralMesh reasoning
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reasoning:
+    uses: ./.github/workflows/stage21-chat.yml
+    with:
+      benchmark_case: shifts
+  qualify:
+    needs: reasoning
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: stage26-benchmark-shifts
+      - run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d = json.loads(Path('stage26-benchmark.json').read_text())
+          print(json.dumps(d, indent=2))
+          assert d['final'] is True, 'Final answer failed benchmark'
+          assert d['accepted'] > 0, 'No accepted workers'
+          PY

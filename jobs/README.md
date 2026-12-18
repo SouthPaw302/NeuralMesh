@@ -21,6 +21,7 @@ An agent with repository read and branch push access can request an approved che
 | check | All installed repositories | Git connectivity and protocol tests. Includes GodRender import verification, NeuralMesh SDK/API checks or LibertyDJ sync tests where applicable. |
 | score-fixture | SouthPaw302/GodRender | Existing ACE-Step synthetic fixture, 40-minute child limit. No supplied manifest, release or Director action. |
 | sync-soak / automix-test | SouthPaw302/Libertas0 | Existing SYNC soak or Module 18 test workflow on main. |
+| reasoning-fixture | SouthPaw302/NeuralMesh | Fixed public shifts reasoning benchmark through the existing distributed mesh; no private memory or secrets. |
 | refresh / cancel | Existing linked jobs | Recheck a known bot dispatch or request its cancellation. |
 
 This interface exercises reviewed main. It does not execute proposed branch code. No production render, promotion, push to main, release, secret-bearing job, arbitrary shell command or cross-repository credential is enabled. GodRender's production boot, validation and Director review still apply. The score fixture can consume substantial compute. Start with check.
