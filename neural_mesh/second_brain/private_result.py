@@ -3,6 +3,8 @@ import hashlib
 import json
 import os
 import re
+import sys
+import traceback
 
 FILES = "https://www.googleapis.com/drive/v3/files"
 UPLOAD = "https://www.googleapis.com/upload/drive/v3/files/"
@@ -68,7 +70,8 @@ def write_result(session, request, project, result):
     require(slot["parents"] == [folder] and slot["name"] == name and
             slot["mimeType"] == "application/json" and slot["capabilities"]["canEdit"])
     if slot["sha256Checksum"] != digest(payload):
-        require(tag and slot["sha256Checksum"] == digest(json.dumps(pending).encode()))
+        require(slot["sha256Checksum"] == digest(json.dumps(pending).encode()))
+        require(tag)
         response = session.patch(UPLOAD + fid, params={"uploadType": "media"},
                                  headers={"Content-Type": "application/json", "If-Match": tag},
                                  data=payload, timeout=30)
@@ -94,6 +97,10 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except Exception:
+    except Exception as exc:
+        frames = traceback.extract_tb(exc.__traceback__)
+        location = [frame.lineno for frame in frames if frame.filename == __file__ and frame.name != "require"]
+        status = getattr(getattr(exc, "response", None), "status_code", None)
+        print("Writer checkpoints:", location, "HTTP:", status if isinstance(status, int) else 0, file=sys.stderr)
         raise SystemExit("PRIVATE_RESULT_WRITE_FAILED") from None
     print("PRIVATE_RESULT_VERIFIED=true")
