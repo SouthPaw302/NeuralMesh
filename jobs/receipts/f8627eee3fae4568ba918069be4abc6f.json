@@ -1,0 +1,10 @@
+{
+  "base": "b9b26a59c7f139f93ab2bc0290521d581a6978bd",
+  "broker": "50253831135",
+  "id": "f8627eee3fae4568ba918069be4abc6f",
+  "op": "refresh",
+  "signal": 50253807223,
+  "source": "9cb01b3d50666db09a6b7e2324870a659cdb05cf",
+  "status": "reserved",
+  "v": 1
+}
