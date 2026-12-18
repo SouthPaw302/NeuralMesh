@@ -31,7 +31,7 @@ This interface exercises reviewed main. It does not execute proposed branch code
 
 ## Private result fixture
 
-Before submitting the request, use the owner account to upload `<id>.json` as application/json in NeuralMesh-Private-Results. Its initial bytes are Python `json.dumps({"request_id": id, "state": "pending", "project": "NeuralMesh"}).encode()` (no newline). The writer checks both ACLs and updates that existing file. The owner supplies storage in My Drive. Read it through the connected Drive account and match the request ID, project, commit and run to the execution receipt. This operation never opens the database.
+Before submitting the request, use the owner account to upload `<id>.json` as application/json in NeuralMesh-Private-Results. Its initial bytes are Python `json.dumps({"request_id": id, "state": "pending", "project": "NeuralMesh"}).encode()` (no newline). The writer checks both ACLs and updates that existing file. The owner supplies storage in My Drive and hands the pending file to the runner until completion. Runs for each request are serialized. For synthetic qualification, when Drive omits an ETag the runner rechecks the file version and checksum immediately before upload. This fallback cannot exclude a simultaneous manual edit and is disabled for private payloads. Read it through the connected Drive account and match the request ID, project, commit and run to the execution receipt. This operation never opens the database.
 
 ## Installation and verification
 

@@ -11,7 +11,7 @@ UPLOAD = "https://www.googleapis.com/upload/drive/v3/files/"
 FOLDER_HASH = "d700c9fb76313433a674c57c4d73a85a2ba7388514e7ce98cc188d526643fbb6"
 OWNER_HASH = "60a1155cf7a3cc453dc79b88f9215eb7319d0aa2b1d4b21e2d2de8725d20a46c"
 WRITER = "neuralmesh-brain@github-aceess-api.iam.gserviceaccount.com"
-FIELDS = "id,name,parents,trashed,mimeType,permissions(type,role,emailAddress,deleted),capabilities(canEdit),sha256Checksum"
+FIELDS = "id,name,parents,trashed,mimeType,permissions(type,role,emailAddress,deleted),capabilities(canEdit),sha256Checksum,version"
 FOLDER = "application/vnd.google-apps.folder"
 
 
@@ -54,7 +54,7 @@ def metadata(session, fid):
     return meta, res.headers.get("ETag")
 
 
-def write_result(session, request, project, result):
+def write_result(session, request, project, result, *, synthetic_fixture=False):
     require(re.fullmatch(r"[0-9a-f]{32}", request) and project == "NeuralMesh")
     pending = {"request_id": request, "state": "pending", "project": project}
     payload = json.dumps(dict(pending, state="complete", result=result),
@@ -71,9 +71,17 @@ def write_result(session, request, project, result):
             slot["mimeType"] == "application/json" and slot["capabilities"]["canEdit"])
     if slot["sha256Checksum"] != digest(payload):
         require(slot["sha256Checksum"] == digest(json.dumps(pending).encode()))
-        require(tag)
+        headers = {"Content-Type": "application/json"}
+        if tag:
+            headers["If-Match"] = tag
+        else:
+            # The fixture owns the pending slot until completion. Private results
+            # still require a conditional update when another writer could edit it.
+            require(synthetic_fixture and result.get("kind") == "synthetic" and result.get("answer") == 42)
+            current, _ = metadata(session, fid)
+            require(current == slot and bool(slot.get("version")))
         response = session.patch(UPLOAD + fid, params={"uploadType": "media"},
-                                 headers={"Content-Type": "application/json", "If-Match": tag},
+                                 headers=headers,
                                  data=payload, timeout=30)
         response.raise_for_status()
     final, _ = metadata(session, fid)
@@ -91,7 +99,7 @@ def main():
     with AuthorizedSession(credentials) as session:
         write_result(session, os.environ["REQUEST_ID"], "NeuralMesh",
                      {"kind": "synthetic", "answer": 42, "run": os.environ["GITHUB_RUN_ID"],
-                      "commit": os.environ["GITHUB_SHA"]})
+                      "commit": os.environ["GITHUB_SHA"]}, synthetic_fixture=True)
 
 
 if __name__ == "__main__":

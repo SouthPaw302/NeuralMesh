@@ -5,6 +5,9 @@ on:
       request_id:
         required: true
         type: string
+concurrency:
+  group: private-result-${{ inputs.request_id }}
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
