@@ -37,7 +37,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("repo", help="owner/repo")
     parser.add_argument("operation", choices=["install-pr", "read", "check", "score-fixture",
-                                              "sync-soak", "automix-test", "brain-result-fixture", "refresh", "cancel"])
+                                              "sync-soak", "automix-test", "brain-result-fixture", "brain-result-one", "refresh", "cancel"])
     parser.add_argument("--target")
     parser.add_argument("--apply", action="store_true", help="actually create a branch or PR")
     args = parser.parse_args()
