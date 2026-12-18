@@ -23,9 +23,10 @@ An agent with repository read and branch push access can request an approved che
 | sync-soak / automix-test | SouthPaw302/Libertas0 | Existing SYNC soak or Module 18 test workflow on main. |
 | reasoning-fixture | SouthPaw302/NeuralMesh | Fixed public shifts reasoning benchmark through the existing distributed mesh; no private memory or secrets. |
 | brain-verify | SouthPaw302/NeuralMesh | Read-only authorized Drive restore, SQLite integrity, source relations and private search checks. Boolean results only. |
+| brain-context-verify | SouthPaw302/NeuralMesh | Verify scoped search across two existing projects, source provenance and unknown-project isolation; boolean output only. No private context returned. |
 | refresh / cancel | Existing linked jobs | Recheck a known bot dispatch or request its cancellation. |
 
-This interface exercises reviewed main. It does not execute proposed branch code. No production render, promotion, push to main, release, secret-bearing job other than the explicitly bounded read-only brain-verify operation, arbitrary shell command or cross-repository credential is enabled. GodRender's production boot, validation and Director review still apply. The score fixture can consume substantial compute. Start with check.
+This interface exercises reviewed main. It does not execute proposed branch code. No production render, promotion, push to main, release, secret-bearing job other than the explicitly bounded read-only brain-verify and brain-context-verify operations, arbitrary shell command or cross-repository credential is enabled. GodRender's production boot, validation and Director review still apply. The score fixture can consume substantial compute. Start with check.
 
 ## Installation and verification
 
