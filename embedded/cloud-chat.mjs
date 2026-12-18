@@ -101,6 +101,11 @@ try{
   ops.push({role:'math',purpose:'native',inferenceMs:Date.now()-startMath,outputTokens:answer.tokens,finish:answer.finish,flags:checks,retry:false});
   qualification=answer.finish==='exact'?'Deterministic arithmetic':answer.status==='complete'?'All math parts answered. Model calculations are unverified.':'One or more requested math parts remain unresolved.';
  }
+ else if(role==='generation'&&q.checkpoint==='smollm'){
+  const a=await invoke('generation',q.message,cleanHistory(q.history));
+  checks=a.flags;output=checks.length?'Selected checkpoint did not produce a qualified answer.':a.output;
+  qualification='Explicit SmolLM2 checkpoint; no alternate model fallback';
+ }
  else if(role==='generation'){
   let records=[];if(process.env.NEURALMESH_BRAIN_DB)try{const found=await lookup(process.env.NEURALMESH_BRAIN_DB,conversationTopic(q),async t=>encode(await load('embedding'),t),{purpose:conversationPurpose,strict:true});records=permittedConversationRecords(found.records);}catch{}
   recalled=records.length;

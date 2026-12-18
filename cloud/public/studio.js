@@ -557,11 +557,19 @@ const checkpointCatalogue={"embedding":{"repo":"Xenova/all-MiniLM-L6-v2","revisi
 const catalogueList=document.createElement('ul');
 for(const [role,entry] of Object.entries(checkpointCatalogue)){
  const item=document.createElement('li');
- item.textContent=role+' · '+entry.repo+' · '+entry.format+' · '+entry.revision+' · '+(entry.benchmark||'See repository evidence')+(['vision','audio','generation'].includes(role)?' · Separate runtime or internal worker; not independently selectable in hosted chat':'');
+ item.textContent=role+' · '+entry.repo+' · '+entry.format+' · '+entry.revision+' · '+(entry.benchmark||'See repository evidence')+(['vision','audio'].includes(role)?' · Separate runtime or internal worker; not independently selectable in hosted chat':'');
  catalogueList.append(item);
 }
 modelDetails.append(catalogueList);
+const checkpointChoice=document.createElement('select');
+checkpointChoice.setAttribute('aria-label','Conversation checkpoint');
+for(const [value,label] of [['default','Configured model'],['cortex','Qwen3.5-4B Q4_K_M'],['smollm','SmolLM2-135M q4']]){
+ const option=document.createElement('option');option.value=value;option.textContent=label;checkpointChoice.append(option);
+}
+modelDetails.append(checkpointChoice);
+checkpointChoice.addEventListener('change',()=>{if(checkpointChoice.value!=='default'){$('mode').value='generation';executionChoice.value='remote';}showModelChoice();});
 function showModelChoice(){
+ checkpointChoice.disabled=$('mode').value!=='generation'||executionChoice.value==='local';
  modelInfo.textContent=(modelLabels[$('mode').value]||'Configured specialist')+'. Browser inference supports MiniLM and bounded exact operations only. Alternative checkpoints and manual worker counts are not exposed by this runtime.';
 }
 $('mode').addEventListener('change',showModelChoice);
@@ -575,6 +583,7 @@ async function sendChat() {
  const current=session, mode=$('mode').value;
  const history=messages.filter(item=>!item.diagnosticOnly).slice(-6).map(item=>({role:item.role,content:item.content.slice(0,600)}));
  const payload={message,mode,context:$('context').value,history,memory:[...memory],feedback:[...feedback],recordExperience:$('recordExperience').checked};
+ if(mode==='generation'&&['cortex','smollm'].includes(checkpointChoice.value))payload.checkpoint=checkpointChoice.value;
  for (const rows of [payload.history,payload.memory,payload.feedback]) {
   while (JSON.stringify(payload).length>8500&&rows.length) rows.shift();
  }
@@ -586,7 +595,7 @@ async function sendChat() {
  status('Submitting',true);
  $('progress').textContent='Dispatching the request…';
  try {
-  const execution=executionChoice.value;
+  const execution=payload.checkpoint&&executionChoice.value!=='local'?'remote':executionChoice.value;
   if(execution==='local'||execution==='hybrid'){
    if(!$('localEnabled').checked){$('localEnabled').checked=true;toggleLocal();}
    if(payload.mode==='embedding'&&!window.meshLocal?.ready) await loadMiniLM();
