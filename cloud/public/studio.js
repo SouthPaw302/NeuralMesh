@@ -532,6 +532,34 @@ async function addBrowserHint(payload) {
  if (role&&$('localEnabled').checked) payload.browserHint={version:1,role,revision:suggestion.revision,checkpoint:suggestion.checkpoint};
 }
 
+// Chat controls expose only the existing, supported execution routes.
+const executionChoice=document.createElement('select');
+executionChoice.id='chatExecution';
+executionChoice.setAttribute('aria-label','Chat execution environment');
+for(const [value,label] of [['existing','Existing settings'],['remote','GitHub runners'],['local','On-device only'],['hybrid','Local first / GitHub fallback']]){
+ const option=document.createElement('option');option.value=value;option.textContent=label;executionChoice.append(option);
+}
+$('mode').after(executionChoice);
+const modelInfo=document.createElement('small');
+modelInfo.setAttribute('role','status');
+modelInfo.className='notice';
+const modelDetails=document.createElement('details');
+const modelSummary=document.createElement('summary');
+modelSummary.textContent='Models and benchmark evidence';
+modelDetails.append(modelSummary,modelInfo);
+const evidence=document.createElement('a');
+evidence.href='https://github.com/SouthPaw302/NeuralMesh/blob/main/docs/STAGE12_COGNITIVE_EXPANSION.md';
+evidence.target='_blank';evidence.rel='noopener noreferrer';evidence.textContent='Existing specialist benchmarks ↗';
+modelDetails.append(document.createElement('br'),evidence);
+$('contextDetails').before(modelDetails);
+const modelLabels={auto:'Automatic routing / existing collective policy',generation:'Conversation — configured Cortex',translation:'Marian OPUS',sentiment:'DistilBERT SST-2',entities:'BERT NER',math:'Exact arithmetic or Qwen2.5 Math',coding:'Qwen2.5 Coder',reasoning:'DistilBERT SQuAD',embedding:'MiniLM L6 v2',knowledge:'Second Brain'};
+function showModelChoice(){
+ modelInfo.textContent=(modelLabels[$('mode').value]||'Configured specialist')+'. Browser inference supports MiniLM and bounded exact operations only. Alternative checkpoints and manual worker counts are not exposed by this runtime.';
+}
+$('mode').addEventListener('change',showModelChoice);
+executionChoice.addEventListener('change',showModelChoice);
+showModelChoice();
+
 async function sendChat() {
  if (busy||!token) return;
  const message=$('prompt').value.trim();
@@ -550,10 +578,17 @@ async function sendChat() {
  status('Submitting',true);
  $('progress').textContent='Dispatching the request…';
  try {
-  const start=performance.now(),local=await localChat(payload,current);
+  const execution=executionChoice.value;
+  if(execution==='local'||execution==='hybrid'){
+   if(!$('localEnabled').checked){$('localEnabled').checked=true;toggleLocal();}
+   if(payload.mode==='embedding'&&!window.meshLocal?.ready) await loadMiniLM();
+  }
+  if(current!==session)return;
+  const start=performance.now(),local=execution==='remote'?null:await localChat(payload,current);
   if (current!==session) return;
   if (local) {localResult(local,message,performance.now()-start);return;}
-  await addBrowserHint(payload);
+  if(execution==='local')throw Object.assign(Error('This request is not supported by the embedded browser runtime; no remote request was sent.'),{terminal:true});
+  if(execution!=='remote')await addBrowserHint(payload);
   if (current!==session) return;
   const job={id:crypto.randomUUID(),started:Date.now()};
   payload.clientRequestId=job.id;
