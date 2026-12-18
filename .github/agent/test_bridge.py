@@ -144,6 +144,16 @@ class Contract(unittest.TestCase):
         with self.assertRaises(ValueError):
             b.validate(json.dumps(dict(request, query="private")).encode(), KEY, BASE, repo)
 
+    def test_context_route(self):
+        repo = "SouthPaw302/NeuralMesh"
+        request = dict(v=1, id=KEY, base=BASE, op="brain-context-verify")
+        self.assertEqual(b.routes(repo)["brain-context-verify"], ("agent-brain-context.yml", {}))
+        self.assertEqual(b.validate(json.dumps(request).encode(), KEY, BASE, repo), request)
+        with self.assertRaises(ValueError):
+            b.validate(json.dumps(request).encode(), KEY, BASE, REPO)
+        with self.assertRaises(ValueError):
+            b.validate(json.dumps(dict(request, project="private")).encode(), KEY, BASE, repo)
+
     def test_fork(self):
         with self.assertRaises(ValueError):
             b.handle(Fake(), REPO, BASE, "main", {"head_repository": {"full_name": "fork/repo"}})
