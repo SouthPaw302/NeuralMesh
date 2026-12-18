@@ -1,0 +1,39 @@
+name: NeuralMesh repository snapshot
+run-name: Snapshot ${{ inputs.id }}
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        type: string
+        required: true
+      capsule:
+        type: string
+        required: true
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main' && github.repository == 'SouthPaw302/NeuralMesh'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: cloud/lib
+      - name: Verify encrypted root tree
+        env:
+          KEY: ${{ secrets.NEURALMESH_BRIDGE_KEY }}
+          ID: ${{ inputs.id }}
+          CAPSULE: ${{ inputs.capsule }}
+        run: |
+          node --input-type=module <<'NODE'
+          import {verify} from './cloud/lib/repo-snapshot.mjs';
+          try {
+            verify(process.env.KEY,process.env.ID,process.env.CAPSULE);
+            console.log('Root tree verified');
+          } catch {
+            console.error('Snapshot verification failed');
+            process.exitCode=1;
+          }
+          NODE

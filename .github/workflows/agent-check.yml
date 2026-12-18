@@ -1,0 +1,37 @@
+name: Agent repository check
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/agent/**'
+      - '.github/workflows/agent-*.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -I .github/agent/test_bridge.py
+      - run: git fsck --connectivity-only
+      - name: Verify GodRender pinned imports
+        if: github.repository == 'SouthPaw302/GodRender'
+        run: python3 -I tools/verify_consolidation.py
+      - name: NeuralMesh SDK and API checks
+        if: github.repository == 'SouthPaw302/NeuralMesh'
+        run: |
+          python3 -m unittest discover -s sdk -p 'test_*.py'
+          node --check cloud/api/connect.mjs
+          node --check cloud/api/mesh.mjs
+          if [ -f cloud/lib/jobs.test.mjs ]; then
+            node --test cloud/lib/jobs.test.mjs
+            node --check sdk/jobs.mjs
+          fi
+      - name: LibertyDJ sync regression tests
+        if: github.repository == 'SouthPaw302/LibertyDJ'
+        run: |
+          npm ci --ignore-scripts
+          node --import tsx --test src/features/sync/core/syncCore.test.ts src/features/sync/browserTransport.test.ts

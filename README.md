@@ -1,5 +1,7 @@
 # NeuralMesh
 
+[Owner repository jobs](docs/REPOSITORY_JOBS.md) · [File and issue requests](jobs/README.md)
+
 The [hosted cabin](https://neuralmesh-ten.vercel.app/) runs the owner-authenticated GitHub mesh. Start with the [capability map](docs/CABIN_CAPABILITIES.md) for the hosted, on-device, and research entry points. The sections below document earlier stages and their evidence.
 
 **Consolidated research release:** [Step 10 closeout, evidence and limitations](research_archive/STEP10_RELEASE.md). Step 9's offline source-grounding pilot passed; Auto mode now includes an explicit dated public science lookup (e.g. `Science: Mars orbital period`). Free-form retrieval remains experimental. Steps 7–8 remain suspended.
