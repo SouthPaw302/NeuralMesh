@@ -11,7 +11,11 @@ function browserFixture(answer) {
   const elements = new Map(), payloads = [];
   const element = () => ({
     value: '', textContent: '', dataset: {}, children: [],
-    append(...nodes) { this.children.push(...nodes); },
+    attributes: {},
+    setAttribute(name,value) { this.attributes[name]=String(value); },
+    after(...nodes) { this.afterNodes=nodes; },
+    before(...nodes) { this.beforeNodes=nodes; },
+    append(...nodes) { this.children.push(...nodes); if (!this.value && nodes[0]?.value) this.value=nodes[0].value; },
     replaceChildren() { this.children = []; },
     classList: { toggle() {} },
     addEventListener() {}
@@ -76,4 +80,19 @@ test('the browser shows recovered contributions, direct citations and evidence f
     await get('send').onclick();
     assert.equal(get('state').textContent,label);
   }
+});
+
+ test('execution selector exposes explicit routes and local-only never dispatches unsupported chat', async () => {
+  const {get,payloads}=browserFixture({role:'generation',output:'Done.',quality:[]});
+  const selector=get('mode').afterNodes[0];
+  assert.deepEqual(selector.children.map(option=>option.value),['existing','remote','local','hybrid']);
+  await get('unlock').onclick();
+  selector.value='local';
+  get('prompt').value='Explain a complex topic.';
+  await get('send').onclick();
+  assert.equal(payloads.length,0);
+  selector.value='remote';
+  get('prompt').value='Explain a complex topic.';
+  await get('send').onclick();
+  assert.equal(payloads.length,1);
 });
