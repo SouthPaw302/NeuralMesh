@@ -553,6 +553,14 @@ evidence.target='_blank';evidence.rel='noopener noreferrer';evidence.textContent
 modelDetails.append(document.createElement('br'),evidence);
 $('contextDetails').before(modelDetails);
 const modelLabels={auto:'Automatic routing / existing collective policy',generation:'Conversation — configured Cortex',translation:'Marian OPUS',sentiment:'DistilBERT SST-2',entities:'BERT NER',math:'Exact arithmetic or Qwen2.5 Math',coding:'Qwen2.5 Coder',reasoning:'DistilBERT SQuAD',embedding:'MiniLM L6 v2',knowledge:'Second Brain'};
+const checkpointCatalogue={"embedding":{"repo":"Xenova/all-MiniLM-L6-v2","revision":"751bff37182d3f1213fa05d7196b954e230abad9","format":"q8","benchmark":null},"sentiment":{"repo":"Xenova/distilbert-base-uncased-finetuned-sst-2-english","revision":"0b6928efcb76139cae2c6881d49cda67fe119f42","format":"q8","benchmark":null},"entities":{"repo":"Xenova/bert-base-NER","revision":"8e892123e8b7c2c0c2bd1dcb598b7d244c4e53aa","format":"q8","benchmark":null},"generation":{"repo":"onnx-community/SmolLM2-135M-Instruct-ONNX","revision":"b8a5c0f183b78c55955a5364f610c36668b5e681","format":"q4","benchmark":null},"vision":{"repo":"Xenova/vit-base-patch16-224","revision":"66fef688e8dbe77dd9d5aa256353f9ad8b0ef799","format":"q8","benchmark":null},"math":{"repo":"onnx-community/Qwen2.5-Math-1.5B-Instruct","revision":"29b745e87b28faa666ea598ee43b4db439144be6","format":"q4","benchmark":"4/4 Stage 12 fixtures"},"coding":{"repo":"onnx-community/Qwen2.5-Coder-0.5B-Instruct","revision":"604bb1988ff789d5024d589c63cf9ae81c0c8ab5","format":"q4","benchmark":"4/4 Stage 12 fixtures"},"reasoning":{"repo":"Xenova/distilbert-base-cased-distilled-squad","revision":"bdbb0a5e9c617c3c7ea9f3cbaf2be3ad871bcd7d","format":"q8","benchmark":"4/4 Stage 12 fixtures"},"translation":{"repo":"Xenova/opus-mt-es-en","revision":"eadfd7c658a9d8929ac3b8e996b68a68e2c7d480","format":"q8","benchmark":"4/4 Stage 12 fixtures"},"audio":{"repo":"Xenova/whisper-tiny.en","revision":"79fb389fc764e7c395bd330e9531d9d32ada7049","format":"q8","benchmark":"3/4 Stage 12 fixtures"},"cortex":{"repo":"ggml-org/Qwen3.5-4B-GGUF","revision":"8d43d974efc48399cb58957ad49c8b26bf5a109c","format":"Q4_K_M","benchmark":null}};
+const catalogueList=document.createElement('ul');
+for(const [role,entry] of Object.entries(checkpointCatalogue)){
+ const item=document.createElement('li');
+ item.textContent=role+' · '+entry.repo+' · '+entry.format+' · '+entry.revision+' · '+(entry.benchmark||'See repository evidence')+(['vision','audio','generation'].includes(role)?' · Separate runtime or internal worker; not independently selectable in hosted chat':'');
+ catalogueList.append(item);
+}
+modelDetails.append(catalogueList);
 function showModelChoice(){
  modelInfo.textContent=(modelLabels[$('mode').value]||'Configured specialist')+'. Browser inference supports MiniLM and bounded exact operations only. Alternative checkpoints and manual worker counts are not exposed by this runtime.';
 }
