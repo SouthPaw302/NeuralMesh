@@ -1,0 +1,12 @@
+name: Agent request signal
+on:
+  push:
+    branches: ['agent-request/*']
+    paths: ['jobs/requests/*.json']
+permissions: {}
+jobs:
+  signal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - run: echo "Request detected. Validation runs separately on the default branch."

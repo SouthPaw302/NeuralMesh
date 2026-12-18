@@ -1,0 +1,38 @@
+name: Agent request broker
+on:
+  issues:
+    types: [opened]
+  workflow_run:
+    workflows: ['Agent request signal', 'Agent repository check', 'GodRender ACE-Step specialist', 'Libertas0 SYNC Soak v3', 'Module 18 AutoMix Gate']
+    types: [completed]
+permissions: {}
+jobs:
+  broker:
+    if: >-
+      (github.event_name == 'issues' &&
+       github.event.issue.title == '[agent] check' &&
+       github.event.sender.id == github.event.repository.owner.id &&
+       github.event.issue.user.id == github.event.repository.owner.id) ||
+      (github.event_name == 'workflow_run' &&
+       github.event.workflow_run.head_repository.full_name == github.repository &&
+      ((github.event.workflow_run.event == 'push' &&
+        startsWith(github.event.workflow_run.head_branch, 'agent-request/') &&
+        github.event.workflow_run.conclusion == 'success') ||
+       (github.event.workflow_run.event == 'workflow_dispatch' &&
+        github.event.workflow_run.actor.login == 'github-actions[bot]')))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            .github/agent
+      - name: Read request as data using the default-branch broker
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I .github/agent/bridge.py
