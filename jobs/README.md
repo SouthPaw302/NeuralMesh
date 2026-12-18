@@ -24,6 +24,7 @@ An agent with repository read and branch push access can request an approved che
 | reasoning-fixture | SouthPaw302/NeuralMesh | Fixed public shifts reasoning benchmark through the existing distributed mesh; no private memory or secrets. |
 | brain-verify | SouthPaw302/NeuralMesh | Read-only authorized Drive restore, SQLite integrity, source relations and private search checks. Boolean results only. |
 | brain-context-verify | SouthPaw302/NeuralMesh | Verify scoped search across two existing projects, source provenance and unknown-project isolation; boolean output only. No private context returned. |
+| brain-result-one | SouthPaw302/NeuralMesh | Return one stored NeuralMesh knowledge row with its same-project source to an owner-authorized pending file. |
 | brain-result-fixture | SouthPaw302/NeuralMesh | Fill a preallocated, owner-owned JSON file for the request with a synthetic NeuralMesh result. Only the request ID is dispatched. |
 | refresh / cancel | Existing linked jobs | Recheck a known bot dispatch or request its cancellation. |
 
@@ -32,6 +33,8 @@ This interface exercises reviewed main. It does not execute proposed branch code
 ## Private result fixture
 
 Before submitting the request, use the owner account to upload `<id>.json` as application/json in NeuralMesh-Private-Results. Its initial bytes are Python `json.dumps({"request_id": id, "state": "pending", "project": "NeuralMesh"}).encode()` (no newline). The writer checks both ACLs and updates that existing file. The owner supplies storage in My Drive and hands the pending file to the runner until completion. Runs for each request are serialized. For synthetic qualification, when Drive omits an ETag the runner rechecks the file version and checksum immediately before upload. This fallback cannot exclude a simultaneous manual edit and is disabled for private payloads. Read it through the connected Drive account and match the request ID, project, commit and run to the execution receipt. This operation never opens the database.
+
+For a real record, append `"operation": "brain-result-one"` to the pending JSON object before encoding. Use that operation in the bridge request. The runner verifies a rejected stale write before transmitting a record. The Drive file carries the record checksum and source, and the receipt carries execution metadata.
 
 ## Installation and verification
 

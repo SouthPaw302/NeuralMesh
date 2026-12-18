@@ -19,6 +19,7 @@ def routes(repo):
     if repo == "SouthPaw302/NeuralMesh":
         table["reasoning-fixture"] = ("agent-reasoning.yml", {})
         table["brain-verify"] = ("agent-brain-verify.yml", {})
+        table["brain-result-one"] = ("agent-brain-result-one.yml", {})
         table["brain-result-fixture"] = ("agent-brain-result.yml", {})
         table["brain-context-verify"] = ("agent-brain-context.yml", {})
     if repo == "SouthPaw302/GodRender":
@@ -196,7 +197,7 @@ def handle(api, repo, base, default, event):
         else:
             workflow, inputs = routes(repo)[op]
             require(api("/git/ref/heads/main")["object"]["sha"] == base, "stale-main")
-            if op == "brain-result-fixture":
+            if op in ("brain-result-fixture", "brain-result-one"):
                 inputs = {"request_id": key}
             dispatched = True
             result = api("/actions/workflows/" + workflow + "/dispatches",

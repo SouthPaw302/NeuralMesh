@@ -21,3 +21,20 @@ class WriterTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 writer.write_result(session, request, project, data)
         session.get.assert_not_called()
+
+    def test_private_payload_requires_rejection_of_stale_tag(self):
+        session = Mock()
+        pending = b"pending"
+        import hashlib
+        session.get.return_value.json.return_value = {
+            "id": "slot", "etag": '"current"', "version": "7",
+            "md5Checksum": hashlib.md5(pending, usedforsecurity=False).hexdigest()}
+        session.put.return_value.status_code = 200
+        with self.assertRaises(ValueError):
+            writer.conditional_private_upload(session, "slot", {"version": "7"}, pending, b"private")
+        self.assertEqual(session.put.call_count, 1)
+        self.assertEqual(session.put.call_args.kwargs["data"], pending)
+        session.put.reset_mock()
+        session.put.return_value.status_code = 412
+        writer.conditional_private_upload(session, "slot", {"version": "7"}, pending, b"private")
+        self.assertEqual(session.put.call_args.kwargs["headers"]["If-Match"], '"current"')
