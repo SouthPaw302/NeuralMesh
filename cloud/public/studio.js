@@ -568,9 +568,21 @@ for(const [value,label] of [['default','Configured model'],['cortex','Qwen3.5-4B
 }
 modelDetails.append(checkpointChoice);
 checkpointChoice.addEventListener('change',()=>{if(checkpointChoice.value!=='default'){$('mode').value='generation';executionChoice.value='remote';}showModelChoice();});
+const collectiveChoice=document.createElement('select');
+collectiveChoice.setAttribute('aria-label','Collective agent combination');
+for(const [value,label] of [['auto','Automatic collective'],['generation','Generation agents'],['coding','Coding agents'],['generation,coding','Generation + coding agents']]){
+ const option=document.createElement('option');option.value=value;option.textContent=label;collectiveChoice.append(option);
+}
+const slotChoice=document.createElement('select');
+slotChoice.setAttribute('aria-label','Collective contribution slots');
+for(const value of ['8','20']){const option=document.createElement('option');option.value=value;option.textContent=value+' contribution slots';slotChoice.append(option);}
+modelDetails.append(collectiveChoice,slotChoice);
+collectiveChoice.addEventListener('change',()=>{if(collectiveChoice.value!=='auto'){$('mode').value='auto';executionChoice.value='remote';}showModelChoice();});
 function showModelChoice(){
+ collectiveChoice.disabled=$('mode').value!=='auto'||executionChoice.value==='local';
+ slotChoice.disabled=collectiveChoice.disabled||collectiveChoice.value==='auto';
  checkpointChoice.disabled=$('mode').value!=='generation'||executionChoice.value==='local';
- modelInfo.textContent=(modelLabels[$('mode').value]||'Configured specialist')+'. Browser inference supports MiniLM and bounded exact operations only. Alternative checkpoints and manual worker counts are not exposed by this runtime.';
+ modelInfo.textContent=(modelLabels[$('mode').value]||'Configured specialist')+'. Browser inference supports MiniLM and bounded exact operations only. Collective controls select contribution slots; the scheduler groups actual runner jobs.';
 }
 $('mode').addEventListener('change',showModelChoice);
 executionChoice.addEventListener('change',showModelChoice);
@@ -583,6 +595,7 @@ async function sendChat() {
  const current=session, mode=$('mode').value;
  const history=messages.filter(item=>!item.diagnosticOnly).slice(-6).map(item=>({role:item.role,content:item.content.slice(0,600)}));
  const payload={message,mode,context:$('context').value,history,memory:[...memory],feedback:[...feedback],recordExperience:$('recordExperience').checked};
+ if(mode==='auto'&&executionChoice.value!=='local'&&['generation','coding','generation,coding'].includes(collectiveChoice.value))payload.collective={roles:collectiveChoice.value.split(','),slots:Number(slotChoice.value)};
  if(mode==='generation'&&['cortex','smollm'].includes(checkpointChoice.value))payload.checkpoint=checkpointChoice.value;
  for (const rows of [payload.history,payload.memory,payload.feedback]) {
   while (JSON.stringify(payload).length>8500&&rows.length) rows.shift();
@@ -595,7 +608,7 @@ async function sendChat() {
  status('Submitting',true);
  $('progress').textContent='Dispatching the request…';
  try {
-  const execution=payload.checkpoint&&executionChoice.value!=='local'?'remote':executionChoice.value;
+  const execution=(payload.checkpoint||payload.collective)&&executionChoice.value!=='local'?'remote':executionChoice.value;
   if(execution==='local'||execution==='hybrid'){
    if(!$('localEnabled').checked){$('localEnabled').checked=true;toggleLocal();}
    if(payload.mode==='embedding'&&!window.meshLocal?.ready) await loadMiniLM();

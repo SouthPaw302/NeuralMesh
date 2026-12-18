@@ -8,6 +8,7 @@ export function meshTier(q){
  const {role,reason}=choose(q,null);
  const s=q.message.trim().replace(/^(?:please\s+)?(?:analy[sz]e|explain|describe|evaluate)\s+(?=(?:why|how|what|whether|which)\b)/i,'');
  if(reason==='translation-language-pair')return 0;
+ if(q.collective&&['generation','reasoning','logic'].includes(role)&&!mathIntent(q))return q.collective.slots;
  if(role==='logic'&&logic(s))return 0;
  if(boundedLogic(q)&&!q.context?.trim())return 20;
  if(!['generation','reasoning','logic'].includes(role))return 0;
@@ -37,7 +38,7 @@ const groups=[
 ];
 const roles=['coding','generation','math','generation','math','coding','math','coding','coding','generation','math','reasoning','coding','generation','generation','math','coding','math','coding','generation'];
 export const slots=groups.flatMap(([group,...instructions],i)=>instructions.map((instruction,j)=>({id:String(i*4+j).padStart(2,'0'),group,role:roles[i*4+j],instruction})));
-export function slotsFor(q){const tier=meshTier(q),selected=tier===20?slots:tier===8?slots.filter(s=>['00','04','05','08','10','12','16','18'].includes(s.id)):[];return selected.map(s=>({...s,role:s.role==='math'&&!mathIntent(q)?(['02','04','10','17'].includes(s.id)?'generation':'coding'):s.role}));}
+export function slotsFor(q){const tier=meshTier(q),selected=tier===20?slots:tier===8?slots.filter(s=>['00','04','05','08','10','12','16','18'].includes(s.id)):[];if(q.collective&&!mathIntent(q))return selected.map((s,i)=>({...s,role:q.collective.roles[i%q.collective.roles.length]}));return selected.map(s=>({...s,role:s.role==='math'&&!mathIntent(q)?(['02','04','10','17'].includes(s.id)?'generation':'coding'):s.role}));}
 export const reviewers=[
  {id:'0',role:'coding',focus:'Resolve the main question and identify the strongest reasoning.'},
  {id:'1',role:'math',focus:'Check factual and causal accuracy, contradictions and unsupported claims.'},
