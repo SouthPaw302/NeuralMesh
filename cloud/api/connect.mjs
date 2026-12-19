@@ -1,14 +1,14 @@
 // Separate versioned project endpoint; never exposes owner authentication.
 import {handleMesh} from './mesh.mjs';
 import {key,validate} from '../lib/protocol.mjs';
-import {version,projectConfig,authorizeProject,scopedId,requestId,projectTask,projectModes} from '../lib/project-policy.mjs';
+import {version,projectConfigForCaller,authorizeProject,scopedId,requestId,projectTask,projectModes} from '../lib/project-policy.mjs';
 const send=(res,code,data)=>res.status(code).json({version,...data});
 export default async function connect(req,res){
  res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');
  let cfg;
- try{cfg=projectConfig(process.env.NEURALMESH_PROJECT_KEYS);}catch{return send(res,503,{error:'Project access is not configured'});}
- if(!cfg?.size)return send(res,503,{error:'Project access is not configured'});
  const project=req.headers['x-neuralmesh-project'];
+ try{cfg=projectConfigForCaller(process.env,project);}catch{return send(res,503,{error:'Project access is not configured'});}
+ if(!cfg)return send(res,503,{error:'Project access is not configured'});
  if(!authorizeProject(cfg,project,req.headers.authorization))return send(res,401,{error:'Access denied'});
  let k;try{k=key(process.env.NEURALMESH_BRIDGE_KEY);}catch{return send(res,503,{error:'Bridge unavailable'});}
  if(req.method!=='GET'&&req.method!=='POST'){res.setHeader('Allow','GET, POST');return send(res,405,{error:'Method not allowed'});}
