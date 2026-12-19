@@ -6,6 +6,18 @@ Stage 27 candidate. This is a small server-to-server interface inside NeuralMesh
 
 The production endpoint will be https://neuralmesh-ten.vercel.app/api/connect after release. Until then it is not a production API. Configure NEURALMESH_PROJECT_KEYS as a JSON object of project slug -> lowercase SHA-256 digest of a distinct high-entropy token. Generate a token locally with crypto.randomBytes(32).toString('base64url') or secrets.token_urlsafe(32). Store the raw token only in the calling project's server-side secret store and its SHA-256 hex digest in NeuralMesh's Vercel environment. Do not share the owner token or bridge key. No credentials are created or installed by this change. Remove a digest to revoke it, or replace it to rotate it and redeploy. Keep the bridge key stable for pending request IDs; rotation invalidates access to existing encrypted responses. No browser credentials or CORS support.
 
+### Add a project without editing the existing list
+
+Instead of changing `NEURALMESH_PROJECT_KEYS`, add a server-side
+`NEURALMESH_PROJECT_KEY_<PROJECT_SLUG>` variable that contains **only** the
+lowercase 64-character SHA-256 digest. Uppercase the slug and replace hyphens
+with underscores: `earth-observatory` becomes
+`NEURALMESH_PROJECT_KEY_EARTH_OBSERVATORY`. Keep the raw token solely in that
+project's secret store. Legacy entries stay authoritative for the same slug;
+a standalone entry cannot replace one. Standalone digests must not be reused by
+another project. A bad standalone value doesn't disable valid legacy entries.
+This works only on a deployment running the standalone-key support.
+
 ## REST contract
 
 Send Authorization: Bearer PROJECT_TOKEN and X-NeuralMesh-Project: PROJECT_SLUG. GET /api/connect?version=1&health=1 checks configuration and workflow availability. POST /api/connect with JSON:

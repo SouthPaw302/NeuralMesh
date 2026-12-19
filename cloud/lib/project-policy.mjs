@@ -13,6 +13,29 @@ export function projectConfig(raw){
  if(entries.length>64||entries.some(([name,digest])=>!projectId(name)||typeof digest!=='string'||!/^[a-f0-9]{64}$/.test(digest))||new Set(entries.map(([,d])=>d)).size!==entries.length)throw Error('Invalid project configuration');
  return new Map(entries);
 }
+const projectKeyPrefix='NEURALMESH_PROJECT_KEY_';
+const standaloneProjectName=key=>{
+ if(!key.startsWith(projectKeyPrefix))return null;
+ const suffix=key.slice(projectKeyPrefix.length);
+ if(!/^[A-Z][A-Z0-9_]{1,47}$/.test(suffix))return null;
+ return suffix.toLowerCase().replaceAll('_','-');
+};
+// Legacy entries retain precedence. A bad or duplicate standalone entry does
+// not disable other projects, and no variable is ever updated by this code.
+export function projectConfigForCaller(env,name){
+ const legacy=projectConfig(env.NEURALMESH_PROJECT_KEYS)??new Map();
+ if(legacy.has(name))return legacy;
+ const keys=Object.keys(env).filter(key=>standaloneProjectName(key)!==null);
+ if(!projectId(name))return legacy.size||keys.length?legacy:null;
+ const key=projectKeyPrefix+name.toUpperCase().replaceAll('-','_');
+ if(!Object.hasOwn(env,key))return legacy.size||keys.length?legacy:null;
+ const digest=env[key];
+ if(typeof digest!=='string'||!/^[a-f0-9]{64}$/.test(digest)
+    ||Array.from(legacy.values()).includes(digest)||keys.some(other=>other!==key&&env[other]===digest)){
+  throw Error('Invalid standalone project configuration');
+ }
+ return new Map([[name,digest]]);
+}
 export function authorizeProject(config,name,authorization){
  if(!projectId(name)||typeof authorization!=='string'||!/^Bearer [A-Za-z0-9_-]{32,256}$/.test(authorization))return false;
  const digest=config.get(name);
