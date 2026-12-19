@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
 import {captureExperience} from './experience-journal.mjs';
-import {invokeCortex,completionBudget,cortexAnswerFlags} from './mesh-chat-cortex.mjs';
+import {invokeCortex,completionBudget,cortexAnswerFlags,reasoningAnswerFlags} from './mesh-chat-cortex.mjs';
 import {attributedAnswer,sourceCitations} from './source-citations.mjs';
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
@@ -39,7 +39,7 @@ let brainGraph=null,result,route=null,role=q.mode,plan=null,learning={candidates
 try{
  const initialPlan=choose(q,null);
  let cp;if(!['identity','public-science'].includes(initialPlan.role)&&!isBrainRequest(q)&&(needsLearnedRoute(q)||q.feedback?.length)){const p=await load('embedding');cp=JSON.parse(await fs.readFile('evidence/stage16/generation-2.json','utf8'));verify(cp);if(process.env.NEURALMESH_BRAIN_DB){try{cp=await acceptedCheckpoint(process.env.NEURALMESH_BRAIN_DB)??cp;}catch{}}if(q.feedback?.length){try{const c=await candidateFor(cp,q.feedback,p);cp=c.checkpoint;learning=c.stats;}catch{learning={candidates:q.feedback.length,promoted:false,reason:'candidate-evaluation-failed'};}}if(needsLearnedRoute(q)||q.feedback?.length)route=classify(cp,await encode(p,q.message));}
- plan=route?choose(q,route):initialPlan;role=plan.role;let output,checks=[];
+ plan=route?choose(q,route):initialPlan;role=plan.role;let output,checks=[],origin;
  if(role==='document-quote'){
   output=plan.answer;plan={role,reason:plan.reason};qualification='Verbatim answer from the supplied document';
  }else if(role==='public-science'){
@@ -101,6 +101,17 @@ try{
   ops.push({role:'math',purpose:'native',inferenceMs:Date.now()-startMath,outputTokens:answer.tokens,finish:answer.finish,flags:checks,retry:false});
   qualification=answer.finish==='exact'?'Deterministic arithmetic':answer.status==='complete'?'All math parts answered. Model calculations are unverified.':'One or more requested math parts remain unresolved.';
  }
+ else if(role==='reasoning'&&!q.context.trim()){
+  // The extractive QA model needs a document. Standalone reasoning uses the pinned Cortex model.
+  const a=await invokeCortex({question:conversationPrompt(q,[]),notes:'',mode:'independent',answerBudget:completionBudget(q)});
+  if(typeof a.model!=='string'||!a.model.trim())throw Error('Missing Cortex model identity');
+  trace.push({role:'cortex',model:a.model,loadMs:a.loadMs});
+  checks=reasoningAnswerFlags(q,a);
+  ops.push({role:'cortex',purpose:'standalone-reasoning',inferenceMs:a.inferenceMs,flags:checks,attempts:a.attempts??[]});
+  output=checks.length?'I could not produce a reliable answer in the requested format.':a.text.trim();
+  if(!checks.length)origin='independent-cortex';
+  qualification=checks.length?'Quality gate rejected Cortex reasoning':'Independent Cortex reasoning; factual claims not independently verified';
+ }
  else if(role==='generation'&&q.checkpoint==='smollm'){
   const a=await invoke('generation',q.message,cleanHistory(q.history));
   checks=a.flags;output=checks.length?'Selected checkpoint did not produce a qualified answer.':a.output;
@@ -118,7 +129,6 @@ try{
  }
  else if(role==='logic'){const answer=logic(q.message);if(answer){output=answer;qualification='Deterministic set-inclusion counterexample';}else{role='generation';const a=await invoke('coding',q.message,cleanHistory(relevantHistory(q)),false,'conversation-synthesis');output=a.output;checks=a.flags;qualification='Unverified language-model reasoning';}}
  else{
-  if(role==='reasoning'&&!q.context)throw Error('Document context required');
   const h=role==='generation'?cleanHistory(q.history):[];
   const primary=role==='generation'?conversationRole(q):role;
   const purpose=role==='generation'&&primary==='coding'?'conversation-synthesis':'native';
@@ -130,7 +140,7 @@ try{
   }else if(role==='coding'&&checks.length){const b=await invoke(role,q.message,[],true);if(b.flags.length<checks.length){output=b.output;checks=b.flags;}}
   if(['generation','coding'].includes(role)&&checks.some(x=>['empty','repetition','raw-intermediate','unclosed-code','topic-not-addressed','possibly-truncated','missing-example'].includes(x))){output='I could not produce a reliable complete answer. Try rephrasing or choose a specialist mode.';qualification='Quality gate rejected model output';}
  }
- result={id,runId:process.env.GITHUB_RUN_ID,commit:process.env.GITHUB_SHA,role,...(role==='document-quote'?{origin:role}:{}),route,browserRouting:compareBrowserHint(q,lock.embedding,cp,route),trace,operations:ops,inferenceMs:Date.now()-start,output,quality:checks,plan,learning,memoryWrite,recalled,qualification,brainGraph,completion};
+ result={id,runId:process.env.GITHUB_RUN_ID,commit:process.env.GITHUB_SHA,role,...(role==='document-quote'?{origin:role}:origin?{origin}:{}),route,browserRouting:compareBrowserHint(q,lock.embedding,cp,route),trace,operations:ops,inferenceMs:Date.now()-start,output,quality:checks,plan,learning,memoryWrite,recalled,qualification,brainGraph,completion};
 }catch{result={id,runId:process.env.GITHUB_RUN_ID,commit:process.env.GITHUB_SHA,error:'Model inference failed or requested context was missing',role,route,trace,operations:ops,learning};}
 finally{for(const p of Object.values(models)){try{await p.dispose();}catch{}}}
 if(archiveRead||command==='correct'||role==='public-science'){

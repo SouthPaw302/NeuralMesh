@@ -46,6 +46,14 @@ export function cortexAnswerFlags(q,result,records=[]){
  if(result.finish==='length')flags.push('truncated');
  return [...new Set(flags)];
 }
+// An explicit choice-only request is complete without sentence punctuation.
+export function reasoningAnswerFlags(q,result){
+ const flags=cortexAnswerFlags(q,result);
+ const choices=q.message.trim().match(/\b(?:Reply|Answer|Respond) with exactly ([A-Z][A-Z0-9]*(?: [A-Z0-9]+){0,4}) or ([A-Z][A-Z0-9]*(?: [A-Z0-9]+){0,4}), without punctuation or any other text[.!]?$/);
+ if(!choices||choices[1]===choices[2])return flags;
+ if(!choices.slice(1).includes(result.text.trim()))return [...new Set([...flags,'explicit-choice-format'])];
+ return flags.filter(flag=>flag!=='empty-or-incomplete'&&flag!=='missing-direct-stance');
+}
 export function assessCortex(q,result,vector,queryVector,records=[]){
  const flags=cortexAnswerFlags(q,result,records);
  if(!unitVector(vector)||dot(vector,queryVector)<.15)flags.push('low-topic-relevance');
