@@ -1,0 +1,103 @@
+{
+  "stage": "N09.1",
+  "status": "external storage readback and clean-directory restoration passed",
+  "actual_new_conversation": false,
+  "original_workspace_present": true,
+  "prior_local_archives_used_for_restoration": false,
+  "library_checkpoint": {
+    "bytes": 44131,
+    "sha256": "20a0bb006b72b4807f12ae1087fd71e072eed3fceb7441cd107bfc017abf742c",
+    "readback_verified": true
+  },
+  "model_archive": {
+    "bytes": 230015309,
+    "sha256": "d239d8edb799a4dcf0dec95edb90b15236ff019201efd38053ecae2554f8f308",
+    "parts_verified": 3,
+    "inner_tar_sha256": "6ffac08b2c2ff1bea790774daae51912d27ee12ffca3f8265650725be9f4e4f1",
+    "readback_verified": true
+  },
+  "regressions": {
+    "n02_passed": 5,
+    "n03_passed": 10,
+    "n04_n10_passed": 6
+  },
+  "restored_state_exact_match": true,
+  "retrieval_hits": 10,
+  "learning_heldout_hits": 8,
+  "model": {
+    "outputs_match_baseline": true,
+    "strict_exact_pass": 0,
+    "test_count": 3,
+    "qualification": {
+      "status": "executed",
+      "platform": "linux",
+      "arch": "x64",
+      "node": "v24.24.0",
+      "revision": "b8a5c0f183b78c55955a5364f610c36668b5e681",
+      "load_ms": 4014.215574,
+      "tests": [
+        {
+          "id": "arithmetic",
+          "prompt": "What is 2 + 3? Reply with only the number.",
+          "output": "2 + 3 = 5",
+          "exact_pass": false,
+          "inference_ms": 504.94062099999974
+        },
+        {
+          "id": "extraction",
+          "prompt": "The task ID is K17. Reply with only the task ID.",
+          "output": "The task ID is 17.",
+          "exact_pass": false,
+          "inference_ms": 476.74267299999883
+        },
+        {
+          "id": "classification",
+          "prompt": "Classify this as positive or negative: I love this book. Reply with one word.",
+          "output": "I'm glad I can be helpful.",
+          "exact_pass": false,
+          "inference_ms": 436.81664099999944
+        }
+      ],
+      "exact_pass": 0,
+      "rss_bytes": 706838528,
+      "peak_rss_kib": 731156,
+      "elapsed_ms": 10070.074492
+    }
+  },
+  "mixed": {
+    "counts": {
+      "done": 5,
+      "rejected": 0,
+      "blocked": 0,
+      "skipped": 0
+    },
+    "elapsed_ms": 6339.358789000016,
+    "ledger_verified": true,
+    "independent_result_checks_passed": true,
+    "results": {
+      "base-math": {
+        "sum": 7,
+        "min": 3,
+        "max": 4,
+        "count": 2
+      },
+      "model": {
+        "text": "A triangle has three angles."
+      },
+      "model-stats": {
+        "characters": 28,
+        "words": 5,
+        "unique_words": 5
+      },
+      "model-digest": {
+        "sha256": "8e14cabc5b733dabe07566d4f9eb107172a6d4032b059138d55a366293bed582"
+      },
+      "final-tally": {
+        "sum": 12,
+        "min": 5,
+        "max": 7,
+        "count": 2
+      }
+    }
+  }
+}

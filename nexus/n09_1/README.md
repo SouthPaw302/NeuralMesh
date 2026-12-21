@@ -1,0 +1,8 @@
+# Nexus N09.1 — external-storage restoration
+2026-12-21. A new work turn initialized the existing project environment. Both saved artifacts were fetched directly from their durable stores into a separate empty directory, without using the previous extracted model or working database. Library archive SHA-256 matched the prior save, Drive manifest and all 3 binary parts were fetched and verified, reconstructed archive and inner tar hashes matched. The model was extracted using the Python tar data filter.
+ 
+Restored checkpoint reproduced memory identities, retrieval results, learned routing outcomes and examples exactly. All 21 N02/N03/N04–N10 tests passed from the restored source. N01 performed 3 genuine generations with outputs matching the original run, strict answer score 0/3. N03 ran five mixed neural/deterministic tasks against the restored model: all completed, ledger and independent calculations verified.
+ 
+This proves external-storage readback and fresh-directory/process reconstruction of the qualified stack. It does not prove automatic cross-conversation restoration or a genuinely separate host: the old workspace remained present. For that final test, start a new conversation in the Nexus project, materialize the saved N04–N10 checkpoint and fetch the N01 model manifest/parts from their authorized private storage. Validate anchors and rerun the tests documented by the archive. No new model downloads, hosted runner jobs, or production changes.
+ 
+See evidence.json for actual measurements. Source files and data are synthetic; private storage identifiers intentionally omitted.
