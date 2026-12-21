@@ -1,0 +1,116 @@
+{
+  "discovery_hits": 1,
+  "duplicate_suppressed": true,
+  "export_sha": "792303225eade177a8d9bb18a93ec1bbe9b358276845571e74aef8f579040da1",
+  "mail_delivered": 30,
+  "media": {
+    "bytes": 63312,
+    "sha256": "9cd6815e48bb04772169996772cc6edeafa1b030a77110c1644e851dbda95979",
+    "status": "fixture-rendered",
+    "streams": [
+      "audio",
+      "video"
+    ]
+  },
+  "model_candidate": {
+    "after": 4,
+    "before": 4,
+    "kind": "arithmetic",
+    "promoted": false,
+    "replay": 48,
+    "total": 5,
+    "training_verified": 5,
+    "weights_sha256": "8f292ee653399f4ad19cc661d939cf8482c1fbedc9e76e1f794c24c83ee20ad4"
+  },
+  "oauth_status": "not authorized or tested; no credentials accessed",
+  "resources": {
+    "codex_cli_present": true,
+    "cpu": 9,
+    "disk_available": 16049475584,
+    "ffmpeg": true,
+    "gpu_verified": false,
+    "openclaw_present": false,
+    "ram_available": 9956016128
+  },
+  "restricted_deferred": 30,
+  "route_correct": 29,
+  "schedule": {
+    "bytes_reserved": 4096,
+    "deferred": [],
+    "groups": [
+      {
+        "backend": "local",
+        "bytes": 1024,
+        "model": "typed-v1",
+        "tasks": [
+          "verified-0-0",
+          "verified-0-1",
+          "verified-0-2",
+          "verified-0-3",
+          "verified-0-4",
+          "verified-1-0",
+          "verified-1-1",
+          "verified-1-2"
+        ],
+        "units": 8
+      },
+      {
+        "backend": "local",
+        "bytes": 1024,
+        "model": "typed-v1",
+        "tasks": [
+          "verified-1-3",
+          "verified-1-4",
+          "verified-2-0",
+          "verified-2-1",
+          "verified-2-2",
+          "verified-2-3",
+          "verified-2-4",
+          "verified-3-0"
+        ],
+        "units": 8
+      },
+      {
+        "backend": "local",
+        "bytes": 1024,
+        "model": "typed-v1",
+        "tasks": [
+          "verified-3-1",
+          "verified-3-2",
+          "verified-3-3",
+          "verified-3-4",
+          "verified-4-0",
+          "verified-4-1",
+          "verified-4-2",
+          "verified-4-3"
+        ],
+        "units": 8
+      },
+      {
+        "backend": "local",
+        "bytes": 1024,
+        "model": "typed-v1",
+        "tasks": [
+          "verified-4-4",
+          "verified-5-0",
+          "verified-5-1",
+          "verified-5-2",
+          "verified-5-3",
+          "verified-5-4"
+        ],
+        "units": 6
+      }
+    ],
+    "limit_bytes": 8024737792
+  },
+  "scheduler_processes": 1,
+  "scheduler_verified": 30,
+  "sdk_hook_roles": 3,
+  "snapshot": {
+    "anchor": "d32718673586587af4d63a773648d2b4226e028bb0f018a4ba8d5abbeb368477",
+    "sha256": "40e472ab0f3a6f13eb36091e072ec7c6bf279ae5c89575ee4c60fa9c50f67436"
+  },
+  "source_n20_restored": true,
+  "unauthorized_rejected": true,
+  "verified_tasks": 30
+}

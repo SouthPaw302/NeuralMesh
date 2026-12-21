@@ -1,0 +1,83 @@
+name: Nexus N30.1-N35 lab qualification
+on:
+  push:
+    branches: [sandbox-brain]
+    paths: ['nexus/n30_1_n35/**', '.github/workflows/nexus-n30-1-n35.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: nexus-n30-1-n35
+  cancel-in-progress: false
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  HF_HUB_DISABLE_XET: '1'
+  HF_HUB_DISABLE_TELEMETRY: '1'
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/sandbox-brain'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - run: python3 -m venv /tmp/nexus-venv && /tmp/nexus-venv/bin/pip install numpy==2.3.5
+      - run: node --check embedded/cloud-chat.mjs && node --check embedded/mesh-chat-runtime.mjs
+      - run: /tmp/nexus-venv/bin/python nexus/n30_1_n35/qualify.py prepare --out /tmp/nexus-proof
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: nexus-n35-synthetic-handoff
+          path: |
+            /tmp/nexus-proof/checkpoint.zip
+            /tmp/nexus-proof/handoff.json
+            /tmp/nexus-proof/evidence.json
+          if-no-files-found: error
+          retention-days: 7
+  consume:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: nexus-n35-synthetic-handoff
+          path: /tmp/nexus-handoff
+      - run: python3 -m venv /tmp/nexus-venv && /tmp/nexus-venv/bin/pip install numpy==2.3.5
+      - run: /tmp/nexus-venv/bin/python nexus/n30_1_n35/qualify.py consume --archive /tmp/nexus-handoff/checkpoint.zip --handoff /tmp/nexus-handoff/handoff.json --out /tmp/nexus-consume
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: nexus-n35-restored-worker
+          path: /tmp/nexus-consume/evidence.json
+          retention-days: 7
+  compare-model:
+    if: github.ref == 'refs/heads/sandbox-brain'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - run: python -m pip install huggingface_hub==0.34.4
+      - run: npm install --prefix embedded --no-audit --no-fund --onnxruntime-node-install-cuda=skip
+      - working-directory: embedded
+        run: python expanded-models.py download --role coding
+      - working-directory: embedded
+        run: |
+          set -o pipefail
+          node ../nexus/n30_1_n35/model_compare.mjs | tee /tmp/nexus-model-compare.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: nexus-n35-model-comparison
+          path: /tmp/nexus-model-compare.json
+          retention-days: 7

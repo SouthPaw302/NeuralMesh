@@ -13,6 +13,7 @@ import {classify,verify} from './continuous-learning.mjs';
 import {choose,explicitFact,cleanHistory,quality,logic,publicIdentity,topicFlag,needsLearnedRoute,conversationRole,conversationInstruction,normalizeOutput,answerFlags,generationBudget,definitionQuestion} from './cloud-executive.mjs';
 import {retrieve} from './cloud-memory.mjs';
 import {arithmetic} from './fast-arithmetic.mjs';
+import {nexusAddition} from '../nexus/n30_1_n35/agent-hook.mjs';
 import {publicScience} from './public-science.mjs';
 import {candidateFor} from './cloud-learning.mjs';
 import {isBrainRequest,brainSearch,brainCommand,brainCorrection} from './brain-intent.mjs';
@@ -87,7 +88,7 @@ try{
    }catch{output='Wiki answer generation unavailable. Retrieved excerpts follow.\n\n'+output;}
   }
  }
- else if(role==='arithmetic'){const a=arithmetic(q.message);output=a.answer;checks=[];qualification='Deterministic exact arithmetic; no model inference';}
+ else if(role==='arithmetic'){const a=arithmetic(q.message);output=a.answer;checks=[];qualification='Deterministic exact arithmetic; no model inference';const n=await nexusAddition(q,output,'chat');if(n)ops.push({role:'nexus',purpose:'verified-addition',verified:n.verified});}
  else if(role==='identity'){output=publicIdentity;qualification='Configured runtime identity';}
  else if(role==='memory-write'){const text=explicitFact(q.message);if(!text)throw Error('empty fact');memoryWrite={id,text};output='Recorded your supplied statement: '+text+'\nIt is a user-provided fact, not independently verified. Keep memory enabled in this browser to retain it between chats.';qualification='Explicit user statement';}
  else if(role==='memory-read'){const facts=[...(q.memory??[])];for(const x of q.history.filter(x=>x.role==='user'&&/^(remember|retain|store|save) (this|the following)[:\s]/i.test(x.content))){const text=explicitFact(x.content);if(text&&!facts.some(y=>y.text===text))facts.push({id:'history-'+facts.length,text});}const pipe=await load('embedding');const found=await retrieve(facts,q.message,pipe);let saved=[];if(process.env.NEURALMESH_BRAIN_DB)try{saved=(await lookup(process.env.NEURALMESH_BRAIN_DB,q.message,t=>encode(pipe,t),{purpose:'memory',strict:true})).records;}catch{}const combined=[...new Set([...found.map(x=>x.text),...saved.map(x=>x.body)])];recalled=combined.length;output=combined.length?'From your explicitly saved memory:\n'+combined.map(x=>'- '+x).join('\n'):'I do not have a matching saved fact in the available memory.';qualification='Retrieved owner-provided statements or reviewed lessons; not independent verification';}
@@ -99,6 +100,7 @@ try{
   checks=[...answer.flags,...answerFlags(q.message,output,'math')];
   completion={status:answer.status,parts:answer.parts.map(({part,status})=>({part,status}))};
   ops.push({role:'math',purpose:'native',inferenceMs:Date.now()-startMath,outputTokens:answer.tokens,finish:answer.finish,flags:checks,retry:false});
+  if(answer.finish==='exact'&&answer.parts.length===1){const n=await nexusAddition(q,answer.parts[0].answer,'specialist');if(n)ops.push({role:'nexus',purpose:'verified-addition',verified:n.verified});}
   qualification=answer.finish==='exact'?'Deterministic arithmetic':answer.status==='complete'?'All math parts answered. Model calculations are unverified.':'One or more requested math parts remain unresolved.';
  }
  else if(role==='reasoning'&&!q.context.trim()){
