@@ -1,0 +1,39 @@
+name: Nexus I71-I80 Reliable Federation
+on:
+  push:
+    branches: [sandbox-brain]
+    paths: ['nexus/integration_71_80/**', '.github/workflows/nexus-integration-71-80.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: nexus-integration-71-80
+  cancel-in-progress: false
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+jobs:
+  qualification:
+    if: github.ref == 'refs/heads/sandbox-brain'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - run: python3 -m venv /tmp/nexus-venv && /tmp/nexus-venv/bin/pip install numpy==2.3.5
+      - run: /tmp/nexus-venv/bin/python nexus/integration_71_80/qualify.py --out /tmp/i80-proof
+      - run: |
+          anchor=$(/tmp/nexus-venv/bin/python nexus/integration_61_70/qualify.py prepare --out /tmp/i70-source)
+          /tmp/nexus-venv/bin/python nexus/integration_61_70/qualify.py consume --folder /tmp/i70-source --out /tmp/i70-regression --anchor "$anchor"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: nexus-i80-qualification
+          path: |
+            /tmp/i80-proof/evidence.json
+            /tmp/i70-regression/evidence.json
+          if-no-files-found: error
+          retention-days: 7
