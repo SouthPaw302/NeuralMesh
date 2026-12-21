@@ -21,10 +21,12 @@ def main():
         try:
             with urllib.request.urlopen(req,timeout=120) as src,p.open('wb') as out: shutil.copyfileobj(src,out)
         except urllib.error.HTTPError as e:
-            if name=='generation_config.json' and e.code==404:
-                print('Optional generation configuration not present',flush=True); continue
+            if name in ('generation_config.json','README.md') and e.code==404:
+                print(f'Optional {name} not present at pinned revision',flush=True); continue
             raise RuntimeError(f'Failed to fetch required {name}: HTTP {e.code}') from None
         print(f'Fetched {name}: {p.stat().st_size} bytes',flush=True)
+    # Model cards are documentation, not inference assets. Preserve upstream sources.
+    (root/'MODEL_SOURCES.txt').write_text(f'Quantized model: https://huggingface.co/{REPO}/tree/{REV}\nOriginal model: https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct\nVerify applicable upstream license before further distribution.\n')
     weight=model/WEIGHT
     if weight.stat().st_size!=SIZE or digest(weight)!=SHA: raise SystemExit('Pinned weight verification failed')
     (root/'package.json').write_text(json.dumps({'private':True,'type':'module','dependencies':{'@huggingface/transformers':'3.5.2'}},indent=2))

@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '24'
-      # Retry with per-file acquisition diagnostics.
+      # Pinned revision omits optional README.md; do not fail on documentation absence.
       - name: Prepare and verify pinned bundle
         id: bundle
         run: python3 nexus/n01/prepare_bundle.py nexus-model
