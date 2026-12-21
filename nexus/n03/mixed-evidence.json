@@ -1,0 +1,370 @@
+{
+  "elapsed_ms": 9176.687308000055,
+  "waves": [
+    [
+      "model",
+      "base-math"
+    ],
+    [
+      "model-stats",
+      "model-digest"
+    ],
+    [
+      "final-tally"
+    ]
+  ],
+  "counts": {
+    "done": 5,
+    "rejected": 0,
+    "blocked": 0,
+    "skipped": 0
+  },
+  "ledger": [
+    {
+      "protocol": "NEXUS/1",
+      "sequence": 1,
+      "run_id": "8a3ff6abe8294bbca2c7a917ee99ad9c",
+      "message_id": "8a3ff6abe8294bbca2c7a917ee99ad9c:1",
+      "type": "batch.start",
+      "sender": "operator",
+      "recipient": "coordinator",
+      "correlation_id": "8a3ff6abe8294bbca2c7a917ee99ad9c",
+      "body": {
+        "plan_sha256": "cc84fda3967acf2e3597174d191892123800ce67bcbc2baf9dffc17962e223f1",
+        "workers": 3
+      },
+      "previous_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "sha256": "7ed9cbac7c3c14080efba75a9715c6dc05b241469f9caf82e5d6ae9accbd93bd"
+    },
+    {
+      "protocol": "NEXUS/1",
+      "sequence": 2,
+      "run_id": "8a3ff6abe8294bbca2c7a917ee99ad9c",
+      "message_id": "8a3ff6abe8294bbca2c7a917ee99ad9c:2",
+      "type": "task.request",
+      "sender": "coordinator",
+      "recipient": "worker.generate",
+      "correlation_id": "model",
+      "body": {
+        "task": {
+          "id": "model",
+          "kind": "generate",
+          "payload": {
+            "prompt": "Complete this sentence: A triangle has three",
+            "max_new_tokens": 12
+          }
+        },
+        "input_sha256": "0bea131b7c1b43a6bb92878252bad6b50e5ec52404143e0a65b8791751f44f29",
+        "dependencies": []
+      },
+      "previous_sha256": "7ed9cbac7c3c14080efba75a9715c6dc05b241469f9caf82e5d6ae9accbd93bd",
+      "sha256": "9851fbc9f622075e2d2edb9d2b0a223f6ac052430da26d62a24f30605c7a72b4"
+    },
+    {
+      "protocol": "NEXUS/1",
+      "sequence": 3,
+      "run_id": "8a3ff6abe8294bbca2c7a917ee99ad9c",
+      "message_id": "8a3ff6abe8294bbca2c7a917ee99ad9c:3",
+      "type": "task.request",
+      "sender": "coordinator",
+      "recipient": "worker.arithmetic",
+      "correlation_id": "base-math",
+      "body": {
+        "task": {
+          "id": "base-math",
+          "kind": "arithmetic",
+          "payload": {
+            "values": [
+              3,
+              4
+            ]
+          }
+        },
+        "input_sha256": "992329c72ad5c982613eed6b536fcde1ed28dcd01d58ad143106f53af01cbcfa",
+        "dependencies": []
+      },
+      "previous_sha256": "9851fbc9f622075e2d2edb9d2b0a223f6ac052430da26d62a24f30605c7a72b4",
+      "sha256": "77f2f74c03b25a4bb43f64d6764c76300ceab8f3376b7ed4afab5c0a2acdd1c0"
+    },
+    {
+      "protocol": "NEXUS/1",
+      "sequence": 4,
+      "run_id": "8a3ff6abe8294bbca2c7a917ee99ad9c",
+      "message_id": "8a3ff6abe8294bbca2c7a917ee99ad9c:4",
+      "type": "task.result",
+      "sender": "worker.arithmetic",
+      "recipient": "coordinator",
+      "correlation_id": "base-math",
+      "body": {
+        "id": "base-math",
+        "kind": "arithmetic",
+        "pid": 7,
+        "input_sha256": "992329c72ad5c982613eed6b536fcde1ed28dcd01d58ad143106f53af01cbcfa",
+        "status": "done",
+        "result": {
+          "sum": 7,
+          "min": 3,
+          "max": 4,
+          "count": 2
+        },
+        "result_sha256": "1a781e7435f95dbeaa841b489e976ff77e68f4ad7c7abbcbf047c962c93c9836",
+        "start_ns": 546548526923,
+        "end_ns": 546548547580
+      },
+      "previous_sha256": "77f2f74c03b25a4bb43f64d6764c76300ceab8f3376b7ed4afab5c0a2acdd1c0",
+      "sha256": "6ecbde604ecd4ff178687944ff5553f5557ffda5e57080a50ef8c1e4aab807c1"
+    },
+    {
+      "protocol": "NEXUS/1",
+      "sequence": 5,
+      "run_id": "8a3ff6abe8294bbca2c7a917ee99ad9c",
+      "message_id": "8a3ff6abe8294bbca2c7a917ee99ad9c:5",
+      "type": "task.result",
+      "sender": "worker.generate",
+      "recipient": "coordinator",
+      "correlation_id": "model",
+      "body": {
+        "id": "model",
+        "kind": "generate",
+        "input_sha256": "0bea131b7c1b43a6bb92878252bad6b50e5ec52404143e0a65b8791751f44f29",
+        "status": "done",
+        "result": {
+          "text": "A triangle has three angles."
+        },
+        "result_sha256": "502b07594c24d604066fe6565ba1212db9f1100b5321972e6ad73b5144a0cafd",
+        "verified_weight_sha256": "eb0d67c7e3b7d40f42d681b5f2eff4cef78968afe3f76c954f987dd870327a2a",
+        "worker_evidence": {
+          "id": "model",
+          "kind": "generate",
+          "status": "done",
+          "result": {
+            "text": "A triangle has three angles."
+          },
+          "verified_weight_sha256": "eb0d67c7e3b7d40f42d681b5f2eff4cef78968afe3f76c954f987dd870327a2a",
+          "model_load_ms": 1776.8583359999993,
+          "inference_ms": 340.315286,
+          "peak_rss_kib": 735840,
+          "elapsed_ms": 7526.859552
+        }
+      },
+      "previous_sha256": "6ecbde604ecd4ff178687944ff5553f5557ffda5e57080a50ef8c1e4aab807c1",
+      "sha256": "20bda5adf5c85edb50a624a4adffbed6f855e286711ea847ffbfda9cc768a8de"
+    },
+    {
+      "protocol": "NEXUS/1",
+      "sequence": 6,
+      "run_id": "8a3ff6abe8294bbca2c7a917ee99ad9c",
+      "message_id": "8a3ff6abe8294bbca2c7a917ee99ad9c:6",
+      "type": "task.request",
+      "sender": "coordinator",
+      "recipient": "worker.text_stats",
+      "correlation_id": "model-stats",
+      "body": {
+        "task": {
+          "id": "model-stats",
+          "kind": "text_stats",
+          "payload": {
+            "text": "A triangle has three angles."
+          }
+        },
+        "input_sha256": "c90e65976f6777d7920e2f4c01e20e735f3cc8d69bf51d78b8a3860e6cb1347f",
+        "dependencies": [
+          "model"
+        ]
+      },
+      "previous_sha256": "20bda5adf5c85edb50a624a4adffbed6f855e286711ea847ffbfda9cc768a8de",
+      "sha256": "ee146581bbba4cd15f1aa386c7d8a6c0482cc28a728a219fac0da6c62ee9da2a"
+    },
+    {
+      "protocol": "NEXUS/1",
+      "sequence": 7,
+      "run_id": "8a3ff6abe8294bbca2c7a917ee99ad9c",
+      "message_id": "8a3ff6abe8294bbca2c7a917ee99ad9c:7",
+      "type": "task.request",
+      "sender": "coordinator",
+      "recipient": "worker.digest",
+      "correlation_id": "model-digest",
+      "body": {
+        "task": {
+          "id": "model-digest",
+          "kind": "digest",
+          "payload": {
+            "text": "A triangle has three angles."
+          }
+        },
+        "input_sha256": "94e72c535d8786fe81532d2b4a2024dc565b5a6611b7c0358a1ec4d14043aec5",
+        "dependencies": [
+          "model"
+        ]
+      },
+      "previous_sha256": "ee146581bbba4cd15f1aa386c7d8a6c0482cc28a728a219fac0da6c62ee9da2a",
+      "sha256": "fc325f500d88b9185f04a3c64f4dcd0b2f0b9c4e0ae52b8b14673d779de6155a"
+    },
+    {
+      "protocol": "NEXUS/1",
+      "sequence": 8,
+      "run_id": "8a3ff6abe8294bbca2c7a917ee99ad9c",
+      "message_id": "8a3ff6abe8294bbca2c7a917ee99ad9c:8",
+      "type": "task.result",
+      "sender": "worker.text_stats",
+      "recipient": "coordinator",
+      "correlation_id": "model-stats",
+      "body": {
+        "id": "model-stats",
+        "kind": "text_stats",
+        "pid": 25,
+        "input_sha256": "c90e65976f6777d7920e2f4c01e20e735f3cc8d69bf51d78b8a3860e6cb1347f",
+        "status": "done",
+        "result": {
+          "characters": 28,
+          "words": 5,
+          "unique_words": 5
+        },
+        "result_sha256": "66c4eb70f59fea7545ee4c3d3e5aaca4bfa8d1c211993c5f378f9da795fc6e20",
+        "start_ns": 555639790253,
+        "end_ns": 555639980195
+      },
+      "previous_sha256": "fc325f500d88b9185f04a3c64f4dcd0b2f0b9c4e0ae52b8b14673d779de6155a",
+      "sha256": "d6ca72b7306a0ebf0124b8948c0cb473a5b054b5e963952e1bdd1bf96d84da46"
+    },
+    {
+      "protocol": "NEXUS/1",
+      "sequence": 9,
+      "run_id": "8a3ff6abe8294bbca2c7a917ee99ad9c",
+      "message_id": "8a3ff6abe8294bbca2c7a917ee99ad9c:9",
+      "type": "task.result",
+      "sender": "worker.digest",
+      "recipient": "coordinator",
+      "correlation_id": "model-digest",
+      "body": {
+        "id": "model-digest",
+        "kind": "digest",
+        "pid": 25,
+        "input_sha256": "94e72c535d8786fe81532d2b4a2024dc565b5a6611b7c0358a1ec4d14043aec5",
+        "status": "done",
+        "result": {
+          "sha256": "8e14cabc5b733dabe07566d4f9eb107172a6d4032b059138d55a366293bed582"
+        },
+        "result_sha256": "3f4398376b3b6f11f9f43d866a4b169c30d606f5d03512907d3e2977c76fe7dd",
+        "start_ns": 555640166916,
+        "end_ns": 555640194867
+      },
+      "previous_sha256": "d6ca72b7306a0ebf0124b8948c0cb473a5b054b5e963952e1bdd1bf96d84da46",
+      "sha256": "646b8700dd68d5051487d628d05cfc5d026ab6cbd2fded2dcaeb6eac78ebfcc5"
+    },
+    {
+      "protocol": "NEXUS/1",
+      "sequence": 10,
+      "run_id": "8a3ff6abe8294bbca2c7a917ee99ad9c",
+      "message_id": "8a3ff6abe8294bbca2c7a917ee99ad9c:10",
+      "type": "task.request",
+      "sender": "coordinator",
+      "recipient": "worker.arithmetic",
+      "correlation_id": "final-tally",
+      "body": {
+        "task": {
+          "id": "final-tally",
+          "kind": "arithmetic",
+          "payload": {
+            "values": [
+              5,
+              7
+            ]
+          }
+        },
+        "input_sha256": "8a6865502ec13c503ebebbdf58eacf57672fa36a457bb3769f3133cf01380c3a",
+        "dependencies": [
+          "base-math",
+          "model-stats"
+        ]
+      },
+      "previous_sha256": "646b8700dd68d5051487d628d05cfc5d026ab6cbd2fded2dcaeb6eac78ebfcc5",
+      "sha256": "3fe3b4b8aeacd871166fd80dbc7c7f81aa5b5a1abcb1a602e7f5365348b3b19e"
+    },
+    {
+      "protocol": "NEXUS/1",
+      "sequence": 11,
+      "run_id": "8a3ff6abe8294bbca2c7a917ee99ad9c",
+      "message_id": "8a3ff6abe8294bbca2c7a917ee99ad9c:11",
+      "type": "task.result",
+      "sender": "worker.arithmetic",
+      "recipient": "coordinator",
+      "correlation_id": "final-tally",
+      "body": {
+        "id": "final-tally",
+        "kind": "arithmetic",
+        "pid": 7,
+        "input_sha256": "8a6865502ec13c503ebebbdf58eacf57672fa36a457bb3769f3133cf01380c3a",
+        "status": "done",
+        "result": {
+          "sum": 12,
+          "min": 5,
+          "max": 7,
+          "count": 2
+        },
+        "result_sha256": "1f5b2a58a4c1e4a5347a7d7d22503b38e5040ff12d6ecae37b7e46725b3d448e",
+        "start_ns": 555723849145,
+        "end_ns": 555723902125
+      },
+      "previous_sha256": "3fe3b4b8aeacd871166fd80dbc7c7f81aa5b5a1abcb1a602e7f5365348b3b19e",
+      "sha256": "7f3d1ff53beb05bd839a6cda82e6a09b07a9ce5a394bb9a845d5049625e43ab0"
+    },
+    {
+      "protocol": "NEXUS/1",
+      "sequence": 12,
+      "run_id": "8a3ff6abe8294bbca2c7a917ee99ad9c",
+      "message_id": "8a3ff6abe8294bbca2c7a917ee99ad9c:12",
+      "type": "batch.finish",
+      "sender": "coordinator",
+      "recipient": "operator",
+      "correlation_id": "8a3ff6abe8294bbca2c7a917ee99ad9c",
+      "body": {
+        "counts": {
+          "done": 5,
+          "rejected": 0,
+          "blocked": 0,
+          "skipped": 0
+        }
+      },
+      "previous_sha256": "7f3d1ff53beb05bd839a6cda82e6a09b07a9ce5a394bb9a845d5049625e43ab0",
+      "sha256": "9769d0df5afc1fa587ab9be74a5f184d4917f1d2b5f151391d8ba8247877658e"
+    }
+  ],
+  "verification": {
+    "verified": true,
+    "messages": 12,
+    "terminal": {
+      "base-math": "done",
+      "model": "done",
+      "model-stats": "done",
+      "model-digest": "done",
+      "final-tally": "done"
+    },
+    "results": {
+      "base-math": {
+        "sum": 7,
+        "min": 3,
+        "max": 4,
+        "count": 2
+      },
+      "model": {
+        "text": "A triangle has three angles."
+      },
+      "model-stats": {
+        "characters": 28,
+        "words": 5,
+        "unique_words": 5
+      },
+      "model-digest": {
+        "sha256": "8e14cabc5b733dabe07566d4f9eb107172a6d4032b059138d55a366293bed582"
+      },
+      "final-tally": {
+        "sum": 12,
+        "min": 5,
+        "max": 7,
+        "count": 2
+      }
+    },
+    "head_sha256": "9769d0df5afc1fa587ab9be74a5f184d4917f1d2b5f151391d8ba8247877658e"
+  }
+}

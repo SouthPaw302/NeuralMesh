@@ -1,0 +1,566 @@
+{
+  "unit_tests": 10,
+  "plan": [
+    {
+      "id": "combined",
+      "kind": "arithmetic",
+      "payload": {
+        "values": [
+          {
+            "$ref": {
+              "task": "left",
+              "path": [
+                "sum"
+              ]
+            }
+          },
+          {
+            "$ref": {
+              "task": "right",
+              "path": [
+                "sum"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "left",
+      "kind": "arithmetic",
+      "payload": {
+        "values": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "id": "right",
+      "kind": "arithmetic",
+      "payload": {
+        "values": [
+          10,
+          -3
+        ]
+      }
+    },
+    {
+      "id": "id",
+      "kind": "extract_ids",
+      "payload": {
+        "text": "Record A12, B34, A12"
+      }
+    },
+    {
+      "id": "id-hash",
+      "kind": "digest",
+      "payload": {
+        "text": {
+          "$ref": {
+            "task": "id",
+            "path": [
+              "ids",
+              0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "wrong-index",
+      "kind": "digest",
+      "payload": {
+        "text": {
+          "$ref": {
+            "task": "id",
+            "path": [
+              "ids",
+              9
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "invalid",
+      "kind": "arithmetic",
+      "payload": {
+        "values": [
+          true
+        ]
+      }
+    },
+    {
+      "id": "dependent",
+      "kind": "arithmetic",
+      "payload": {
+        "values": [
+          {
+            "$ref": {
+              "task": "invalid",
+              "path": [
+                "sum"
+              ]
+            }
+          },
+          1
+        ]
+      }
+    }
+  ],
+  "run": {
+    "elapsed_ms": 854.8018629999206,
+    "waves": [
+      [
+        "left",
+        "right",
+        "id",
+        "invalid"
+      ],
+      [
+        "combined",
+        "id-hash",
+        "wrong-index",
+        "dependent"
+      ]
+    ],
+    "counts": {
+      "done": 5,
+      "rejected": 1,
+      "blocked": 0,
+      "skipped": 2
+    },
+    "ledger": [
+      {
+        "protocol": "NEXUS/1",
+        "sequence": 1,
+        "run_id": "c3826589e2d640c59fb4bb22a27520dd",
+        "message_id": "c3826589e2d640c59fb4bb22a27520dd:1",
+        "type": "batch.start",
+        "sender": "operator",
+        "recipient": "coordinator",
+        "correlation_id": "c3826589e2d640c59fb4bb22a27520dd",
+        "body": {
+          "plan_sha256": "a1d03ad9672336ec0f62ec73dcb0823d523c1e08bbfae554db2b8bb6757e78e1",
+          "workers": 3
+        },
+        "previous_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "sha256": "2d2b8638233e6ea8d3c8d3e847a9229d16c7cdeadbbdf49c82d0a5286086be14"
+      },
+      {
+        "protocol": "NEXUS/1",
+        "sequence": 2,
+        "run_id": "c3826589e2d640c59fb4bb22a27520dd",
+        "message_id": "c3826589e2d640c59fb4bb22a27520dd:2",
+        "type": "task.request",
+        "sender": "coordinator",
+        "recipient": "worker.arithmetic",
+        "correlation_id": "left",
+        "body": {
+          "task": {
+            "id": "left",
+            "kind": "arithmetic",
+            "payload": {
+              "values": [
+                2,
+                3
+              ]
+            }
+          },
+          "input_sha256": "3245c9305e27d664ab9a2e17e1d8b160dc3a6eb43a545398353b99f046cfe8ef",
+          "dependencies": []
+        },
+        "previous_sha256": "2d2b8638233e6ea8d3c8d3e847a9229d16c7cdeadbbdf49c82d0a5286086be14",
+        "sha256": "48331bbb4fdb0adf5362f2e0a969b05514709b797f25bba0a4b5dcbabe35d1d9"
+      },
+      {
+        "protocol": "NEXUS/1",
+        "sequence": 3,
+        "run_id": "c3826589e2d640c59fb4bb22a27520dd",
+        "message_id": "c3826589e2d640c59fb4bb22a27520dd:3",
+        "type": "task.request",
+        "sender": "coordinator",
+        "recipient": "worker.arithmetic",
+        "correlation_id": "right",
+        "body": {
+          "task": {
+            "id": "right",
+            "kind": "arithmetic",
+            "payload": {
+              "values": [
+                10,
+                -3
+              ]
+            }
+          },
+          "input_sha256": "38b678070b851c0ee082bb10c5f158f152d1d5cf8f9eecd4de36feaf5f8ef6f2",
+          "dependencies": []
+        },
+        "previous_sha256": "48331bbb4fdb0adf5362f2e0a969b05514709b797f25bba0a4b5dcbabe35d1d9",
+        "sha256": "983dea5c4a01a789d4fe168b75873f5e725e5d763f105b8c793915a912d612c0"
+      },
+      {
+        "protocol": "NEXUS/1",
+        "sequence": 4,
+        "run_id": "c3826589e2d640c59fb4bb22a27520dd",
+        "message_id": "c3826589e2d640c59fb4bb22a27520dd:4",
+        "type": "task.request",
+        "sender": "coordinator",
+        "recipient": "worker.extract_ids",
+        "correlation_id": "id",
+        "body": {
+          "task": {
+            "id": "id",
+            "kind": "extract_ids",
+            "payload": {
+              "text": "Record A12, B34, A12"
+            }
+          },
+          "input_sha256": "7facda4283ca53bac4c211bc9bd43ac3ca94ddd977fafc07ab27eb5451bd66fb",
+          "dependencies": []
+        },
+        "previous_sha256": "983dea5c4a01a789d4fe168b75873f5e725e5d763f105b8c793915a912d612c0",
+        "sha256": "39b56da6a6a521e001194be4e282996c4669f23846b97fa225461559e2d74a1d"
+      },
+      {
+        "protocol": "NEXUS/1",
+        "sequence": 5,
+        "run_id": "c3826589e2d640c59fb4bb22a27520dd",
+        "message_id": "c3826589e2d640c59fb4bb22a27520dd:5",
+        "type": "task.request",
+        "sender": "coordinator",
+        "recipient": "worker.arithmetic",
+        "correlation_id": "invalid",
+        "body": {
+          "task": {
+            "id": "invalid",
+            "kind": "arithmetic",
+            "payload": {
+              "values": [
+                true
+              ]
+            }
+          },
+          "input_sha256": "a92e33b1412af0db0399d68398de3f2e9ff7e527e5555d25641b95ebc87c4792",
+          "dependencies": []
+        },
+        "previous_sha256": "39b56da6a6a521e001194be4e282996c4669f23846b97fa225461559e2d74a1d",
+        "sha256": "3151b6583208c7b0f72e0785ab60431b5235c0d91abb48a0750e159d99a727a6"
+      },
+      {
+        "protocol": "NEXUS/1",
+        "sequence": 6,
+        "run_id": "c3826589e2d640c59fb4bb22a27520dd",
+        "message_id": "c3826589e2d640c59fb4bb22a27520dd:6",
+        "type": "task.result",
+        "sender": "worker.arithmetic",
+        "recipient": "coordinator",
+        "correlation_id": "left",
+        "body": {
+          "id": "left",
+          "kind": "arithmetic",
+          "pid": 21,
+          "input_sha256": "3245c9305e27d664ab9a2e17e1d8b160dc3a6eb43a545398353b99f046cfe8ef",
+          "status": "done",
+          "result": {
+            "sum": 5,
+            "min": 2,
+            "max": 3,
+            "count": 2
+          },
+          "result_sha256": "891a4cc86ccdd12c606ed8680728754327c4411e28c8e6f89806812d7b9dc133",
+          "start_ns": 535388723390,
+          "end_ns": 535388938548
+        },
+        "previous_sha256": "3151b6583208c7b0f72e0785ab60431b5235c0d91abb48a0750e159d99a727a6",
+        "sha256": "3b2491d55305496da0d71f7f080643a7e794685d9861bd4a6aee8eaf9ae7ffe2"
+      },
+      {
+        "protocol": "NEXUS/1",
+        "sequence": 7,
+        "run_id": "c3826589e2d640c59fb4bb22a27520dd",
+        "message_id": "c3826589e2d640c59fb4bb22a27520dd:7",
+        "type": "task.result",
+        "sender": "worker.arithmetic",
+        "recipient": "coordinator",
+        "correlation_id": "right",
+        "body": {
+          "id": "right",
+          "kind": "arithmetic",
+          "pid": 21,
+          "input_sha256": "38b678070b851c0ee082bb10c5f158f152d1d5cf8f9eecd4de36feaf5f8ef6f2",
+          "status": "done",
+          "result": {
+            "sum": 7,
+            "min": -3,
+            "max": 10,
+            "count": 2
+          },
+          "result_sha256": "af390c432802cde8cc189b711c0fc374e9264101daeeae1eb08885c4d0bf33f2",
+          "start_ns": 535389057603,
+          "end_ns": 535389086515
+        },
+        "previous_sha256": "3b2491d55305496da0d71f7f080643a7e794685d9861bd4a6aee8eaf9ae7ffe2",
+        "sha256": "050dddc170c1b8e67fe6d333955a03294ed790a74d3747f6efd95f187a87e4d3"
+      },
+      {
+        "protocol": "NEXUS/1",
+        "sequence": 8,
+        "run_id": "c3826589e2d640c59fb4bb22a27520dd",
+        "message_id": "c3826589e2d640c59fb4bb22a27520dd:8",
+        "type": "task.result",
+        "sender": "worker.extract_ids",
+        "recipient": "coordinator",
+        "correlation_id": "id",
+        "body": {
+          "id": "id",
+          "kind": "extract_ids",
+          "pid": 21,
+          "input_sha256": "7facda4283ca53bac4c211bc9bd43ac3ca94ddd977fafc07ab27eb5451bd66fb",
+          "status": "done",
+          "result": {
+            "ids": [
+              "A12",
+              "B34"
+            ]
+          },
+          "result_sha256": "32a72c6697a639e9f22d95a4184acb831bab6e14a32a3554856aaa4d7af9ccef",
+          "start_ns": 535389158147,
+          "end_ns": 535389186047
+        },
+        "previous_sha256": "050dddc170c1b8e67fe6d333955a03294ed790a74d3747f6efd95f187a87e4d3",
+        "sha256": "a5630ff8778f2f3f69a93b06d44b96b58286c5657ccfb1fad76f41d72060fd1d"
+      },
+      {
+        "protocol": "NEXUS/1",
+        "sequence": 9,
+        "run_id": "c3826589e2d640c59fb4bb22a27520dd",
+        "message_id": "c3826589e2d640c59fb4bb22a27520dd:9",
+        "type": "task.result",
+        "sender": "worker.arithmetic",
+        "recipient": "coordinator",
+        "correlation_id": "invalid",
+        "body": {
+          "id": "invalid",
+          "kind": "arithmetic",
+          "pid": 21,
+          "input_sha256": "a92e33b1412af0db0399d68398de3f2e9ff7e527e5555d25641b95ebc87c4792",
+          "status": "rejected",
+          "error": "expected bounded integer list",
+          "start_ns": 535389221866,
+          "end_ns": 535389238287
+        },
+        "previous_sha256": "a5630ff8778f2f3f69a93b06d44b96b58286c5657ccfb1fad76f41d72060fd1d",
+        "sha256": "6efcbcd4ff6a2afad35539ddce0ad34e399475e619526719600cf03a9dd9516d"
+      },
+      {
+        "protocol": "NEXUS/1",
+        "sequence": 10,
+        "run_id": "c3826589e2d640c59fb4bb22a27520dd",
+        "message_id": "c3826589e2d640c59fb4bb22a27520dd:10",
+        "type": "task.request",
+        "sender": "coordinator",
+        "recipient": "worker.arithmetic",
+        "correlation_id": "combined",
+        "body": {
+          "task": {
+            "id": "combined",
+            "kind": "arithmetic",
+            "payload": {
+              "values": [
+                5,
+                7
+              ]
+            }
+          },
+          "input_sha256": "393db5f619b1d6f1e3b68809fa91a8ae7bd30f521c2e009f9ffb49ad15a735ff",
+          "dependencies": [
+            "left",
+            "right"
+          ]
+        },
+        "previous_sha256": "6efcbcd4ff6a2afad35539ddce0ad34e399475e619526719600cf03a9dd9516d",
+        "sha256": "79b21d4ed163bbad937f532a4f554bd00584570215f5eac1c3f3e81800741bed"
+      },
+      {
+        "protocol": "NEXUS/1",
+        "sequence": 11,
+        "run_id": "c3826589e2d640c59fb4bb22a27520dd",
+        "message_id": "c3826589e2d640c59fb4bb22a27520dd:11",
+        "type": "task.request",
+        "sender": "coordinator",
+        "recipient": "worker.digest",
+        "correlation_id": "id-hash",
+        "body": {
+          "task": {
+            "id": "id-hash",
+            "kind": "digest",
+            "payload": {
+              "text": "A12"
+            }
+          },
+          "input_sha256": "0437140ddce9529d653d11958d655c6e08e8a0edb9420562619323f0dddab399",
+          "dependencies": [
+            "id"
+          ]
+        },
+        "previous_sha256": "79b21d4ed163bbad937f532a4f554bd00584570215f5eac1c3f3e81800741bed",
+        "sha256": "698ab0fe5b9c161c34613dd51af7e6871bb809b8723b5b3512b02f0fbef23153"
+      },
+      {
+        "protocol": "NEXUS/1",
+        "sequence": 12,
+        "run_id": "c3826589e2d640c59fb4bb22a27520dd",
+        "message_id": "c3826589e2d640c59fb4bb22a27520dd:12",
+        "type": "task.skipped",
+        "sender": "coordinator",
+        "recipient": "operator",
+        "correlation_id": "wrong-index",
+        "body": {
+          "reason": "reference_unresolved",
+          "dependencies": [
+            "id"
+          ]
+        },
+        "previous_sha256": "698ab0fe5b9c161c34613dd51af7e6871bb809b8723b5b3512b02f0fbef23153",
+        "sha256": "d4d0012aab54b92e5c98a4bb2bc8d16e6739879d0e3e04b239b1fe533e3757d7"
+      },
+      {
+        "protocol": "NEXUS/1",
+        "sequence": 13,
+        "run_id": "c3826589e2d640c59fb4bb22a27520dd",
+        "message_id": "c3826589e2d640c59fb4bb22a27520dd:13",
+        "type": "task.skipped",
+        "sender": "coordinator",
+        "recipient": "operator",
+        "correlation_id": "dependent",
+        "body": {
+          "reason": "dependency_failed",
+          "dependencies": [
+            "invalid"
+          ]
+        },
+        "previous_sha256": "d4d0012aab54b92e5c98a4bb2bc8d16e6739879d0e3e04b239b1fe533e3757d7",
+        "sha256": "e071147270b096a66ee44570a658d1c33b1925862f56556c640bcd4432076a6b"
+      },
+      {
+        "protocol": "NEXUS/1",
+        "sequence": 14,
+        "run_id": "c3826589e2d640c59fb4bb22a27520dd",
+        "message_id": "c3826589e2d640c59fb4bb22a27520dd:14",
+        "type": "task.result",
+        "sender": "worker.arithmetic",
+        "recipient": "coordinator",
+        "correlation_id": "combined",
+        "body": {
+          "id": "combined",
+          "kind": "arithmetic",
+          "pid": 26,
+          "input_sha256": "393db5f619b1d6f1e3b68809fa91a8ae7bd30f521c2e009f9ffb49ad15a735ff",
+          "status": "done",
+          "result": {
+            "sum": 12,
+            "min": 5,
+            "max": 7,
+            "count": 2
+          },
+          "result_sha256": "1f5b2a58a4c1e4a5347a7d7d22503b38e5040ff12d6ecae37b7e46725b3d448e",
+          "start_ns": 535934009641,
+          "end_ns": 535934103084
+        },
+        "previous_sha256": "e071147270b096a66ee44570a658d1c33b1925862f56556c640bcd4432076a6b",
+        "sha256": "c424f8e52fbbebea1d982082822cb13aa28a58e18e99d9799f17b670cfb54f92"
+      },
+      {
+        "protocol": "NEXUS/1",
+        "sequence": 15,
+        "run_id": "c3826589e2d640c59fb4bb22a27520dd",
+        "message_id": "c3826589e2d640c59fb4bb22a27520dd:15",
+        "type": "task.result",
+        "sender": "worker.digest",
+        "recipient": "coordinator",
+        "correlation_id": "id-hash",
+        "body": {
+          "id": "id-hash",
+          "kind": "digest",
+          "pid": 26,
+          "input_sha256": "0437140ddce9529d653d11958d655c6e08e8a0edb9420562619323f0dddab399",
+          "status": "done",
+          "result": {
+            "sha256": "91bec90d2f59a91f2e7c08d17b5334af65f58b47672600b8bdb4a44a8b0d81c8"
+          },
+          "result_sha256": "11286fa483b1c5b26f3b73b7e51b326e05a43d2bd6201ca5a3c5912b062de0ad",
+          "start_ns": 535934246059,
+          "end_ns": 535934271540
+        },
+        "previous_sha256": "c424f8e52fbbebea1d982082822cb13aa28a58e18e99d9799f17b670cfb54f92",
+        "sha256": "b4df6515086c0bffe11380497269932fdb88d214e59f7041f10c153cc83208a8"
+      },
+      {
+        "protocol": "NEXUS/1",
+        "sequence": 16,
+        "run_id": "c3826589e2d640c59fb4bb22a27520dd",
+        "message_id": "c3826589e2d640c59fb4bb22a27520dd:16",
+        "type": "batch.finish",
+        "sender": "coordinator",
+        "recipient": "operator",
+        "correlation_id": "c3826589e2d640c59fb4bb22a27520dd",
+        "body": {
+          "counts": {
+            "done": 5,
+            "rejected": 1,
+            "blocked": 0,
+            "skipped": 2
+          }
+        },
+        "previous_sha256": "b4df6515086c0bffe11380497269932fdb88d214e59f7041f10c153cc83208a8",
+        "sha256": "49f1a1e5289b56e8360f03e17f74edf634944c684f62990884b5ba3c964019f8"
+      }
+    ],
+    "verification": {
+      "verified": true,
+      "messages": 16,
+      "terminal": {
+        "left": "done",
+        "right": "done",
+        "id": "done",
+        "invalid": "rejected",
+        "wrong-index": "skipped",
+        "dependent": "skipped",
+        "combined": "done",
+        "id-hash": "done"
+      },
+      "results": {
+        "left": {
+          "sum": 5,
+          "min": 2,
+          "max": 3,
+          "count": 2
+        },
+        "right": {
+          "sum": 7,
+          "min": -3,
+          "max": 10,
+          "count": 2
+        },
+        "id": {
+          "ids": [
+            "A12",
+            "B34"
+          ]
+        },
+        "combined": {
+          "sum": 12,
+          "min": 5,
+          "max": 7,
+          "count": 2
+        },
+        "id-hash": {
+          "sha256": "91bec90d2f59a91f2e7c08d17b5334af65f58b47672600b8bdb4a44a8b0d81c8"
+        }
+      },
+      "head_sha256": "49f1a1e5289b56e8360f03e17f74edf634944c684f62990884b5ba3c964019f8"
+    }
+  }
+}

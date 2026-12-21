@@ -1,6 +1,6 @@
 # NEXUS — sandbox brain v0.1
 
-**Current progress:** [N01: pretrained CPU inference and portability](n01/CLOSEOUT.md) passed execution (not answer quality); [N02: specialized local workers](n02/README.md) qualified six deterministic workers and one model specialist. The remainder below documents the original v0.1 prototype.
+**Current progress:** [N01: pretrained CPU inference and portability](n01/CLOSEOUT.md) passed execution (not answer quality); [N02: specialized local workers](n02/README.md) qualified six deterministic workers and one model specialist; [N03: NEXUS/1 message protocol](n03/README.md) verified typed task dependencies and a local mixed-model pipeline. The remainder below documents the original v0.1 prototype.
 
 An offline, user-owned experimental runtime in a dedicated NeuralMesh branch. No external APIs, credentials, background service, or production integration. All committed checkpoint data is synthetic.
 

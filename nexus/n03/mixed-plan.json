@@ -1,0 +1,7 @@
+[
+  {"id":"model","kind":"generate","payload":{"prompt":"Complete this sentence: A triangle has three","max_new_tokens":12}},
+  {"id":"model-stats","kind":"text_stats","payload":{"text":{"$ref":{"task":"model","path":["text"]}}}},
+  {"id":"model-digest","kind":"digest","payload":{"text":{"$ref":{"task":"model","path":["text"]}}}},
+  {"id":"base-math","kind":"arithmetic","payload":{"values":[3,4]}},
+  {"id":"final-tally","kind":"arithmetic","payload":{"values":[{"$ref":{"task":"model-stats","path":["words"]}},{"$ref":{"task":"base-math","path":["sum"]}}]}}
+]
