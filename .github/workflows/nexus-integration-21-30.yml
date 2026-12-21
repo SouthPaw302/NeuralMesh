@@ -1,0 +1,60 @@
+name: Nexus I21-I30 scoped orchestration
+on:
+  push:
+    branches: [sandbox-brain]
+    paths: ['nexus/integration_21_30/**', '.github/workflows/nexus-integration-21-30.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: nexus-integration-21-30
+  cancel-in-progress: false
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/sandbox-brain'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - run: python3 -m venv /tmp/nexus-venv && /tmp/nexus-venv/bin/pip install numpy==2.3.5
+      - run: /tmp/nexus-venv/bin/python nexus/integration_01_10/qualify.py --out /tmp/i10-regression.json
+      - run: /tmp/nexus-venv/bin/python nexus/integration_21_30/qualify.py prepare --out /tmp/i30-proof
+      - run: cp /tmp/i10-regression.json /tmp/i30-proof/i10-regression.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: nexus-i30-synthetic-handoff
+          path: |
+            /tmp/i30-proof/checkpoint.zip
+            /tmp/i30-proof/handoff.json
+            /tmp/i30-proof/evidence.json
+            /tmp/i30-proof/i10-regression.json
+          if-no-files-found: error
+          retention-days: 7
+  consume:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: nexus-i30-synthetic-handoff
+          path: /tmp/i30-handoff
+      - run: python3 -m venv /tmp/nexus-venv && /tmp/nexus-venv/bin/pip install numpy==2.3.5
+      - run: /tmp/nexus-venv/bin/python nexus/integration_21_30/qualify.py consume --archive /tmp/i30-handoff/checkpoint.zip --handoff /tmp/i30-handoff/handoff.json --out /tmp/i30-consume
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: nexus-i30-restored
+          path: /tmp/i30-consume/evidence.json
+          if-no-files-found: error
+          retention-days: 7
