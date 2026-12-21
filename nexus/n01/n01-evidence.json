@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-21",
+  "runner_run": 50747959451,
+  "runner_job": 156598015272,
+  "artifact_id": 17415206323,
+  "artifact_bytes": 230015309,
+  "artifact_sha256": "d239d8edb799a4dcf0dec95edb90b15236ff019201efd38053ecae2554f8f308",
+  "archive_sha256": "6ffac08b2c2ff1bea790774daae51912d27ee12ffca3f8265650725be9f4e4f1",
+  "weight_sha256": "eb0d67c7e3b7d40f42d681b5f2eff4cef78968afe3f76c954f987dd870327a2a",
+  "runner": {
+    "status": "executed",
+    "platform": "linux",
+    "arch": "x64",
+    "node": "v24.22.3",
+    "revision": "b8a5c0f183b78c55955a5364f610c36668b5e681",
+    "load_ms": 1055.9385659999998,
+    "tests": [
+      {
+        "id": "arithmetic",
+        "prompt": "What is 2 + 3? Reply with only the number.",
+        "output": "2 + 3 = 5",
+        "exact_pass": false,
+        "inference_ms": 191.48219200000017
+      },
+      {
+        "id": "extraction",
+        "prompt": "The task ID is K17. Reply with only the task ID.",
+        "output": "The task ID is 17.",
+        "exact_pass": false,
+        "inference_ms": 193.83675800000037
+      },
+      {
+        "id": "classification",
+        "prompt": "Classify this as positive or negative: I love this book. Reply with one word.",
+        "output": "I'm glad I can be helpful.",
+        "exact_pass": false,
+        "inference_ms": 197.50619499999993
+      }
+    ],
+    "exact_pass": 0,
+    "rss_bytes": 724172800,
+    "peak_rss_kib": 752724,
+    "elapsed_ms": 2476.2935749999997
+  },
+  "sandbox": {
+    "status": "executed",
+    "platform": "linux",
+    "arch": "x64",
+    "node": "v24.24.0",
+    "revision": "b8a5c0f183b78c55955a5364f610c36668b5e681",
+    "load_ms": 6796.470698000001,
+    "tests": [
+      {
+        "id": "arithmetic",
+        "prompt": "What is 2 + 3? Reply with only the number.",
+        "output": "2 + 3 = 5",
+        "exact_pass": false,
+        "inference_ms": 7803.16157
+      },
+      {
+        "id": "extraction",
+        "prompt": "The task ID is K17. Reply with only the task ID.",
+        "output": "The task ID is 17.",
+        "exact_pass": false,
+        "inference_ms": 8011.584868000002
+      },
+      {
+        "id": "classification",
+        "prompt": "Classify this as positive or negative: I love this book. Reply with one word.",
+        "output": "I'm glad I can be helpful.",
+        "exact_pass": false,
+        "inference_ms": 7535.137973000004
+      }
+    ],
+    "exact_pass": 0,
+    "rss_bytes": 651747328,
+    "peak_rss_kib": 731564,
+    "elapsed_ms": 41716.918718
+  },
+  "outputs_identical": true
+}
