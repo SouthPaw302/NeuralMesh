@@ -1,0 +1,13 @@
+{
+  "id": "model-02",
+  "kind": "generate",
+  "status": "done",
+  "result": {
+    "text": "2 + 3 = 5"
+  },
+  "verified_weight_sha256": "eb0d67c7e3b7d40f42d681b5f2eff4cef78968afe3f76c954f987dd870327a2a",
+  "model_load_ms": 1896.0501949999998,
+  "inference_ms": 492.42227100000036,
+  "peak_rss_kib": 739416,
+  "elapsed_ms": 6064.953445
+}

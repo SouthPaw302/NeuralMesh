@@ -1,0 +1,7 @@
+{
+  "id": "invalid",
+  "kind": "generate",
+  "status": "blocked",
+  "error": "Error: invalid generation payload",
+  "elapsed_ms": 3.7529910000000086
+}

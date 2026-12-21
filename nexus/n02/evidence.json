@@ -1,0 +1,748 @@
+{
+  "unit_tests": 5,
+  "correct_fixture_tasks": 6,
+  "invalid_tasks_rejected": 4,
+  "benchmark_tasks": 24,
+  "serial": {
+    "requested_workers": 1,
+    "pids": [
+      8
+    ],
+    "peak_task_overlap": 1,
+    "elapsed_ms": 102.602491,
+    "receipts": [
+      {
+        "id": "bench-0",
+        "kind": "text_stats",
+        "pid": 8,
+        "input_sha256": "e502dd4db3e4c9b03c975bc1e44b196773a540592cc3cde2a0401bd6e6dbe807",
+        "status": "done",
+        "result": {
+          "characters": 92000,
+          "words": 16000,
+          "unique_words": 4
+        },
+        "result_sha256": "add8f634b45b8e9fa0968a64e2af2a9a9a73516e748f3a03d71147ded53f45d5",
+        "start_ns": 115553063119,
+        "end_ns": 115559253770
+      },
+      {
+        "id": "bench-1",
+        "kind": "text_stats",
+        "pid": 8,
+        "input_sha256": "843ed3baf0da2d3dce438951285dba772a724ff90322700ede2610fdcd25fbed",
+        "status": "done",
+        "result": {
+          "characters": 92000,
+          "words": 16000,
+          "unique_words": 4
+        },
+        "result_sha256": "add8f634b45b8e9fa0968a64e2af2a9a9a73516e748f3a03d71147ded53f45d5",
+        "start_ns": 115559256033,
+        "end_ns": 115563106935
+      },
+      {
+        "id": "bench-2",
+        "kind": "text_stats",
+        "pid": 8,
+        "input_sha256": "0d896df905502c158411f23c12c42830a776a2c853553abb91532c908a05766c",
+        "status": "done",
+        "result": {
+          "characters": 92000,
+          "words": 16000,
+          "unique_words": 4
+        },
+        "result_sha256": "add8f634b45b8e9fa0968a64e2af2a9a9a73516e748f3a03d71147ded53f45d5",
+        "start_ns": 115563108698,
+        "end_ns": 115566674851
+      },
+      {
+        "id": "bench-3",
+        "kind": "text_stats",
+        "pid": 8,
+        "input_sha256": "2729fbbaa1ef053803c26878abd12ca492224a0da0085a12270cb6ec5c5d62c9",
+        "status": "done",
+        "result": {
+          "characters": 92000,
+          "words": 16000,
+          "unique_words": 4
+        },
+        "result_sha256": "add8f634b45b8e9fa0968a64e2af2a9a9a73516e748f3a03d71147ded53f45d5",
+        "start_ns": 115566676257,
+        "end_ns": 115572570039
+      },
+      {
+        "id": "bench-4",
+        "kind": "text_stats",
+        "pid": 8,
+        "input_sha256": "1c96e2977407abdb7af2d5804b422d7c4bbf714434cd867440ef2c8d2a29d6e7",
+        "status": "done",
+        "result": {
+          "characters": 92000,
+          "words": 16000,
+          "unique_words": 4
+        },
+        "result_sha256": "add8f634b45b8e9fa0968a64e2af2a9a9a73516e748f3a03d71147ded53f45d5",
+        "start_ns": 115572571550,
+        "end_ns": 115579160040
+      },
+      {
+        "id": "bench-5",
+        "kind": "text_stats",
+        "pid": 8,
+        "input_sha256": "2c3ed88539360c10984279216e87c44705e6901160251f137bf504648dfdecc6",
+        "status": "done",
+        "result": {
+          "characters": 92000,
+          "words": 16000,
+          "unique_words": 4
+        },
+        "result_sha256": "add8f634b45b8e9fa0968a64e2af2a9a9a73516e748f3a03d71147ded53f45d5",
+        "start_ns": 115579161403,
+        "end_ns": 115583714958
+      },
+      {
+        "id": "bench-6",
+        "kind": "text_stats",
+        "pid": 8,
+        "input_sha256": "f18a5028afd3d45dc7c5b9af70301495ed7f80bd08d920df2f3a23733d8865a7",
+        "status": "done",
+        "result": {
+          "characters": 92000,
+          "words": 16000,
+          "unique_words": 4
+        },
+        "result_sha256": "add8f634b45b8e9fa0968a64e2af2a9a9a73516e748f3a03d71147ded53f45d5",
+        "start_ns": 115583716232,
+        "end_ns": 115586386399
+      },
+      {
+        "id": "bench-7",
+        "kind": "text_stats",
+        "pid": 8,
+        "input_sha256": "e9a49eea295e93897c82795ce650acc9a561c78747b00f6e8fe5a6ea3f7f9b7d",
+        "status": "done",
+        "result": {
+          "characters": 92000,
+          "words": 16000,
+          "unique_words": 4
+        },
+        "result_sha256": "add8f634b45b8e9fa0968a64e2af2a9a9a73516e748f3a03d71147ded53f45d5",
+        "start_ns": 115586387542,
+        "end_ns": 115592713523
+      },
+      {
+        "id": "bench-8",
+        "kind": "text_stats",
+        "pid": 8,
+        "input_sha256": "0809e03d93032d7055639c9c1b46ab2fbbc31d80217bb3727226531d5d9c5cac",
+        "status": "done",
+        "result": {
+          "characters": 92000,
+          "words": 16000,
+          "unique_words": 4
+        },
+        "result_sha256": "add8f634b45b8e9fa0968a64e2af2a9a9a73516e748f3a03d71147ded53f45d5",
+        "start_ns": 115592714734,
+        "end_ns": 115595107192
+      },
+      {
+        "id": "bench-9",
+        "kind": "text_stats",
+        "pid": 8,
+        "input_sha256": "1ba2d4e2c90d4cd794efcbce36cac88919374cc5e98020460e66f3a453d034e4",
+        "status": "done",
+        "result": {
+          "characters": 92000,
+          "words": 16000,
+          "unique_words": 4
+        },
+        "result_sha256": "add8f634b45b8e9fa0968a64e2af2a9a9a73516e748f3a03d71147ded53f45d5",
+        "start_ns": 115595108347,
+        "end_ns": 115600709984
+      },
+      {
+        "id": "bench-10",
+        "kind": "text_stats",
+        "pid": 8,
+        "input_sha256": "31a0fbd3ec18c3c5a7bdd0d7553c822090dcba99536d402676dcc6ae5eceaa4b",
+        "status": "done",
+        "result": {
+          "characters": 92000,
+          "words": 16000,
+          "unique_words": 4
+        },
+        "result_sha256": "add8f634b45b8e9fa0968a64e2af2a9a9a73516e748f3a03d71147ded53f45d5",
+        "start_ns": 115600711092,
+        "end_ns": 115603053078
+      },
+      {
+        "id": "bench-11",
+        "kind": "text_stats",
+        "pid": 8,
+        "input_sha256": "0276fad4ccc548e90524681593efb31c1c15c5e9499abba075d5fb5edee2a7e2",
+        "status": "done",
+        "result": {
+          "characters": 92000,
+          "words": 16000,
+          "unique_words": 4
+        },
+        "result_sha256": "add8f634b45b8e9fa0968a64e2af2a9a9a73516e748f3a03d71147ded53f45d5",
+        "start_ns": 115603053675,
+        "end_ns": 115605450735
+      },
+      {
+        "id": "bench-12",
+        "kind": "text_stats",
+        "pid": 8,
+        "input_sha256": "8a4ab0fd173bddc12ded5e8bb4bbe3da8ff9cc508450e0f6bc8b41932955c1ac",
+        "status": "done",
+        "result": {
+          "characters": 92000,
+          "words": 16000,
+          "unique_words": 4
+        },
+        "result_sha256": "add8f634b45b8e9fa0968a64e2af2a9a9a73516e748f3a03d71147ded53f45d5",
+        "start_ns": 115605451400,
+        "end_ns": 115609106402
+      },
+      {
+        "id": "bench-13",
+        "kind": "text_stats",
+        "pid": 8,
+        "input_sha256": "074e6aef9cbb9457b4c217141664f599c44c16a478fa2b929fba26e41759e319",
+        "status": "done",
+        "result": {
+          "characters": 92000,
+          "words": 16000,
+          "unique_words": 4
+        },
+        "result_sha256": "add8f634b45b8e9fa0968a64e2af2a9a9a73516e748f3a03d71147ded53f45d5",
+        "start_ns": 115609107329,
+        "end_ns": 115615913180
+      },
+      {
+        "id": "bench-14",
+        "kind": "text_stats",
+        "pid": 8,
+        "input_sha256": "ea6c14ddefe4e9acb4f0f0824a4d137635a0f94c39a86b35294ce0d48dc48eff",
+        "status": "done",
+        "result": {
+          "characters": 92000,
+          "words": 16000,
+          "unique_words": 4
+        },
+        "result_sha256": "add8f634b45b8e9fa0968a64e2af2a9a9a73516e748f3a03d71147ded53f45d5",
+        "start_ns": 115615914146,
+        "end_ns": 115618280271
+      },
+      {
+        "id": "bench-15",
+        "kind": "text_stats",
+        "pid": 8,
+        "input_sha256": "73556d5ba52328404df5cef0e13fcc3b84929509187a298ec90ba92e494c84aa",
+        "status": "done",
+        "result": {
+          "characters": 92000,
+          "words": 16000,
+          "unique_words": 4
+        },
+        "result_sha256": "add8f634b45b8e9fa0968a64e2af2a9a9a73516e748f3a03d71147ded53f45d5",
+        "start_ns": 115618280990,
+        "end_ns": 115620728488
+      },
+      {
+        "id": "bench-16",
+        "kind": "text_stats",
+        "pid": 8,
+        "input_sha256": "71a3df5eabcdee8b2522cd3fa8ca92d32d76a4a332cc368dc29d16603a589e7e",
+        "status": "done",
+        "result": {
+          "characters": 92000,
+          "words": 16000,
+          "unique_words": 4
+        },
+        "result_sha256": "add8f634b45b8e9fa0968a64e2af2a9a9a73516e748f3a03d71147ded53f45d5",
+        "start_ns": 115620729302,
+        "end_ns": 115623529322
+      },
+      {
+        "id": "bench-17",
+        "kind": "text_stats",
+        "pid": 8,
+        "input_sha256": "f1d8d5535b825405ca951915f0e2f8177a52c433e93e52cccd83f78c4c51cba9",
+        "status": "done",
+        "result": {
+          "characters": 92000,
+          "words": 16000,
+          "unique_words": 4
+        },
+        "result_sha256": "add8f634b45b8e9fa0968a64e2af2a9a9a73516e748f3a03d71147ded53f45d5",
+        "start_ns": 115623530580,
+        "end_ns": 115628477801
+      },
+      {
+        "id": "bench-18",
+        "kind": "text_stats",
+        "pid": 8,
+        "input_sha256": "dd974a6cd158ab92a96570695c1bceb9c5e6e2c0b691f8fb994db018fa619d5a",
+        "status": "done",
+        "result": {
+          "characters": 92000,
+          "words": 16000,
+          "unique_words": 4
+        },
+        "result_sha256": "add8f634b45b8e9fa0968a64e2af2a9a9a73516e748f3a03d71147ded53f45d5",
+        "start_ns": 115628479321,
+        "end_ns": 115632119683
+      },
+      {
+        "id": "bench-19",
+        "kind": "text_stats",
+        "pid": 8,
+        "input_sha256": "4b1e2544e27bacb1163e4453a74f243a44dd3485ace94b82a0b58c4d1b367328",
+        "status": "done",
+        "result": {
+          "characters": 92000,
+          "words": 16000,
+          "unique_words": 4
+        },
+        "result_sha256": "add8f634b45b8e9fa0968a64e2af2a9a9a73516e748f3a03d71147ded53f45d5",
+        "start_ns": 115632121080,
+        "end_ns": 115636576721
+      },
+      {
+        "id": "bench-20",
+        "kind": "text_stats",
+        "pid": 8,
+        "input_sha256": "30d665d8a17f79fa3ad2845e3ebc66457e21d8dea5bec080fdcb05b00861a373",
+        "status": "done",
+        "result": {
+          "characters": 92000,
+          "words": 16000,
+          "unique_words": 4
+        },
+        "result_sha256": "add8f634b45b8e9fa0968a64e2af2a9a9a73516e748f3a03d71147ded53f45d5",
+        "start_ns": 115636577985,
+        "end_ns": 115641039175
+      },
+      {
+        "id": "bench-21",
+        "kind": "text_stats",
+        "pid": 8,
+        "input_sha256": "2248be53020ea6eb8b718baa19d6648f9fd60d88dbce5c6f82abed0f9de3ae58",
+        "status": "done",
+        "result": {
+          "characters": 92000,
+          "words": 16000,
+          "unique_words": 4
+        },
+        "result_sha256": "add8f634b45b8e9fa0968a64e2af2a9a9a73516e748f3a03d71147ded53f45d5",
+        "start_ns": 115641040092,
+        "end_ns": 115646589786
+      },
+      {
+        "id": "bench-22",
+        "kind": "text_stats",
+        "pid": 8,
+        "input_sha256": "fb72e13c016826d7b5042c7598872f6dd42875b5d2433b81f8442a177beba1dc",
+        "status": "done",
+        "result": {
+          "characters": 92000,
+          "words": 16000,
+          "unique_words": 4
+        },
+        "result_sha256": "add8f634b45b8e9fa0968a64e2af2a9a9a73516e748f3a03d71147ded53f45d5",
+        "start_ns": 115646591043,
+        "end_ns": 115651335995
+      },
+      {
+        "id": "bench-23",
+        "kind": "text_stats",
+        "pid": 8,
+        "input_sha256": "e31b663213cea98ad1bf732d8eee0e523a6ac7366976db207a3e21fac93c91aa",
+        "status": "done",
+        "result": {
+          "characters": 92000,
+          "words": 16000,
+          "unique_words": 4
+        },
+        "result_sha256": "add8f634b45b8e9fa0968a64e2af2a9a9a73516e748f3a03d71147ded53f45d5",
+        "start_ns": 115651337160,
+        "end_ns": 115655660472
+      }
+    ]
+  },
+  "parallel": {
+    "requested_workers": 3,
+    "pids": [
+      20,
+      23,
+      24
+    ],
+    "peak_task_overlap": 3,
+    "elapsed_ms": 250.28931,
+    "receipts": [
+      {
+        "id": "bench-0",
+        "kind": "text_stats",
+        "pid": 23,
+        "input_sha256": "e502dd4db3e4c9b03c975bc1e44b196773a540592cc3cde2a0401bd6e6dbe807",
+        "status": "done",
+        "result": {
+          "characters": 92000,
+          "words": 16000,
+          "unique_words": 4
+        },
+        "result_sha256": "add8f634b45b8e9fa0968a64e2af2a9a9a73516e748f3a03d71147ded53f45d5",
+        "start_ns": 115830903423,
+        "end_ns": 115836033121
+      },
+      {
+        "id": "bench-1",
+        "kind": "text_stats",
+        "pid": 24,
+        "input_sha256": "843ed3baf0da2d3dce438951285dba772a724ff90322700ede2610fdcd25fbed",
+        "status": "done",
+        "result": {
+          "characters": 92000,
+          "words": 16000,
+          "unique_words": 4
+        },
+        "result_sha256": "add8f634b45b8e9fa0968a64e2af2a9a9a73516e748f3a03d71147ded53f45d5",
+        "start_ns": 115831473449,
+        "end_ns": 115836849936
+      },
+      {
+        "id": "bench-2",
+        "kind": "text_stats",
+        "pid": 23,
+        "input_sha256": "0d896df905502c158411f23c12c42830a776a2c853553abb91532c908a05766c",
+        "status": "done",
+        "result": {
+          "characters": 92000,
+          "words": 16000,
+          "unique_words": 4
+        },
+        "result_sha256": "add8f634b45b8e9fa0968a64e2af2a9a9a73516e748f3a03d71147ded53f45d5",
+        "start_ns": 115836361009,
+        "end_ns": 115841154443
+      },
+      {
+        "id": "bench-3",
+        "kind": "text_stats",
+        "pid": 24,
+        "input_sha256": "2729fbbaa1ef053803c26878abd12ca492224a0da0085a12270cb6ec5c5d62c9",
+        "status": "done",
+        "result": {
+          "characters": 92000,
+          "words": 16000,
+          "unique_words": 4
+        },
+        "result_sha256": "add8f634b45b8e9fa0968a64e2af2a9a9a73516e748f3a03d71147ded53f45d5",
+        "start_ns": 115837159187,
+        "end_ns": 115842157408
+      },
+      {
+        "id": "bench-4",
+        "kind": "text_stats",
+        "pid": 23,
+        "input_sha256": "1c96e2977407abdb7af2d5804b422d7c4bbf714434cd867440ef2c8d2a29d6e7",
+        "status": "done",
+        "result": {
+          "characters": 92000,
+          "words": 16000,
+          "unique_words": 4
+        },
+        "result_sha256": "add8f634b45b8e9fa0968a64e2af2a9a9a73516e748f3a03d71147ded53f45d5",
+        "start_ns": 115841726290,
+        "end_ns": 115852410815
+      },
+      {
+        "id": "bench-5",
+        "kind": "text_stats",
+        "pid": 24,
+        "input_sha256": "2c3ed88539360c10984279216e87c44705e6901160251f137bf504648dfdecc6",
+        "status": "done",
+        "result": {
+          "characters": 92000,
+          "words": 16000,
+          "unique_words": 4
+        },
+        "result_sha256": "add8f634b45b8e9fa0968a64e2af2a9a9a73516e748f3a03d71147ded53f45d5",
+        "start_ns": 115842413627,
+        "end_ns": 115852759403
+      },
+      {
+        "id": "bench-6",
+        "kind": "text_stats",
+        "pid": 23,
+        "input_sha256": "f18a5028afd3d45dc7c5b9af70301495ed7f80bd08d920df2f3a23733d8865a7",
+        "status": "done",
+        "result": {
+          "characters": 92000,
+          "words": 16000,
+          "unique_words": 4
+        },
+        "result_sha256": "add8f634b45b8e9fa0968a64e2af2a9a9a73516e748f3a03d71147ded53f45d5",
+        "start_ns": 115852688204,
+        "end_ns": 115858138849
+      },
+      {
+        "id": "bench-7",
+        "kind": "text_stats",
+        "pid": 24,
+        "input_sha256": "e9a49eea295e93897c82795ce650acc9a561c78747b00f6e8fe5a6ea3f7f9b7d",
+        "status": "done",
+        "result": {
+          "characters": 92000,
+          "words": 16000,
+          "unique_words": 4
+        },
+        "result_sha256": "add8f634b45b8e9fa0968a64e2af2a9a9a73516e748f3a03d71147ded53f45d5",
+        "start_ns": 115852987093,
+        "end_ns": 115858426017
+      },
+      {
+        "id": "bench-8",
+        "kind": "text_stats",
+        "pid": 23,
+        "input_sha256": "0809e03d93032d7055639c9c1b46ab2fbbc31d80217bb3727226531d5d9c5cac",
+        "status": "done",
+        "result": {
+          "characters": 92000,
+          "words": 16000,
+          "unique_words": 4
+        },
+        "result_sha256": "add8f634b45b8e9fa0968a64e2af2a9a9a73516e748f3a03d71147ded53f45d5",
+        "start_ns": 115858490494,
+        "end_ns": 115864884446
+      },
+      {
+        "id": "bench-9",
+        "kind": "text_stats",
+        "pid": 24,
+        "input_sha256": "1ba2d4e2c90d4cd794efcbce36cac88919374cc5e98020460e66f3a453d034e4",
+        "status": "done",
+        "result": {
+          "characters": 92000,
+          "words": 16000,
+          "unique_words": 4
+        },
+        "result_sha256": "add8f634b45b8e9fa0968a64e2af2a9a9a73516e748f3a03d71147ded53f45d5",
+        "start_ns": 115859380101,
+        "end_ns": 115865468913
+      },
+      {
+        "id": "bench-10",
+        "kind": "text_stats",
+        "pid": 23,
+        "input_sha256": "31a0fbd3ec18c3c5a7bdd0d7553c822090dcba99536d402676dcc6ae5eceaa4b",
+        "status": "done",
+        "result": {
+          "characters": 92000,
+          "words": 16000,
+          "unique_words": 4
+        },
+        "result_sha256": "add8f634b45b8e9fa0968a64e2af2a9a9a73516e748f3a03d71147ded53f45d5",
+        "start_ns": 115865193024,
+        "end_ns": 115870540816
+      },
+      {
+        "id": "bench-11",
+        "kind": "text_stats",
+        "pid": 24,
+        "input_sha256": "0276fad4ccc548e90524681593efb31c1c15c5e9499abba075d5fb5edee2a7e2",
+        "status": "done",
+        "result": {
+          "characters": 92000,
+          "words": 16000,
+          "unique_words": 4
+        },
+        "result_sha256": "add8f634b45b8e9fa0968a64e2af2a9a9a73516e748f3a03d71147ded53f45d5",
+        "start_ns": 115865998577,
+        "end_ns": 115870965229
+      },
+      {
+        "id": "bench-12",
+        "kind": "text_stats",
+        "pid": 23,
+        "input_sha256": "8a4ab0fd173bddc12ded5e8bb4bbe3da8ff9cc508450e0f6bc8b41932955c1ac",
+        "status": "done",
+        "result": {
+          "characters": 92000,
+          "words": 16000,
+          "unique_words": 4
+        },
+        "result_sha256": "add8f634b45b8e9fa0968a64e2af2a9a9a73516e748f3a03d71147ded53f45d5",
+        "start_ns": 115871209121,
+        "end_ns": 115875415393
+      },
+      {
+        "id": "bench-13",
+        "kind": "text_stats",
+        "pid": 24,
+        "input_sha256": "074e6aef9cbb9457b4c217141664f599c44c16a478fa2b929fba26e41759e319",
+        "status": "done",
+        "result": {
+          "characters": 92000,
+          "words": 16000,
+          "unique_words": 4
+        },
+        "result_sha256": "add8f634b45b8e9fa0968a64e2af2a9a9a73516e748f3a03d71147ded53f45d5",
+        "start_ns": 115871965362,
+        "end_ns": 115876171466
+      },
+      {
+        "id": "bench-14",
+        "kind": "text_stats",
+        "pid": 23,
+        "input_sha256": "ea6c14ddefe4e9acb4f0f0824a4d137635a0f94c39a86b35294ce0d48dc48eff",
+        "status": "done",
+        "result": {
+          "characters": 92000,
+          "words": 16000,
+          "unique_words": 4
+        },
+        "result_sha256": "add8f634b45b8e9fa0968a64e2af2a9a9a73516e748f3a03d71147ded53f45d5",
+        "start_ns": 115876268748,
+        "end_ns": 115881300398
+      },
+      {
+        "id": "bench-15",
+        "kind": "text_stats",
+        "pid": 24,
+        "input_sha256": "73556d5ba52328404df5cef0e13fcc3b84929509187a298ec90ba92e494c84aa",
+        "status": "done",
+        "result": {
+          "characters": 92000,
+          "words": 16000,
+          "unique_words": 4
+        },
+        "result_sha256": "add8f634b45b8e9fa0968a64e2af2a9a9a73516e748f3a03d71147ded53f45d5",
+        "start_ns": 115876805887,
+        "end_ns": 115882387151
+      },
+      {
+        "id": "bench-16",
+        "kind": "text_stats",
+        "pid": 23,
+        "input_sha256": "71a3df5eabcdee8b2522cd3fa8ca92d32d76a4a332cc368dc29d16603a589e7e",
+        "status": "done",
+        "result": {
+          "characters": 92000,
+          "words": 16000,
+          "unique_words": 4
+        },
+        "result_sha256": "add8f634b45b8e9fa0968a64e2af2a9a9a73516e748f3a03d71147ded53f45d5",
+        "start_ns": 115881785857,
+        "end_ns": 115889338386
+      },
+      {
+        "id": "bench-17",
+        "kind": "text_stats",
+        "pid": 24,
+        "input_sha256": "f1d8d5535b825405ca951915f0e2f8177a52c433e93e52cccd83f78c4c51cba9",
+        "status": "done",
+        "result": {
+          "characters": 92000,
+          "words": 16000,
+          "unique_words": 4
+        },
+        "result_sha256": "add8f634b45b8e9fa0968a64e2af2a9a9a73516e748f3a03d71147ded53f45d5",
+        "start_ns": 115882780595,
+        "end_ns": 115890512515
+      },
+      {
+        "id": "bench-18",
+        "kind": "text_stats",
+        "pid": 20,
+        "input_sha256": "dd974a6cd158ab92a96570695c1bceb9c5e6e2c0b691f8fb994db018fa619d5a",
+        "status": "done",
+        "result": {
+          "characters": 92000,
+          "words": 16000,
+          "unique_words": 4
+        },
+        "result_sha256": "add8f634b45b8e9fa0968a64e2af2a9a9a73516e748f3a03d71147ded53f45d5",
+        "start_ns": 115884705711,
+        "end_ns": 115891050937
+      },
+      {
+        "id": "bench-19",
+        "kind": "text_stats",
+        "pid": 23,
+        "input_sha256": "4b1e2544e27bacb1163e4453a74f243a44dd3485ace94b82a0b58c4d1b367328",
+        "status": "done",
+        "result": {
+          "characters": 92000,
+          "words": 16000,
+          "unique_words": 4
+        },
+        "result_sha256": "add8f634b45b8e9fa0968a64e2af2a9a9a73516e748f3a03d71147ded53f45d5",
+        "start_ns": 115890167249,
+        "end_ns": 115895288891
+      },
+      {
+        "id": "bench-20",
+        "kind": "text_stats",
+        "pid": 24,
+        "input_sha256": "30d665d8a17f79fa3ad2845e3ebc66457e21d8dea5bec080fdcb05b00861a373",
+        "status": "done",
+        "result": {
+          "characters": 92000,
+          "words": 16000,
+          "unique_words": 4
+        },
+        "result_sha256": "add8f634b45b8e9fa0968a64e2af2a9a9a73516e748f3a03d71147ded53f45d5",
+        "start_ns": 115891208134,
+        "end_ns": 115895845805
+      },
+      {
+        "id": "bench-21",
+        "kind": "text_stats",
+        "pid": 20,
+        "input_sha256": "2248be53020ea6eb8b718baa19d6648f9fd60d88dbce5c6f82abed0f9de3ae58",
+        "status": "done",
+        "result": {
+          "characters": 92000,
+          "words": 16000,
+          "unique_words": 4
+        },
+        "result_sha256": "add8f634b45b8e9fa0968a64e2af2a9a9a73516e748f3a03d71147ded53f45d5",
+        "start_ns": 115891599471,
+        "end_ns": 115896573927
+      },
+      {
+        "id": "bench-22",
+        "kind": "text_stats",
+        "pid": 23,
+        "input_sha256": "fb72e13c016826d7b5042c7598872f6dd42875b5d2433b81f8442a177beba1dc",
+        "status": "done",
+        "result": {
+          "characters": 92000,
+          "words": 16000,
+          "unique_words": 4
+        },
+        "result_sha256": "add8f634b45b8e9fa0968a64e2af2a9a9a73516e748f3a03d71147ded53f45d5",
+        "start_ns": 115895580532,
+        "end_ns": 115899966850
+      },
+      {
+        "id": "bench-23",
+        "kind": "text_stats",
+        "pid": 24,
+        "input_sha256": "e31b663213cea98ad1bf732d8eee0e523a6ac7366976db207a3e21fac93c91aa",
+        "status": "done",
+        "result": {
+          "characters": 92000,
+          "words": 16000,
+          "unique_words": 4
+        },
+        "result_sha256": "add8f634b45b8e9fa0968a64e2af2a9a9a73516e748f3a03d71147ded53f45d5",
+        "start_ns": 115896178971,
+        "end_ns": 115900566597
+      }
+    ]
+  }
+}

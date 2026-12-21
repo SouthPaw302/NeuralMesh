@@ -1,0 +1,13 @@
+{
+  "id": "model-01",
+  "kind": "generate",
+  "status": "done",
+  "result": {
+    "text": "A triangle has three angles."
+  },
+  "verified_weight_sha256": "eb0d67c7e3b7d40f42d681b5f2eff4cef78968afe3f76c954f987dd870327a2a",
+  "model_load_ms": 1918.950041,
+  "inference_ms": 448.29774499999985,
+  "peak_rss_kib": 738024,
+  "elapsed_ms": 8179.034895
+}
