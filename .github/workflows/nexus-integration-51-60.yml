@@ -1,0 +1,101 @@
+name: Nexus I51-I60 Living Specialists
+on:
+  push:
+    branches: [sandbox-brain]
+    paths: ['nexus/integration_51_60/**', '.github/workflows/nexus-integration-51-60.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: nexus-integration-51-60
+  cancel-in-progress: false
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/sandbox-brain'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 -m venv /tmp/nexus-venv && /tmp/nexus-venv/bin/pip install numpy==2.3.5
+      - run: /tmp/nexus-venv/bin/python nexus/integration_41_50/qualify.py prepare --out /tmp/i50-proof
+      - run: /tmp/nexus-venv/bin/python nexus/integration_51_60/qualify.py prepare --folder /tmp/i50-proof --out /tmp/i60-proof
+      - run: cp /tmp/i50-proof/evidence.json /tmp/i60-proof/i50-regression.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: nexus-i60-specialists
+          path: |
+            /tmp/i60-proof/pulse.json
+            /tmp/i60-proof/receipts.json
+            /tmp/i60-proof/router.npz
+            /tmp/i60-proof/handoff.json
+            /tmp/i60-proof/evidence.json
+            /tmp/i60-proof/i50-regression.json
+            /tmp/i60-proof/repo-*.zip
+            /tmp/i60-proof/living-fx.wav
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: nexus-i60-language-input
+          path: |
+            /tmp/i50-proof/pulse.json
+            /tmp/i50-proof/handoff.json
+          if-no-files-found: error
+  consume:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: nexus-i60-specialists
+          path: /tmp/i60-handoff
+      - run: python3 -m venv /tmp/nexus-venv && /tmp/nexus-venv/bin/pip install numpy==2.3.5
+      - run: /tmp/nexus-venv/bin/python nexus/integration_51_60/qualify.py consume --folder /tmp/i60-handoff --out /tmp/i60-consume
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: nexus-i60-restored
+          path: /tmp/i60-consume/evidence.json
+          if-no-files-found: error
+  language:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_DISABLE_XET: '1'
+      TOKENIZERS_PARALLELISM: 'false'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: nexus-i60-language-input
+          path: /tmp/i50-input
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: nexus-i20-smollm2
+          run-id: 50774894725
+          github-token: ${{ github.token }}
+          path: /tmp/i20-adapter
+      - run: python3 -m venv /tmp/nexus-llm
+      - run: /tmp/nexus-llm/bin/pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
+      - run: /tmp/nexus-llm/bin/pip install transformers==4.51.3 peft==0.15.2 huggingface_hub==0.30.2 safetensors==0.5.3 numpy==2.2.5
+      - run: /tmp/nexus-llm/bin/python nexus/integration_51_60/language_probe.py --adapter /tmp/i20-adapter/candidate --folder /tmp/i50-input --out /tmp/i60-language
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: nexus-i60-language
+          path: |
+            /tmp/i60-language/evidence.json
+            /tmp/i60-language/pulse.json
+            /tmp/i60-language/*.wav
+          if-no-files-found: error
