@@ -147,6 +147,12 @@ jobs:
           NEURALMESH_BRIDGE_KEY: ${{ secrets.NEURALMESH_BRIDGE_KEY }}
           MESH_REQUEST_ID: ${{ inputs.request_id }}
           MESH_ENVELOPE: ${{ inputs.envelope }}
+          NEXUS_REMOTE_ENABLED: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && vars.NEXUS_REMOTE_ENABLED == '1' && '1' || '0' }}
+          NEXUS_REMOTE_ENDPOINT: ${{ vars.NEXUS_REMOTE_ENDPOINT }}
+          NEXUS_REMOTE_PRINCIPAL_CHAT: ${{ vars.NEXUS_REMOTE_PRINCIPAL_CHAT }}
+          NEXUS_REMOTE_KEY_CHAT: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && secrets.NEXUS_REMOTE_KEY_CHAT || '' }}
+          NEXUS_REMOTE_PRINCIPAL_SPECIALIST: ${{ vars.NEXUS_REMOTE_PRINCIPAL_SPECIALIST }}
+          NEXUS_REMOTE_KEY_SPECIALIST: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && secrets.NEXUS_REMOTE_KEY_SPECIALIST || '' }}
           RUNTIME_FETCH_MODELS: '1'
           NEURALMESH_BRAIN_DB: ${{ steps.brain_restore.outcome == 'success' && format('{0}/second-brain.sqlite3', runner.temp) || '' }}
           NEURALMESH_WRITE_COMMITTED: ${{ steps.commit_brain.outcome == 'success' && 'true' || 'false' }}
@@ -293,6 +299,10 @@ jobs:
           roles: '${{ steps.cache_roles.outputs.roles }}'
       - working-directory: embedded
         env:
+          NEXUS_REMOTE_ENABLED: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && vars.NEXUS_REMOTE_ENABLED == '1' && '1' || '0' }}
+          NEXUS_REMOTE_ENDPOINT: ${{ vars.NEXUS_REMOTE_ENDPOINT }}
+          NEXUS_REMOTE_PRINCIPAL_SWARM: ${{ vars.NEXUS_REMOTE_PRINCIPAL_SWARM }}
+          NEXUS_REMOTE_KEY_SWARM: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && secrets.NEXUS_REMOTE_KEY_SWARM || '' }}
           BATCH: ${{ matrix.job }}
         run: node mesh-chat-runtime.mjs worker "$BATCH" 1
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -483,6 +493,10 @@ jobs:
           roles: '${{ steps.cache_roles.outputs.roles }}'
       - working-directory: embedded
         env:
+          NEXUS_REMOTE_ENABLED: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && vars.NEXUS_REMOTE_ENABLED == '1' && '1' || '0' }}
+          NEXUS_REMOTE_ENDPOINT: ${{ vars.NEXUS_REMOTE_ENDPOINT }}
+          NEXUS_REMOTE_PRINCIPAL_SWARM: ${{ vars.NEXUS_REMOTE_PRINCIPAL_SWARM }}
+          NEXUS_REMOTE_KEY_SWARM: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && secrets.NEXUS_REMOTE_KEY_SWARM || '' }}
           BATCH: ${{ matrix.job }}
         run: node mesh-chat-runtime.mjs worker "$BATCH" 2
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
