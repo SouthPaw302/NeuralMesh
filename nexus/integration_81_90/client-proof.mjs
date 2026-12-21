@@ -1,0 +1,44 @@
+import assert from 'node:assert/strict';
+import {randomUUID} from 'node:crypto';
+import {existsSync} from 'node:fs';
+const source=new URL('../../embedded/nexus-client.mjs',import.meta.url);
+const {NexusRemoteClient,nexusAddition}=await import(existsSync(source)?source:new URL('../embedded/nexus-client.mjs',import.meta.url));
+const fixture=JSON.parse(process.env.NEXUS_TEST_FIXTURE);
+const checks=[];
+const ck=(n,v)=>{assert.ok(v,n);checks.push(n)};
+async function reject(n,f){await assert.rejects(f);checks.push(n)}
+const get=(principal,repo,role)=>new NexusRemoteClient({endpoint:fixture.endpoint,principal,key:fixture.keys[principal],repo,role,loopbackTest:true,timeout:5000});
+const A=fixture.origin,B=fixture.dest;
+const chat=get('chat',B,'chat'),spec=get('specialist',A,'specialist'),swarm=get('swarm',B,'swarm');
+const cap=await chat.call('capabilities',{});ck('chat capability scope',cap.role==='chat'&&!cap.specialists.length&&!cap.operations.includes('delivery-receive')&&!cap.openai_enabled);
+const sc=await spec.call('capabilities',{});ck('specialist registry discoverable',sc.specialists.includes('math-analysis'));
+await reject('principal cannot select another repo',()=>get('chat',A,'chat').call('capabilities',{}));
+await reject('principal cannot promote role',()=>get('chat',B,'specialist').call('capabilities',{}));
+await reject('production client refuses plaintext',async()=>new NexusRemoteClient({endpoint:fixture.endpoint,principal:'chat',key:fixture.keys.chat,repo:B,role:'chat'}));
+const id=randomUUID(),q={id,message:'what is 12 + 30?',recordExperience:true},opts={NEXUS_REMOTE_ENABLED:'1'};
+for(const [role,client] of [['chat',chat],['specialist',spec],['swarm',swarm]]){
+ const n=await nexusAddition(q,'42',role,opts,()=>client);ck(role+' real signed arithmetic receipt',n?.verified===true);
+}
+ck('disabled client never called',await nexusAddition(q,'42','chat',{},()=>{throw Error('called')})===null);
+ck('external stateless inference isolated',await nexusAddition({...q,externalProject:'test'},'42','chat',opts,()=>{throw Error('called')})===null);
+ck('no consent no transfer',await nexusAddition({...q,recordExperience:false},'42','chat',opts,()=>{throw Error('called')})===null);
+ck('disagreement preserves answer',!(await nexusAddition(q,'43','chat',opts,()=>chat)).verified);
+const row={id:'test-queued',kind:'arithmetic',description:'sum integers',payload:{values:[6,7]}};
+ck('durable job submitted',(await spec.call('submit',{row})).inserted);
+ck('existing research worker executed',(await spec.call('work',{limit:1})).worked===1);
+ck('durable job state',(await spec.call('status',{})).jobs.done===1);
+const node=await spec.call('pulse',{action:'publish',body:{domain:'math',parents:[],audience:[B],artifact:{type:'vector',data:[2,4,6]},op:null}});
+await chat.call('pulse',{action:'subscribe',body:{domain:'math'}});
+ck('real Pulse feed route',(await chat.call('pulse',{action:'feed',body:{}})).includes(node));
+const result=await spec.call('specialist-run',{specialist:'math-analysis',node,target:null,audience:[]});
+ck('learned router actual specialist output',result.packet.data.receipt.result.mean===4);
+const packet=result.packet.sha256;
+const env=await spec.call('wire-export',{destination:B,sha256:[packet]});
+const {id:transfer}=await spec.call('wire-enqueue',{wire:env.wire});
+const lease=await spec.call('wire-claim',{id:transfer});
+const ack=await swarm.call('wire-receive',{wire:lease.wire});
+ck('cross-project signed delivery ack',!(await spec.call('wire-ack',{id:transfer,wire:ack.wire})).duplicate);
+ck('delivery durable confirmation',(await spec.call('delivery-status',{id:transfer})).state==='acked');
+ck('chat reads imported verified packet',(await chat.call('federation-read',{origin:A,sha256:[packet]}))[0].sha256===packet);
+await reject('chat cannot relay delivery',()=>chat.call('wire-receive',{wire:lease.wire}));
+console.log(JSON.stringify({passed:checks.length,checks,scope:'actual loopback network, Node client, signed existing host inheritance, isolated fixtures'}));

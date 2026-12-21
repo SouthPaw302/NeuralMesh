@@ -13,7 +13,7 @@ import {classify,verify} from './continuous-learning.mjs';
 import {choose,explicitFact,cleanHistory,quality,logic,publicIdentity,topicFlag,needsLearnedRoute,conversationRole,conversationInstruction,normalizeOutput,answerFlags,generationBudget,definitionQuestion} from './cloud-executive.mjs';
 import {retrieve} from './cloud-memory.mjs';
 import {arithmetic} from './fast-arithmetic.mjs';
-import {nexusAddition} from '../nexus/n30_1_n35/agent-hook.mjs';
+import {nexusAddition} from './nexus-client.mjs';
 import {publicScience} from './public-science.mjs';
 import {candidateFor} from './cloud-learning.mjs';
 import {isBrainRequest,brainSearch,brainCommand,brainCorrection} from './brain-intent.mjs';
