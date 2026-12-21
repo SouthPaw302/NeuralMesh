@@ -1,0 +1,49 @@
+{
+  "pretrained_candidate_count": 1,
+  "source_anchor": "64a8a100e77389992b05341888d1dce26dd5982c33ff9cee3757c92944e23862",
+  "train_examples": 48,
+  "all_training_receipts_verified": true,
+  "heldout": 30,
+  "baseline_legacy_old": 19,
+  "baseline_legacy_total": 19,
+  "initial_neural": 0,
+  "phase1": {
+    "old": 19,
+    "new": 0
+  },
+  "phase2": {
+    "old": 19,
+    "new": 10
+  },
+  "neural_retrieval_initial": 28,
+  "neural_retrieval_trained": 30,
+  "verified_pipeline": 29,
+  "abstentions": 1,
+  "pipeline_ms": 5.372093999994831,
+  "training_ms": 72.90349899994908,
+  "specialists": {
+    "sum": {
+      "heldout": 64,
+      "before_mae_normalized": 0.8774307331452377,
+      "after_mae_normalized": 1.3128301546458214e-13,
+      "max_error_normalized": 3.859135233597044e-13
+    },
+    "fahrenheit": {
+      "heldout": 64,
+      "before_mae_normalized": 1.2877534639533537,
+      "after_mae_normalized": 1.2123418588472212e-13,
+      "max_error_normalized": 2.2026824808563106e-13
+    }
+  },
+  "graph_completed": 6,
+  "ledger_verified": true,
+  "rehashed_false_receipt_rejected": true,
+  "restored_weights_match": true,
+  "memory_original_counts": {
+    "nexus": 10,
+    "n09_2": 1
+  },
+  "experience_records": 48,
+  "consolidated_groups": 6,
+  "checkpoint_manifest_sha256": "f498df8272978298d7cf15c108d93b071169d04edcb691401e8c5933f130c2c6"
+}

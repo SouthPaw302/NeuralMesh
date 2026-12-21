@@ -1,0 +1,943 @@
+{
+  "tasks": [
+    {
+      "id": "test-0-0",
+      "description": "sum these integers",
+      "kind": "arithmetic",
+      "payload": {
+        "values": [
+          101,
+          197,
+          302,
+          5
+        ]
+      }
+    },
+    {
+      "id": "test-0-1",
+      "description": "addition of the values",
+      "kind": "arithmetic",
+      "payload": {
+        "values": [
+          102,
+          199,
+          305,
+          5
+        ]
+      }
+    },
+    {
+      "id": "test-0-2",
+      "description": "compute total numbers",
+      "kind": "arithmetic",
+      "payload": {
+        "values": [
+          103,
+          201,
+          308,
+          5
+        ]
+      }
+    },
+    {
+      "id": "test-0-3",
+      "description": "add quantities together",
+      "kind": "arithmetic",
+      "payload": {
+        "values": [
+          104,
+          203,
+          311,
+          5
+        ]
+      }
+    },
+    {
+      "id": "test-0-4",
+      "description": "arithmetic total",
+      "kind": "arithmetic",
+      "payload": {
+        "values": [
+          105,
+          205,
+          314,
+          5
+        ]
+      }
+    },
+    {
+      "id": "test-1-0",
+      "description": "median and variance of observations",
+      "kind": "descriptive",
+      "payload": {
+        "values": [
+          102,
+          199,
+          305,
+          5
+        ]
+      }
+    },
+    {
+      "id": "test-1-1",
+      "description": "average values and statistics",
+      "kind": "descriptive",
+      "payload": {
+        "values": [
+          103,
+          201,
+          308,
+          5
+        ]
+      }
+    },
+    {
+      "id": "test-1-2",
+      "description": "mean and population variance",
+      "kind": "descriptive",
+      "payload": {
+        "values": [
+          104,
+          203,
+          311,
+          5
+        ]
+      }
+    },
+    {
+      "id": "test-1-3",
+      "description": "summarize numeric distribution",
+      "kind": "descriptive",
+      "payload": {
+        "values": [
+          105,
+          205,
+          314,
+          5
+        ]
+      }
+    },
+    {
+      "id": "test-1-4",
+      "description": "calculate median statistics",
+      "kind": "descriptive",
+      "payload": {
+        "values": [
+          106,
+          207,
+          317,
+          5
+        ]
+      }
+    },
+    {
+      "id": "test-2-0",
+      "description": "sha256 of this string",
+      "kind": "digest",
+      "payload": {
+        "text": "fixture 102: integrity evidence"
+      }
+    },
+    {
+      "id": "test-2-1",
+      "description": "checksum this message",
+      "kind": "digest",
+      "payload": {
+        "text": "fixture 103: integrity evidence"
+      }
+    },
+    {
+      "id": "test-2-2",
+      "description": "text digest calculation",
+      "kind": "digest",
+      "payload": {
+        "text": "fixture 104: integrity evidence"
+      }
+    },
+    {
+      "id": "test-2-3",
+      "description": "hash the supplied bytes",
+      "kind": "digest",
+      "payload": {
+        "text": "fixture 105: integrity evidence"
+      }
+    },
+    {
+      "id": "test-2-4",
+      "description": "cryptographic checksum",
+      "kind": "digest",
+      "payload": {
+        "text": "fixture 106: integrity evidence"
+      }
+    },
+    {
+      "id": "test-3-0",
+      "description": "Celsius degrees into fahrenheit",
+      "kind": "temperature",
+      "payload": {
+        "celsius": 96
+      }
+    },
+    {
+      "id": "test-3-1",
+      "description": "convert temperature units",
+      "kind": "temperature",
+      "payload": {
+        "celsius": 97
+      }
+    },
+    {
+      "id": "test-3-2",
+      "description": "what is kelvin from celsius",
+      "kind": "temperature",
+      "payload": {
+        "celsius": 98
+      }
+    },
+    {
+      "id": "test-3-3",
+      "description": "fahrenheit conversion",
+      "kind": "temperature",
+      "payload": {
+        "celsius": 99
+      }
+    },
+    {
+      "id": "test-3-4",
+      "description": "celsius thermal conversion",
+      "kind": "temperature",
+      "payload": {
+        "celsius": 100
+      }
+    },
+    {
+      "id": "test-4-0",
+      "description": "compute inner product of arrays",
+      "kind": "dot_product",
+      "payload": {
+        "left": [
+          104,
+          2,
+          -1
+        ],
+        "right": [
+          3,
+          104,
+          4
+        ]
+      }
+    },
+    {
+      "id": "test-4-1",
+      "description": "dot product of paired vectors",
+      "kind": "dot_product",
+      "payload": {
+        "left": [
+          105,
+          2,
+          -1
+        ],
+        "right": [
+          3,
+          105,
+          4
+        ]
+      }
+    },
+    {
+      "id": "test-4-2",
+      "description": "scalar product of two vectors",
+      "kind": "dot_product",
+      "payload": {
+        "left": [
+          106,
+          2,
+          -1
+        ],
+        "right": [
+          3,
+          106,
+          4
+        ]
+      }
+    },
+    {
+      "id": "test-4-3",
+      "description": "multiply vector components",
+      "kind": "dot_product",
+      "payload": {
+        "left": [
+          107,
+          2,
+          -1
+        ],
+        "right": [
+          3,
+          107,
+          4
+        ]
+      }
+    },
+    {
+      "id": "test-4-4",
+      "description": "sum paired products",
+      "kind": "dot_product",
+      "payload": {
+        "left": [
+          108,
+          2,
+          -1
+        ],
+        "right": [
+          3,
+          108,
+          4
+        ]
+      }
+    },
+    {
+      "id": "test-5-0",
+      "description": "is value at least limit",
+      "kind": "threshold",
+      "payload": {
+        "value": 103,
+        "limit": 1
+      }
+    },
+    {
+      "id": "test-5-1",
+      "description": "check against cutoff",
+      "kind": "threshold",
+      "payload": {
+        "value": 104,
+        "limit": 2
+      }
+    },
+    {
+      "id": "test-5-2",
+      "description": "meets minimum threshold",
+      "kind": "threshold",
+      "payload": {
+        "value": 105,
+        "limit": 3
+      }
+    },
+    {
+      "id": "test-5-3",
+      "description": "test value versus target",
+      "kind": "threshold",
+      "payload": {
+        "value": 106,
+        "limit": 0
+      }
+    },
+    {
+      "id": "test-5-4",
+      "description": "compare to numeric limit",
+      "kind": "threshold",
+      "payload": {
+        "value": 107,
+        "limit": 1
+      }
+    }
+  ],
+  "runs": [
+    {
+      "id": "test-0-0",
+      "predicted": "arithmetic",
+      "expected": "arithmetic",
+      "verified": true,
+      "receipt": {
+        "id": "test-0-0",
+        "kind": "arithmetic",
+        "pid": 9,
+        "input_sha256": "225f23881c7f4724dc149feaf4476e72d54a9c352ac6283c4d781c508be60716",
+        "status": "done",
+        "result": {
+          "sum": 605,
+          "min": 5,
+          "max": 302,
+          "count": 4
+        },
+        "result_sha256": "14fcc937a69e28124022fdf64d223bb57fa3ddc6a7ebb49332b7c45f53af069b",
+        "start_ns": 1022181940030,
+        "end_ns": 1022182089636
+      }
+    },
+    {
+      "id": "test-0-1",
+      "predicted": "arithmetic",
+      "expected": "arithmetic",
+      "verified": true,
+      "receipt": {
+        "id": "test-0-1",
+        "kind": "arithmetic",
+        "pid": 9,
+        "input_sha256": "1baeb1fd8b553ebe2e716f25ced74edee13ee2046a03fad274931c71f7f0ac27",
+        "status": "done",
+        "result": {
+          "sum": 611,
+          "min": 5,
+          "max": 305,
+          "count": 4
+        },
+        "result_sha256": "cd40cf475905bb3fd509ab324248fc7e4b98dbc4ca48fc362dbce55280d1383f",
+        "start_ns": 1022182190987,
+        "end_ns": 1022182210314
+      }
+    },
+    {
+      "id": "test-0-2",
+      "predicted": "arithmetic",
+      "expected": "arithmetic",
+      "verified": true,
+      "receipt": {
+        "id": "test-0-2",
+        "kind": "arithmetic",
+        "pid": 9,
+        "input_sha256": "a72921b10b8f8ee13259458ac162fd33626d2c1403436bd047275b1228d15c03",
+        "status": "done",
+        "result": {
+          "sum": 617,
+          "min": 5,
+          "max": 308,
+          "count": 4
+        },
+        "result_sha256": "549f700053414b8c2cdca5ab87b6ebe81e109e6e23368f60b344dfcb78026ae6",
+        "start_ns": 1022183093166,
+        "end_ns": 1022183207485
+      }
+    },
+    {
+      "id": "test-0-3",
+      "predicted": "arithmetic",
+      "expected": "arithmetic",
+      "verified": true,
+      "receipt": {
+        "id": "test-0-3",
+        "kind": "arithmetic",
+        "pid": 9,
+        "input_sha256": "55bb869dcb02b0b9ca5a7c494039e4645490a668be8b8b9b3f30fe23195aedb2",
+        "status": "done",
+        "result": {
+          "sum": 623,
+          "min": 5,
+          "max": 311,
+          "count": 4
+        },
+        "result_sha256": "ea62ca870e2d221cb796777264cdb1e8c0e414cd99af249666292abcadc87c68",
+        "start_ns": 1022183309520,
+        "end_ns": 1022183329879
+      }
+    },
+    {
+      "id": "test-0-4",
+      "predicted": "arithmetic",
+      "expected": "arithmetic",
+      "verified": true,
+      "receipt": {
+        "id": "test-0-4",
+        "kind": "arithmetic",
+        "pid": 9,
+        "input_sha256": "d2202b2f6a3eb569830156fcbece580cb84d4011cf3ae24b048f426c5a6e47a8",
+        "status": "done",
+        "result": {
+          "sum": 629,
+          "min": 5,
+          "max": 314,
+          "count": 4
+        },
+        "result_sha256": "9359a50b114320fbfeeb622071a48383c728e237acc6bc20b21ee8765f5a058f",
+        "start_ns": 1022183391229,
+        "end_ns": 1022183556300
+      }
+    },
+    {
+      "id": "test-1-0",
+      "predicted": "descriptive",
+      "expected": "descriptive",
+      "verified": true,
+      "receipt": {
+        "id": "test-1-0",
+        "kind": "descriptive",
+        "pid": 9,
+        "input_sha256": "e67ec992473a1625558ce8c2f71a5aa357409557e50f48b56efe71da108e8e4b",
+        "status": "done",
+        "result": {
+          "mean": 152.75,
+          "median": 150.5,
+          "population_variance": 12431.1875,
+          "count": 4
+        },
+        "result_sha256": "91ba4913db314752f9c5616615f2aa2914c0460ba7676d5e1c39ca3e4f300206",
+        "start_ns": 1022183658257,
+        "end_ns": 1022183759162
+      }
+    },
+    {
+      "id": "test-1-1",
+      "predicted": "descriptive",
+      "expected": "descriptive",
+      "verified": true,
+      "receipt": {
+        "id": "test-1-1",
+        "kind": "descriptive",
+        "pid": 9,
+        "input_sha256": "52dbf7436710bb244cb5d01f7d1b020c3c8430d094735056160014bd9aef0503",
+        "status": "done",
+        "result": {
+          "mean": 154.25,
+          "median": 152.0,
+          "population_variance": 12681.6875,
+          "count": 4
+        },
+        "result_sha256": "54957ecc9578d544028c8f095f128632506b452bf87ca1bc222501053c491a6e",
+        "start_ns": 1022183845043,
+        "end_ns": 1022183889013
+      }
+    },
+    {
+      "id": "test-1-2",
+      "predicted": "descriptive",
+      "expected": "descriptive",
+      "verified": true,
+      "receipt": {
+        "id": "test-1-2",
+        "kind": "descriptive",
+        "pid": 9,
+        "input_sha256": "89cd6c1fcad147a07bceaa3bbe6efe6beec6f40c12a19821b0a03d4c1dedd349",
+        "status": "done",
+        "result": {
+          "mean": 155.75,
+          "median": 153.5,
+          "population_variance": 12934.6875,
+          "count": 4
+        },
+        "result_sha256": "ef98944f1a0d015eaa8b53313b1fcddcc0d5bb80eef5bd5d3feeabae4d50e0ad",
+        "start_ns": 1022183963789,
+        "end_ns": 1022184109189
+      }
+    },
+    {
+      "id": "test-1-3",
+      "predicted": "descriptive",
+      "expected": "descriptive",
+      "verified": true,
+      "receipt": {
+        "id": "test-1-3",
+        "kind": "descriptive",
+        "pid": 9,
+        "input_sha256": "687dac9130034b197645e7a67809bd6a46e95987b84d2b58f889bb2ec892ed37",
+        "status": "done",
+        "result": {
+          "mean": 157.25,
+          "median": 155.0,
+          "population_variance": 13190.1875,
+          "count": 4
+        },
+        "result_sha256": "6be099ae1e3291b4c2e09da4879d657d128af75b3427b3acbd25300c22b01c8c",
+        "start_ns": 1022184205034,
+        "end_ns": 1022184252785
+      }
+    },
+    {
+      "id": "test-1-4",
+      "predicted": "descriptive",
+      "expected": "descriptive",
+      "verified": true,
+      "receipt": {
+        "id": "test-1-4",
+        "kind": "descriptive",
+        "pid": 9,
+        "input_sha256": "1cde3936d8282c4edc3a5466b464a934edac3a3e3acd439ee3d3cbc4224683c5",
+        "status": "done",
+        "result": {
+          "mean": 158.75,
+          "median": 156.5,
+          "population_variance": 13448.1875,
+          "count": 4
+        },
+        "result_sha256": "54942c8d83a25b1c3d58b680b804512878b2143b224c370ef49212a9a9f86c41",
+        "start_ns": 1022184330236,
+        "end_ns": 1022184371385
+      }
+    },
+    {
+      "id": "test-2-0",
+      "predicted": "digest",
+      "expected": "digest",
+      "verified": true,
+      "receipt": {
+        "id": "test-2-0",
+        "kind": "digest",
+        "pid": 9,
+        "input_sha256": "72d100aee8cf8c0565a1e0e2fbdbe84e52a71bbd66061cb904db24bdd17c4d8a",
+        "status": "done",
+        "result": {
+          "sha256": "a1cc67ebd548bc5e6c4e7960362e955b6e37a914084fe575de84085d71e13aac"
+        },
+        "result_sha256": "4d3f8586cff0bfd72721432a6693d1f5cfade3c4ec353b4849d973c82bdb54df",
+        "start_ns": 1022184441011,
+        "end_ns": 1022184484718
+      }
+    },
+    {
+      "id": "test-2-1",
+      "predicted": "digest",
+      "expected": "digest",
+      "verified": true,
+      "receipt": {
+        "id": "test-2-1",
+        "kind": "digest",
+        "pid": 9,
+        "input_sha256": "74916c5b7b230f416ebdefce8060edd70d44449f685912a024b120e59e60205d",
+        "status": "done",
+        "result": {
+          "sha256": "0cdafd113966d42844f35af816cb5e5f89b492d751b0bba408140f3e4bf4dde0"
+        },
+        "result_sha256": "92a45f8f7a86ce735ee55b6902d13e9ac22447d097332eb193f34ebe9f9b3130",
+        "start_ns": 1022184562249,
+        "end_ns": 1022184642251
+      }
+    },
+    {
+      "id": "test-2-2",
+      "predicted": null,
+      "expected": "digest",
+      "verified": false
+    },
+    {
+      "id": "test-2-3",
+      "predicted": "digest",
+      "expected": "digest",
+      "verified": true,
+      "receipt": {
+        "id": "test-2-3",
+        "kind": "digest",
+        "pid": 9,
+        "input_sha256": "db6c86553f3ffa278658d495e3b72a2bcf826bc3cfe8bd8c5550193df696dc9d",
+        "status": "done",
+        "result": {
+          "sha256": "344b571a720dcfbeb7a21e8ad760f9da2e525126b516ad2acd4cbf580a9f910c"
+        },
+        "result_sha256": "ef6b8ae21a75dc63bfeeb04b4a8b81e9d74d85ce3ab1d4b3bce97d559c3a648c",
+        "start_ns": 1022184758844,
+        "end_ns": 1022184770632
+      }
+    },
+    {
+      "id": "test-2-4",
+      "predicted": "digest",
+      "expected": "digest",
+      "verified": true,
+      "receipt": {
+        "id": "test-2-4",
+        "kind": "digest",
+        "pid": 9,
+        "input_sha256": "3b77574854e432c490ef651b927db7c66e6a42bd19272de870892a6cf04349a0",
+        "status": "done",
+        "result": {
+          "sha256": "67d6e325c5d68256925d56aee196fb3ab6919ca3622e3a8c4353b5e0a5ccba78"
+        },
+        "result_sha256": "74fc3084495ce319cd5409365a5dae02a1dd9fbc0feb529f736cf0cdb9abbdc8",
+        "start_ns": 1022184827698,
+        "end_ns": 1022184868677
+      }
+    },
+    {
+      "id": "test-3-0",
+      "predicted": "temperature",
+      "expected": "temperature",
+      "verified": true,
+      "receipt": {
+        "id": "test-3-0",
+        "kind": "temperature",
+        "pid": 9,
+        "input_sha256": "331df19a0e1d5ce6b2f0370cb2250f69c272191070f5d24e2565f732f2ce473a",
+        "status": "done",
+        "result": {
+          "fahrenheit": 204.8,
+          "kelvin": 369.15
+        },
+        "result_sha256": "510c95f4eadf2226a67c1ec6b96332632d31d2a9901c00d7916c5a811b0b4017",
+        "start_ns": 1022184945972,
+        "end_ns": 1022184960826
+      }
+    },
+    {
+      "id": "test-3-1",
+      "predicted": "temperature",
+      "expected": "temperature",
+      "verified": true,
+      "receipt": {
+        "id": "test-3-1",
+        "kind": "temperature",
+        "pid": 9,
+        "input_sha256": "7760f4c8ceb8e72e9815bae40c4ddeff5ce19d4dce422a592cdd467cd1d38502",
+        "status": "done",
+        "result": {
+          "fahrenheit": 206.6,
+          "kelvin": 370.15
+        },
+        "result_sha256": "19ae1d2a7bfb600d22239177b7bfd39df880c80dce1f408afa6d79d29c611614",
+        "start_ns": 1022185022537,
+        "end_ns": 1022185032791
+      }
+    },
+    {
+      "id": "test-3-2",
+      "predicted": "temperature",
+      "expected": "temperature",
+      "verified": true,
+      "receipt": {
+        "id": "test-3-2",
+        "kind": "temperature",
+        "pid": 9,
+        "input_sha256": "fea3848917d57a171039c1c200c303a86f3aad2340d6cca61fd7b5d053696147",
+        "status": "done",
+        "result": {
+          "fahrenheit": 208.4,
+          "kelvin": 371.15
+        },
+        "result_sha256": "789b2c49fcb910ce77b134da383bbb6e6ee6405f33fb98afb572dd1d556c8452",
+        "start_ns": 1022185279516,
+        "end_ns": 1022185301717
+      }
+    },
+    {
+      "id": "test-3-3",
+      "predicted": "temperature",
+      "expected": "temperature",
+      "verified": true,
+      "receipt": {
+        "id": "test-3-3",
+        "kind": "temperature",
+        "pid": 9,
+        "input_sha256": "d90e32081c49ab612f92cd0d60c0ba33d09fb519f3b981496cac6691ba47e83c",
+        "status": "done",
+        "result": {
+          "fahrenheit": 210.2,
+          "kelvin": 372.15
+        },
+        "result_sha256": "9a0110a6a881512ee53bd2434118566269e6fe092ae7619c7f08ca0d85e1225d",
+        "start_ns": 1022185367911,
+        "end_ns": 1022185378271
+      }
+    },
+    {
+      "id": "test-3-4",
+      "predicted": "temperature",
+      "expected": "temperature",
+      "verified": true,
+      "receipt": {
+        "id": "test-3-4",
+        "kind": "temperature",
+        "pid": 9,
+        "input_sha256": "7aa9c0fa2ad45b4fc7f0b2645845fd9a43700a4df95be85e7963625da7ac715a",
+        "status": "done",
+        "result": {
+          "fahrenheit": 212.0,
+          "kelvin": 373.15
+        },
+        "result_sha256": "cd5a4296e9bfd5cfacce431fe67b66cb544d21ee515ba056bc6fdb3ed4e14e9c",
+        "start_ns": 1022185438906,
+        "end_ns": 1022185473069
+      }
+    },
+    {
+      "id": "test-4-0",
+      "predicted": "dot_product",
+      "expected": "dot_product",
+      "verified": true,
+      "receipt": {
+        "id": "test-4-0",
+        "kind": "dot_product",
+        "pid": 9,
+        "input_sha256": "82848388e31515221f1203fcf775e7565bb1de96ff389f1f71a335611581c5b6",
+        "status": "done",
+        "result": {
+          "dot": 516.0
+        },
+        "result_sha256": "4ded87786b6f21b39178f035b58c75c4f85040a46e278c93cee87be3ae21dc5e",
+        "start_ns": 1022185599228,
+        "end_ns": 1022185626404
+      }
+    },
+    {
+      "id": "test-4-1",
+      "predicted": "dot_product",
+      "expected": "dot_product",
+      "verified": true,
+      "receipt": {
+        "id": "test-4-1",
+        "kind": "dot_product",
+        "pid": 9,
+        "input_sha256": "cd074659b52ef9178bd0ec24277a8156549a75cfbfe269c896b6604a99ff5b04",
+        "status": "done",
+        "result": {
+          "dot": 521.0
+        },
+        "result_sha256": "74d736781d25e1692322144e5754a0cfb4c9fadcf503e7391511ebc02d58cb26",
+        "start_ns": 1022185914339,
+        "end_ns": 1022185970522
+      }
+    },
+    {
+      "id": "test-4-2",
+      "predicted": "dot_product",
+      "expected": "dot_product",
+      "verified": true,
+      "receipt": {
+        "id": "test-4-2",
+        "kind": "dot_product",
+        "pid": 9,
+        "input_sha256": "9a7e6a5453e2c9eba9a7707197feac32cfdb3d0c6880c8334458bdc015d35237",
+        "status": "done",
+        "result": {
+          "dot": 526.0
+        },
+        "result_sha256": "ff4a9ec02b2e4abec684ea54b3f6d3edcd73099e397c15259e42b36a70fcc535",
+        "start_ns": 1022186207151,
+        "end_ns": 1022186231182
+      }
+    },
+    {
+      "id": "test-4-3",
+      "predicted": "dot_product",
+      "expected": "dot_product",
+      "verified": true,
+      "receipt": {
+        "id": "test-4-3",
+        "kind": "dot_product",
+        "pid": 9,
+        "input_sha256": "0c34778922fa872b8cf5e5c06f45c05cfe3b2ccbb2e4ddfab97969380b54b67f",
+        "status": "done",
+        "result": {
+          "dot": 531.0
+        },
+        "result_sha256": "12dfc0b2caadf84aa2a762bff8c5d90a8f349023ed51eab5cd66facaaa67626d",
+        "start_ns": 1022186302312,
+        "end_ns": 1022186318143
+      }
+    },
+    {
+      "id": "test-4-4",
+      "predicted": "dot_product",
+      "expected": "dot_product",
+      "verified": true,
+      "receipt": {
+        "id": "test-4-4",
+        "kind": "dot_product",
+        "pid": 9,
+        "input_sha256": "f7b11a1decbe6d86c679b04c7b7574f04d40cb31e143f81d55ae048de510952a",
+        "status": "done",
+        "result": {
+          "dot": 536.0
+        },
+        "result_sha256": "7b4205636d3574d92e76bd049e9e7d724cbef2a672b56e0fb4ed968ce9be31db",
+        "start_ns": 1022186375050,
+        "end_ns": 1022186387842
+      }
+    },
+    {
+      "id": "test-5-0",
+      "predicted": "threshold",
+      "expected": "threshold",
+      "verified": true,
+      "receipt": {
+        "id": "test-5-0",
+        "kind": "threshold",
+        "pid": 9,
+        "input_sha256": "6babc3962f3802125f2615ed46c931ecb84aeaa29899f2fcfa3c962b260f5ad0",
+        "status": "done",
+        "result": {
+          "passed": true,
+          "difference": 102
+        },
+        "result_sha256": "e30af17c9ab51c08820e658fab2d6d171afdb5e62c8ecfa72c8adb7352ea3c6e",
+        "start_ns": 1022186694374,
+        "end_ns": 1022186798278
+      }
+    },
+    {
+      "id": "test-5-1",
+      "predicted": "threshold",
+      "expected": "threshold",
+      "verified": true,
+      "receipt": {
+        "id": "test-5-1",
+        "kind": "threshold",
+        "pid": 9,
+        "input_sha256": "44c9f43e33361346b09d1569287d29038302421d22b043278f217aad4ebe9469",
+        "status": "done",
+        "result": {
+          "passed": true,
+          "difference": 102
+        },
+        "result_sha256": "e30af17c9ab51c08820e658fab2d6d171afdb5e62c8ecfa72c8adb7352ea3c6e",
+        "start_ns": 1022186954192,
+        "end_ns": 1022186971830
+      }
+    },
+    {
+      "id": "test-5-2",
+      "predicted": "threshold",
+      "expected": "threshold",
+      "verified": true,
+      "receipt": {
+        "id": "test-5-2",
+        "kind": "threshold",
+        "pid": 9,
+        "input_sha256": "64c9243c6e02724e02578ac975ece7bf6947612d4f630b331cc5ff0ff814da39",
+        "status": "done",
+        "result": {
+          "passed": true,
+          "difference": 102
+        },
+        "result_sha256": "e30af17c9ab51c08820e658fab2d6d171afdb5e62c8ecfa72c8adb7352ea3c6e",
+        "start_ns": 1022187037695,
+        "end_ns": 1022187050233
+      }
+    },
+    {
+      "id": "test-5-3",
+      "predicted": "threshold",
+      "expected": "threshold",
+      "verified": true,
+      "receipt": {
+        "id": "test-5-3",
+        "kind": "threshold",
+        "pid": 9,
+        "input_sha256": "071fb1884d0e6635242582d1d11760a98632f6d588e1899e0d39baab517788eb",
+        "status": "done",
+        "result": {
+          "passed": true,
+          "difference": 106
+        },
+        "result_sha256": "664e5a9c1b453ea9643c36945ee38df26eb6a48914e19404db30bfe54bd61bae",
+        "start_ns": 1022187111091,
+        "end_ns": 1022187121973
+      }
+    },
+    {
+      "id": "test-5-4",
+      "predicted": "threshold",
+      "expected": "threshold",
+      "verified": true,
+      "receipt": {
+        "id": "test-5-4",
+        "kind": "threshold",
+        "pid": 9,
+        "input_sha256": "987daed1bdde31aa0c477380e83ce0ff32e3b1a358912dd1f4f730e3120645de",
+        "status": "done",
+        "result": {
+          "passed": true,
+          "difference": 106
+        },
+        "result_sha256": "664e5a9c1b453ea9643c36945ee38df26eb6a48914e19404db30bfe54bd61bae",
+        "start_ns": 1022187180512,
+        "end_ns": 1022187189972
+      }
+    }
+  ]
+}

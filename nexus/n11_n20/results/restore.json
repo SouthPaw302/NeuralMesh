@@ -1,0 +1,43 @@
+{
+  "heldout_total": 30,
+  "correct": 29,
+  "predictions": [
+    "arithmetic",
+    "arithmetic",
+    "arithmetic",
+    "arithmetic",
+    "arithmetic",
+    "descriptive",
+    "descriptive",
+    "descriptive",
+    "descriptive",
+    "descriptive",
+    "digest",
+    "digest",
+    null,
+    "digest",
+    "digest",
+    "temperature",
+    "temperature",
+    "temperature",
+    "temperature",
+    "temperature",
+    "dot_product",
+    "dot_product",
+    "dot_product",
+    "dot_product",
+    "dot_product",
+    "threshold",
+    "threshold",
+    "threshold",
+    "threshold",
+    "threshold"
+  ],
+  "training_examples": 48,
+  "scopes": {
+    "nexus": 10,
+    "n09_2": 1,
+    "n11_n20": 48,
+    "n11_n20_summary": 6
+  }
+}

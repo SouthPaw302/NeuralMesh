@@ -1,0 +1,74 @@
+{
+  "model": "SmolLM2-135M Q4",
+  "weight_sha256": "eb0d67c7e3b7d40f42d681b5f2eff4cef78968afe3f76c954f987dd870327a2a",
+  "load_ms": 1963.360431,
+  "rows": [
+    {
+      "kind": "arithmetic",
+      "prompt": "What is 14 + 27? Reply with only the number.",
+      "expected": "41",
+      "answer": "14 + 27 = 45",
+      "pass": false,
+      "ms": 554.0803660000001
+    },
+    {
+      "kind": "arithmetic",
+      "prompt": "What is 16 minus 9? Reply with only the number.",
+      "expected": "7",
+      "answer": "16 minus 9 is 13.",
+      "pass": false,
+      "ms": 516.0877239999991
+    },
+    {
+      "kind": "statistics",
+      "prompt": "What is the median of 3, 7, 9? Reply with only the number.",
+      "expected": "7",
+      "answer": "The median of the given numbers is 3.",
+      "pass": false,
+      "ms": 597.543721
+    },
+    {
+      "kind": "temperature",
+      "prompt": "Convert 0 Celsius to Fahrenheit. Reply with only the number.",
+      "expected": "32",
+      "answer": "0 Celsius to Fahrenheit is 100 degrees Fahrenheit.",
+      "pass": false,
+      "ms": 750.8778870000006
+    },
+    {
+      "kind": "extraction",
+      "prompt": "The ticket identifier is J84. Reply only with the identifier.",
+      "expected": "J84",
+      "answer": "J84. Thank you for the confirmation. I'm glad to have a",
+      "pass": false,
+      "ms": 1827.5666839999994
+    },
+    {
+      "kind": "classification",
+      "prompt": "Classify as positive or negative: I hate this experience. Reply with one word.",
+      "expected": "negative",
+      "answer": "I'm sorry for the confusion, but as a text-based AI, I",
+      "pass": false,
+      "ms": 976.9831959999992
+    },
+    {
+      "kind": "logic",
+      "prompt": "All kites are shapes. A red kite is a kite. Is it a shape? Reply yes or no.",
+      "expected": "yes",
+      "answer": "I'm glad I can use the word \"shape\" to describe the red kite",
+      "pass": false,
+      "ms": 844.6616320000012
+    },
+    {
+      "kind": "arithmetic",
+      "prompt": "What is 8 times 7? Reply only with the number.",
+      "expected": "56",
+      "answer": "8 times 7 is 56.",
+      "pass": false,
+      "ms": 478.32762399999956
+    }
+  ],
+  "exact": 0,
+  "total": 8,
+  "elapsed_ms": 8548.900706
+}
