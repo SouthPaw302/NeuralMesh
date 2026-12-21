@@ -27,7 +27,7 @@ jobs:
       - run: python3 -m venv /tmp/nexus-venv && /tmp/nexus-venv/bin/pip install numpy==2.3.5
       - run: /tmp/nexus-venv/bin/python nexus/integration_71_80/qualify.py --out /tmp/i80-proof
       - run: |
-          anchor=$(/tmp/nexus-venv/bin/python nexus/integration_61_70/qualify.py prepare --out /tmp/i70-source)
+          anchor=$(env -u GITHUB_RUN_ID /tmp/nexus-venv/bin/python nexus/integration_61_70/qualify.py prepare --refs nexus/integration_71_80/i70-public-refs.json --out /tmp/i70-source)
           /tmp/nexus-venv/bin/python nexus/integration_61_70/qualify.py consume --folder /tmp/i70-source --out /tmp/i70-regression --anchor "$anchor"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:

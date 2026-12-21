@@ -1,0 +1,20 @@
+[
+  {
+    "branch": "main",
+    "private": false,
+    "repo": "southpaw302/neuralmesh",
+    "sha": "a5fc44aa1441cf82878b731a4d88debd69e15ed8"
+  },
+  {
+    "branch": "main",
+    "private": false,
+    "repo": "southpaw302/godrender",
+    "sha": "dc6ad2a41100d774be558abb5ff4211170d375c2"
+  },
+  {
+    "branch": "main",
+    "private": false,
+    "repo": "southpaw302/earthobservatory",
+    "sha": "f09e364444e90585439c35931648fcd15dcc66db"
+  }
+]
