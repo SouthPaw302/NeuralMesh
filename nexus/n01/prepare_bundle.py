@@ -1,5 +1,5 @@
 """Run explicitly on an internet-connected Linux x86_64 machine, not in the restricted sandbox."""
-import argparse, hashlib, json, os, pathlib, platform, shutil, subprocess, urllib.request
+import argparse, hashlib, json, os, pathlib, platform, shutil, subprocess, urllib.request, urllib.error
 REPO='onnx-community/SmolLM2-135M-Instruct-ONNX'
 REV='b8a5c0f183b78c55955a5364f610c36668b5e681'
 WEIGHT='onnx/model_q4.onnx'
@@ -17,7 +17,14 @@ def main():
         p=model/name; p.parent.mkdir(parents=True,exist_ok=True)
         url=f'https://huggingface.co/{REPO}/resolve/{REV}/{name}'
         req=urllib.request.Request(url,headers={'User-Agent':'NEXUS-model-bundle/0.1'})
-        with urllib.request.urlopen(req,timeout=120) as src,p.open('wb') as out: shutil.copyfileobj(src,out)
+        print(f'Fetching {name}',flush=True)
+        try:
+            with urllib.request.urlopen(req,timeout=120) as src,p.open('wb') as out: shutil.copyfileobj(src,out)
+        except urllib.error.HTTPError as e:
+            if name=='generation_config.json' and e.code==404:
+                print('Optional generation configuration not present',flush=True); continue
+            raise RuntimeError(f'Failed to fetch required {name}: HTTP {e.code}') from None
+        print(f'Fetched {name}: {p.stat().st_size} bytes',flush=True)
     weight=model/WEIGHT
     if weight.stat().st_size!=SIZE or digest(weight)!=SHA: raise SystemExit('Pinned weight verification failed')
     (root/'package.json').write_text(json.dumps({'private':True,'type':'module','dependencies':{'@huggingface/transformers':'3.5.2'}},indent=2))
