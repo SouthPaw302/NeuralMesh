@@ -30,6 +30,8 @@ import {writeEvidence,verifyEvidence} from './stage25-evidence.mjs';
 import {assignProfiles,generationOptions,parseAudit,adjudicate,waveTelemetry,summary} from './mesh-chat-stage26.mjs';
 import {benchmarkCase,benchmarkScore,scorerVersion} from './stage26-benchmark.mjs';
 import {formalForRequest,formalNote,verifyFormalAnswer,checkedCandidate} from './mesh-chat-formal.mjs';
+import {arithmetic} from './fast-arithmetic.mjs';
+import {nexusAddition} from './nexus-client.mjs';
 const exec=promisify(execFile),run=process.env.GITHUB_RUN_ID,commit=process.env.GITHUB_SHA;
 const runAttempt=Number(process.env.GITHUB_RUN_ATTEMPT??1);
 const synthetic=process.env.MESH_SYNTHETIC==='true',id=synthetic?'00000000-0000-4000-8000-000000000020':process.env.MESH_REQUEST_ID;
@@ -195,6 +197,7 @@ async function runContribution(w,p,t,lease){
  }catch{failed=true;text='';}
  metrics.model_load_ms=telemetry.slice(loadIndex).reduce((n,x)=>n+x.loadMs,0);
  metrics.model_loads=telemetry.slice(loadIndex).map(({role,loadMs})=>({role,ms:loadMs}));
+ const exact=slot===p.tasks[0].id?arithmetic(p.q.message):null;if(exact){const n=await nexusAddition(p.q,exact.answer,'swarm');if(n)metrics.nexus_verified=n.verified;}
  const accepted=!!text;
  metrics.accepted=accepted;metrics.failed=failed;metrics.elapsed_ms=Date.now()-start;
  slotMetrics.push(metrics);

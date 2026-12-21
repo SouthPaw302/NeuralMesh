@@ -1,0 +1,23 @@
+name: Nexus Auth-Only Release Gate
+on:
+  push:
+    branches: [release/nexus-addition]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    if: github.ref == 'refs/heads/release/nexus-addition'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: node --check embedded/cloud-chat.mjs && node --check embedded/mesh-chat-runtime.mjs
+      - run: node --test embedded/nexus-client.test.mjs
+      - run: npm test
+      - run: node --test embedded/cloud-executive.test.mjs embedded/brain-lookup.test.mjs embedded/optimization-routing-test.mjs embedded/mesh-chat-*.test.mjs cloud/studio.test.mjs
