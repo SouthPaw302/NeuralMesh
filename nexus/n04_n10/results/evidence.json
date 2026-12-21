@@ -1,0 +1,169 @@
+{
+  "tests": 6,
+  "memory": {
+    "records": 10,
+    "lexical_top1": 0,
+    "semantic_top1": 10,
+    "queries": 10,
+    "type": "hand-curated concept vectors; synthetic alias fixture",
+    "retrieved_worker_verified": true
+  },
+  "learning": {
+    "before": 0,
+    "after": 8,
+    "held_out": 8,
+    "examples": 12,
+    "selected_worker": "descriptive"
+  },
+  "restoration": {
+    "fresh_process": true,
+    "different_directory": true,
+    "cross_conversation": false,
+    "manifest_sha256": "a1b75447d026b8c99c18430d8703b23d4e90863c1e8e7b76ff7b7228f6417e83",
+    "result": {
+      "memory_ids": [
+        "0571aa2745761e744cd2bcc9a7ccc55845b8e3c4e3a2a846f3bf0dd1785e6e6c",
+        "0727c9246c94809b9117236c89daaa197ab75a56343a9202e7c8986066ecdc75",
+        "0a1e1d2696fd86706a9cc88ab2faa7c2432dc9cabbfcc5e8e26ad1e235d43dc2",
+        "134ce6eef5af5ea5da17d209e026941130f5c8ce861905f3f4629dfbe78f6a5f",
+        "2622a1c21287775560cf73204243ce64dd9cc26206cc08889d76200bdefec1d6",
+        "6aba2b6ab39959dee4db0281495a56056016b914dd1353e5a0f47d14b41d6149",
+        "6efdd97a68274d57384cbbefc3f8dd8a334fa0fcfe332a6696f71476a2b94177",
+        "942247b64cdab5b50a869ee74e557b31038aeaaa63aaed76f7b25443db387d9f",
+        "ae026fed2535e66a11b92df099b2586c3090ee122c740002bb6934feb96c1c83",
+        "bdc43c4f9b461682a33d74a4744bc070cb2f9bdaaf3006561038ae8339691207"
+      ],
+      "retrieval": [
+        [
+          "recall",
+          "fixture-memory"
+        ],
+        [
+          "sum",
+          "fixture-math"
+        ],
+        [
+          "communication",
+          "fixture-network"
+        ],
+        [
+          "efficiency",
+          "fixture-speed"
+        ],
+        [
+          "resume",
+          "fixture-restore"
+        ],
+        [
+          "adapt",
+          "fixture-learn"
+        ],
+        [
+          "runner",
+          "fixture-worker"
+        ],
+        [
+          "digest",
+          "fixture-hash"
+        ],
+        [
+          "writing",
+          "fixture-text"
+        ],
+        [
+          "fahrenheit",
+          "fixture-temperature"
+        ]
+      ],
+      "predictions": [
+        "arithmetic",
+        "arithmetic",
+        "descriptive",
+        "descriptive",
+        "digest",
+        "digest",
+        "temperature",
+        "temperature"
+      ],
+      "examples": 12
+    }
+  },
+  "benchmarks": {
+    "retrieval": {
+      "lexical": {
+        "ms": [
+          4.130336000002899,
+          1.8938930001013432,
+          1.6203199999154094,
+          1.6265819999716769,
+          2.7500740000050428,
+          1.8415029999232502,
+          1.696713000001182
+        ],
+        "median_ms": 1.8415029999232502
+      },
+      "semantic": {
+        "ms": [
+          4.986583999993854,
+          1.9187939999483206,
+          1.8200519999709286,
+          5.306724999968537,
+          2.2268599999506478,
+          1.89993100002539,
+          2.8502830000434187
+        ],
+        "median_ms": 2.2268599999506478
+      }
+    },
+    "workers": {
+      "1": {
+        "ms": [
+          1.3025679999145723,
+          4.256021000060173,
+          1.4006159999553347
+        ],
+        "median_ms": 1.4006159999553347
+      },
+      "2": {
+        "ms": [
+          503.5719210000025,
+          483.0611590000444,
+          505.048912999996
+        ],
+        "median_ms": 503.5719210000025
+      },
+      "3": {
+        "ms": [
+          628.9276730000211,
+          583.301170000027,
+          610.6257740000274
+        ],
+        "median_ms": 610.6257740000274
+      },
+      "4": {
+        "ms": [
+          843.2535669999197,
+          548.4498920000078,
+          451.5097620000006
+        ],
+        "median_ms": 548.4498920000078
+      }
+    }
+  },
+  "cooperative": {
+    "done": 6,
+    "waves": [
+      [
+        "aggregate",
+        "stats",
+        "weighted",
+        "convert"
+      ],
+      [
+        "check",
+        "compare"
+      ]
+    ],
+    "ledger_verified": true
+  }
+}

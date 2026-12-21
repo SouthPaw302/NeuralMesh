@@ -3,6 +3,9 @@ from concurrent.futures import ProcessPoolExecutor
 from multiprocessing import get_context
 import argparse, hashlib, json, os, re, time
 from pathlib import Path
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"n04_n10"))
+from nexus_tools import WORKERS as COMPUTATIONAL_WORKERS
 LIMIT=100_000
 MAX_TASKS=64
 MAX_WORKERS=4
@@ -64,7 +67,7 @@ def tally(p):
 def digest(p):
     fieldset(p,["text"])
     return {"sha256":hashlib.sha256(text_value(p["text"]).encode()).hexdigest()}
-WORKERS={"arithmetic":arithmetic,"text_stats":text_stats,"extract_ids":extract_ids,"lexical_search":lexical_search,"tally":tally,"digest":digest}
+WORKERS={"arithmetic":arithmetic,"text_stats":text_stats,"extract_ids":extract_ids,"lexical_search":lexical_search,"tally":tally,"digest":digest,**COMPUTATIONAL_WORKERS}
 
 def validate(tasks,workers):
     if type(workers)!=int or not 1<=workers<=MAX_WORKERS: raise ValueError("workers must be 1..4")

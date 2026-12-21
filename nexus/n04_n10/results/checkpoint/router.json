@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "examples": [
+    [
+      "add integer values",
+      "arithmetic"
+    ],
+    [
+      "sum numbers in list",
+      "arithmetic"
+    ],
+    [
+      "compute total integer quantities",
+      "arithmetic"
+    ],
+    [
+      "mean median variance",
+      "descriptive"
+    ],
+    [
+      "statistics distribution mean",
+      "descriptive"
+    ],
+    [
+      "calculate median of observations",
+      "descriptive"
+    ],
+    [
+      "sha256 hash string",
+      "digest"
+    ],
+    [
+      "compute checksum bytes",
+      "digest"
+    ],
+    [
+      "digest text hash",
+      "digest"
+    ],
+    [
+      "convert celsius fahrenheit",
+      "temperature"
+    ],
+    [
+      "kelvin temperature conversion",
+      "temperature"
+    ],
+    [
+      "celsius degrees heat",
+      "temperature"
+    ]
+  ]
+}

@@ -1,0 +1,422 @@
+{
+  "elapsed_ms": 523.1363829999509,
+  "waves": [
+    [
+      "aggregate",
+      "stats",
+      "weighted",
+      "convert"
+    ],
+    [
+      "check",
+      "compare"
+    ]
+  ],
+  "counts": {
+    "done": 6,
+    "rejected": 0,
+    "blocked": 0,
+    "skipped": 0
+  },
+  "ledger": [
+    {
+      "protocol": "NEXUS/1",
+      "sequence": 1,
+      "run_id": "79a6b87fe8e647dd9459b91d2bc3fb56",
+      "message_id": "79a6b87fe8e647dd9459b91d2bc3fb56:1",
+      "type": "batch.start",
+      "sender": "operator",
+      "recipient": "coordinator",
+      "correlation_id": "79a6b87fe8e647dd9459b91d2bc3fb56",
+      "body": {
+        "plan_sha256": "3e7e5cd46e6b5cb460bc45486b12fa45d1e7c37041af9f7c8c754c0a5500d535",
+        "workers": 3
+      },
+      "previous_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "sha256": "5b965f5718c54c54bddeb8e7c2c087c391bcf1ec869a77d99804aad874965c17"
+    },
+    {
+      "protocol": "NEXUS/1",
+      "sequence": 2,
+      "run_id": "79a6b87fe8e647dd9459b91d2bc3fb56",
+      "message_id": "79a6b87fe8e647dd9459b91d2bc3fb56:2",
+      "type": "task.request",
+      "sender": "coordinator",
+      "recipient": "worker.arithmetic",
+      "correlation_id": "aggregate",
+      "body": {
+        "task": {
+          "id": "aggregate",
+          "kind": "arithmetic",
+          "payload": {
+            "values": [
+              10,
+              20,
+              30
+            ]
+          }
+        },
+        "input_sha256": "321a846fecf5b11da5fe36e3a913ad23214d3cb46f24843abd95fc7ecc162e84",
+        "dependencies": []
+      },
+      "previous_sha256": "5b965f5718c54c54bddeb8e7c2c087c391bcf1ec869a77d99804aad874965c17",
+      "sha256": "7ee60a0b90957f930b79ce30f194eb51bf687b365cde8af4a06cf3d5ae899fb3"
+    },
+    {
+      "protocol": "NEXUS/1",
+      "sequence": 3,
+      "run_id": "79a6b87fe8e647dd9459b91d2bc3fb56",
+      "message_id": "79a6b87fe8e647dd9459b91d2bc3fb56:3",
+      "type": "task.request",
+      "sender": "coordinator",
+      "recipient": "worker.descriptive",
+      "correlation_id": "stats",
+      "body": {
+        "task": {
+          "id": "stats",
+          "kind": "descriptive",
+          "payload": {
+            "values": [
+              10,
+              20,
+              30
+            ]
+          }
+        },
+        "input_sha256": "455b61cd6abe4256d5fddbd8a84e9251b0cfc537a2b5f644c08cb030274af900",
+        "dependencies": []
+      },
+      "previous_sha256": "7ee60a0b90957f930b79ce30f194eb51bf687b365cde8af4a06cf3d5ae899fb3",
+      "sha256": "d1acd12e73dbb69e5a5e2d6841d1f451b6665b7eff3d39f3ed271342a082f822"
+    },
+    {
+      "protocol": "NEXUS/1",
+      "sequence": 4,
+      "run_id": "79a6b87fe8e647dd9459b91d2bc3fb56",
+      "message_id": "79a6b87fe8e647dd9459b91d2bc3fb56:4",
+      "type": "task.request",
+      "sender": "coordinator",
+      "recipient": "worker.dot_product",
+      "correlation_id": "weighted",
+      "body": {
+        "task": {
+          "id": "weighted",
+          "kind": "dot_product",
+          "payload": {
+            "left": [
+              10,
+              20,
+              30
+            ],
+            "right": [
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        "input_sha256": "a60b71b7a7db6422fd53c8ff69ce9a16c9a3fdff84ab4a01a5291b0b2240a62b",
+        "dependencies": []
+      },
+      "previous_sha256": "d1acd12e73dbb69e5a5e2d6841d1f451b6665b7eff3d39f3ed271342a082f822",
+      "sha256": "d7815fd02257b81474921f3306bfc8ede45124732b5f8d4e16025cc965616ac0"
+    },
+    {
+      "protocol": "NEXUS/1",
+      "sequence": 5,
+      "run_id": "79a6b87fe8e647dd9459b91d2bc3fb56",
+      "message_id": "79a6b87fe8e647dd9459b91d2bc3fb56:5",
+      "type": "task.request",
+      "sender": "coordinator",
+      "recipient": "worker.temperature",
+      "correlation_id": "convert",
+      "body": {
+        "task": {
+          "id": "convert",
+          "kind": "temperature",
+          "payload": {
+            "celsius": 20
+          }
+        },
+        "input_sha256": "28e4f1b9f096e41947ae91d9be9765fa9d3cedd788a216a91e5573680def6cc3",
+        "dependencies": []
+      },
+      "previous_sha256": "d7815fd02257b81474921f3306bfc8ede45124732b5f8d4e16025cc965616ac0",
+      "sha256": "d4f3b785a996c4f1c6d53b6d9f522c1c3580002fd555a072549e60778b62392f"
+    },
+    {
+      "protocol": "NEXUS/1",
+      "sequence": 6,
+      "run_id": "79a6b87fe8e647dd9459b91d2bc3fb56",
+      "message_id": "79a6b87fe8e647dd9459b91d2bc3fb56:6",
+      "type": "task.result",
+      "sender": "worker.arithmetic",
+      "recipient": "coordinator",
+      "correlation_id": "aggregate",
+      "body": {
+        "id": "aggregate",
+        "kind": "arithmetic",
+        "pid": 100,
+        "input_sha256": "321a846fecf5b11da5fe36e3a913ad23214d3cb46f24843abd95fc7ecc162e84",
+        "status": "done",
+        "result": {
+          "sum": 60,
+          "min": 10,
+          "max": 30,
+          "count": 3
+        },
+        "result_sha256": "eac0df8cb4be160b23312021fbb10725ca98470b91744dbf2eae77ea646284f1",
+        "start_ns": 1021164299601,
+        "end_ns": 1021164431596
+      },
+      "previous_sha256": "d4f3b785a996c4f1c6d53b6d9f522c1c3580002fd555a072549e60778b62392f",
+      "sha256": "d9e9dd3625c223436571bc7770147ac75efede5efacaa4a5636774f0820fc03f"
+    },
+    {
+      "protocol": "NEXUS/1",
+      "sequence": 7,
+      "run_id": "79a6b87fe8e647dd9459b91d2bc3fb56",
+      "message_id": "79a6b87fe8e647dd9459b91d2bc3fb56:7",
+      "type": "task.result",
+      "sender": "worker.descriptive",
+      "recipient": "coordinator",
+      "correlation_id": "stats",
+      "body": {
+        "id": "stats",
+        "kind": "descriptive",
+        "pid": 100,
+        "input_sha256": "455b61cd6abe4256d5fddbd8a84e9251b0cfc537a2b5f644c08cb030274af900",
+        "status": "done",
+        "result": {
+          "mean": 20,
+          "median": 20,
+          "population_variance": 66.66666666666667,
+          "count": 3
+        },
+        "result_sha256": "b262dc15dcde525fafb9970ee323e60c808c179c46d7c3d964c0f0f610fce676",
+        "start_ns": 1021164711010,
+        "end_ns": 1021164854996
+      },
+      "previous_sha256": "d9e9dd3625c223436571bc7770147ac75efede5efacaa4a5636774f0820fc03f",
+      "sha256": "ea8463da2a17c000c92e8e31bf2d416c551787bc841863182278868b4c9b45b5"
+    },
+    {
+      "protocol": "NEXUS/1",
+      "sequence": 8,
+      "run_id": "79a6b87fe8e647dd9459b91d2bc3fb56",
+      "message_id": "79a6b87fe8e647dd9459b91d2bc3fb56:8",
+      "type": "task.result",
+      "sender": "worker.dot_product",
+      "recipient": "coordinator",
+      "correlation_id": "weighted",
+      "body": {
+        "id": "weighted",
+        "kind": "dot_product",
+        "pid": 100,
+        "input_sha256": "a60b71b7a7db6422fd53c8ff69ce9a16c9a3fdff84ab4a01a5291b0b2240a62b",
+        "status": "done",
+        "result": {
+          "dot": 140.0
+        },
+        "result_sha256": "a73f2ac8e8fc47cda44cea82a90c18a913cba6edbc26f63d7a6f5c74ec0eb2b9",
+        "start_ns": 1021164966002,
+        "end_ns": 1021165001616
+      },
+      "previous_sha256": "ea8463da2a17c000c92e8e31bf2d416c551787bc841863182278868b4c9b45b5",
+      "sha256": "5bc17258bd59dfe8f75a2c1c373b5c9d4223ae94501242b6fe6df2581c81c08f"
+    },
+    {
+      "protocol": "NEXUS/1",
+      "sequence": 9,
+      "run_id": "79a6b87fe8e647dd9459b91d2bc3fb56",
+      "message_id": "79a6b87fe8e647dd9459b91d2bc3fb56:9",
+      "type": "task.result",
+      "sender": "worker.temperature",
+      "recipient": "coordinator",
+      "correlation_id": "convert",
+      "body": {
+        "id": "convert",
+        "kind": "temperature",
+        "pid": 100,
+        "input_sha256": "28e4f1b9f096e41947ae91d9be9765fa9d3cedd788a216a91e5573680def6cc3",
+        "status": "done",
+        "result": {
+          "fahrenheit": 68.0,
+          "kelvin": 293.15
+        },
+        "result_sha256": "874e2afb65807525c99fa35c2908ba93cccc6eab2bc6dcb1ba1ca50a1e2bd3ee",
+        "start_ns": 1021165042981,
+        "end_ns": 1021165208577
+      },
+      "previous_sha256": "5bc17258bd59dfe8f75a2c1c373b5c9d4223ae94501242b6fe6df2581c81c08f",
+      "sha256": "48307511035f6f3c3ebdeb12edd98198cd9cd1b2fc81bc195eb840d8613b75fa"
+    },
+    {
+      "protocol": "NEXUS/1",
+      "sequence": 10,
+      "run_id": "79a6b87fe8e647dd9459b91d2bc3fb56",
+      "message_id": "79a6b87fe8e647dd9459b91d2bc3fb56:10",
+      "type": "task.request",
+      "sender": "coordinator",
+      "recipient": "worker.threshold",
+      "correlation_id": "check",
+      "body": {
+        "task": {
+          "id": "check",
+          "kind": "threshold",
+          "payload": {
+            "value": 20,
+            "limit": 18
+          }
+        },
+        "input_sha256": "f6b6a5458b15126bdd773391c8009f86ff34afe19cbb7e567cb0abe25fb1e775",
+        "dependencies": [
+          "stats"
+        ]
+      },
+      "previous_sha256": "48307511035f6f3c3ebdeb12edd98198cd9cd1b2fc81bc195eb840d8613b75fa",
+      "sha256": "ff7a4a22e643a0180d530343e4de412ca5e465351563016c5f46d3f7f1dbf123"
+    },
+    {
+      "protocol": "NEXUS/1",
+      "sequence": 11,
+      "run_id": "79a6b87fe8e647dd9459b91d2bc3fb56",
+      "message_id": "79a6b87fe8e647dd9459b91d2bc3fb56:11",
+      "type": "task.request",
+      "sender": "coordinator",
+      "recipient": "worker.threshold",
+      "correlation_id": "compare",
+      "body": {
+        "task": {
+          "id": "compare",
+          "kind": "threshold",
+          "payload": {
+            "value": 140.0,
+            "limit": 60
+          }
+        },
+        "input_sha256": "9b65946d3189a6628a386f5df09b9cbd19c8906bb65012f935165956f50962ba",
+        "dependencies": [
+          "aggregate",
+          "weighted"
+        ]
+      },
+      "previous_sha256": "ff7a4a22e643a0180d530343e4de412ca5e465351563016c5f46d3f7f1dbf123",
+      "sha256": "c2411ac0885505fc9d7c1656307a55c6e10132443e56ab581a5d1446ba913760"
+    },
+    {
+      "protocol": "NEXUS/1",
+      "sequence": 12,
+      "run_id": "79a6b87fe8e647dd9459b91d2bc3fb56",
+      "message_id": "79a6b87fe8e647dd9459b91d2bc3fb56:12",
+      "type": "task.result",
+      "sender": "worker.threshold",
+      "recipient": "coordinator",
+      "correlation_id": "check",
+      "body": {
+        "id": "check",
+        "kind": "threshold",
+        "pid": 105,
+        "input_sha256": "f6b6a5458b15126bdd773391c8009f86ff34afe19cbb7e567cb0abe25fb1e775",
+        "status": "done",
+        "result": {
+          "passed": true,
+          "difference": 2
+        },
+        "result_sha256": "62eec66435376236dc2581baedbf3138fc964fbb5c6a6fd45e8b3325e7a6e62d",
+        "start_ns": 1021463687724,
+        "end_ns": 1021463976588
+      },
+      "previous_sha256": "c2411ac0885505fc9d7c1656307a55c6e10132443e56ab581a5d1446ba913760",
+      "sha256": "38042465479cdbc44ec315c938c66576d8aeab4d77e4dd6de13a4876154f51dd"
+    },
+    {
+      "protocol": "NEXUS/1",
+      "sequence": 13,
+      "run_id": "79a6b87fe8e647dd9459b91d2bc3fb56",
+      "message_id": "79a6b87fe8e647dd9459b91d2bc3fb56:13",
+      "type": "task.result",
+      "sender": "worker.threshold",
+      "recipient": "coordinator",
+      "correlation_id": "compare",
+      "body": {
+        "id": "compare",
+        "kind": "threshold",
+        "pid": 105,
+        "input_sha256": "9b65946d3189a6628a386f5df09b9cbd19c8906bb65012f935165956f50962ba",
+        "status": "done",
+        "result": {
+          "passed": true,
+          "difference": 80.0
+        },
+        "result_sha256": "7dbd635bef9c4038fdac66115cc16b772663f05841939e31f5ede3935f57adc3",
+        "start_ns": 1021464223083,
+        "end_ns": 1021464265131
+      },
+      "previous_sha256": "38042465479cdbc44ec315c938c66576d8aeab4d77e4dd6de13a4876154f51dd",
+      "sha256": "ebdc3dba7d61a2870b6e6c4867bb7b13c45cb7921b548c5221b1b0d64a6dd6c5"
+    },
+    {
+      "protocol": "NEXUS/1",
+      "sequence": 14,
+      "run_id": "79a6b87fe8e647dd9459b91d2bc3fb56",
+      "message_id": "79a6b87fe8e647dd9459b91d2bc3fb56:14",
+      "type": "batch.finish",
+      "sender": "coordinator",
+      "recipient": "operator",
+      "correlation_id": "79a6b87fe8e647dd9459b91d2bc3fb56",
+      "body": {
+        "counts": {
+          "done": 6,
+          "rejected": 0,
+          "blocked": 0,
+          "skipped": 0
+        }
+      },
+      "previous_sha256": "ebdc3dba7d61a2870b6e6c4867bb7b13c45cb7921b548c5221b1b0d64a6dd6c5",
+      "sha256": "f79aca61b88ee2699a4ced3098360e128299e8bb0960b5c7445b45b4016b2aa5"
+    }
+  ],
+  "verification": {
+    "verified": true,
+    "messages": 14,
+    "terminal": {
+      "aggregate": "done",
+      "stats": "done",
+      "weighted": "done",
+      "convert": "done",
+      "check": "done",
+      "compare": "done"
+    },
+    "results": {
+      "aggregate": {
+        "sum": 60,
+        "min": 10,
+        "max": 30,
+        "count": 3
+      },
+      "stats": {
+        "mean": 20,
+        "median": 20,
+        "population_variance": 66.66666666666667,
+        "count": 3
+      },
+      "weighted": {
+        "dot": 140.0
+      },
+      "convert": {
+        "fahrenheit": 68.0,
+        "kelvin": 293.15
+      },
+      "check": {
+        "passed": true,
+        "difference": 2
+      },
+      "compare": {
+        "passed": true,
+        "difference": 80.0
+      }
+    },
+    "head_sha256": "f79aca61b88ee2699a4ced3098360e128299e8bb0960b5c7445b45b4016b2aa5"
+  }
+}
