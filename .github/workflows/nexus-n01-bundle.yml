@@ -1,0 +1,51 @@
+name: NEXUS N01 one-shot model bundle
+on:
+  push:
+    branches: [sandbox-brain]
+    paths: ['.github/workflows/nexus-n01-bundle.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: nexus-n01-bundle
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/sandbox-brain'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Prepare and verify pinned bundle
+        id: bundle
+        run: python3 nexus/n01/prepare_bundle.py nexus-model
+      - name: Execute offline qualification
+        id: qualify
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          node nexus-model/qualify.mjs | tee nexus-model/qualification.json
+      - name: Archive model and runtime
+        if: steps.bundle.outcome == 'success'
+        run: |
+          tar -czf nexus-model-linux-x64.tar.gz nexus-model
+          sha256sum nexus-model-linux-x64.tar.gz > nexus-model-linux-x64.tar.gz.sha256
+      - name: Upload portable bundle
+        if: steps.bundle.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: nexus-n01-linux-x64
+          path: |
+            nexus-model-linux-x64.tar.gz
+            nexus-model-linux-x64.tar.gz.sha256
+            nexus-model/qualification.json
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+      - name: Require genuine execution
+        if: steps.bundle.outcome == 'success'
+        run: |
+          python3 -c 'import json; r=json.load(open("nexus-model/qualification.json")); assert r["status"] == "executed", r'
