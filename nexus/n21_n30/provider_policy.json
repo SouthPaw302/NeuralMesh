@@ -1,0 +1,1 @@
+{"schema":1,"providers":{"local":{"enabled":true,"verified_kinds":["arithmetic","descriptive","digest","temperature","dot_product","threshold"]},"github":{"enabled":false,"reason":"Existing job bridge executes reviewed main only; N21 branch qualification is separate."},"openai":{"enabled":false,"reason":"Owner opted out of API provisioning; no OpenAI requests or credentials."}}}

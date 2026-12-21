@@ -1,0 +1,32 @@
+name: Nexus N21-N30 branch qualification
+on:
+  push:
+    branches: [sandbox-brain]
+    paths: ['nexus/n21_n30/**', '.github/workflows/nexus-n21-n30.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: nexus-n21-n30
+  cancel-in-progress: false
+jobs:
+  qualify:
+    if: github.ref == 'refs/heads/sandbox-brain'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - run: python3 -m venv /tmp/nexus-venv && /tmp/nexus-venv/bin/pip install numpy==2.3.5
+      - run: /tmp/nexus-venv/bin/python nexus/n21_n30/qualify.py --out /tmp/nexus-runner-evidence.json && cat /tmp/nexus-runner-evidence.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: nexus-n21-n30-runner-evidence
+          path: /tmp/nexus-runner-evidence.json
+          retention-days: 7
