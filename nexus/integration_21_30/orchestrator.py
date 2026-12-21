@@ -20,6 +20,7 @@ def sign(body,key):
     if not isinstance(key,bytes) or len(key)<32:raise ValueError('host key too short')
     return {'body':body,'mac':hmac.new(key,canonical(body),hashlib.sha256).hexdigest()}
 class Host:
+    operations=OPS
     def __init__(self,root,policy,keys,*,clock=time.time):
         self.root=Path(root).resolve();self.policy=policy;self.keys=keys;self.clock=clock
         if not self.root.is_dir():raise ValueError('existing host state root required')
@@ -39,7 +40,7 @@ class Host:
         repo=repo_id(b['repo']);require(repo==b['repo'],'noncanonical repo')
         grant=self.policy['principals'].get(b['principal'],{}).get(repo,{})
         require(b['role'] in ROLES and b['role'] in grant.get('roles',[]),'role/project denied')
-        require(b['op'] in OPS and b['op'] in grant.get('ops',[]),'operation denied')
+        require(b['op'] in self.operations and b['op'] in grant.get('ops',[]),'operation denied')
         require(isinstance(b['args'],dict),'bad args')
         # A nonce may be used once. Reserve before effects; failure/interrupt is reconciled
         # manually, never silently replayed. Durable host ledger is outside project snapshots.
