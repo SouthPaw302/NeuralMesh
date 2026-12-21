@@ -1,0 +1,71 @@
+name: Nexus I61-I70 Live Federation
+on:
+  push:
+    branches: [sandbox-brain]
+    paths: ['nexus/integration_61_70/**', '.github/workflows/nexus-integration-61-70.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: nexus-integration-61-70
+  cancel-in-progress: false
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+jobs:
+  producer:
+    if: github.ref == 'refs/heads/sandbox-brain'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    outputs:
+      anchor: ${{ steps.produce.outputs.anchor }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 -m venv /tmp/nexus-venv && /tmp/nexus-venv/bin/pip install numpy==2.3.5
+      - id: produce
+        run: |
+          anchor=$(/tmp/nexus-venv/bin/python nexus/integration_61_70/qualify.py prepare --out /tmp/i70-source)
+          echo "anchor=$anchor" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: nexus-i70-public-transfers
+          path: |
+            /tmp/i70-source/handoff.json
+            /tmp/i70-source/transfer-*.json
+            /tmp/i70-source/public-*.pem
+          if-no-files-found: error
+          retention-days: 7
+  receiver:
+    needs: producer
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: nexus-i70-public-transfers
+          path: /tmp/i70-input
+      - run: python3 -m venv /tmp/nexus-venv && /tmp/nexus-venv/bin/pip install numpy==2.3.5
+      - env:
+          ANCHOR: ${{ needs.producer.outputs.anchor }}
+        run: /tmp/nexus-venv/bin/python nexus/integration_61_70/qualify.py consume --folder /tmp/i70-input --out /tmp/i70-dest --anchor "$ANCHOR"
+      - run: /tmp/nexus-venv/bin/python nexus/integration_41_50/qualify.py prepare --out /tmp/i50-proof
+      - run: /tmp/nexus-venv/bin/python nexus/integration_51_60/qualify.py prepare --folder /tmp/i50-proof --out /tmp/i60-proof
+      - run: cp /tmp/i50-proof/evidence.json /tmp/i70-dest/i50-regression.json && cp /tmp/i60-proof/evidence.json /tmp/i70-dest/i60-regression.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: nexus-i70-received
+          path: |
+            /tmp/i70-dest/brain.zip
+            /tmp/i70-dest/evidence.json
+            /tmp/i70-dest/i50-regression.json
+            /tmp/i70-dest/i60-regression.json
+          if-no-files-found: error
+          retention-days: 7
