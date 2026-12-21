@@ -1,0 +1,541 @@
+{
+  "scope": "Recovered chat research and repository sources; registry entries include variants and families, not all distinct models, no claim all run or current upstream availability. Historical candidate identifiers require verification.",
+  "entries": [
+    {
+      "model": "Xenova/all-MiniLM-L6-v2",
+      "role": "embedding",
+      "project": "NeuralMesh",
+      "revision": "751bff37182d3f1213fa05d7196b954e230abad9",
+      "format": "q8",
+      "status": "repository-pinned",
+      "source": "embedded/verified-model-lock.json"
+    },
+    {
+      "model": "Xenova/distilbert-base-uncased-finetuned-sst-2-english",
+      "role": "sentiment",
+      "project": "NeuralMesh",
+      "revision": "0b6928efcb76139cae2c6881d49cda67fe119f42",
+      "format": "q8",
+      "status": "repository-pinned",
+      "source": "embedded/verified-model-lock.json"
+    },
+    {
+      "model": "Xenova/bert-base-NER",
+      "role": "entities",
+      "project": "NeuralMesh",
+      "revision": "8e892123e8b7c2c0c2bd1dcb598b7d244c4e53aa",
+      "format": "q8",
+      "status": "repository-pinned",
+      "source": "embedded/verified-model-lock.json"
+    },
+    {
+      "model": "onnx-community/SmolLM2-135M-Instruct-ONNX",
+      "role": "generation",
+      "project": "NeuralMesh",
+      "revision": "b8a5c0f183b78c55955a5364f610c36668b5e681",
+      "format": "q4",
+      "status": "repository-pinned",
+      "source": "embedded/verified-model-lock.json"
+    },
+    {
+      "model": "Xenova/vit-base-patch16-224",
+      "role": "vision",
+      "project": "NeuralMesh",
+      "revision": "66fef688e8dbe77dd9d5aa256353f9ad8b0ef799",
+      "format": "q8",
+      "status": "repository-pinned",
+      "source": "embedded/verified-model-lock.json"
+    },
+    {
+      "model": "onnx-community/Qwen2.5-Math-1.5B-Instruct",
+      "role": "math",
+      "project": "NeuralMesh",
+      "revision": "29b745e87b28faa666ea598ee43b4db439144be6",
+      "format": "q4",
+      "status": "repository-pinned",
+      "source": "embedded/expanded-model-lock.json"
+    },
+    {
+      "model": "onnx-community/Qwen2.5-Coder-0.5B-Instruct",
+      "role": "coding",
+      "project": "NeuralMesh",
+      "revision": "604bb1988ff789d5024d589c63cf9ae81c0c8ab5",
+      "format": "q4",
+      "status": "repository-pinned",
+      "source": "embedded/expanded-model-lock.json"
+    },
+    {
+      "model": "Xenova/distilbert-base-cased-distilled-squad",
+      "role": "reasoning",
+      "project": "NeuralMesh",
+      "revision": "bdbb0a5e9c617c3c7ea9f3cbaf2be3ad871bcd7d",
+      "format": "q8",
+      "status": "repository-pinned",
+      "source": "embedded/expanded-model-lock.json"
+    },
+    {
+      "model": "Xenova/opus-mt-es-en",
+      "role": "translation",
+      "project": "NeuralMesh",
+      "revision": "eadfd7c658a9d8929ac3b8e996b68a68e2c7d480",
+      "format": "q8",
+      "status": "repository-pinned",
+      "source": "embedded/expanded-model-lock.json"
+    },
+    {
+      "model": "Xenova/whisper-tiny.en",
+      "role": "audio",
+      "project": "NeuralMesh",
+      "revision": "79fb389fc764e7c395bd330e9531d9d32ada7049",
+      "format": "q8",
+      "status": "repository-pinned",
+      "source": "embedded/expanded-model-lock.json"
+    },
+    {
+      "model": "qwen",
+      "role": "companion",
+      "project": "Lume",
+      "status": "configured: existing",
+      "source": "config/models.json"
+    },
+    {
+      "model": "lfm2.5",
+      "role": "triage",
+      "project": "Lume",
+      "status": "configured: existing",
+      "source": "config/models.json"
+    },
+    {
+      "model": "all-MiniLM-L6-v2",
+      "role": "embedding",
+      "project": "Lume",
+      "status": "configured: existing",
+      "source": "config/models.json"
+    },
+    {
+      "model": "SmolLM2-360M-Instruct",
+      "role": "shadow",
+      "project": "Lume",
+      "status": "configured: planned_download",
+      "source": "config/models.json"
+    },
+    {
+      "model": "Qwen3-VL-2B",
+      "role": "vision",
+      "project": "Lume",
+      "status": "configured: planned_download",
+      "source": "config/models.json"
+    },
+    {
+      "model": "faster-whisper-tiny.en",
+      "role": "speechToText",
+      "project": "Lume",
+      "status": "configured: existing",
+      "source": "config/models.json"
+    },
+    {
+      "model": "piper-en_US-amy-medium",
+      "role": "textToSpeech",
+      "project": "Lume",
+      "status": "configured: existing",
+      "source": "config/models.json"
+    },
+    {
+      "model": "YAMNet",
+      "role": "audioEvents",
+      "project": "Lume",
+      "status": "configured: deferred",
+      "source": "config/models.json"
+    },
+    {
+      "model": "EmbeddingGemma",
+      "role": "retrievalNext",
+      "project": "Lume",
+      "status": "configured: benchmark",
+      "source": "config/models.json"
+    },
+    {
+      "model": "FunctionGemma",
+      "role": "toolDecision",
+      "project": "Lume",
+      "status": "configured: benchmark",
+      "source": "config/models.json"
+    },
+    {
+      "model": "Gemma-4-E2B-E4B",
+      "role": "generationOpen",
+      "project": "Lume",
+      "status": "configured: benchmark",
+      "source": "config/models.json"
+    },
+    {
+      "model": "open-jev-style",
+      "role": "typedDecision",
+      "project": "Lume",
+      "status": "configured: benchmark",
+      "source": "config/models.json"
+    },
+    {
+      "model": "Qwen3.8-27B",
+      "role": "Cortex reasoning / conversation",
+      "project": "NeuralMesh/GodRender",
+      "status": "historical candidate; First candidate, subject to verified runtime and RAM",
+      "source": "research_archive/CODEX_OPEN_WEIGHT_MULTIMODAL_HANDOFF_2026-12-06.md",
+      "upstream_lead": "https://huggingface.co/Qwen/Qwen3.8-27B"
+    },
+    {
+      "model": "Qwen3.8-27B abliterated GGUF",
+      "role": "Controlled comparison to original",
+      "project": "NeuralMesh/GodRender",
+      "status": "historical candidate; Evaluate separately; not default",
+      "source": "research_archive/CODEX_OPEN_WEIGHT_MULTIMODAL_HANDOFF_2026-12-06.md",
+      "upstream_lead": "https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF"
+    },
+    {
+      "model": "Qwen3.8 Flash-Next",
+      "role": "Sparse/distributed inference research",
+      "project": "NeuralMesh/GodRender",
+      "status": "historical candidate; Defer until measurable feasibility",
+      "source": "research_archive/CODEX_OPEN_WEIGHT_MULTIMODAL_HANDOFF_2026-12-06.md",
+      "upstream_lead": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next"
+    },
+    {
+      "model": "GLM-5.3-Flash",
+      "role": "Reasoning/coding verifier",
+      "project": "NeuralMesh/GodRender",
+      "status": "historical candidate; Defer",
+      "source": "research_archive/CODEX_OPEN_WEIGHT_MULTIMODAL_HANDOFF_2026-12-06.md",
+      "upstream_lead": "https://huggingface.co/zai-org/GLM-5.3-Flash"
+    },
+    {
+      "model": "DeepSeek V4.1 Flash 1017",
+      "role": "Scientific/math reasoning",
+      "project": "NeuralMesh/GodRender",
+      "status": "historical candidate; Defer",
+      "source": "research_archive/CODEX_OPEN_WEIGHT_MULTIMODAL_HANDOFF_2026-12-06.md",
+      "upstream_lead": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"
+    },
+    {
+      "model": "FLUX.3 Klein",
+      "role": "GodRender image/edit assets",
+      "project": "NeuralMesh/GodRender",
+      "status": "historical candidate; Experimental; verify gate and terms",
+      "source": "research_archive/CODEX_OPEN_WEIGHT_MULTIMODAL_HANDOFF_2026-12-06.md",
+      "upstream_lead": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy"
+    },
+    {
+      "model": "MOSS-Image Base",
+      "role": "GodRender/Atlas textures, illustrations",
+      "project": "NeuralMesh/GodRender",
+      "status": "historical candidate; Defer heavy CPU inference",
+      "source": "research_archive/CODEX_OPEN_WEIGHT_MULTIMODAL_HANDOFF_2026-12-06.md",
+      "upstream_lead": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-Base"
+    },
+    {
+      "model": "Qwen-Image 2.1",
+      "role": "Complex image/text layouts",
+      "project": "NeuralMesh/GodRender",
+      "status": "historical candidate; Verify research/commercial terms",
+      "source": "research_archive/CODEX_OPEN_WEIGHT_MULTIMODAL_HANDOFF_2026-12-06.md",
+      "upstream_lead": "https://huggingface.co/Qwen/Qwen-Image-2.1"
+    },
+    {
+      "model": "Wan 2.2 T2V A14B",
+      "role": "AIVideoEdit text-to-video",
+      "project": "NeuralMesh/GodRender",
+      "status": "historical candidate; Defer",
+      "source": "research_archive/CODEX_OPEN_WEIGHT_MULTIMODAL_HANDOFF_2026-12-06.md",
+      "upstream_lead": "https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B"
+    },
+    {
+      "model": "Wan 2.2 I2V A14B",
+      "role": "AIVideoEdit image-to-video",
+      "project": "NeuralMesh/GodRender",
+      "status": "historical candidate; Defer",
+      "source": "research_archive/CODEX_OPEN_WEIGHT_MULTIMODAL_HANDOFF_2026-12-06.md",
+      "upstream_lead": "https://huggingface.co/Wan-AI/Wan2.2-I2V-A14B"
+    },
+    {
+      "model": "HunyuanVideo 1.5",
+      "role": "Character/scene animation",
+      "project": "NeuralMesh/GodRender",
+      "status": "historical candidate; Defer",
+      "source": "research_archive/CODEX_OPEN_WEIGHT_MULTIMODAL_HANDOFF_2026-12-06.md",
+      "upstream_lead": "https://huggingface.co/tencent/HunyuanVideo-1.5"
+    },
+    {
+      "model": "LTX-2.5",
+      "role": "Synchronized audiovisual rendering",
+      "project": "NeuralMesh/GodRender",
+      "status": "historical candidate; Future, verify gate and terms",
+      "source": "research_archive/CODEX_OPEN_WEIGHT_MULTIMODAL_HANDOFF_2026-12-06.md",
+      "upstream_lead": "https://huggingface.co/Lightricks/LTX-2.5"
+    },
+    {
+      "model": "Wan 2.2 TI2V 5B",
+      "role": "Smaller video experiment",
+      "project": "NeuralMesh/GodRender",
+      "status": "historical candidate; Not proven practical on CPU",
+      "source": "research_archive/CODEX_OPEN_WEIGHT_MULTIMODAL_HANDOFF_2026-12-06.md",
+      "upstream_lead": "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B"
+    },
+    {
+      "model": "Whisper Large V3 Turbo",
+      "role": "Speech recognition across projects",
+      "project": "NeuralMesh/GodRender",
+      "status": "historical candidate; High utility; verify CPU quant",
+      "source": "research_archive/CODEX_OPEN_WEIGHT_MULTIMODAL_HANDOFF_2026-12-06.md",
+      "upstream_lead": "https://huggingface.co/openai/whisper-large-v3-turbo ; https://github.com/ggml-org/whisper.cpp"
+    },
+    {
+      "model": "Qwen3-TTS 12Hz 1.7B Base",
+      "role": "Narration / spoken agent",
+      "project": "NeuralMesh/GodRender",
+      "status": "historical candidate; High utility, benchmark CPU",
+      "source": "research_archive/CODEX_OPEN_WEIGHT_MULTIMODAL_HANDOFF_2026-12-06.md",
+      "upstream_lead": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base"
+    },
+    {
+      "model": "Qwen3-TTS 0.6B",
+      "role": "Lightweight/browser TTS",
+      "project": "NeuralMesh/GodRender",
+      "status": "historical candidate; Check community conversion independently",
+      "source": "research_archive/CODEX_OPEN_WEIGHT_MULTIMODAL_HANDOFF_2026-12-06.md",
+      "upstream_lead": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-0.6B-Base ; https://huggingface.co/wavekat/Qwen3-TTS-0.6B-Base-ONNX"
+    },
+    {
+      "model": "ACE-Step 1.5",
+      "role": "DJ/music ecosystem",
+      "project": "NeuralMesh/GodRender",
+      "status": "historical candidate; Experimental CPU",
+      "source": "research_archive/CODEX_OPEN_WEIGHT_MULTIMODAL_HANDOFF_2026-12-06.md",
+      "upstream_lead": "https://huggingface.co/ACE-Music/Ace-Step1.5"
+    },
+    {
+      "model": "Fish Audio S2 Pro",
+      "role": "Expressive narration",
+      "project": "NeuralMesh/GodRender",
+      "status": "historical candidate; Verify research license",
+      "source": "research_archive/CODEX_OPEN_WEIGHT_MULTIMODAL_HANDOFF_2026-12-06.md",
+      "upstream_lead": "https://huggingface.co/fishaudio/s2-pro"
+    },
+    {
+      "model": "YuE2",
+      "role": "Song generation",
+      "project": "NeuralMesh/GodRender",
+      "status": "historical candidate; Verify noncommercial restriction",
+      "source": "research_archive/CODEX_OPEN_WEIGHT_MULTIMODAL_HANDOFF_2026-12-06.md",
+      "upstream_lead": "https://huggingface.co/Comfy-Org/YuE2"
+    },
+    {
+      "model": "Qwen3.5-4B GGUF",
+      "role": "Cortex",
+      "project": "NeuralMesh",
+      "status": "existing chat runtime; not rerun here",
+      "source": "embedded/cortex-executive-lock.json"
+    },
+    {
+      "model": "NVIDIA Nemotron 3 Nano 4B Q4_K_M",
+      "role": "reasoning",
+      "project": "NeuralMesh",
+      "status": "historical chat reports Stage 16 CPU tested; scores not yet recovered",
+      "source": "December 12 conversation"
+    },
+    {
+      "model": "Phi-4 Mini 3.8B",
+      "role": "reasoning",
+      "project": "NeuralMesh",
+      "status": "historical chat reports tested; scores not yet recovered",
+      "source": "December 12 conversation"
+    },
+    {
+      "model": "Qwen3-4B Native / Legacy",
+      "role": "reasoning",
+      "project": "NeuralMesh",
+      "status": "historical chat reports tested; scores not yet recovered",
+      "source": "December 12 conversation"
+    },
+    {
+      "model": "Beat This! small ONNX",
+      "role": "beat/downbeat",
+      "project": "LibertyDJ",
+      "status": "pinned; browser partial scan observed",
+      "source": "docs/EMBEDDED_MODELS.md"
+    },
+    {
+      "model": "Beat This! ONNX full",
+      "role": "music/beat analysis",
+      "project": "GodRender",
+      "status": "pinned registry; ~83MB",
+      "source": "general/reusable/intelligence/MODEL_REGISTRY.json"
+    },
+    {
+      "model": "YAMNet TFLite",
+      "role": "audio event classification",
+      "project": "LibertyDJ",
+      "status": "configured; partial scan observed",
+      "source": "docs/EMBEDDED_MODELS.md"
+    },
+    {
+      "model": "Magenta Basic RNN",
+      "role": "phrase continuation",
+      "project": "Origo",
+      "status": "registered optional worker",
+      "source": "src/models/musicModelRegistry.ts"
+    },
+    {
+      "model": "Stable Diffusion 1.5 Q4_0 GGUF",
+      "role": "image",
+      "project": "Nexus/GodRender",
+      "status": "historical actual CPU image generation reported",
+      "source": "Dec 21 Nexus chat"
+    },
+    {
+      "model": "FLUX Klein INT4 OpenVINO",
+      "role": "image",
+      "project": "Nexus/GodRender",
+      "status": "historical actual 512x512 CPU image 278s reported",
+      "source": "Dec 21 Nexus chat"
+    },
+    {
+      "model": "SAM 2",
+      "role": "segmentation",
+      "project": "GodRender",
+      "status": "prior project research/usage; not rerun",
+      "source": "Dec 16 conversation"
+    },
+    {
+      "model": "Depth Anything V2",
+      "role": "depth",
+      "project": "GodRender",
+      "status": "prior project research/usage; not rerun",
+      "source": "Dec 16 conversation"
+    },
+    {
+      "model": "RIFE",
+      "role": "frame interpolation",
+      "project": "GodRender",
+      "status": "prior research; not rerun",
+      "source": "Dec 16 conversation"
+    },
+    {
+      "model": "TAEW2.2",
+      "role": "video VAE",
+      "project": "GodRender",
+      "status": "prior chat reports passed tiny VAE",
+      "source": "Dec 7 conversation"
+    },
+    {
+      "model": "MMAudio",
+      "role": "shot-matched audio effects",
+      "project": "GodRender",
+      "status": "prior recipe; current proof unresolved",
+      "source": "Dec 19 conversation"
+    },
+    {
+      "model": "MusicGen",
+      "role": "music generation",
+      "project": "GodRender",
+      "status": "prior research candidate",
+      "source": "Dec 21 Nexus chat"
+    },
+    {
+      "model": "Demucs",
+      "role": "stem separation",
+      "project": "Fidelis",
+      "status": "research candidate",
+      "source": "October AI technology research"
+    },
+    {
+      "model": "Basic Pitch",
+      "role": "audio to MIDI",
+      "project": "Fidelis/Origo",
+      "status": "research candidate",
+      "source": "October AI technology research"
+    },
+    {
+      "model": "DDSP",
+      "role": "timbre synthesis",
+      "project": "Fidelis",
+      "status": "research candidate",
+      "source": "October AI technology research"
+    },
+    {
+      "model": "RAVE",
+      "role": "timbre synthesis",
+      "project": "Fidelis",
+      "status": "research candidate",
+      "source": "October AI technology research"
+    },
+    {
+      "model": "BRAVE",
+      "role": "timbre transfer",
+      "project": "Fidelis",
+      "status": "historical research lead; verify exact identity",
+      "source": "October AI technology research"
+    },
+    {
+      "model": "WaveTransfer",
+      "role": "timbre transfer",
+      "project": "Fidelis",
+      "status": "historical research lead",
+      "source": "October AI technology research"
+    },
+    {
+      "model": "Qwen3 0.6B",
+      "role": "compact chat",
+      "project": "Nexus",
+      "status": "research candidate",
+      "source": "Nov 29 conversation"
+    },
+    {
+      "model": "Gemma 3 270M–1B",
+      "role": "compact instruction",
+      "project": "Nexus",
+      "status": "research candidate",
+      "source": "Nov 29 conversation"
+    },
+    {
+      "model": "LFM2 350M–1.2B",
+      "role": "compact reasoning",
+      "project": "Lume/Nexus",
+      "status": "research candidate",
+      "source": "Nov 29 conversation"
+    },
+    {
+      "model": "SmolLM2 1.7B",
+      "role": "chat",
+      "project": "Nexus",
+      "status": "research candidate",
+      "source": "Nov 29 conversation"
+    },
+    {
+      "model": "Nexus protocol neural model",
+      "role": "structured agent protocol",
+      "project": "Nexus",
+      "status": "5,200 parameters, restored trained 75.2% on original synthetic holdout",
+      "source": "I91 receipt"
+    },
+    {
+      "model": "Nexus learned router",
+      "role": "specialist routing",
+      "project": "Nexus",
+      "status": "16,614 parameters; best 18/24 fresh",
+      "source": "I91 receipt"
+    },
+    {
+      "model": "Qwen2.5-Coder 0.5B LoRA",
+      "role": "domain chat",
+      "project": "Nexus",
+      "status": "historical trained 11/20; pending fresh runner",
+      "source": "I20 artifact 17426049990"
+    },
+    {
+      "model": "SmolLM2 135M LoRA",
+      "role": "domain chat",
+      "project": "Nexus",
+      "status": "historical trained 3/20, control 4/20; pending fresh runner",
+      "source": "I20 artifact 17425649448"
+    }
+  ]
+}

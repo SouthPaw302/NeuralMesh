@@ -1,0 +1,51 @@
+name: Nexus model comparison — bounded CPU
+on:
+  push:
+    branches: [sandbox-brain]
+    paths: ['nexus/model_comparison/fresh.json']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: nexus-model-comparison
+  cancel-in-progress: false
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_DISABLE_XET: '1'
+      TOKENIZERS_PARALLELISM: 'false'
+      OMP_NUM_THREADS: '4'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Restore previously trained adapter artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 50774894725 --repo "${{ github.repository }}" --name nexus-i20-smollm2 --dir /tmp/nexus-adapters/smollm2
+          gh run download 50774894725 --repo "${{ github.repository }}" --name nexus-i20-qwen --dir /tmp/nexus-adapters/qwen
+      - name: Existing pinned training runtime
+        run: |
+          python3 -m venv /tmp/nexus-comparison
+          /tmp/nexus-comparison/bin/pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
+          /tmp/nexus-comparison/bin/pip install transformers==4.51.3 peft==0.15.2 huggingface_hub==0.30.2 safetensors==0.5.3 numpy==2.2.5
+      - name: Exact base versus restored LoRA
+        run: /tmp/nexus-comparison/bin/python nexus/model_comparison/compare.py /tmp/nexus-comparison-results /tmp/nexus-adapters
+      - name: Existing Qwen Math 1.5B ONNX specialist
+        working-directory: embedded
+        run: |
+          npm install --ignore-scripts --no-audit --no-fund
+          /tmp/nexus-comparison/bin/python expanded-models.py download --role math
+          node ../nexus/model_comparison/compare-math.mjs /tmp/nexus-comparison-results
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: nexus-model-comparison-results
+          path: /tmp/nexus-comparison-results
+          if-no-files-found: warn
+          retention-days: 30

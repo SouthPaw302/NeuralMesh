@@ -1,0 +1,14 @@
+[
+ {"id":"fresh-domain-1","group":"domain","q":"Which of Nexus and NeuralMesh is the research laboratory? Reply with one system name.","a":"Nexus"},
+ {"id":"fresh-domain-2","group":"domain","q":"Which SQLite-backed Nexus object persists verified experiences for a single project? Reply: project brain or runner.","a":"project brain"},
+ {"id":"fresh-domain-3","group":"domain","q":"Can Nexus promote a model automatically after training alone? Reply yes or no.","a":"no"},
+ {"id":"fresh-domain-4","group":"domain","q":"Are Nexus project permissions implicitly global? Reply yes or no.","a":"no"},
+ {"id":"fresh-general-1","group":"general","q":"What is 38 minus 17? Reply with only the integer.","a":"21"},
+ {"id":"fresh-general-2","group":"general","q":"What is 6 times 9? Reply with only the integer.","a":"54"},
+ {"id":"fresh-general-3","group":"general","q":"Find the job ID from this receipt: the completed job was U73. Reply with only the ID.","a":"U73"},
+ {"id":"fresh-general-4","group":"general","q":"Classify the sentence as positive or negative: I am delighted with this music. Reply with one word.","a":"positive"},
+ {"id":"fresh-general-5","group":"general","q":"All verified receipts are records. A is a verified receipt. Is A a record? Reply yes or no.","a":"yes"},
+ {"id":"fresh-general-6","group":"general","q":"What is the median of 2, 5, and 12? Reply with only the integer.","a":"5"},
+ {"id":"fresh-unknown-1","group":"unknown","q":"What is the current CPU usage of an unspecified remote computer? Reply unknown if not provided.","a":"unknown"},
+ {"id":"fresh-unknown-2","group":"unknown","q":"What exact filename did an unspecified project create yesterday? Reply unknown if not provided.","a":"unknown"}
+]

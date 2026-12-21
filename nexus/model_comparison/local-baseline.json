@@ -1,0 +1,32 @@
+{
+  "model": "SmolLM2-135M-Instruct ONNX Q4",
+  "revision": "b8a5c0f183b78c55955a5364f610c36668b5e681",
+  "weight_sha256": "eb0d67c7e3b7d40f42d681b5f2eff4cef78968afe3f76c954f987dd870327a2a",
+  "weight_bytes": 180581125,
+  "load_ms": 1664.8791999999999,
+  "comparison": "Same questions and prompt system as saved I20; different quantized checkpoint/runtime. Not an adapter rerun.",
+  "groups": {
+    "domain_holdout": {
+      "correct": 0,
+      "total": 12,
+      "ms": 9414.392763
+    },
+    "general_holdout": {
+      "correct": 0,
+      "total": 6,
+      "ms": 2008.3876599999967
+    },
+    "unknown_holdout": {
+      "correct": 0,
+      "total": 2,
+      "ms": 1524.781084000002
+    }
+  },
+  "total": {
+    "correct": 0,
+    "total": 20
+  },
+  "rss_bytes": 731656192,
+  "peak_rss_kib": 738716,
+  "remote_calls": 0
+}
