@@ -1,0 +1,61 @@
+name: Nexus I31-I40 controlled research
+on:
+  push:
+    branches: [sandbox-brain]
+    paths: ['nexus/integration_31_40/**', '.github/workflows/nexus-integration-31-40.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: nexus-integration-31-40
+  cancel-in-progress: false
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/sandbox-brain'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - run: python3 -m venv /tmp/nexus-venv && /tmp/nexus-venv/bin/pip install numpy==2.3.5
+      - run: /tmp/nexus-venv/bin/python nexus/integration_21_30/qualify.py prepare --out /tmp/i30-regression
+      - run: /tmp/nexus-venv/bin/python nexus/integration_31_40/qualify.py prepare --out /tmp/i40-proof
+      - run: cp /tmp/i30-regression/evidence.json /tmp/i40-proof/i30-regression.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: nexus-i40-research
+          path: |
+            /tmp/i40-proof/research.zip
+            /tmp/i40-proof/brain.zip
+            /tmp/i40-proof/handoff.json
+            /tmp/i40-proof/evidence.json
+            /tmp/i40-proof/i30-regression.json
+          if-no-files-found: error
+          retention-days: 7
+  consume:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: nexus-i40-research
+          path: /tmp/i40-handoff
+      - run: python3 -m venv /tmp/nexus-venv && /tmp/nexus-venv/bin/pip install numpy==2.3.5
+      - run: /tmp/nexus-venv/bin/python nexus/integration_31_40/qualify.py consume --folder /tmp/i40-handoff --out /tmp/i40-consume
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: nexus-i40-restored
+          path: /tmp/i40-consume/evidence.json
+          if-no-files-found: error
+          retention-days: 7
