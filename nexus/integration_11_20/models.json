@@ -1,0 +1,4 @@
+{
+ "smollm2":{"repo":"HuggingFaceTB/SmolLM2-135M-Instruct","revision":"1aa2c784701448c41116d0470738b551c29a99d2","sha256":"5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c","license":"apache-2.0"},
+ "qwen":{"repo":"Qwen/Qwen2.5-Coder-0.5B-Instruct","revision":"ea99d3edbfc6669b8b24cbaa6a98ec0e857f0155","sha256":"f9523886352217ded3aeeef552b381af79d568c6d49a4b9e423288cea56b0a44","license":"apache-2.0"}
+}

@@ -1,0 +1,41 @@
+name: Nexus I11-I20 language model training
+on:
+  push:
+    branches: [sandbox-brain]
+    paths: ['nexus/integration_11_20/**', '.github/workflows/nexus-integration-11-20.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: nexus-integration-11-20
+  cancel-in-progress: false
+env:
+  HF_HUB_DISABLE_TELEMETRY: '1'
+  HF_HUB_DISABLE_XET: '1'
+  TOKENIZERS_PARALLELISM: 'false'
+  OMP_NUM_THREADS: '4'
+  OPENBLAS_NUM_THREADS: '1'
+jobs:
+  train:
+    if: github.ref == 'refs/heads/sandbox-brain'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [smollm2, qwen]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 -m venv /tmp/nexus-train
+      - run: /tmp/nexus-train/bin/pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
+      - run: /tmp/nexus-train/bin/pip install transformers==4.51.3 peft==0.15.2 huggingface_hub==0.30.2 safetensors==0.5.3 numpy==2.2.5
+      - run: /tmp/nexus-train/bin/python nexus/integration_11_20/dataset.py
+      - run: /tmp/nexus-train/bin/python nexus/integration_11_20/train.py --model ${{ matrix.model }} --out /tmp/nexus-training
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: nexus-i20-${{ matrix.model }}
+          path: /tmp/nexus-training
+          if-no-files-found: error
+          retention-days: 30
