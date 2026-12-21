@@ -1,0 +1,58 @@
+# Nexus Research Lab — research session and continuity record
+**Date:** 2026-12-21 | **State:** development paused at N30.1 | **Branch:** sandbox-brain
+
+## 1. Session record: what the owner wants
+This is a technical digest of the conversation, not a verbatim transcript. Preserve this record alongside code and evidence so later agents can resume without re-deriving the design.
+
+- The owner first asked how to give NeuralMesh chat agents and specialists the same Nexus access. Decision: Nexus is a shared cognitive runtime and SDK, not an additional independent specialist.
+- Each repository should be able to instantiate its own Nexus, using the same core while retaining project-specific knowledge, models, learned weights, checkpoints and experiences. Exchange only selected verified knowledge; do not collapse project state into a single database.
+- The owner explicitly wants GitHub runners, the sandbox, local computing and Google Drive working together. NeuralMesh coordinates resource selection, job execution and model routing; Nexus retains learning and verification; Drive persists state and assets.
+- N21–N30 was implemented as a single consolidated batch on sandbox-brain. Preserve main. Owner declined paid OpenAI API provisioning for now.
+- The owner then asked about OpenClaw and harnesses that authenticate through ChatGPT, running GodRender production or specialized music/image systems on available sandbox workers, including small and medium open-weight models.
+- Research conclusion: official Codex/ChatGPT authorization is distinct from browser UI automation and separately billed platform API access. A harness may use supported OAuth for eligible tasks under the user's plan. This is not a general-purpose credential for every API, plugin, GPU or unlimited compute. N30.5 was proposed to investigate supported harness integration and specialized compute.
+- The owner asked what else could be done to models and requested a pause. We discussed training, fine-tuning, adapters, quantization, pruning, distillation, merging compatible checkpoints, embeddings, weight/activation inspection, architecture changes, synthetic data, checkpoints, format conversion, and benchmarking. Research goal: systems that can incorporate validated experiences into learned parameters, not just recall text.
+- The owner asked to preserve the conversation and technology inventory in Drive and GitHub. This document and its companion machine-readable registry establish a research log. Development remains paused; no new runtime implementation or credentials are authorized by this documentation update.
+
+## 2. Architectural direction
+Nexus is a portable, project-scoped intelligence layer. NeuralMesh is the existing orchestration and chat/specialist entry point. A project gets persistent memory, model manifests, verified experience records, learned parameters, execution capability discovery, and restore receipts. Reuse existing scheduler, GitHub bridge, local/sandbox assets and Second Brain rather than create a disconnected service.
+
+Execution lifecycle: authenticated project request -> model and backend selection -> bounded typed task or reviewed production workflow -> independently verify result -> retain provenance, artifact and checkpoint -> optionally train a candidate from verified data -> compare against untouched baseline and held-out evaluation -> explicit promotion decision. Keep private data and credentials out of public receipts and do not automatically promote a candidate or run unbounded work.
+
+GitHub is versioned source, model metadata, reviewed workflows and public synthetic qualification evidence; Drive is persistent checkpoints, weights and project artifacts; sandbox/local machines perform compatible immediate computation; runner resources provide remote execution and parallel work. A specialized GodRender production job should reuse its existing approved job interfaces, not arbitrary shell dispatch. The existing reviewed-main bridge cannot run arbitrary branch commands. OAuth research must independently qualify account, scope, supported runtime and usage limits; no exporting browser session tokens to runners.
+
+## 3. Evidence and limits as of N30
+- N20 restored at manifest SHA-256 f498df8272978298d7cf15c108d93b071169d04edcb691401e8c5933f130c2c6; 29/30 typed-description predictions, 48 training experiences, earlier 10+1 records retained. Neural embeddings: 32-dimensional trainable hashed-feature network; synthetic retrieval 28/30 untrained to 30/30 trained. Linear learned sum/Fahrenheit specialists are not general reasoning.
+- N21 baseline: pinned SmolLM2-135M Q4, 0/8 strict answers, repeated. Stronger pretrained models unavailable during qualification. No claim of general-language improvement.
+- N21–N30 sandbox: 30/30 local typed worker results, 6 separate-process matches, 24/24 learned affine specialist proposals agree with exact workers; 30 new verified project examples reviewed and trained with replay. 48/48 near-paraphrase comparisons before and after; no measured improvement on that benchmark, and corpus not independent general reasoning. Three synthetic project namespaces (NeuralMesh, GodRender, LibertyDJ), not production repo installations. Import 30, duplicate import 0; rejected unauthorized source, rehashed wrong result and bad anchor; exact restore and real Node-to-Python SDK round trip.
+- GitHub hosted runner: 30/30 local typed fixtures, 6 separate-process matches, same verified exchange bundle hash as sandbox; one workflow completed successfully. Runner did NOT restore N20 weights or exercise learned specialist models. No multi-host swarm benchmark yet.
+- Median execution in restored sandbox including SQLite: 6.940 ms local vs 216.023 ms subprocess. Hosted runner: 1.218 ms local vs 80.924 ms subprocess. Workloads are tiny; startup cost dominates, not a general inference benchmark.
+- Prior regression tests: 15/15. Drive archive upload verified against local SHA-256; no automatic bidirectional Drive sync or credentialed runner readback proved. Archive: NEXUS_N21_N30_CHECKPOINT.zip; SHA-256 ff9f8c296ed0ec7a53220819bd80c5203802c76575c049db613ea6a2a8618a75.
+- Existing live NeuralMesh chat and specialist call sites still not wired to Nexus. No OpenAI inference calls, key provisioning or OAuth harness test performed.
+- Collective reasoning superiority, autonomous model evolution, production media runs from ChatGPT sandboxes and experiments with medium weights remain research questions, not achieved outcomes.
+
+Code/evidence anchor: https://github.com/SouthPaw302/NeuralMesh/commit/a055c7bf22a0dbe61e14b3f2a3db5b213b08935b
+Runner: https://github.com/SouthPaw302/NeuralMesh/actions/runs/50759648054
+Bundle hash (synthetic verified exchange): 6d00dfb81e5f1273b42665162c9469498111a3391b528860a8e9a91a1da7ddda.
+Source files: nexus/n11_n20/README.md; nexus/n21_n30/README.md, evidence.json, model-baseline.json, runner-fixture-local.json, federation.py, sdk.mjs, qualify.py. Private checkpoints remain in the owner's existing Second Brain storage, not public Git.
+
+## 4. Technology inventory and research hypotheses
+The accompanying JSON registry records each technology, scope, status and next qualification. Candidate names do not imply completed install, availability, license clearance or benchmark results.
+
+- Execution: Python, NumPy, Node.js, Transformers.js, ONNX Runtime, SQLite, SHA-256; GitHub Actions and its existing NeuralMesh bridge; Drive checkpoint archive; local/sandbox worker processes. Runtime discovery must record RAM, CPU/GPU, storage, time, model download/cache availability and limits.
+- Authentication research: OpenClaw official OpenAI provider, Codex CLI/app-server, Sign in with ChatGPT and Codex OAuth, existing NeuralMesh project-token bridge. Paid API key path disabled by owner. Official references consulted in this chat: https://docs.openclaw.ai/providers/openai/authentication ; https://docs.openclaw.ai/providers/openai/setup ; https://learn.chatgpt.com/docs/auth?surface=cli ; https://help.openai.com/en/articles/20001545-using-codex-cloud . Recheck versions and current support before implementation.
+- Open-weight candidates: SmolLM2 (tested), Qwen, Gemma, Phi (candidate stronger model families); benchmark compatible small and medium variants with pinned revision, weight hash, quantization, model license, memory and throughput. Do not infer universal GPU access.
+- Media: GodRender, FFmpeg, Godot, Depth Anything V2, SAM2, Wan, LTX; music candidates ACE-Step and MusicGen; image candidates FLUX and Stable Diffusion (including compatible quantized variants). Existing LibertyDJ audio-analysis work (beat-this-small-wasm, YAMNet, structural embeddings), scientific computation/rendering in EarthObservatory/PossiblyEngine, customer-facing QuickFixConnect, Lume/OpenClaw research. Each repo has its own readiness and requirements; none is newly installed by this session.
+- Model research beyond inference: train small networks; fine-tune/LoRA; distill; quantize; prune; merge only compatible weights; learned embeddings; activation/weight inspection; modular architecture changes; validated synthetic data; weight checkpoint/restore; ONNX/GGUF/safetensors conversion as supported; compare reproducibly. Proprietary OpenAI weights are not accessible. No changes to third-party service weights or authentication systems are proposed.
+
+## 5. Roadmap (proposed; do not execute until owner resumes)
+N30.1 Connect hosted chat/specialists to shared SDK; authenticate and resolve project identity.
+N30.2 Automate Drive snapshots, version-aware synchronization, integrity checks and restoration.
+N30.3 Qualify stronger small/medium pretrained models against identical held-out prompts.
+N30.4 Qualify distributed execution with actually restored model weights and receipts.
+N30.5 Investigate official OAuth harness and specialized compute runtime; prove eligible auth using an owner-authorized account, inventory resources, run a tiny isolated media/model fixture; measure cost/limits. No paid API access.
+
+N31 unified resource scheduler; N32 portable project installation; N33 persistent inter-agent communication; N34 cross-project discovery/exchange; N35 specialist creation and domain learning; N36 collaborative reasoning and independent verification; N37 persistent task and recovery; N38 resource optimization; N39 federation/performance benchmarks; N40 ecosystem qualification.
+N41 bounded autonomous research; N42 hypothesis and experiment generation; N43 verified experience learning; N44 memory consolidation; N45 model adaptation; N46 reusable skill acquisition; N47 agent organization and specialization; N48 recoverable long-running project execution; N49 collective intelligence benchmarking; N50 integrated release candidate.
+
+## 6. Lab practice and handoff
+Every experiment gets a unique ID, source commit, pinned model and license, runtime and resource budget, dataset split/seeds, current baseline and candidate metrics, artifacts/hashes, failure/negative tests and disposition. Freeze a baseline before learning. No data leakage from training into held-out qualification. Treat synthetic correctness, approximate neural agreement, model inference and genuine reasoning tests as separate categories. Retain negative results. For cross-project sharing, keep explicit grants, provenance and authenticated project mapping; hashes prove integrity, not identity. Preserve stable prior checkpoints. Continue in numbered consolidated batches, not micro pushes, use sandbox-brain before any merge to main. Release and unattended learning remain explicit review decisions.

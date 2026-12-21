@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "date": "2026-12-21",
+  "project": "Nexus Research Lab",
+  "state": "paused",
+  "resume_at": "N30.1",
+  "branch": "sandbox-brain",
+  "evidence_commit": "a055c7bf22a0dbe61e14b3f2a3db5b213b08935b",
+  "workflow_run": 50759648054,
+  "checkpoint_sha256": "ff9f8c296ed0ec7a53220819bd80c5203802c76575c049db613ea6a2a8618a75",
+  "technology": [
+    {
+      "technology": "NumPy neural router and embeddings",
+      "status": "verified_bounded",
+      "scope": "N12\u2013N20 synthetic training, 32-dimensional embeddings",
+      "next_qualification": "Independent held-out tasks and calibrated abstention"
+    },
+    {
+      "technology": "Affine numeric specialists",
+      "status": "verified_bounded",
+      "scope": "N24 sum/Fahrenheit agreement 24/24",
+      "next_qualification": "Nonlinear/domain-specific tasks with separate held-out examples"
+    },
+    {
+      "technology": "Python/Node Nexus SDK",
+      "status": "verified_bounded",
+      "scope": "N23 typed fixture roundtrip",
+      "next_qualification": "Connect authenticated live chat and specialist call sites"
+    },
+    {
+      "technology": "SQLite project memory and SHA-256 exchange",
+      "status": "verified_bounded",
+      "scope": "N25\u2013N27 three synthetic brains, verified import and restore",
+      "next_qualification": "Real project installations with scoped access"
+    },
+    {
+      "technology": "GitHub Actions runner",
+      "status": "verified_bounded",
+      "scope": "N29 fixture success; not restored weights",
+      "next_qualification": "Restore model checkpoint on allowed runner and compare cross-host"
+    },
+    {
+      "technology": "Google Drive archive",
+      "status": "verified_bounded",
+      "scope": "N26 matching checkpoint SHA-256",
+      "next_qualification": "Version-aware runner restore and bidirectional synchronization"
+    },
+    {
+      "technology": "SmolLM2-135M Q4, Transformers.js and ONNX Runtime",
+      "status": "verified_bounded",
+      "scope": "N21 pinned pretrained inference 0/8 strict answers",
+      "next_qualification": "Stronger model comparison"
+    },
+    {
+      "technology": "Local sandbox and subprocess",
+      "status": "verified_bounded",
+      "scope": "N22 typed 30 tasks and 6 subprocess matches",
+      "next_qualification": "Resource inventory and larger bounded jobs"
+    },
+    {
+      "technology": "OpenClaw; Codex OAuth; Sign in with ChatGPT; Codex app-server",
+      "status": "candidate_not_qualified_in_nexus",
+      "scope": "Authorized model access and harness integration",
+      "next_qualification": "Recheck official support; owner-authorized test; no session token reuse"
+    },
+    {
+      "technology": "Qwen; Gemma; Phi",
+      "status": "candidate_not_qualified_in_nexus",
+      "scope": "Stronger small/medium open-weight LLM candidates",
+      "next_qualification": "Pin model/quantization/license; compare strict tasks and resource cost"
+    },
+    {
+      "technology": "GodRender; FFmpeg; Godot",
+      "status": "candidate_not_qualified_in_nexus",
+      "scope": "Media production and rendering",
+      "next_qualification": "Approved fixture and runtime capacity; retain outputs"
+    },
+    {
+      "technology": "Depth Anything V2; SAM2; Wan; LTX",
+      "status": "candidate_not_qualified_in_nexus",
+      "scope": "Depth, segmentation, motion and generation",
+      "next_qualification": "Pin model, test actual environment"
+    },
+    {
+      "technology": "ACE-Step; MusicGen",
+      "status": "candidate_not_qualified_in_nexus",
+      "scope": "Music generation",
+      "next_qualification": "Sound fixture with quality and runtime evidence"
+    },
+    {
+      "technology": "FLUX; Stable Diffusion",
+      "status": "candidate_not_qualified_in_nexus",
+      "scope": "Image generation",
+      "next_qualification": "Small/quantized model feasibility and license"
+    },
+    {
+      "technology": "LibertyDJ beat-this-small-wasm; YAMNet; structural embeddings",
+      "status": "candidate_not_qualified_in_nexus",
+      "scope": "Audio analysis",
+      "next_qualification": "Project-specific live analysis qualification"
+    },
+    {
+      "technology": "EarthObservatory; PossiblyEngine",
+      "status": "candidate_not_qualified_in_nexus",
+      "scope": "Scientific computation and rendering",
+      "next_qualification": "Data provenance, domain verification"
+    },
+    {
+      "technology": "QuickFixConnect; Lume/OpenClaw",
+      "status": "candidate_not_qualified_in_nexus",
+      "scope": "Project-specific specialist and agent systems",
+      "next_qualification": "Separate authorized project integration"
+    },
+    {
+      "technology": "Fine-tuning; LoRA; distillation; pruning; model merging",
+      "status": "candidate_not_qualified_in_nexus",
+      "scope": "Adaptation and size optimization",
+      "next_qualification": "Baseline, held-out metrics, reproducibility, compatibility and rollback"
+    },
+    {
+      "technology": "Weight/activation inspection; architecture modification",
+      "status": "candidate_not_qualified_in_nexus",
+      "scope": "Mechanistic research",
+      "next_qualification": "Open-weight experiments with measurable objectives"
+    },
+    {
+      "technology": "Quantization; ONNX/GGUF/safetensors conversion",
+      "status": "candidate_not_qualified_in_nexus",
+      "scope": "Portable model reduction and interchange",
+      "next_qualification": "Accuracy, memory and runtime parity"
+    },
+    {
+      "technology": "Synthetic data; verified experience learning; checkpoint replay",
+      "status": "candidate_not_qualified_in_nexus",
+      "scope": "Incremental improvement",
+      "next_qualification": "Independent datasets and regression gates"
+    },
+    {
+      "technology": "OpenAI Platform API key",
+      "status": "disabled",
+      "scope": "Owner opted out of paid API provisioning",
+      "next_qualification": "Do not enable without explicit owner decision"
+    }
+  ]
+}
