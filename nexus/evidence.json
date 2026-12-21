@@ -1,0 +1,129 @@
+{
+  "training.json": {
+    "train_sequences": 658,
+    "heldout_sequences": 110,
+    "parameters": 5200,
+    "initial": {
+      "loss": 3.5234153270721436,
+      "accuracy": 0.006993006993006993
+    },
+    "trained": {
+      "loss": 0.5227182507514954,
+      "accuracy": 0.7517482517482518
+    },
+    "seconds": 0.44121678600001246,
+    "weight_bytes": 20612,
+    "sha256": "e20741e9abea208f3be8a09117bb844ba7622dbb6a0837249e86c97916593933"
+  },
+  "batch.json": {
+    "tasks": 11,
+    "mailbox_messages": 11,
+    "workers_used": [
+      "worker-1",
+      "worker-2",
+      "worker-3"
+    ],
+    "results": [
+      [
+        1,
+        "generate",
+        "worker archive status ready action check on source",
+        "done",
+        "worker-1",
+        "then log the result"
+      ],
+      [
+        2,
+        "generate",
+        "worker research status ready action check on source",
+        "done",
+        "worker-2",
+        "then log the result"
+      ],
+      [
+        3,
+        "generate",
+        "worker review status ready action check on source",
+        "done",
+        "worker-1",
+        "then log the result"
+      ],
+      [
+        4,
+        "generate",
+        "worker math status ready action check on source",
+        "done",
+        "worker-1",
+        "then log the result"
+      ],
+      [
+        5,
+        "generate",
+        "worker writing status ready action check on source",
+        "done",
+        "worker-1",
+        "then log the result"
+      ],
+      [
+        6,
+        "generate",
+        "worker index status ready action check on source",
+        "done",
+        "worker-1",
+        "then log the result"
+      ],
+      [
+        7,
+        "generate",
+        "worker test status ready action check on source",
+        "done",
+        "worker-3",
+        "then log the result"
+      ],
+      [
+        8,
+        "generate",
+        "worker planning status ready action check on source",
+        "done",
+        "worker-2",
+        "then log the result"
+      ],
+      [
+        9,
+        "recall",
+        "scope",
+        "done",
+        "worker-1",
+        "Offline synthetic experiment; no external tools."
+      ],
+      [
+        10,
+        "recall",
+        "model",
+        "done",
+        "worker-2",
+        "Small neural next-token protocol predictor."
+      ],
+      [
+        11,
+        "recall",
+        "policy",
+        "done",
+        "worker-2",
+        "User starts finite work batches; results require review."
+      ]
+    ]
+  },
+  "restore.json": {
+    "model_sha256": "e20741e9abea208f3be8a09117bb844ba7622dbb6a0837249e86c97916593933",
+    "heldout": {
+      "loss": 0.5227182507514954,
+      "accuracy": 0.7517482517482518
+    },
+    "memory_records": 3,
+    "task_count": 11,
+    "mailbox_count": 11,
+    "running_tasks": 0
+  },
+  "archive_restore_verified": true
+}

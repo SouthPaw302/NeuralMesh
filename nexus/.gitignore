@@ -1,0 +1,4 @@
+weights.npz
+memory.sqlite
+memory.sqlite-*
+__pycache__/
