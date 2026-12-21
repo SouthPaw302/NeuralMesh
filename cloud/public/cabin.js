@@ -38,6 +38,7 @@
   }
   if (view === 'brain') window.meshGraph?.draw();
   if (view === 'chat') $('messages').scrollTop = $('messages').scrollHeight;
+  document.dispatchEvent(new CustomEvent('nexus:view',{detail:view}));
   if (focus) views.find(section => !section.hidden)?.querySelector('h1')?.focus();
  }
 
@@ -99,6 +100,7 @@
  }
 
  function reset() {
+  document.dispatchEvent(new CustomEvent('nexus:reset'));
   events = [];
   paused = false;
   projectRequest++;

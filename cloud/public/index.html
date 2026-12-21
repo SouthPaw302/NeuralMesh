@@ -6,9 +6,11 @@
   <meta name="color-scheme" content="dark">
   <title>NeuralMesh</title>
   <link rel="stylesheet" href="/cyber.css">
+  <link rel="stylesheet" href="/nexus-workspaces.css">
   <script src="/cabin.js" defer></script>
   <script src="/brain-graph.js" defer></script>
   <script src="/studio.js" defer></script>
+  <script type="module" src="/nexus-workspaces.mjs"></script>
   <script type="module" src="/browser-client.mjs"></script>
 </head>
 <body>
@@ -57,10 +59,15 @@
             </details>
             <details open>
               <summary>Projects</summary>
-              <a class="nav-item aqua" href="https://github.com/SouthPaw302/Lume" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">◈</span> Lume <span class="outbound" aria-hidden="true">↗</span></a>
-              <a class="nav-item violet" href="https://github.com/SouthPaw302/Libertas0" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">◈</span> Libertas <span class="outbound" aria-hidden="true">↗</span></a>
-              <a class="nav-item amber" href="https://github.com/SouthPaw302/GodRender" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">◈</span> GodRender <span class="outbound" aria-hidden="true">↗</span></a>
-              <a class="nav-item" href="https://github.com/SouthPaw302/NeuralMesh" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">◈</span> NeuralMesh source <span class="outbound" aria-hidden="true">↗</span></a>
+              <button class="nav-item" type="button" data-view-target="projects">All workspaces</button>
+              <button class="nav-item" type="button" data-view-target="godrender">GodRender <span class="nav-tag">Media</span></button>
+              <button class="nav-item" type="button" data-view-target="libertydj">LibertyDJ <span class="nav-tag">Mix</span></button>
+              <button class="nav-item" type="button" data-view-target="origo">Origo <span class="nav-tag">Music</span></button>
+              <button class="nav-item" type="button" data-view-target="earth">PlanetaryOverwatch</button>
+              <button class="nav-item" type="button" data-view-target="possibly">PossiblyEngine</button>
+              <button class="nav-item" type="button" data-view-target="alchul">Alchul</button>
+              <button class="nav-item" type="button" data-view-target="lume">Lume</button>
+              <button class="nav-item" type="button" data-view-target="nexus">Nexus Lab</button>
             </details>
             <button id="lock" class="nav-item" type="button"><span aria-hidden="true">◇</span> Lock session</button>
           </div>
@@ -70,6 +77,7 @@
           <section id="view-chat" data-view="chat" class="view chat-view" aria-labelledby="chat-title">
             <div class="view-heading"><div><p class="eyebrow">Conversation</p><h1 id="chat-title" tabindex="-1">Chat with NeuralMesh</h1></div><span class="live-strip" id="livePhase" role="status">Ready</span></div>
             <div id="messages" class="messages" aria-label="Conversation" role="log"></div>
+            <div class="welcome" id="meshWelcome"><span class="welcome-mark" aria-hidden="true">✧</span><h2>What are we working on?</h2><p>Ask a question, explore a project, or choose a specialist.</p><button type="button" data-view-target="projects">Explore workspaces →</button></div>
             <div class="suggestions" aria-label="Example prompts">
               <button type="button" data-example="Explain what a neural network is in simple terms.">Ask a question</button>
               <button type="button" data-example="What is 18 times 24?">Solve math</button>
@@ -91,6 +99,43 @@
               <div class="prompt-row"><textarea id="prompt" rows="2" maxlength="2000" placeholder="Ask NeuralMesh"></textarea><button id="send" class="primary" type="button">Send <span aria-hidden="true">↗</span></button></div>
               <div class="row"><small id="progress" role="status">Ready</small><div class="steps" aria-hidden="true"><span id="s0"></span><span id="s1"></span><span id="s2"></span><span id="s3"></span></div></div>
             </div>
+          </section>
+
+          <section id="view-projects" data-view="projects" class="view" hidden aria-labelledby="projects-title">
+            <div class="view-heading"><div><h1 id="projects-title" tabindex="-1">Your workspaces</h1><p class="workspace-subtitle">Create, research and operate from one place.</p></div></div>
+            <div id="projectTiles" class="project-tiles"></div>
+          </section>
+          <section id="view-godrender" data-view="godrender" class="view project-view" hidden aria-labelledby="godrender-title">
+            <div class="view-heading"><div><button type="button" class="back-link" data-view-target="projects">← All workspaces</button><h1 id="godrender-title" tabindex="-1">GodRender</h1><p class="workspace-subtitle">Create and direct media</p></div></div>
+            <div id="godrender-surface" class="project-surface"></div>
+          </section>
+          <section id="view-libertydj" data-view="libertydj" class="view project-view" hidden aria-labelledby="libertydj-title">
+            <div class="view-heading"><div><button type="button" class="back-link" data-view-target="projects">← All workspaces</button><h1 id="libertydj-title" tabindex="-1">LibertyDJ</h1><p class="workspace-subtitle">Mix and prepare music</p></div></div>
+            <div id="libertydj-surface" class="project-surface"></div>
+          </section>
+          <section id="view-origo" data-view="origo" class="view project-view" hidden aria-labelledby="origo-title">
+            <div class="view-heading"><div><button type="button" class="back-link" data-view-target="projects">← All workspaces</button><h1 id="origo-title" tabindex="-1">Origo</h1><p class="workspace-subtitle">Compose and experiment with sound</p></div></div>
+            <div id="origo-surface" class="project-surface"></div>
+          </section>
+          <section id="view-earth" data-view="earth" class="view project-view" hidden aria-labelledby="earth-title">
+            <div class="view-heading"><div><button type="button" class="back-link" data-view-target="projects">← All workspaces</button><h1 id="earth-title" tabindex="-1">PlanetaryOverwatch</h1><p class="workspace-subtitle">Explore Earth and weather</p></div></div>
+            <div id="earth-surface" class="project-surface"></div>
+          </section>
+          <section id="view-possibly" data-view="possibly" class="view project-view" hidden aria-labelledby="possibly-title">
+            <div class="view-heading"><div><button type="button" class="back-link" data-view-target="projects">← All workspaces</button><h1 id="possibly-title" tabindex="-1">PossiblyEngine</h1><p class="workspace-subtitle">Investigate mathematics and simulation</p></div></div>
+            <div id="possibly-surface" class="project-surface"></div>
+          </section>
+          <section id="view-alchul" data-view="alchul" class="view project-view" hidden aria-labelledby="alchul-title">
+            <div class="view-heading"><div><button type="button" class="back-link" data-view-target="projects">← All workspaces</button><h1 id="alchul-title" tabindex="-1">Alchul</h1><p class="workspace-subtitle">Explore the fictional universe</p></div></div>
+            <div id="alchul-surface" class="project-surface"></div>
+          </section>
+          <section id="view-lume" data-view="lume" class="view project-view" hidden aria-labelledby="lume-title">
+            <div class="view-heading"><div><button type="button" class="back-link" data-view-target="projects">← All workspaces</button><h1 id="lume-title" tabindex="-1">Lume</h1><p class="workspace-subtitle">Develop and review autonomous agents</p></div></div>
+            <div id="lume-surface" class="project-surface"></div>
+          </section>
+          <section id="view-nexus" data-view="nexus" class="view project-view" hidden aria-labelledby="nexus-title">
+            <div class="view-heading"><div><button type="button" class="back-link" data-view-target="projects">← All workspaces</button><h1 id="nexus-title" tabindex="-1">Nexus Lab</h1><p class="workspace-subtitle">Evaluate models and research</p></div></div>
+            <div id="nexus-surface" class="project-surface"></div>
           </section>
 
           <section id="view-brain" data-view="brain" class="view" hidden aria-labelledby="brain-title">
@@ -229,6 +274,12 @@
             </details>
             <div id="toolResult" class="result-text" role="status" hidden></div>
           </section>
+          <form id="ecosystemDock" class="ecosystem-dock" hidden aria-label="Persistent NeuralMesh conversation">
+            <div class="dock-heading"><strong>NeuralMesh</strong><button type="button" data-view-target="chat">Open conversation ↑</button></div>
+            <label for="dockPrompt" class="sr-only">Message NeuralMesh</label>
+            <div class="prompt-row"><input id="dockPrompt" maxlength="2000" placeholder="Ask about this workspace"><button class="primary" type="submit">Continue in chat</button></div>
+            <small id="dockStatus" role="status">Your current conversation stays open.</small>
+          </form>
         </div>
 
         <aside id="monitor" class="panel monitor" aria-label="Inspector and live feed">
