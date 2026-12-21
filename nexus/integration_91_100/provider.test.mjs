@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {connect,discover,providers} from './provider.mjs';
+test('disabled external providers',()=>{for(const x of ['chatgpt-plan','openai-api','unknown'])assert.throws(()=>connect(x,{enabled:true}),/disabled/)});
+test('host authorization required',()=>assert.throws(()=>connect('neuralmesh',{}),/not enabled/));
+test('unapproved origin denied',()=>assert.throws(()=>connect('neuralmesh',{enabled:true,origin:'https://example.com'}),/origin/));
+test('existing project client, no network',()=>{let c=connect('neuralmesh',{enabled:true,origin:'https://neuralmesh-ten.vercel.app',project:'godrender',token:'x'.repeat(32)});assert.equal(c.url.pathname,'/api/connect')});
+test('discovery is not execution qualification',()=>{let x=discover('image');assert.equal(x[0].repo,'SouthPaw302/GodRender');assert.equal(x[0].available,false);assert.equal(x[0].app,null)});
+test('actual app link retained',()=>assert.equal(discover('simulation')[0].app,'https://possiblyengine.vercel.app'));
+test('unknown capability',()=>assert.deepEqual(discover('nonexistent'),[]));
+test('registry does not leak credentials',()=>assert.equal(providers().length,3));

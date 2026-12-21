@@ -1,0 +1,164 @@
+[
+  {
+    "name": "NeuralMesh",
+    "repo": "SouthPaw302/NeuralMesh",
+    "homepage": "https://neuralmesh-ten.vercel.app",
+    "branch": "main",
+    "readable": true,
+    "sha": "a5fc44aa1441cf82878b731a4d88debd69e15ed8",
+    "truncated": false,
+    "paths": [
+      "cloud/lib/project-connect.test.mjs",
+      "cloud/vercel.json",
+      "sdk/neuralmesh.mjs",
+      "sdk/neuralmesh.py",
+      "sdk/neuralmesh.test.mjs",
+      "sdk/test_neuralmesh.py",
+      "vercel.json"
+    ],
+    "capabilities": [
+      "conversation",
+      "swarm"
+    ],
+    "live_verified": false,
+    "connection": "repository-evidence"
+  },
+  {
+    "name": "GodRender",
+    "repo": "SouthPaw302/GodRender",
+    "homepage": null,
+    "branch": "main",
+    "readable": true,
+    "sha": "dc6ad2a41100d774be558abb5ff4211170d375c2",
+    "truncated": false,
+    "paths": [
+      "docs/NEURALMESH_REUSE.md"
+    ],
+    "capabilities": [
+      "image",
+      "voice",
+      "video",
+      "product-render"
+    ],
+    "live_verified": false,
+    "connection": "repository-evidence"
+  },
+  {
+    "name": "LibertyDJ",
+    "repo": "SouthPaw302/LibertyDJ",
+    "homepage": "https://liberty-dj.vercel.app",
+    "branch": "main",
+    "readable": true,
+    "sha": "844aa49432c5480a05d39359cf3c5faaa5f29c67",
+    "truncated": false,
+    "paths": [
+      "vercel.json"
+    ],
+    "capabilities": [
+      "dj",
+      "music"
+    ],
+    "live_verified": false,
+    "connection": "not-verified"
+  },
+  {
+    "name": "EarthObservatory",
+    "repo": "SouthPaw302/EarthObservatory",
+    "homepage": null,
+    "branch": "main",
+    "readable": true,
+    "sha": "f09e364444e90585439c35931648fcd15dcc66db",
+    "truncated": false,
+    "paths": [
+      ".github/workflows/neuralmesh-project-check.yml",
+      "docs/NEURALMESH.md",
+      "netlify.toml",
+      "scripts/check_neuralmesh.py",
+      "tests/test_neuralmesh_check.py",
+      "vendor/neuralmesh/README.md",
+      "vendor/neuralmesh/neuralmesh.py"
+    ],
+    "capabilities": [
+      "weather",
+      "climate"
+    ],
+    "live_verified": false,
+    "connection": "repository-evidence"
+  },
+  {
+    "name": "PossiblyEngine",
+    "repo": "SouthPaw302/PossiblyEngine",
+    "homepage": "https://possiblyengine.vercel.app",
+    "branch": "main",
+    "readable": true,
+    "sha": "e2a3d766ddd12b5a642504c4fa6406f8c7109dfa",
+    "truncated": false,
+    "paths": [
+      "vercel.json"
+    ],
+    "capabilities": [
+      "mathematics",
+      "simulation"
+    ],
+    "live_verified": false,
+    "connection": "not-verified"
+  },
+  {
+    "name": "Lume",
+    "repo": "SouthPaw302/Lume",
+    "homepage": null,
+    "branch": "main",
+    "readable": true,
+    "sha": "c3adbb189f4a0b328fde029aa96daf916d782657",
+    "truncated": false,
+    "paths": [],
+    "capabilities": [
+      "agents"
+    ],
+    "live_verified": false,
+    "connection": "not-verified"
+  },
+  {
+    "name": "Alchul",
+    "repo": "SouthPaw302/Alchul",
+    "homepage": null,
+    "branch": "main",
+    "readable": true,
+    "sha": "b2971c2156b388f6762dadbcd68ba0e57a6febc3",
+    "truncated": false,
+    "paths": [
+      "vercel.json"
+    ],
+    "capabilities": [
+      "fiction"
+    ],
+    "live_verified": false,
+    "connection": "not-verified"
+  },
+  {
+    "name": "QuickFiX2.0",
+    "repo": "SouthPaw302/QuickFiX2.0",
+    "homepage": null,
+    "branch": "main",
+    "readable": true,
+    "sha": "6fbf7dca7c2ccf1ed547fb392830af72f04870ce",
+    "truncated": false,
+    "paths": [
+      "netlify.toml"
+    ],
+    "capabilities": [
+      "technical-support"
+    ],
+    "live_verified": false,
+    "connection": "not-verified"
+  },
+  {
+    "name": "Oringo",
+    "readable": false,
+    "capabilities": [
+      "music"
+    ],
+    "live_verified": false,
+    "connection": "not-verified"
+  }
+]

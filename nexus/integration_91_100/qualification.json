@@ -1,0 +1,164 @@
+{
+  "language": {
+    "qwen": {
+      "parameters": 494032768,
+      "source": {
+        "license": "apache-2.0",
+        "repo": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+        "revision": "ea99d3edbfc6669b8b24cbaa6a98ec0e857f0155",
+        "sha256": "f9523886352217ded3aeeef552b381af79d568c6d49a4b9e423288cea56b0a44"
+      },
+      "scores": {
+        "baseline": {
+          "domain_holdout": {
+            "correct": 0,
+            "total": 12
+          },
+          "general_holdout": {
+            "correct": 1,
+            "total": 6
+          },
+          "unknown_holdout": {
+            "correct": 0,
+            "total": 2
+          }
+        },
+        "control": {
+          "domain_holdout": {
+            "correct": 0,
+            "total": 12
+          },
+          "general_holdout": {
+            "correct": 5,
+            "total": 6
+          },
+          "unknown_holdout": {
+            "correct": 0,
+            "total": 2
+          }
+        },
+        "candidate": {
+          "domain_holdout": {
+            "correct": 4,
+            "total": 12
+          },
+          "general_holdout": {
+            "correct": 6,
+            "total": 6
+          },
+          "unknown_holdout": {
+            "correct": 1,
+            "total": 2
+          }
+        }
+      },
+      "adapter_sha256": "08c58c2701b86215df51ab4059fbfcbf7ea353dbefc30377724bd64d4bd2c91b",
+      "evidence": "recount of saved scored generations, no new inference",
+      "promoted": false
+    },
+    "smollm2": {
+      "parameters": 134515008,
+      "source": {
+        "license": "apache-2.0",
+        "repo": "HuggingFaceTB/SmolLM2-135M-Instruct",
+        "revision": "1aa2c784701448c41116d0470738b551c29a99d2",
+        "sha256": "5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c"
+      },
+      "scores": {
+        "baseline": {
+          "domain_holdout": {
+            "correct": 0,
+            "total": 12
+          },
+          "general_holdout": {
+            "correct": 0,
+            "total": 6
+          },
+          "unknown_holdout": {
+            "correct": 0,
+            "total": 2
+          }
+        },
+        "control": {
+          "domain_holdout": {
+            "correct": 0,
+            "total": 12
+          },
+          "general_holdout": {
+            "correct": 4,
+            "total": 6
+          },
+          "unknown_holdout": {
+            "correct": 0,
+            "total": 2
+          }
+        },
+        "candidate": {
+          "domain_holdout": {
+            "correct": 1,
+            "total": 12
+          },
+          "general_holdout": {
+            "correct": 2,
+            "total": 6
+          },
+          "unknown_holdout": {
+            "correct": 0,
+            "total": 2
+          }
+        }
+      },
+      "adapter_sha256": "499a7148cf4940208c2013cd2da586241e6564b08f01673f5577db75a68ee29d",
+      "evidence": "recount of saved scored generations, no new inference",
+      "promoted": false
+    }
+  },
+  "router_count": 14,
+  "router_max_fresh": 18,
+  "fresh_total": 24,
+  "retention_total": 30,
+  "new_training": {
+    "control": {
+      "fresh": 15,
+      "retention": 29
+    },
+    "candidate": {
+      "fresh": 15,
+      "retention": 29
+    },
+    "baseline": {
+      "fresh": 14,
+      "retention": 29
+    }
+  },
+  "early_protocol": {
+    "parameters": 5200,
+    "heldout_sequences": 110,
+    "recorded_untrained": {
+      "loss": 3.5234153270721436,
+      "accuracy": 0.006993006993006993
+    },
+    "restored_trained": {
+      "loss": 0.5227182507514954,
+      "accuracy": 0.7517482517482518
+    },
+    "sha256": "e20741e9abea208f3be8a09117bb844ba7622dbb6a0837249e86c97916593933",
+    "scope": "original synthetic protocol heldout, not new general language inference"
+  },
+  "typed_tasks": {
+    "verified": 24,
+    "total": 24,
+    "ms": 0.9904519999963668
+  },
+  "promoted": false,
+  "eligible": false,
+  "provider_tests": 8,
+  "prior_client_checks": 4,
+  "prior_gateway_checks": 21,
+  "runner_dispatches": 0,
+  "limitations": [
+    "LoRA bases and training stack unavailable locally",
+    "unsupported NPZ formats require their original evaluator",
+    "no remote credentialed project execution"
+  ]
+}
