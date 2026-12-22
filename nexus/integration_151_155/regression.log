@@ -1,0 +1,28 @@
+✔ separate hashed project credentials and isolated opaque IDs (6.148466ms)
+✔ standalone keys preserve legacy entries and reject credential overlap (1.518434ms)
+✔ only stateless inference allowed; owner features cannot be injected (1.401023ms)
+✔ project endpoint submits encrypted scoped requests and rejects cross-project polls (26.256084ms)
+✔ private roundtrip and authenticated request ID (4.694035ms)
+✔ owner authorization and bounds (1.833566ms)
+✔ read a single valid artifact and reject unexpected entry names (0.552415ms)
+✔ Second Brain explicit mode and feedback exclusion (0.418751ms)
+✔ existing owner token required; disabled by default; no POST or arbitrary operations (3.541652ms)
+✔ read-only response validated and private metadata dropped (2.768375ms)
+﹣ actual native gateway through NeuralMesh owner endpoint (0.216642ms) # SKIP
+✔ operator panel refresh is explicit and lock discards in-flight response (17.306981ms)
+✔ the chat displays completed parts and labels the result partial (12.153119ms)
+✔ new chat clears both the conversation and its attached document (6.469246ms)
+✔ the browser shows recovered contributions, direct citations and evidence fallback (19.530847ms)
+✔ execution selector exposes explicit routes and local-only never dispatches unsupported chat (4.708059ms)
+✔ default disabled and no consent/external project never invokes (2.059694ms)
+✔ typed request contains no chat history or user credentials (1.843499ms)
+✔ failure and disagreement are non-authoritative (0.704544ms)
+✔ invalid origins, roles and credentials rejected (0.888803ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 434.937885

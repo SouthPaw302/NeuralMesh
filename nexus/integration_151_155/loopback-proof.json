@@ -1,0 +1,33 @@
+{
+  "native_gateway_checks": [
+    "actual vault model via native signed gateway",
+    "other repository sees only own state",
+    "cross-project denied",
+    "specialist not owner read role",
+    "invalid key",
+    "caller vault override denied",
+    "existing gateway capabilities",
+    "ungranted training action"
+  ],
+  "node_test_output": "\u2714 existing owner token required; disabled by default; no POST or arbitrary operations (1.665754ms)\n\u2714 read-only response validated and private metadata dropped (1.592312ms)\n\u2714 actual native gateway through NeuralMesh owner endpoint (46.459084ms)\n\u2714 operator panel refresh is explicit and lock discards in-flight response (11.831501ms)\n\u2714 default disabled and no consent/external project never invokes (1.456555ms)\n\u2714 typed request contains no chat history or user credentials (1.514174ms)\n\u2714 failure and disagreement are non-authoritative (0.517935ms)\n\u2714 invalid origins, roles and credentials rejected (1.54676ms)\n\u2139 tests 8\n\u2139 suites 0\n\u2139 pass 8\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 236.063567\n",
+  "actual_native_vault": {
+    "jobs": {},
+    "model_count": 1,
+    "models": [
+      {
+        "activation": "review-only",
+        "anchor": "15b7917c9f77bfc64f1f009dc94946cb153c3d4619407bcd719d40a15360ea6e",
+        "backend": "language-adapter",
+        "integrity": true,
+        "source": "nexus-native-runner"
+      }
+    ],
+    "openai_enabled": false,
+    "project": "nexus-model-vault",
+    "schema": "NEXUS/RESEARCH-STATUS/1",
+    "training_enabled_via_gateway": false,
+    "truncated": false
+  },
+  "scope": "loopback real Nexus host and NeuralMesh API module; no live deployed host or production credentials",
+  "main_merge": false
+}
