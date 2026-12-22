@@ -226,7 +226,27 @@ async function connect(event) {
  }
 }
 
+async function refreshNexus() {
+ const current=session, proofToken=token;
+ if (!proofToken) return;
+ const button=$('nexusRefresh'), status=$('nexusStatus'), list=$('nexusModelList');
+ button.disabled=true;status.textContent='Checking Nexus…';list.replaceChildren();
+ try {
+  const response=await fetch('/api/nexus',{headers:{Authorization:'Bearer '+proofToken},cache:'no-store'});
+  const value=await response.json();
+  if(current!==session||token!==proofToken)return;
+  if(!response.ok)throw Error('Nexus unavailable');
+  if(value.state==='disabled'){status.textContent='Nexus connection disabled';return;}
+  if(value.state!=='connected'||!value.research)throw Error('Unconfirmed Nexus state');
+  const r=value.research,j=r.jobs;
+  status.textContent=`Nexus connected · ${r.model_count} model records · ${j.done??0} completed · ${j.running??0} running · ${j.queued??0} queued`;
+  for(const m of r.models){const item=document.createElement('li');item.textContent=`${m.backend} · ${m.integrity?'integrity verified':'integrity unavailable'} · review only`;list.append(item);}
+ } catch {
+  if(current===session&&token===proofToken)status.textContent='Nexus unavailable or not authorized';
+ } finally {if(current===session&&token===proofToken)button.disabled=false;}
+}
 function lock() {
+ $('nexusStatus').textContent='Not checked';$('nexusModelList').replaceChildren();$('nexusRefresh').disabled=false;
  session++;
  token='';
  busy=false;
@@ -784,6 +804,7 @@ function form(id, handler) {
 $('unlock').onclick=connect;
 $('loginForm').onsubmit=connect;
 $('lock').onclick=lock;
+$('nexusRefresh').onclick=refreshNexus;
 $('new').onclick=newChat;
 $('remember').onchange=save;
 $('recheckConnection').onclick=checkConnection;
@@ -855,3 +876,4 @@ document.querySelectorAll('[data-example]').forEach(button=>{button.onclick=()=>
 $('prompt').addEventListener('keydown',event=>{
  if (event.key==='Enter'&&!event.shiftKey&&!event.isComposing) {event.preventDefault();$('send').click();}
 });
+

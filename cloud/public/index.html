@@ -136,6 +136,7 @@
           <section id="view-research" data-view="research" class="view" hidden aria-labelledby="research-title">
             <div class="view-heading"><div><p class="eyebrow violet">Evidence and runs</p><h1 id="research-title" tabindex="-1">Research</h1></div></div>
             <div class="tool-grid">
+              <section class="tool-card"><h2>Nexus laboratory</h2><p>Read the connected research laboratory status and model catalog. Training stays inside Nexus.</p><button id="nexusRefresh" type="button">Refresh Nexus status</button><p id="nexusStatus" class="notice" role="status">Not checked</p><ul id="nexusModelList" class="research-results"></ul></section>
               <section class="tool-card violet"><h2>Distributed benchmark</h2><p>Run the existing 20-worker experiment with its fixed public fixtures.</p><button id="researchRun" type="button">Run benchmark</button><button id="meshPilotRun" type="button">Run Stage 24 mesh pilot</button><p class="notice">Pilot: measured runner resources, lease recovery and ONNX partitioning through public synthetic fixtures.</p><p id="researchState" class="notice" role="status">Ready to submit</p><a id="researchLink" target="_blank" rel="noopener noreferrer" hidden>Open benchmark run ↗</a></section>
               <section class="tool-card aqua"><h2>NASA fact sheet</h2><p>Look up a measurement with its source and snapshot date.</p>
                 <form id="scienceForm" class="tool-form">
@@ -251,3 +252,4 @@
   </main>
 </body>
 </html>
+

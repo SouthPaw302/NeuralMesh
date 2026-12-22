@@ -1,0 +1,9 @@
+# Nexus native research extension release candidate
+
+This selective extension adds owner-authenticated read-only lab status to the existing Research panel. Default disabled: NEXUS_REMOTE_ENABLED must equal 1 and the host must explicitly grant research-status. Existing chat/specialist/swarm hooks and the existing owner/project auth remain authoritative. Research runtime and training remain on Nexus-owned sandbox/approved compute; no weights or arbitrary job execution on NeuralMesh. A long-lived authorized Nexus HTTPS gateway is not yet provisioned. GitHub Actions provides finite research compute only.
+
+## Qualification
+Local native gateway plus actual recovered adapter catalog passed signed loopback owner status, cross-project deny, role deny, invalid key, caller vault override deny, existing capability route and ungranted training deny. Node owner endpoint and UI session-lock tests plus prior chat/protocol/project-connect tests passed locally. Release branch hosted regression is a separate gate. No production deployment check or visual browser result is asserted.
+
+## Deployment and rollback
+Review the exact main-to-release diff; preserve original main SHA a5fc44aa1441cf82878b731a4d88debd69e15ed8. Merge only after hosted gate and owner review. Keep feature disabled and validate existing production chat/Project Connect. Provision a long-lived Nexus-owned host running the research-side ResearchHost (research branch), configured as described in Nexus I151-I155. Explicit owner chat grant and trusted vault mapping required. Never use caller-supplied URL/credentials. Set the existing NEXUS_REMOTE_* variables only when host reachable and approved. Disable by removing NEXUS_REMOTE_ENABLED or setting 0. Revert selective release commit(s) if required; do not force main. No production or main change in this candidate.

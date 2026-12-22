@@ -17,7 +17,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
-      - run: node --check embedded/cloud-chat.mjs && node --check embedded/mesh-chat-runtime.mjs
-      - run: node --test embedded/nexus-client.test.mjs
+      - run: node --check embedded/cloud-chat.mjs && node --check embedded/mesh-chat-runtime.mjs && node --check cloud/api/nexus.mjs && node --check cloud/public/studio.js
+      - run: node --test embedded/nexus-client.test.mjs cloud/nexus-status.test.mjs
       - run: npm test
       - run: node --test embedded/cloud-executive.test.mjs embedded/brain-lookup.test.mjs embedded/optimization-routing-test.mjs embedded/mesh-chat-*.test.mjs cloud/studio.test.mjs
