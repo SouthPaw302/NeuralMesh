@@ -14,7 +14,7 @@
  const buttons = [...document.querySelectorAll('[data-graph-view]')];
  const pointers = new Map();
  let graph = null, positions = new Map(), timeline = [], selected = null, points = [];
- let mode = '3d', zoom = 1, yaw = .27, pitch = -.12, offset = [0,0];
+ let mode = 'library', zoom = 1, yaw = .27, pitch = -.12, offset = [0,0];
  let pan = false, focused = false, expanded = false, moved = false;
 
  function resetCamera() {
@@ -414,8 +414,8 @@
    $('brainGraphLoad').textContent='Load graph';
    $('brainGraphStatus').textContent='No graph loaded.';
    window.meshCabin?.statusText('brainState','Graph not loaded');
-   resetCamera();setExpanded(false);setView(window.matchMedia('(max-width: 540px)').matches?'library':'3d');renderInspector();
+   resetCamera();setExpanded(false);setView('library');renderInspector();
   }
  };
- if (window.matchMedia('(max-width: 540px)').matches) setView('library');
+ setView('library');
 })();

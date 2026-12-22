@@ -32,11 +32,17 @@
   for (const section of views) section.hidden = section.dataset.view !== view;
   if (view !== 'brain' && $('cabin').classList.contains('inspector-drawer')) closeInspector();
   document.querySelector('.inspector').hidden = view !== 'brain';
+  const navView=views.find(section=>section.dataset.view===view)?.classList.contains('project-view')?'projects':view;
   for (const control of navigation.filter(control => control.classList.contains('nav-item'))) {
-   if (control.dataset.viewTarget === view) control.setAttribute('aria-current','page');
+   if (control.dataset.viewTarget === navView) control.setAttribute('aria-current','page');
    else control.removeAttribute('aria-current');
   }
-  if (view === 'brain') window.meshGraph?.draw();
+  if (view==='brain') window.meshGraph?.draw();
+  if (['research','activity','tools'].includes(view)) $('advancedNav').open=true;
+  else if (['chat','projects','brain','help','accounts'].includes(view)) $('advancedNav').open=false;
+  if (view!=='brain') closeInspector();
+  const dock=$('ecosystemDock');if(dock) dock.hidden=view==='chat';
+  document.dispatchEvent(new CustomEvent('nexus:view',{detail:view}));
   if (view === 'chat') $('messages').scrollTop = $('messages').scrollHeight;
   if (focus) views.find(section => !section.hidden)?.querySelector('h1')?.focus();
  }
@@ -109,8 +115,11 @@
   $('pauseFeed').textContent = 'Pause';
   renderFeed();
   show('chat',false);
-  setCollapsed('nav',mobile.matches);
-  setCollapsed('monitor',mobile.matches);
+  setCollapsed('nav',false);
+  setCollapsed('monitor',true);
+  $('advancedNav').open=false;
+  $('brainGraphDisclosure').open=false;
+  document.dispatchEvent(new Event('nexus:reset'));
   inspectorOpener=null;
  }
 
@@ -156,7 +165,7 @@
 
  for (const control of navigation) control.onclick = () => {
   show(control.dataset.viewTarget);
-  if (mobile.matches) setCollapsed('nav',true);
+
  };
  $('toggleNav').onclick = () => setCollapsed('nav',!$('navigationContent').hidden);
  $('toggleMonitor').onclick = () => {
@@ -175,7 +184,7 @@
  document.addEventListener('keydown',event=>{
   if (event.key==='Escape'&&$('cabin').classList.contains('inspector-drawer')) closeInspector(true);
  });
- mobile.addEventListener('change',()=>{closeInspector();setCollapsed('monitor',mobile.matches);});
+ mobile.addEventListener('change',()=>{closeInspector();setCollapsed('monitor',true);});
  $('openContext').onclick = () => {
   show('chat');
   $('contextDetails').open = true;
@@ -189,6 +198,7 @@
   connected(value) {
    $('state').closest('.connection').classList.toggle('connected',value);
    statusText('connectionState',value?'GitHub workflow ready':'Locked');
+   $('ownerAccountState').textContent=value?'Owner session connected · GitHub workflow reachable':'Locked';
   }
  };
  reset();

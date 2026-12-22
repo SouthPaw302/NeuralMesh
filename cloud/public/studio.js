@@ -201,7 +201,7 @@ async function connect(event) {
   await api('?health=1');
   $('login').hidden=true;
   $('chat').hidden=false;
-  status('Connected · research');
+  status('Connected');
   window.meshCabin?.connected(true);
   restoreBrain();
   try {
@@ -236,7 +236,7 @@ async function refreshNexus() {
   const value=await response.json();
   if(current!==session||token!==proofToken)return;
   if(!response.ok)throw Error('Nexus unavailable');
-  if(value.state==='disabled'){status.textContent='Nexus connection disabled';return;}
+  if(value.state==='disabled'){status.textContent='Not connected — remote Nexus is disabled in this deployment.';return;}
   if(value.state!=='connected'||!value.research)throw Error('Unconfirmed Nexus state');
   const r=value.research,j=r.jobs;
   status.textContent=`Nexus connected · ${r.model_count} model records · ${j.done??0} completed · ${j.running??0} running · ${j.queued??0} queued`;
@@ -316,6 +316,7 @@ async function checkConnection() {
  } catch (error) {
   if (current!==session) return;
   banner('connectionState','Connection check failed');
+  $('ownerAccountState').textContent='Connection check failed';
   feed(error.message,'warning','activity');
  } finally {
   button.disabled=false;
@@ -556,7 +557,7 @@ async function addBrowserHint(payload) {
 const executionChoice=document.createElement('select');
 executionChoice.id='chatExecution';
 executionChoice.setAttribute('aria-label','Chat execution environment');
-for(const [value,label] of [['existing','Existing settings'],['remote','GitHub runners'],['local','On-device only'],['hybrid','Local first / GitHub fallback']]){
+for(const [value,label] of [['existing','Automatic execution'],['remote','GitHub runners'],['local','On-device only'],['hybrid','Local first / GitHub fallback']]){
  const option=document.createElement('option');option.value=value;option.textContent=label;executionChoice.append(option);
 }
 $('mode').after(executionChoice);
@@ -565,7 +566,7 @@ modelInfo.setAttribute('role','status');
 modelInfo.className='notice';
 const modelDetails=document.createElement('details');
 const modelSummary=document.createElement('summary');
-modelSummary.textContent='Models and benchmark evidence';
+modelSummary.textContent='Advanced model and swarm options';
 modelDetails.append(modelSummary,modelInfo);
 const evidence=document.createElement('a');
 evidence.href='https://github.com/SouthPaw302/NeuralMesh/blob/main/docs/STAGE12_COGNITIVE_EXPANSION.md';
@@ -808,6 +809,8 @@ $('nexusRefresh').onclick=refreshNexus;
 $('new').onclick=newChat;
 $('remember').onchange=save;
 $('recheckConnection').onclick=checkConnection;
+$('accountsCheck').onclick=async()=>{const button=$('accountsCheck');button.disabled=true;try{await checkConnection();}finally{button.disabled=false;}};
+$('accountsLock').onclick=lock;
 $('retryExperience').onclick=flushExperience;
 $('recordExperience').onchange=()=>{
  if (!$('recordExperience').checked) experienceOutbox.clear();

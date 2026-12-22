@@ -1,0 +1,49 @@
+{
+  "scope": "loopback real Nexus host and NeuralMesh API module; no live deployed host or production credentials",
+  "browser": {
+    "passed": 25,
+    "checks": [
+      "locked on load",
+      "wrong owner token denied",
+      "four everyday destinations",
+      "advanced folded",
+      "console hidden on chat",
+      "actual local arithmetic",
+      "seven project workspaces",
+      "GodRender local Studio destination",
+      "downloaded explicit unsubmitted draft",
+      "same chat history and task draft retained",
+      "search visible first and graph optional",
+      "library default and graph withheld",
+      "map toggle real",
+      "verified owner session status",
+      "OpenAI requirements truthful",
+      "actual authenticated native vault via API and browser",
+      "disabled gateway does not show stale model evidence",
+      "help opens real chat and keeps draft",
+      "existing diagnostics reachable",
+      "existing controls retained",
+      "opt-in browser history restored after reload",
+      "mobile no horizontal overflow",
+      "lock clears in-memory chat and project draft",
+      "no remote job dispatch",
+      "no browser JavaScript errors"
+    ],
+    "errors": [],
+    "posts": 0,
+    "scope": "Linux Chromium actual UI and local arithmetic; actual signed local Nexus model vault/real GET handler. Mesh health fixture only, no production network calls or OpenAI sign-in."
+  },
+  "native_gateway_checks": [
+    "actual vault model via native signed gateway",
+    "other repository sees only own state",
+    "cross-project denied",
+    "specialist not owner read role",
+    "invalid key",
+    "caller vault override denied",
+    "existing gateway capabilities",
+    "ungranted training action"
+  ],
+  "model_count": 1,
+  "vault_integrity_verified": true,
+  "main_merge": false
+}

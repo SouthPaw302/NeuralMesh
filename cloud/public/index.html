@@ -6,15 +6,17 @@
   <meta name="color-scheme" content="dark">
   <title>NeuralMesh</title>
   <link rel="stylesheet" href="/cyber.css">
+  <link rel="stylesheet" href="/nexus-workspaces.css">
   <script src="/cabin.js" defer></script>
   <script src="/brain-graph.js" defer></script>
   <script src="/studio.js" defer></script>
+  <script type="module" src="/nexus-workspaces.mjs"></script>
   <script type="module" src="/browser-client.mjs"></script>
 </head>
 <body>
   <a class="skip-link" href="#workspace">Skip to workspace</a>
   <header class="cabin-window">
-    <div class="brand"><span class="brand-mark" aria-hidden="true">✧</span><span>NeuralMesh</span></div>
+    <div class="brand"><span class="brand-mark" aria-hidden="true">✧</span><span>NeuralMesh <small class="brand-caption">Powered by Nexus</small></span></div>
     <div class="connection"><span class="signal-dot" aria-hidden="true"></span><span id="state" role="status">Locked</span></div>
   </header>
 
@@ -31,7 +33,7 @@
     </section>
 
     <div id="chat" hidden>
-      <div class="systems" aria-label="System status">
+      <div class="systems" aria-label="System status" hidden>
         <button id="connectionBanner" type="button" class="system mint" data-view-target="activity"><span class="system-icon" aria-hidden="true">◈</span><span><strong>Mesh</strong><small id="connectionState">Checking connection</small></span></button>
         <button type="button" class="system aqua" data-view-target="brain"><span class="system-icon" aria-hidden="true">✳</span><span><strong>Second Brain</strong><small id="brainState">Graph not loaded</small></span></button>
         <button type="button" class="system violet" data-view-target="research"><span class="system-icon" aria-hidden="true">⌁</span><span><strong>Research</strong><small id="researchBanner">Ready to submit</small></span></button>
@@ -43,24 +45,19 @@
           <div class="rail-top"><span class="eyebrow">Workspace</span><button type="button" id="toggleNav" aria-controls="navigationContent" aria-expanded="true" aria-label="Toggle navigation">‹</button></div>
           <div id="navigationContent">
             <button id="new" class="new-chat" type="button"><span aria-hidden="true">＋</span> New chat</button>
-            <details open>
-              <summary>Chat</summary>
-              <button type="button" class="nav-item" data-view-target="chat"><span aria-hidden="true">◫</span> Current chat</button>
-              <button type="button" class="nav-item" id="export"><span aria-hidden="true">↓</span> Export chat</button>
-            </details>
-            <details open>
-              <summary>Modules</summary>
-              <button type="button" class="nav-item aqua" data-view-target="brain"><span aria-hidden="true">✳</span> Second Brain</button>
-              <button type="button" class="nav-item violet" data-view-target="research"><span aria-hidden="true">⌁</span> Research</button>
-              <button type="button" class="nav-item mint" data-view-target="activity"><span aria-hidden="true">◈</span> Activity</button>
-              <button type="button" class="nav-item amber" data-view-target="tools"><span aria-hidden="true">▣</span> Tools &amp; memory</button>
-            </details>
-            <details open>
-              <summary>Projects</summary>
-              <a class="nav-item aqua" href="https://github.com/SouthPaw302/Lume" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">◈</span> Lume <span class="outbound" aria-hidden="true">↗</span></a>
-              <a class="nav-item violet" href="https://github.com/SouthPaw302/Libertas0" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">◈</span> Libertas <span class="outbound" aria-hidden="true">↗</span></a>
-              <a class="nav-item amber" href="https://github.com/SouthPaw302/GodRender" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">◈</span> GodRender <span class="outbound" aria-hidden="true">↗</span></a>
-              <a class="nav-item" href="https://github.com/SouthPaw302/NeuralMesh" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">◈</span> NeuralMesh source <span class="outbound" aria-hidden="true">↗</span></a>
+            <nav class="primary-nav" aria-label="Main sections">
+              <button type="button" class="nav-item" data-view-target="chat">Chat</button>
+              <button type="button" class="nav-item" data-view-target="projects">Projects</button>
+              <button type="button" class="nav-item" data-view-target="brain">Knowledge</button>
+              <button type="button" class="nav-item" data-view-target="help">How to use</button>
+            </nav>
+            <button type="button" class="nav-item" data-view-target="accounts">Settings &amp; accounts</button>
+            <details id="advancedNav">
+              <summary>Advanced</summary>
+              <button type="button" class="nav-item" data-view-target="research">Nexus laboratory</button>
+              <button type="button" class="nav-item" data-view-target="activity">Jobs &amp; diagnostics</button>
+              <button type="button" class="nav-item" data-view-target="tools">Tools &amp; memory</button>
+              <button type="button" class="nav-item" id="export">Export chat</button>
             </details>
             <button id="lock" class="nav-item" type="button"><span aria-hidden="true">◇</span> Lock session</button>
           </div>
@@ -70,6 +67,7 @@
           <section id="view-chat" data-view="chat" class="view chat-view" aria-labelledby="chat-title">
             <div class="view-heading"><div><p class="eyebrow">Conversation</p><h1 id="chat-title" tabindex="-1">Chat with NeuralMesh</h1></div><span class="live-strip" id="livePhase" role="status">Ready</span></div>
             <div id="messages" class="messages" aria-label="Conversation" role="log"></div>
+            <div class="welcome" id="meshWelcome"><span class="welcome-mark" aria-hidden="true">✧</span><h2>What are we working on?</h2><p>Ask a question, explore a project, or choose a specialist.</p><button type="button" data-view-target="projects">Explore workspaces →</button></div>
             <div class="suggestions" aria-label="Example prompts">
               <button type="button" data-example="Explain what a neural network is in simple terms.">Ask a question</button>
               <button type="button" data-example="What is 18 times 24?">Solve math</button>
@@ -93,16 +91,84 @@
             </div>
           </section>
 
+          <section id="view-projects" data-view="projects" class="view" hidden aria-labelledby="projects-title">
+            <div class="view-heading"><div><h1 id="projects-title" tabindex="-1">Your projects</h1><p class="workspace-subtitle">Open an app or prepare a task for it. Actual execution stays in the connected app.</p></div></div>
+            <div id="projectTiles" class="project-tiles"></div>
+          </section>
+          <section id="view-godrender" data-view="godrender" class="view project-view" hidden aria-labelledby="godrender-title">
+            <div class="view-heading"><div><button type="button" class="back-link" data-view-target="projects">← All workspaces</button><h1 id="godrender-title" tabindex="-1">GodRender</h1><p class="workspace-subtitle">Create and direct media</p></div></div>
+            <div id="godrender-surface" class="project-surface"></div>
+          </section>
+          <section id="view-libertydj" data-view="libertydj" class="view project-view" hidden aria-labelledby="libertydj-title">
+            <div class="view-heading"><div><button type="button" class="back-link" data-view-target="projects">← All workspaces</button><h1 id="libertydj-title" tabindex="-1">LibertyDJ</h1><p class="workspace-subtitle">Mix and prepare music</p></div></div>
+            <div id="libertydj-surface" class="project-surface"></div>
+          </section>
+          <section id="view-origo" data-view="origo" class="view project-view" hidden aria-labelledby="origo-title">
+            <div class="view-heading"><div><button type="button" class="back-link" data-view-target="projects">← All workspaces</button><h1 id="origo-title" tabindex="-1">Origo</h1><p class="workspace-subtitle">Compose and experiment with sound</p></div></div>
+            <div id="origo-surface" class="project-surface"></div>
+          </section>
+          <section id="view-earth" data-view="earth" class="view project-view" hidden aria-labelledby="earth-title">
+            <div class="view-heading"><div><button type="button" class="back-link" data-view-target="projects">← All workspaces</button><h1 id="earth-title" tabindex="-1">PlanetaryOverwatch</h1><p class="workspace-subtitle">Explore Earth and weather</p></div></div>
+            <div id="earth-surface" class="project-surface"></div>
+          </section>
+          <section id="view-possibly" data-view="possibly" class="view project-view" hidden aria-labelledby="possibly-title">
+            <div class="view-heading"><div><button type="button" class="back-link" data-view-target="projects">← All workspaces</button><h1 id="possibly-title" tabindex="-1">PossiblyEngine</h1><p class="workspace-subtitle">Investigate mathematics and simulation</p></div></div>
+            <div id="possibly-surface" class="project-surface"></div>
+          </section>
+          <section id="view-alchul" data-view="alchul" class="view project-view" hidden aria-labelledby="alchul-title">
+            <div class="view-heading"><div><button type="button" class="back-link" data-view-target="projects">← All workspaces</button><h1 id="alchul-title" tabindex="-1">Alchul</h1><p class="workspace-subtitle">Explore the fictional universe</p></div></div>
+            <div id="alchul-surface" class="project-surface"></div>
+          </section>
+          <section id="view-lume" data-view="lume" class="view project-view" hidden aria-labelledby="lume-title">
+            <div class="view-heading"><div><button type="button" class="back-link" data-view-target="projects">← All workspaces</button><h1 id="lume-title" tabindex="-1">Lume</h1><p class="workspace-subtitle">Develop and review autonomous agents</p></div></div>
+            <div id="lume-surface" class="project-surface"></div>
+          </section>
+          <section id="view-accounts" data-view="accounts" class="view" hidden aria-labelledby="accounts-title">
+            <div class="view-heading"><div><h1 id="accounts-title" tabindex="-1">Settings &amp; accounts</h1><p class="workspace-subtitle">See what's connected and what still needs setup.</p></div></div>
+            <div class="tool-grid">
+              <section class="tool-card"><h2>NeuralMesh owner session</h2><p id="ownerAccountState" role="status">Locked</p><button type="button" id="accountsCheck">Check connection</button><button type="button" id="accountsLock">Lock session</button></section>
+              <section class="tool-card"><h2>OpenAI / ChatGPT</h2><p><strong>Not connected.</strong> Website sign-in requires an approved OAuth client and an exact registered callback; this is separate from access to paid API models.</p><a href="https://developers.openai.com/siwc/request-client-id" target="_blank" rel="noopener noreferrer">Open official setup requirements ↗</a><p class="notice">No ChatGPT tokens or API keys are requested by this page.</p></section>
+              <section class="tool-card"><h2>Nexus laboratory</h2><p>Check the actual remote gateway and model catalog. Local experiments are not a live hosted connection.</p><button type="button" data-view-target="research">Open Nexus status</button></section>
+              <section class="tool-card"><h2>GitHub and Google Drive</h2><p>GitHub workflow availability is checked by the owner connection. Drive searches and journals require their existing server-side authorization; a connected GitHub workflow is not proof that Drive is reachable.</p><button type="button" data-view-target="brain">Search knowledge</button></section>
+              <section class="tool-card"><h2>Chat privacy</h2><p>Your conversation remains in this tab as you move among the sections. Turn on “Save chat on this browser” in Chat to retain it after reconnecting. Turn it off to clear stored history. Lock clears the in-memory session and unsent drafts.</p><button type="button" data-view-target="chat">Chat settings</button></section>
+              <section class="tool-card"><h2>Advanced preferences</h2><p>On-device tools, memory journaling and research feedback.</p><button type="button" data-view-target="tools">Open tools and memory</button></section>
+            </div>
+          </section>
+          <section id="view-help" data-view="help" class="view" hidden aria-labelledby="help-title">
+            <div class="view-heading"><div><h1 id="help-title" tabindex="-1">How to use NeuralMesh</h1><p class="workspace-subtitle">Start with what you want to do, not the underlying architecture.</p></div></div>
+            <div class="tool-grid">
+              <section class="tool-card"><h2>1. Ask something</h2><p>Use Chat, leave Automatic selected, and type a question. If it takes time, the status shows whether a job is waiting or running.</p><button type="button" data-help-prompt="What is 18 times 24?">Try an example</button></section>
+              <section class="tool-card"><h2>2. Work on a project</h2><p>Open Projects, pick an application, then open the actual app or prepare a brief in the same chat. Preparing a brief does not start a remote job.</p><button type="button" data-view-target="projects">Open projects</button></section>
+              <section class="tool-card"><h2>3. Find stored knowledge</h2><p>Search references, research and memory. The optional map shows links between records; it is not a picture of neural weights.</p><button type="button" data-view-target="brain">Open knowledge</button></section>
+              <section class="tool-card"><h2>4. Check advanced work</h2><p>Inspect Nexus status, model evidence, jobs and resource traces in Advanced. A status check never launches training. Benchmarks submit GitHub jobs and can consume runner minutes.</p><button type="button" data-view-target="research">Open Nexus laboratory</button></section>
+              <section class="tool-card"><h2>5. If a task stalls</h2><p>Open Jobs &amp; diagnostics and resume tracking if available. Do not resubmit while a job is pending. Lock and reconnect if the owner session is no longer valid.</p><button type="button" data-view-target="activity">Open jobs</button></section>
+            </div>
+          </section>
           <section id="view-brain" data-view="brain" class="view" hidden aria-labelledby="brain-title">
-            <div class="view-heading"><div><p class="eyebrow aqua">Knowledge</p><h1 id="brain-title" tabindex="-1">Second Brain</h1></div><div class="row"><button id="openInspector" type="button" aria-controls="monitorContent" aria-expanded="false">Inspector</button><button id="brainGraphLoad" type="button" class="primary">Load graph</button></div></div>
+            <div class="view-heading"><div><p class="eyebrow aqua">Knowledge</p><h1 id="brain-title" tabindex="-1">Knowledge</h1><p class="workspace-subtitle">Search the Second Brain for saved information and sources.</p></div></div>
+
+            <details class="disclosure" open>
+              <summary>Find information</summary>
+              <form id="brainSearchForm" class="tool-form">
+                <label>Scope <select id="brainScope"><option value="">References</option><option value="general">General knowledge</option><option value="development">Development</option><option value="wiki">Public wiki</option><option value="wiki-history">Wiki historical revision</option><option value="wiki-ask">Ask wiki (Cortex)</option><option value="memory">Owner memory</option><option value="history">Conversation history</option><option value="project">Specific project</option></select></label>
+                <label id="brainProjectField" hidden>Project name <input id="brainProject" maxlength="120" placeholder="Project name"></label>
+                <label class="grow">Search terms <input id="brainQuery" type="search" maxlength="1200" required placeholder="Find records and sources"></label>
+                <button type="submit" class="primary" data-run-control>Search</button>
+              </form>
+              <div id="brainResults" class="result-text" role="status" hidden></div><p class="notice">Public wiki: browse linked <a href="https://github.com/SouthPaw302/NeuralMesh/tree/main/wiki" target="_blank" rel="noopener noreferrer">Markdown pages</a>. Historical revisions use slug@revision, for example cabin@v1. Browser-local search uses only the public build snapshot; Ask wiki uses authenticated Drive retrieval.</p>
+            </details>
+            <details class="disclosure" id="brainGraphDisclosure">
+              <summary>Explore links between records (optional)</summary>
+              <p class="notice">The map shows relationships from a loaded Second Brain snapshot. Library lists the same records; the map is only a visual aid.</p>
+              <div class="row"><button id="brainGraphLoad" type="button" class="primary">Load records</button><button id="openInspector" type="button" aria-controls="monitorContent" aria-expanded="false">Record details</button></div>
             <section id="brainGraphPanel" aria-label="Knowledge graph">
               <div class="graph-search">
                 <label for="brainFilter" class="sr-only">Find in graph</label><input id="brainFilter" type="search" placeholder="Find in loaded graph">
                 <label for="brainKind" class="sr-only">Record type</label><select id="brainKind"><option value="">All record types</option><option value="model">Models</option><option value="procedure">Procedures</option><option value="architecture">Architecture</option><option value="wiki-page">Wiki pages</option></select>
               </div>
               <div class="view-tabs" role="group" aria-label="Second Brain view">
-                <button type="button" data-graph-view="3d" aria-pressed="true">3D Graph</button><button type="button" data-graph-view="2d" aria-pressed="false">2D Map</button>
-                <button type="button" data-graph-view="library" aria-pressed="false">Library</button><button type="button" data-graph-view="timeline" aria-pressed="false">Timeline</button>
+                <button type="button" data-graph-view="3d" aria-pressed="false">3D Graph</button><button type="button" data-graph-view="2d" aria-pressed="false">2D Map</button>
+                <button type="button" data-graph-view="library" aria-pressed="true">Library</button><button type="button" data-graph-view="timeline" aria-pressed="false">Timeline</button>
               </div>
               <div id="graphViewport" class="graph-viewport">
                 <canvas id="brainGraphCanvas" tabindex="0" aria-label="Knowledge graph. Arrow keys move the view. Plus and minus zoom. Home resets. Use Library to select records by keyboard."></canvas>
@@ -121,22 +187,13 @@
               <ol id="graphTimeline" class="record-list" aria-label="Snapshots loaded during this session" hidden></ol>
               <p id="brainGraphStatus" class="notice" role="status">No graph loaded.</p>
             </section>
-            <details class="disclosure" open>
-              <summary>Search the Second Brain</summary>
-              <form id="brainSearchForm" class="tool-form">
-                <label>Scope <select id="brainScope"><option value="">References</option><option value="general">General knowledge</option><option value="development">Development</option><option value="wiki">Public wiki</option><option value="wiki-history">Wiki historical revision</option><option value="wiki-ask">Ask wiki (Cortex)</option><option value="memory">Owner memory</option><option value="history">Conversation history</option><option value="project">Specific project</option></select></label>
-                <label id="brainProjectField" hidden>Project name <input id="brainProject" maxlength="120" placeholder="Project name"></label>
-                <label class="grow">Search terms <input id="brainQuery" type="search" maxlength="1200" required placeholder="Find records and sources"></label>
-                <button type="submit" class="primary" data-run-control>Search</button>
-              </form>
-              <div id="brainResults" class="result-text" role="status" hidden></div><p class="notice">Public wiki: browse linked <a href="https://github.com/SouthPaw302/NeuralMesh/tree/main/wiki" target="_blank" rel="noopener noreferrer">Markdown pages</a>. Historical revisions use slug@revision, for example cabin@v1. Browser-local search uses only the public build snapshot; Ask wiki uses authenticated Drive retrieval.</p>
             </details>
           </section>
 
           <section id="view-research" data-view="research" class="view" hidden aria-labelledby="research-title">
-            <div class="view-heading"><div><p class="eyebrow violet">Evidence and runs</p><h1 id="research-title" tabindex="-1">Research</h1></div></div>
+            <div class="view-heading"><div><p class="eyebrow violet">Evidence and runs</p><h1 id="research-title" tabindex="-1">Nexus laboratory</h1></div></div>
             <div class="tool-grid">
-              <section class="tool-card"><h2>Nexus laboratory</h2><p>Read the connected research laboratory status and model catalog. Training stays inside Nexus.</p><button id="nexusRefresh" type="button">Refresh Nexus status</button><p id="nexusStatus" class="notice" role="status">Not checked</p><ul id="nexusModelList" class="research-results"></ul></section>
+              <section class="tool-card"><h2>Nexus laboratory</h2><p>Check the real configured gateway, job counts and model evidence. Training and model activation stay inside native Nexus. No job is started by Refresh.</p><button id="nexusRefresh" type="button">Refresh Nexus status</button><p id="nexusStatus" class="notice" role="status">Not checked</p><p class="notice">Pulse lineage and remote training controls are not exposed by this read-only gateway. Use the native laboratory for these operations.</p><ul id="nexusModelList" class="research-results"></ul></section>
               <section class="tool-card violet"><h2>Distributed benchmark</h2><p>Run the existing 20-worker experiment with its fixed public fixtures.</p><button id="researchRun" type="button">Run benchmark</button><button id="meshPilotRun" type="button">Run Stage 24 mesh pilot</button><p class="notice">Pilot: measured runner resources, lease recovery and ONNX partitioning through public synthetic fixtures.</p><p id="researchState" class="notice" role="status">Ready to submit</p><a id="researchLink" target="_blank" rel="noopener noreferrer" hidden>Open benchmark run ↗</a></section>
               <section class="tool-card aqua"><h2>NASA fact sheet</h2><p>Look up a measurement with its source and snapshot date.</p>
                 <form id="scienceForm" class="tool-form">
@@ -165,7 +222,7 @@
           </section>
 
           <section id="view-activity" data-view="activity" class="view" hidden aria-labelledby="activity-title">
-            <div class="view-heading"><div><p class="eyebrow mint">Operations</p><h1 id="activity-title" tabindex="-1">Activity</h1></div><button id="recheckConnection" type="button">Check connection</button></div>
+            <div class="view-heading"><div><p class="eyebrow mint">Operations</p><h1 id="activity-title" tabindex="-1">Jobs &amp; diagnostics</h1></div><button id="recheckConnection" type="button">Check connection</button></div>
             <section class="tool-card" aria-labelledby="jobTitle">
               <h2 id="jobTitle">Latest job</h2><p id="jobState" role="status">No job in this tab.</p><p id="jobDetail" class="notice"></p>
               <button id="resumeJob" type="button" hidden>Resume tracking</button>
@@ -230,6 +287,12 @@
             </details>
             <div id="toolResult" class="result-text" role="status" hidden></div>
           </section>
+          <form id="ecosystemDock" class="ecosystem-dock" hidden aria-label="Persistent NeuralMesh conversation">
+            <div class="dock-heading"><strong>NeuralMesh</strong><button type="button" data-view-target="chat">Open conversation ↑</button></div>
+            <label for="dockPrompt" class="sr-only">Message NeuralMesh</label>
+            <div class="prompt-row"><input id="dockPrompt" maxlength="2000" placeholder="Ask about this workspace"><button class="primary" type="submit">Continue in chat</button></div>
+            <small id="dockStatus" role="status">Your current conversation stays open.</small>
+          </form>
         </div>
 
         <aside id="monitor" class="panel monitor" aria-label="Inspector and live feed">
