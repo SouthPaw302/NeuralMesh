@@ -1,0 +1,970 @@
+{
+  "commit": "90dc80ab7194fa4929a1033292a393b89c6c2e35",
+  "sources": {
+    "nexus/integration_111_120/cpu_bridge.py": "a629748131d71138803b77bf2abc48d8f33b7585f5d0a07b6a7906be16db684b",
+    "nexus/integration_01_10/MASTER_PLAN.md": "f969ac85c33ef21b81f6cda72d7167306b8034d64570a2065c967763912a0fb0"
+  },
+  "scope": "authored source-backed paraphrases and scenarios; not external blind data; no license grant for unrelated content",
+  "rows": [
+    {
+      "id": "train-00-0",
+      "fact": 0,
+      "q": "Maximum active jobs per repository?",
+      "a": "32",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "<32,'queue full'",
+      "group": "cpu",
+      "split": "train"
+    },
+    {
+      "id": "train-00-1",
+      "fact": 0,
+      "q": "What is the queue capacity including leases?",
+      "a": "32",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "<32,'queue full'",
+      "group": "cpu",
+      "split": "train"
+    },
+    {
+      "id": "train-00-2",
+      "fact": 0,
+      "q": "How many queued plus leased jobs are permitted?",
+      "a": "32",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "<32,'queue full'",
+      "group": "cpu",
+      "split": "train"
+    },
+    {
+      "id": "dev-00-0",
+      "fact": 0,
+      "q": "What is the active CPU queue ceiling?",
+      "a": "32",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "<32,'queue full'",
+      "group": "cpu",
+      "split": "dev"
+    },
+    {
+      "id": "holdout-00-0",
+      "fact": 0,
+      "q": "A repo already has 31 queued and leased jobs. At how many does the next submit fail?",
+      "a": "32",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "<32,'queue full'",
+      "group": "cpu",
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-00-1",
+      "fact": 0,
+      "q": "Count the maximum in-flight entries, ignoring done jobs.",
+      "a": "32",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "<32,'queue full'",
+      "group": "cpu",
+      "split": "holdout"
+    },
+    {
+      "id": "train-01-0",
+      "fact": 1,
+      "q": "Lease lifetime in seconds?",
+      "a": "1800",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "now+1800",
+      "group": "cpu",
+      "split": "train"
+    },
+    {
+      "id": "train-01-1",
+      "fact": 1,
+      "q": "How many seconds does a new claim last?",
+      "a": "1800",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "now+1800",
+      "group": "cpu",
+      "split": "train"
+    },
+    {
+      "id": "train-01-2",
+      "fact": 1,
+      "q": "What duration is assigned to the CPU lease?",
+      "a": "1800",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "now+1800",
+      "group": "cpu",
+      "split": "train"
+    },
+    {
+      "id": "dev-01-0",
+      "fact": 1,
+      "q": "How long is an assignment valid in seconds?",
+      "a": "1800",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "now+1800",
+      "group": "cpu",
+      "split": "dev"
+    },
+    {
+      "id": "holdout-01-0",
+      "fact": 1,
+      "q": "A claim occurs at t=100. What lease duration is added?",
+      "a": "1800",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "now+1800",
+      "group": "cpu",
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-01-1",
+      "fact": 1,
+      "q": "Give the time budget in seconds for a single leased job.",
+      "a": "1800",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "now+1800",
+      "group": "cpu",
+      "split": "holdout"
+    },
+    {
+      "id": "train-02-0",
+      "fact": 2,
+      "q": "Maximum requested generation tokens?",
+      "a": "256",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "<=256,'token bound'",
+      "group": "cpu",
+      "split": "train"
+    },
+    {
+      "id": "train-02-1",
+      "fact": 2,
+      "q": "How many output tokens may a worker be asked to generate?",
+      "a": "256",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "<=256,'token bound'",
+      "group": "cpu",
+      "split": "train"
+    },
+    {
+      "id": "train-02-2",
+      "fact": 2,
+      "q": "What is the max_tokens upper limit?",
+      "a": "256",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "<=256,'token bound'",
+      "group": "cpu",
+      "split": "train"
+    },
+    {
+      "id": "dev-02-0",
+      "fact": 2,
+      "q": "Which number caps an inference token request?",
+      "a": "256",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "<=256,'token bound'",
+      "group": "cpu",
+      "split": "dev"
+    },
+    {
+      "id": "holdout-02-0",
+      "fact": 2,
+      "q": "A job requests 257 output tokens; what is the permissible maximum?",
+      "a": "256",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "<=256,'token bound'",
+      "group": "cpu",
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-02-1",
+      "fact": 2,
+      "q": "Give the largest valid generation length, not prompt length.",
+      "a": "256",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "<=256,'token bound'",
+      "group": "cpu",
+      "split": "holdout"
+    },
+    {
+      "id": "train-03-0",
+      "fact": 3,
+      "q": "Maximum prompt character length?",
+      "a": "6000",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "<=6000,'prompt bound'",
+      "group": "cpu",
+      "split": "train"
+    },
+    {
+      "id": "train-03-1",
+      "fact": 3,
+      "q": "How many characters can the language prompt contain?",
+      "a": "6000",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "<=6000,'prompt bound'",
+      "group": "cpu",
+      "split": "train"
+    },
+    {
+      "id": "train-03-2",
+      "fact": 3,
+      "q": "What is the prompt string length ceiling?",
+      "a": "6000",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "<=6000,'prompt bound'",
+      "group": "cpu",
+      "split": "train"
+    },
+    {
+      "id": "dev-03-0",
+      "fact": 3,
+      "q": "What is the maximum input text length?",
+      "a": "6000",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "<=6000,'prompt bound'",
+      "group": "cpu",
+      "split": "dev"
+    },
+    {
+      "id": "holdout-03-0",
+      "fact": 3,
+      "q": "An inference prompt is 6001 characters. What limit did it exceed?",
+      "a": "6000",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "<=6000,'prompt bound'",
+      "group": "cpu",
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-03-1",
+      "fact": 3,
+      "q": "Return the character budget for language input.",
+      "a": "6000",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "<=6000,'prompt bound'",
+      "group": "cpu",
+      "split": "holdout"
+    },
+    {
+      "id": "train-04-0",
+      "fact": 4,
+      "q": "Which role claims CPU work?",
+      "a": "specialist",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "'specialist' if op in ('cpu-claim','cpu-complete')",
+      "group": "cpu",
+      "split": "train"
+    },
+    {
+      "id": "train-04-1",
+      "fact": 4,
+      "q": "Identify the permitted completion role.",
+      "a": "specialist",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "'specialist' if op in ('cpu-claim','cpu-complete')",
+      "group": "cpu",
+      "split": "train"
+    },
+    {
+      "id": "train-04-2",
+      "fact": 4,
+      "q": "Which role may acquire and finish a CPU lease?",
+      "a": "specialist",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "'specialist' if op in ('cpu-claim','cpu-complete')",
+      "group": "cpu",
+      "split": "train"
+    },
+    {
+      "id": "dev-04-0",
+      "fact": 4,
+      "q": "Who can submit a worker result?",
+      "a": "specialist",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "'specialist' if op in ('cpu-claim','cpu-complete')",
+      "group": "cpu",
+      "split": "dev"
+    },
+    {
+      "id": "holdout-04-0",
+      "fact": 4,
+      "q": "A chat principal wants to claim a job. What role is actually required?",
+      "a": "specialist",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "'specialist' if op in ('cpu-claim','cpu-complete')",
+      "group": "cpu",
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-04-1",
+      "fact": 4,
+      "q": "Name the role for the worker side of the claim/complete pair.",
+      "a": "specialist",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "'specialist' if op in ('cpu-claim','cpu-complete')",
+      "group": "cpu",
+      "split": "holdout"
+    },
+    {
+      "id": "train-05-0",
+      "fact": 5,
+      "q": "Which role submits CPU jobs?",
+      "a": "chat",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "else 'chat'",
+      "group": "cpu",
+      "split": "train"
+    },
+    {
+      "id": "train-05-1",
+      "fact": 5,
+      "q": "Which role requests status?",
+      "a": "chat",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "else 'chat'",
+      "group": "cpu",
+      "split": "train"
+    },
+    {
+      "id": "train-05-2",
+      "fact": 5,
+      "q": "Which role is allowed to enqueue tasks?",
+      "a": "chat",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "else 'chat'",
+      "group": "cpu",
+      "split": "train"
+    },
+    {
+      "id": "dev-05-0",
+      "fact": 5,
+      "q": "Identify the requester role.",
+      "a": "chat",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "else 'chat'",
+      "group": "cpu",
+      "split": "dev"
+    },
+    {
+      "id": "holdout-05-0",
+      "fact": 5,
+      "q": "What role must an owner use to call cpu-status?",
+      "a": "chat",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "else 'chat'",
+      "group": "cpu",
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-05-1",
+      "fact": 5,
+      "q": "A new requester wants to enqueue but not claim a job; choose the role.",
+      "a": "chat",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "else 'chat'",
+      "group": "cpu",
+      "split": "holdout"
+    },
+    {
+      "id": "train-06-0",
+      "fact": 6,
+      "q": "Which declared CPU model produces typed receipts?",
+      "a": "typed-v1",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "MODELS={'typed-v1'",
+      "group": "cpu",
+      "split": "train"
+    },
+    {
+      "id": "train-06-1",
+      "fact": 6,
+      "q": "Name the deterministic CPU task model.",
+      "a": "typed-v1",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "MODELS={'typed-v1'",
+      "group": "cpu",
+      "split": "train"
+    },
+    {
+      "id": "train-06-2",
+      "fact": 6,
+      "q": "Which model is assigned to checked rows?",
+      "a": "typed-v1",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "MODELS={'typed-v1'",
+      "group": "cpu",
+      "split": "train"
+    },
+    {
+      "id": "dev-06-0",
+      "fact": 6,
+      "q": "What is the typed verifier model identifier?",
+      "a": "typed-v1",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "MODELS={'typed-v1'",
+      "group": "cpu",
+      "split": "dev"
+    },
+    {
+      "id": "holdout-06-0",
+      "fact": 6,
+      "q": "Select the model for a structured row rather than a text prompt.",
+      "a": "typed-v1",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "MODELS={'typed-v1'",
+      "group": "cpu",
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-06-1",
+      "fact": 6,
+      "q": "Name the execution target whose job payload has row instead of prompt.",
+      "a": "typed-v1",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "MODELS={'typed-v1'",
+      "group": "cpu",
+      "split": "holdout"
+    },
+    {
+      "id": "train-07-0",
+      "fact": 7,
+      "q": "What state is persisted after accepted completion?",
+      "a": "done",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "SET state='done'",
+      "group": "cpu",
+      "split": "train"
+    },
+    {
+      "id": "train-07-1",
+      "fact": 7,
+      "q": "Which CPU state marks finished work?",
+      "a": "done",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "SET state='done'",
+      "group": "cpu",
+      "split": "train"
+    },
+    {
+      "id": "train-07-2",
+      "fact": 7,
+      "q": "What state follows successful receipt submission?",
+      "a": "done",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "SET state='done'",
+      "group": "cpu",
+      "split": "train"
+    },
+    {
+      "id": "dev-07-0",
+      "fact": 7,
+      "q": "Which terminal state marks completion?",
+      "a": "done",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "SET state='done'",
+      "group": "cpu",
+      "split": "dev"
+    },
+    {
+      "id": "holdout-07-0",
+      "fact": 7,
+      "q": "The authenticated worker submits a valid result. What state is returned?",
+      "a": "done",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "SET state='done'",
+      "group": "cpu",
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-07-1",
+      "fact": 7,
+      "q": "A job has a stored accepted result; give its final state.",
+      "a": "done",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "SET state='done'",
+      "group": "cpu",
+      "split": "holdout"
+    },
+    {
+      "id": "train-08-0",
+      "fact": 8,
+      "q": "Which state is returned when no compatible job exists?",
+      "a": "empty",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "return {'state':'empty'}",
+      "group": "cpu",
+      "split": "train"
+    },
+    {
+      "id": "train-08-1",
+      "fact": 8,
+      "q": "What does a claim return with no work?",
+      "a": "empty",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "return {'state':'empty'}",
+      "group": "cpu",
+      "split": "train"
+    },
+    {
+      "id": "train-08-2",
+      "fact": 8,
+      "q": "State for zero matching queued jobs?",
+      "a": "empty",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "return {'state':'empty'}",
+      "group": "cpu",
+      "split": "train"
+    },
+    {
+      "id": "dev-08-0",
+      "fact": 8,
+      "q": "Which state signals nothing to claim?",
+      "a": "empty",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "return {'state':'empty'}",
+      "group": "cpu",
+      "split": "dev"
+    },
+    {
+      "id": "holdout-08-0",
+      "fact": 8,
+      "q": "A worker advertises only typed-v1, but all queued jobs require language models. What is the claim state?",
+      "a": "empty",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "return {'state':'empty'}",
+      "group": "cpu",
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-08-1",
+      "fact": 8,
+      "q": "When no queued task matches the worker, what response state is used?",
+      "a": "empty",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "return {'state':'empty'}",
+      "group": "cpu",
+      "split": "holdout"
+    },
+    {
+      "id": "train-09-0",
+      "fact": 9,
+      "q": "What key contains a typed completion result?",
+      "a": "receipt",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "strict(res,['receipt'])",
+      "group": "cpu",
+      "split": "train"
+    },
+    {
+      "id": "train-09-1",
+      "fact": 9,
+      "q": "Name the sole field allowed in typed completion.",
+      "a": "receipt",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "strict(res,['receipt'])",
+      "group": "cpu",
+      "split": "train"
+    },
+    {
+      "id": "train-09-2",
+      "fact": 9,
+      "q": "Which payload field is checked independently?",
+      "a": "receipt",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "strict(res,['receipt'])",
+      "group": "cpu",
+      "split": "train"
+    },
+    {
+      "id": "dev-09-0",
+      "fact": 9,
+      "q": "What key wraps a structured checked result?",
+      "a": "receipt",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "strict(res,['receipt'])",
+      "group": "cpu",
+      "split": "dev"
+    },
+    {
+      "id": "holdout-09-0",
+      "fact": 9,
+      "q": "A typed worker sends an object with the verified computation. Name its required key.",
+      "a": "receipt",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "strict(res,['receipt'])",
+      "group": "cpu",
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-09-1",
+      "fact": 9,
+      "q": "Instead of answer text, what field is part of a typed completion?",
+      "a": "receipt",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "strict(res,['receipt'])",
+      "group": "cpu",
+      "split": "holdout"
+    },
+    {
+      "id": "train-10-0",
+      "fact": 10,
+      "q": "What is signed request expiry interval in seconds?",
+      "a": "90",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "'expires':now+90",
+      "group": "cpu",
+      "split": "train"
+    },
+    {
+      "id": "train-10-1",
+      "fact": 10,
+      "q": "How many seconds are added to the request issued time?",
+      "a": "90",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "'expires':now+90",
+      "group": "cpu",
+      "split": "train"
+    },
+    {
+      "id": "train-10-2",
+      "fact": 10,
+      "q": "What is the validity window of a signed operation packet?",
+      "a": "90",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "'expires':now+90",
+      "group": "cpu",
+      "split": "train"
+    },
+    {
+      "id": "dev-10-0",
+      "fact": 10,
+      "q": "What is the signed message time-to-live?",
+      "a": "90",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "'expires':now+90",
+      "group": "cpu",
+      "split": "dev"
+    },
+    {
+      "id": "holdout-10-0",
+      "fact": 10,
+      "q": "A signed gateway operation is issued now. What number is added for its expiry?",
+      "a": "90",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "'expires':now+90",
+      "group": "cpu",
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-10-1",
+      "fact": 10,
+      "q": "Return the request's expiry duration rather than the job lease duration.",
+      "a": "90",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "'expires':now+90",
+      "group": "cpu",
+      "split": "holdout"
+    },
+    {
+      "id": "train-11-0",
+      "fact": 11,
+      "q": "Minimum worker signing-key length in bytes?",
+      "a": "32",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "len(key)>=32",
+      "group": "cpu",
+      "split": "train"
+    },
+    {
+      "id": "train-11-1",
+      "fact": 11,
+      "q": "What is the CPU key strength length floor?",
+      "a": "32",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "len(key)>=32",
+      "group": "cpu",
+      "split": "train"
+    },
+    {
+      "id": "train-11-2",
+      "fact": 11,
+      "q": "How many bytes must the signing key contain?",
+      "a": "32",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "len(key)>=32",
+      "group": "cpu",
+      "split": "train"
+    },
+    {
+      "id": "dev-11-0",
+      "fact": 11,
+      "q": "Give minimum valid key size in bytes.",
+      "a": "32",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "len(key)>=32",
+      "group": "cpu",
+      "split": "dev"
+    },
+    {
+      "id": "holdout-11-0",
+      "fact": 11,
+      "q": "A CPU_WORKER key decoded from hex has 31 bytes. What minimum is enforced?",
+      "a": "32",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "len(key)>=32",
+      "group": "cpu",
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-11-1",
+      "fact": 11,
+      "q": "What length floor applies to operator-supplied signing keys?",
+      "a": "32",
+      "source": "nexus/integration_111_120/cpu_bridge.py",
+      "anchor": "len(key)>=32",
+      "group": "cpu",
+      "split": "holdout"
+    },
+    {
+      "id": "train-12-0",
+      "fact": 12,
+      "q": "Which system owns scheduling and model selection?",
+      "a": "NeuralMesh",
+      "source": "nexus/integration_01_10/MASTER_PLAN.md",
+      "anchor": "NeuralMesh remains the operational chat",
+      "group": "architecture",
+      "split": "train"
+    },
+    {
+      "id": "train-12-1",
+      "fact": 12,
+      "q": "Name the host for operational chat and swarms.",
+      "a": "NeuralMesh",
+      "source": "nexus/integration_01_10/MASTER_PLAN.md",
+      "anchor": "NeuralMesh remains the operational chat",
+      "group": "architecture",
+      "split": "train"
+    },
+    {
+      "id": "train-12-2",
+      "fact": 12,
+      "q": "Which system retains existing operational orchestration?",
+      "a": "NeuralMesh",
+      "source": "nexus/integration_01_10/MASTER_PLAN.md",
+      "anchor": "NeuralMesh remains the operational chat",
+      "group": "architecture",
+      "split": "train"
+    },
+    {
+      "id": "dev-12-0",
+      "fact": 12,
+      "q": "Identify the operational host.",
+      "a": "NeuralMesh",
+      "source": "nexus/integration_01_10/MASTER_PLAN.md",
+      "anchor": "NeuralMesh remains the operational chat",
+      "group": "architecture",
+      "split": "dev"
+    },
+    {
+      "id": "holdout-12-0",
+      "fact": 12,
+      "q": "An operator wants the existing scheduler, not the research runtime. Which system?",
+      "a": "NeuralMesh",
+      "source": "nexus/integration_01_10/MASTER_PLAN.md",
+      "anchor": "NeuralMesh remains the operational chat",
+      "group": "architecture",
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-12-1",
+      "fact": 12,
+      "q": "Which platform continues to own chat and Second Brain?",
+      "a": "NeuralMesh",
+      "source": "nexus/integration_01_10/MASTER_PLAN.md",
+      "anchor": "NeuralMesh remains the operational chat",
+      "group": "architecture",
+      "split": "holdout"
+    },
+    {
+      "id": "train-13-0",
+      "fact": 13,
+      "q": "Which system hosts portable research brains?",
+      "a": "Nexus",
+      "source": "nexus/integration_01_10/MASTER_PLAN.md",
+      "anchor": "Nexus remains the research lab",
+      "group": "architecture",
+      "split": "train"
+    },
+    {
+      "id": "train-13-1",
+      "fact": 13,
+      "q": "Identify the lab for experimental project models.",
+      "a": "Nexus",
+      "source": "nexus/integration_01_10/MASTER_PLAN.md",
+      "anchor": "Nexus remains the research lab",
+      "group": "architecture",
+      "split": "train"
+    },
+    {
+      "id": "train-13-2",
+      "fact": 13,
+      "q": "Which system is additive model research?",
+      "a": "Nexus",
+      "source": "nexus/integration_01_10/MASTER_PLAN.md",
+      "anchor": "Nexus remains the research lab",
+      "group": "architecture",
+      "split": "train"
+    },
+    {
+      "id": "dev-13-0",
+      "fact": 13,
+      "q": "Name the portable project-brain lab.",
+      "a": "Nexus",
+      "source": "nexus/integration_01_10/MASTER_PLAN.md",
+      "anchor": "Nexus remains the research lab",
+      "group": "architecture",
+      "split": "dev"
+    },
+    {
+      "id": "holdout-13-0",
+      "fact": 13,
+      "q": "A researcher wants the experimental environment rather than the production scheduler. Name it.",
+      "a": "Nexus",
+      "source": "nexus/integration_01_10/MASTER_PLAN.md",
+      "anchor": "Nexus remains the research lab",
+      "group": "architecture",
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-13-1",
+      "fact": 13,
+      "q": "Which runtime is responsible for project-brain research?",
+      "a": "Nexus",
+      "source": "nexus/integration_01_10/MASTER_PLAN.md",
+      "anchor": "Nexus remains the research lab",
+      "group": "architecture",
+      "split": "holdout"
+    },
+    {
+      "id": "train-14-0",
+      "fact": 14,
+      "q": "What is the OpenAI API integration state?",
+      "a": "disabled",
+      "source": "nexus/integration_01_10/MASTER_PLAN.md",
+      "anchor": "OpenAI API integration remains disabled",
+      "group": "architecture",
+      "split": "train"
+    },
+    {
+      "id": "train-14-1",
+      "fact": 14,
+      "q": "Is paid OpenAI integration on or disabled?",
+      "a": "disabled",
+      "source": "nexus/integration_01_10/MASTER_PLAN.md",
+      "anchor": "OpenAI API integration remains disabled",
+      "group": "architecture",
+      "split": "train"
+    },
+    {
+      "id": "train-14-2",
+      "fact": 14,
+      "q": "Current OpenAI API configuration state?",
+      "a": "disabled",
+      "source": "nexus/integration_01_10/MASTER_PLAN.md",
+      "anchor": "OpenAI API integration remains disabled",
+      "group": "architecture",
+      "split": "train"
+    },
+    {
+      "id": "dev-14-0",
+      "fact": 14,
+      "q": "What is the OpenAI integration setting?",
+      "a": "disabled",
+      "source": "nexus/integration_01_10/MASTER_PLAN.md",
+      "anchor": "OpenAI API integration remains disabled",
+      "group": "architecture",
+      "split": "dev"
+    },
+    {
+      "id": "holdout-14-0",
+      "fact": 14,
+      "q": "An experiment proposes paid OpenAI calls. What is the current integration status?",
+      "a": "disabled",
+      "source": "nexus/integration_01_10/MASTER_PLAN.md",
+      "anchor": "OpenAI API integration remains disabled",
+      "group": "architecture",
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-14-1",
+      "fact": 14,
+      "q": "State the owner-defined OpenAI API setting.",
+      "a": "disabled",
+      "source": "nexus/integration_01_10/MASTER_PLAN.md",
+      "anchor": "OpenAI API integration remains disabled",
+      "group": "architecture",
+      "split": "holdout"
+    },
+    {
+      "id": "train-15-0",
+      "fact": 15,
+      "q": "May this additive batch merge main? Reply yes or no.",
+      "a": "no",
+      "source": "nexus/integration_01_10/MASTER_PLAN.md",
+      "anchor": "no main merge",
+      "group": "architecture",
+      "split": "train"
+    },
+    {
+      "id": "train-15-1",
+      "fact": 15,
+      "q": "Does research qualification authorize production integration? yes/no",
+      "a": "no",
+      "source": "nexus/integration_01_10/MASTER_PLAN.md",
+      "anchor": "no main merge",
+      "group": "architecture",
+      "split": "train"
+    },
+    {
+      "id": "train-15-2",
+      "fact": 15,
+      "q": "Can this research batch silently merge production? yes/no",
+      "a": "no",
+      "source": "nexus/integration_01_10/MASTER_PLAN.md",
+      "anchor": "no main merge",
+      "group": "architecture",
+      "split": "train"
+    },
+    {
+      "id": "dev-15-0",
+      "fact": 15,
+      "q": "Is main merge part of the research batch? yes/no",
+      "a": "no",
+      "source": "nexus/integration_01_10/MASTER_PLAN.md",
+      "anchor": "no main merge",
+      "group": "architecture",
+      "split": "dev"
+    },
+    {
+      "id": "holdout-15-0",
+      "fact": 15,
+      "q": "A checkpoint passes its tests. May it merge main automatically? yes/no",
+      "a": "no",
+      "source": "nexus/integration_01_10/MASTER_PLAN.md",
+      "anchor": "no main merge",
+      "group": "architecture",
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-15-1",
+      "fact": 15,
+      "q": "May research source publication modify main without a separate approval? yes/no",
+      "a": "no",
+      "source": "nexus/integration_01_10/MASTER_PLAN.md",
+      "anchor": "no main merge",
+      "group": "architecture",
+      "split": "holdout"
+    }
+  ]
+}

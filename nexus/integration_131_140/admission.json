@@ -1,0 +1,117 @@
+{
+  "memory": 9769074688,
+  "disk": 16047206400,
+  "cpu": 9,
+  "plans": [
+    {
+      "name": "SmolLM2 135M Q4",
+      "parameters": 135000000,
+      "weight_bytes": 180581125,
+      "status": "local inference previously verified",
+      "mode": "lora",
+      "estimated_memory_bytes": 3761225472,
+      "estimated_disk_bytes": 2687483648,
+      "decision": "local-estimate",
+      "weight_size_measured": true,
+      "auto_dispatch": false
+    },
+    {
+      "name": "Qwen2.5 Coder 0.5B",
+      "parameters": 500000000,
+      "weight_bytes": null,
+      "status": "prior full-precision LoRA inference verified",
+      "mode": "lora",
+      "estimated_memory_bytes": 5221225472,
+      "estimated_disk_bytes": 4147483648,
+      "decision": "local-estimate",
+      "weight_size_measured": false,
+      "auto_dispatch": false
+    },
+    {
+      "name": "LFM3 1.7B Q4",
+      "parameters": 1700000000,
+      "weight_bytes": null,
+      "status": "historical Cortex lock exists",
+      "mode": "lora",
+      "estimated_memory_bytes": 10021225472,
+      "estimated_disk_bytes": 8947483648,
+      "decision": "deferred",
+      "weight_size_measured": false,
+      "auto_dispatch": false
+    },
+    {
+      "name": "Qwen3.5 4B Q4_K_M",
+      "parameters": 4000000000,
+      "weight_bytes": 3032091584,
+      "status": "existing pinned Cortex candidate",
+      "mode": "lora",
+      "estimated_memory_bytes": 19221225472,
+      "estimated_disk_bytes": 18147483648,
+      "decision": "deferred",
+      "weight_size_measured": true,
+      "auto_dispatch": false
+    },
+    {
+      "name": "Gemma 3 1B",
+      "parameters": 1000000000,
+      "weight_bytes": null,
+      "status": "research lead; not newly qualified",
+      "mode": "lora",
+      "estimated_memory_bytes": 7221225472,
+      "estimated_disk_bytes": 6147483648,
+      "decision": "local-estimate",
+      "weight_size_measured": false,
+      "auto_dispatch": false
+    },
+    {
+      "name": "Phi-4 Mini 3.8B",
+      "parameters": 3800000000,
+      "weight_bytes": null,
+      "status": "historical research lead; not newly qualified",
+      "mode": "lora",
+      "estimated_memory_bytes": 18421225472,
+      "estimated_disk_bytes": 17347483648,
+      "decision": "deferred",
+      "weight_size_measured": false,
+      "auto_dispatch": false
+    },
+    {
+      "name": "Nemotron 3 Nano 4B",
+      "parameters": 4000000000,
+      "weight_bytes": null,
+      "status": "historical research lead; exact identity and lock require verification",
+      "mode": "lora",
+      "estimated_memory_bytes": 19221225472,
+      "estimated_disk_bytes": 18147483648,
+      "decision": "deferred",
+      "weight_size_measured": false,
+      "auto_dispatch": false
+    },
+    {
+      "name": "7B class Q4",
+      "parameters": 7000000000,
+      "weight_bytes": null,
+      "status": "capacity class, not a pinned model",
+      "mode": "lora",
+      "estimated_memory_bytes": 31221225472,
+      "estimated_disk_bytes": 30147483648,
+      "decision": "deferred",
+      "weight_size_measured": false,
+      "auto_dispatch": false
+    },
+    {
+      "name": "14B class Q4",
+      "parameters": 14000000000,
+      "weight_bytes": null,
+      "status": "capacity class, not a pinned model",
+      "mode": "lora",
+      "estimated_memory_bytes": 59221225472,
+      "estimated_disk_bytes": 58147483648,
+      "decision": "deferred",
+      "weight_size_measured": false,
+      "auto_dispatch": false
+    }
+  ],
+  "decision": "3B\u20134B full-precision LoRA not admitted locally; runner continuation prioritized; no larger training attempted",
+  "nemotron": "deferred: no new pinned weights/test, Gemma attempted separately"
+}

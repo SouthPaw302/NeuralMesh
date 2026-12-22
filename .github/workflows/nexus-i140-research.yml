@@ -1,0 +1,51 @@
+name: Nexus I131-I140 continued research
+on:
+  push:
+    branches: [sandbox-brain]
+    paths: ['.github/workflows/nexus-i140-research.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: nexus-i140-research
+  cancel-in-progress: false
+jobs:
+  research:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_DISABLE_XET: '1'
+      TOKENIZERS_PARALLELISM: 'false'
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Restore exact trained I130 artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 50974906543 --repo "${{ github.repository }}" --name nexus-i130-model-research-results --dir "$RUNNER_TEMP/i130"
+      - name: Install pinned CPU runtime
+        run: |
+          python -m venv "$RUNNER_TEMP/i140-env"
+          "$RUNNER_TEMP/i140-env/bin/pip" install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
+          "$RUNNER_TEMP/i140-env/bin/pip" install transformers==4.51.3 peft==0.15.2 huggingface_hub==0.30.2 safetensors==0.5.3 numpy==2.2.5
+      - name: Continue exact prior 1.5B specialist and matched replay control
+        timeout-minutes: 18
+        run: |
+          "$RUNNER_TEMP/i140-env/bin/python" nexus/integration_131_140/continue_language.py "$RUNNER_TEMP/i130" "$RUNNER_TEMP/i140-results/continued"
+      - name: Additional Gemma family qualification
+        if: always()
+        timeout-minutes: 5
+        run: |
+          "$RUNNER_TEMP/i140-env/bin/python" nexus/integration_131_140/gemma.py "$RUNNER_TEMP/i140-results/gemma"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: nexus-i140-model-research-results
+          path: ${{ runner.temp }}/i140-results
+          if-no-files-found: warn
+          retention-days: 30

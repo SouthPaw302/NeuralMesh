@@ -1,0 +1,135 @@
+{
+  "scope": "narrow source-grounded authored scenario classification, no blind external evaluation or LLM superiority claim",
+  "split_counts": {
+    "train": 48,
+    "dev": 16,
+    "holdout": 32
+  },
+  "best_individual_selected_on_dev": "logistic",
+  "results": {
+    "retrieval": {
+      "dev": {
+        "fact_correct": 10,
+        "answer_correct": 10,
+        "total": 16
+      },
+      "holdout": {
+        "fact_correct": 25,
+        "answer_correct": 25,
+        "total": 32
+      }
+    },
+    "logistic": {
+      "dev": {
+        "fact_correct": 14,
+        "answer_correct": 14,
+        "total": 16
+      },
+      "holdout": {
+        "fact_correct": 28,
+        "answer_correct": 28,
+        "total": 32
+      }
+    },
+    "bayes": {
+      "dev": {
+        "fact_correct": 14,
+        "answer_correct": 14,
+        "total": 16
+      },
+      "holdout": {
+        "fact_correct": 26,
+        "answer_correct": 26,
+        "total": 32
+      }
+    },
+    "heterogeneous_3": {
+      "dev": {
+        "fact_correct": 12,
+        "answer_correct": 12,
+        "total": 16
+      },
+      "holdout": {
+        "fact_correct": 27,
+        "answer_correct": 27,
+        "total": 32
+      }
+    },
+    "homogeneous_3": {
+      "dev": {
+        "fact_correct": 14,
+        "answer_correct": 14,
+        "total": 16
+      },
+      "holdout": {
+        "fact_correct": 27,
+        "answer_correct": 27,
+        "total": 32
+      }
+    },
+    "hard_student": {
+      "dev": {
+        "fact_correct": 14,
+        "answer_correct": 14,
+        "total": 16
+      },
+      "holdout": {
+        "fact_correct": 27,
+        "answer_correct": 27,
+        "total": 32
+      }
+    },
+    "distilled_student": {
+      "dev": {
+        "fact_correct": 14,
+        "answer_correct": 14,
+        "total": 16
+      },
+      "holdout": {
+        "fact_correct": 27,
+        "answer_correct": 27,
+        "total": 32
+      }
+    },
+    "dev_selected_evolution": {
+      "dev": {
+        "fact_correct": 14,
+        "answer_correct": 14,
+        "total": 16
+      },
+      "holdout": {
+        "fact_correct": 25,
+        "answer_correct": 25,
+        "total": 32
+      }
+    }
+  },
+  "chosen_evolution_cycle": 1,
+  "dev_evolution": [
+    {
+      "fact_correct": 14,
+      "answer_correct": 14,
+      "total": 16
+    },
+    {
+      "fact_correct": 14,
+      "answer_correct": 14,
+      "total": 16
+    },
+    {
+      "fact_correct": 14,
+      "answer_correct": 14,
+      "total": 16
+    }
+  ],
+  "teacher": "three local learners, trained on train only; soft in-sample teacher supervision",
+  "matched_students_updates": 240,
+  "collective_control": "three heterogeneous predictions versus three homogeneous predictions and dev-best individual; not matched FLOPs",
+  "weights": {
+    "distilled.npz": "436583f7ca87368db4bd30236fb44a4ce3a2a1c761b8b2a7510c5cde38eaa143",
+    "evolved.npz": "ad3be6710f432c51df26b11fe7bf346d17e72047be108edebf4556b0b1b14073",
+    "hard.npz": "16ef587d86bf6565b84f752126bd5f2e3639fc4b88bd736eef1c61d2bccb2b56"
+  },
+  "promoted": false,
+  "elapsed_seconds": 1.039277790999904
+}

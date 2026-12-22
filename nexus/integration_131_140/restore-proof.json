@@ -1,0 +1,14 @@
+{
+  "hard": {
+    "hash": "16ef587d86bf6565b84f752126bd5f2e3639fc4b88bd736eef1c61d2bccb2b56",
+    "matching_predictions": 32
+  },
+  "distilled": {
+    "hash": "436583f7ca87368db4bd30236fb44a4ce3a2a1c761b8b2a7510c5cde38eaa143",
+    "matching_predictions": 32
+  },
+  "evolved": {
+    "hash": "ad3be6710f432c51df26b11fe7bf346d17e72047be108edebf4556b0b1b14073",
+    "matching_predictions": 32
+  }
+}

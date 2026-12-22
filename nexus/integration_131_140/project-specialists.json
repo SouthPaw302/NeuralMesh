@@ -1,0 +1,98 @@
+{
+  "sources": {
+    "LibertyDJ": {
+      "repo": "SouthPaw302/LibertyDJ",
+      "path": "README.md",
+      "blob_sha": "78061861e9b933eb93597c19c0cf255aded05d20"
+    },
+    "GodRender": {
+      "repo": "SouthPaw302/GodRender",
+      "path": "README.md",
+      "blob_sha": "2b44bb24b0ec8dae1acc03c4a26fb20cce228f80"
+    },
+    "EarthObservatory": {
+      "repo": "SouthPaw302/EarthObservatory",
+      "path": "README.md",
+      "blob_sha": "f446f789847daefbaf80e8b503847cff6801dac3"
+    }
+  },
+  "training_count": 15,
+  "holdout_count": 12,
+  "correct": 10,
+  "rows": [
+    {
+      "question": "Pair a browser performance session with a short PIN",
+      "expected": "LibertyDJ",
+      "predicted": "LibertyDJ",
+      "correct": true
+    },
+    {
+      "question": "Practice live mixing in the browser",
+      "expected": "LibertyDJ",
+      "predicted": "LibertyDJ",
+      "correct": true
+    },
+    {
+      "question": "Use native audio routing for deck output",
+      "expected": "LibertyDJ",
+      "predicted": "LibertyDJ",
+      "correct": true
+    },
+    {
+      "question": "Pair peers manually when rendezvous is absent",
+      "expected": "LibertyDJ",
+      "predicted": "LibertyDJ",
+      "correct": true
+    },
+    {
+      "question": "Review a camera motion proof for a film shot",
+      "expected": "GodRender",
+      "predicted": "GodRender",
+      "correct": true
+    },
+    {
+      "question": "Assemble cuts using canonical transitions",
+      "expected": "GodRender",
+      "predicted": "GodRender",
+      "correct": true
+    },
+    {
+      "question": "Check an imported workprint before final review",
+      "expected": "GodRender",
+      "predicted": "LibertyDJ",
+      "correct": false
+    },
+    {
+      "question": "Preserve source hashes for a visual effect technique",
+      "expected": "GodRender",
+      "predicted": "EarthObservatory",
+      "correct": false
+    },
+    {
+      "question": "Validate the archive replay for a weather observation",
+      "expected": "EarthObservatory",
+      "predicted": "EarthObservatory",
+      "correct": true
+    },
+    {
+      "question": "Distinguish projection from an operational forecast",
+      "expected": "EarthObservatory",
+      "predicted": "EarthObservatory",
+      "correct": true
+    },
+    {
+      "question": "Compare historical station temperature records",
+      "expected": "EarthObservatory",
+      "predicted": "EarthObservatory",
+      "correct": true
+    },
+    {
+      "question": "Preserve ocean and paleoclimate source provenance",
+      "expected": "EarthObservatory",
+      "predicted": "EarthObservatory",
+      "correct": true
+    }
+  ],
+  "weight_sha256": "8e7b87a112cd353067688b3346caf9568bd8389b2afc009ee408bf3e00a7009c",
+  "scope": "three trained binary project capability specialists; authored scenario routing only; no credentialed project execution or production eligibility"
+}
