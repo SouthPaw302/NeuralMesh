@@ -1,0 +1,46 @@
+name: Nexus I145 native execution qualification
+on:
+  push:
+    branches: [sandbox-brain]
+    paths: ['.github/workflows/nexus-i145-native-execution.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: nexus-i145-native
+  cancel-in-progress: false
+jobs:
+  native-execution:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_DISABLE_XET: '1'
+      TOKENIZERS_PARALLELISM: 'false'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Restore immutable I140 adapter
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 50978118554 --repo "${{ github.repository }}" --name nexus-i140-model-research-results --dir "$RUNNER_TEMP/i140"
+      - name: Install pinned CPU runtime
+        run: |
+          python -m venv "$RUNNER_TEMP/nexus-env"
+          "$RUNNER_TEMP/nexus-env/bin/pip" install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
+          "$RUNNER_TEMP/nexus-env/bin/pip" install transformers==4.51.3 peft==0.15.2 huggingface_hub==0.30.2 safetensors==0.5.3 numpy==2.2.5
+      - name: Instantiate Nexus and execute registered training job
+        timeout-minutes: 12
+        run: |
+          "$RUNNER_TEMP/nexus-env/bin/python" nexus/integration_141_145/qualify.py remote --root "$RUNNER_TEMP/nexus-state" --project nexus-native-runner --out "$RUNNER_TEMP/i145-results" --source "$RUNNER_TEMP/i140" --parent-lock nexus/integration_141_145/parent-lock.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: nexus-i145-native-execution
+          path: ${{ runner.temp }}/i145-results
+          if-no-files-found: warn
+          retention-days: 30
