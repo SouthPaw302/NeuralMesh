@@ -1,0 +1,30 @@
+{
+  "passed": 21,
+  "checks": [
+    "chat capability scope",
+    "specialist registry discoverable",
+    "principal cannot select another repo",
+    "principal cannot promote role",
+    "production client refuses plaintext",
+    "chat real signed arithmetic receipt",
+    "specialist real signed arithmetic receipt",
+    "swarm real signed arithmetic receipt",
+    "disabled client never called",
+    "external stateless inference isolated",
+    "no consent no transfer",
+    "disagreement preserves answer",
+    "durable job submitted",
+    "existing research worker executed",
+    "durable job state",
+    "real Pulse feed route",
+    "learned router actual specialist output",
+    "cross-project signed delivery ack",
+    "delivery durable confirmation",
+    "chat reads imported verified packet",
+    "chat cannot relay delivery"
+  ],
+  "scope": "actual loopback network, Node client, signed existing host inheritance, isolated fixtures",
+  "seconds": 0.65,
+  "prior_host_inherited": true,
+  "github_run": null
+}

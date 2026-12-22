@@ -1,0 +1,38 @@
+name: Nexus I111-I120 larger CPU comparison
+on:
+  push:
+    branches: [sandbox-brain]
+    paths: ['nexus/integration_111_120/cortex_requalify.py']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: nexus-i120-larger-cpu
+  cancel-in-progress: false
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_DISABLE_XET: '1'
+      OMP_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Restore previous Cortex model lock
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download 46594408896 --repo "${{ github.repository }}" --name cortex-lock --dir "$RUNNER_TEMP/i120-lock"
+      - name: Existing CPU inference runtime
+        run: python -m pip install --quiet huggingface_hub==0.34.4
+      - name: Sequential larger CPU model inference
+        run: python nexus/integration_111_120/cortex_requalify.py "$RUNNER_TEMP/i120-results" "$RUNNER_TEMP/i120-lock/cortex-lock.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: nexus-i120-large-model-results
+          path: ${{ runner.temp }}/i120-results
+          if-no-files-found: warn
+          retention-days: 30

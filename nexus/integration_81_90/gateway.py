@@ -47,7 +47,7 @@ class OperationalHost(DeliveryHost):
             require(p['data']['receipt']['result']['sum']==sum(v),'reference disagreement')
             return {'sum':sum(v),'sha256':p['sha256']}
         return super()._run(b)
-def from_config(path):
+def from_config(path, host_class=OperationalHost):
     cfg=json.loads(Path(path).read_text())
     strict(cfg,['root','policy','pulse_policy','registry','router_path','router_sha','signing','trusted','delivery_config','delivery_db'])
     keys={};names=set()
@@ -57,7 +57,7 @@ def from_config(path):
         if name in os.environ:
             k=bytes.fromhex(os.environ[name]);require(32<=len(k)<=64,'key length');keys[principal]=k
     require(len(set(keys.values()))==len(keys),'duplicate principal key')
-    return OperationalHost(cfg['root'],cfg['policy'],keys,cfg['pulse_policy'],cfg['registry'],cfg['router_path'],cfg['router_sha'],signing=cfg['signing'],trusted=cfg['trusted'],delivery_config=cfg['delivery_config'],delivery_db=cfg['delivery_db'])
+    return host_class(cfg['root'],cfg['policy'],keys,cfg['pulse_policy'],cfg['registry'],cfg['router_path'],cfg['router_sha'],signing=cfg['signing'],trusted=cfg['trusted'],delivery_config=cfg['delivery_config'],delivery_db=cfg['delivery_db'])
 def server(host,port=0):
     slots=threading.BoundedSemaphore(4)
     class Handler(BaseHTTPRequestHandler):

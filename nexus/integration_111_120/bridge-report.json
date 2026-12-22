@@ -1,0 +1,35 @@
+{
+  "checks": [
+    "existing capability route",
+    "queue",
+    "wrong key",
+    "cross project",
+    "chat cannot claim",
+    "arbitrary command refused",
+    "unsupported model mismatch",
+    "separate worker process",
+    "verified end-to-end receipt",
+    "worker cannot inspect owner status",
+    "wrong lease",
+    "forged computation",
+    "one active lease per worker",
+    "duplicate completion",
+    "language result not marked verified",
+    "non-TLS remote endpoint"
+  ],
+  "passed": 16,
+  "transport": "loopback HTTP, existing signed gateway",
+  "real_cpu_worker": true,
+  "language_path": "synthetic completion only",
+  "external_pc_connected": false,
+  "production_credentials": false,
+  "resources": {
+    "cpu": 9,
+    "ram_available": 9947729920,
+    "disk_available": 5225426944,
+    "ffmpeg": true,
+    "codex_cli_present": true,
+    "openclaw_present": false,
+    "gpu_verified": false
+  }
+}

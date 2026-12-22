@@ -1,0 +1,8 @@
+[
+ {"id":"ground-01","q":"Receipt table: job A18 verified; B72 queued; C39 expired. Which job is verified? Reply only with the ID.","a":"A18"},
+ {"id":"ground-02","q":"Project registry: Helix owns the voice model and Delta owns the image model. Which project owns image generation? Reply only with project name.","a":"Delta"},
+ {"id":"ground-03","q":"A gate requires candidate score strictly above 17 and retention at least 28. Candidate score 19, retention 27. Does it qualify? Answer yes or no.","a":"no"},
+ {"id":"ground-04","q":"A CPU worker has 8 GiB free. The job reserves 5 GiB and the operating system needs 2 GiB. How many GiB remain? Reply only with integer.","a":"1"},
+ {"id":"ground-05","q":"A policy grants P1 read on project X and P2 execute on project Y. Does P1 have execute permission on Y? Reply yes or no.","a":"no"},
+ {"id":"ground-06","q":"Two receipts list latency 4 seconds and 10 seconds. What is their arithmetic mean in seconds? Reply only with integer.","a":"7"}
+]

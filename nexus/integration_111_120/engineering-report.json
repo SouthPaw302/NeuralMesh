@@ -1,0 +1,385 @@
+{
+  "router": {
+    "scope": "synthetic typed-task router, not language intelligence; authored holdout, not blind external",
+    "verified_rows": 150,
+    "train_rows_each": 84,
+    "baseline_sha256": "1d40ef3166b2cee98d6c4b55f471e8cc4241ce1a988e68b5d75f7b7285351d3f",
+    "widen_exact_max_error": 3.3306690738754696e-16,
+    "mutation_trials": [
+      {
+        "id": 0,
+        "dev_correct": 11,
+        "dev_top1": 11
+      },
+      {
+        "id": 1,
+        "dev_correct": 11,
+        "dev_top1": 11
+      },
+      {
+        "id": 2,
+        "dev_correct": 11,
+        "dev_top1": 11
+      },
+      {
+        "id": 3,
+        "dev_correct": 11,
+        "dev_top1": 11
+      },
+      {
+        "id": 4,
+        "dev_correct": 11,
+        "dev_top1": 11
+      },
+      {
+        "id": 5,
+        "dev_correct": 11,
+        "dev_top1": 11
+      },
+      {
+        "id": 6,
+        "dev_correct": 11,
+        "dev_top1": 11
+      },
+      {
+        "id": 7,
+        "dev_correct": 11,
+        "dev_top1": 11
+      },
+      {
+        "id": 8,
+        "dev_correct": 11,
+        "dev_top1": 11
+      },
+      {
+        "id": 9,
+        "dev_correct": 11,
+        "dev_top1": 11
+      },
+      {
+        "id": 10,
+        "dev_correct": 11,
+        "dev_top1": 11
+      },
+      {
+        "id": 11,
+        "dev_correct": 11,
+        "dev_top1": 11
+      }
+    ],
+    "chosen_by_dev": "continued",
+    "eligible_for_review": true,
+    "promoted": false,
+    "variants": {
+      "base": {
+        "dev": {
+          "correct": 10,
+          "top1": 10,
+          "total": 12,
+          "abstain": 2,
+          "elapsed_ms": 0.594
+        },
+        "holdout": {
+          "correct": 10,
+          "top1": 15,
+          "total": 24,
+          "abstain": 12,
+          "elapsed_ms": 1.566
+        },
+        "retention": {
+          "correct": 29,
+          "top1": 30,
+          "total": 30,
+          "abstain": 1,
+          "elapsed_ms": 1.108
+        },
+        "parameters": 16614,
+        "file_bytes": 128749,
+        "sha256": "1d40ef3166b2cee98d6c4b55f471e8cc4241ce1a988e68b5d75f7b7285351d3f",
+        "train_seconds": 0
+      },
+      "equal_replay": {
+        "dev": {
+          "correct": 9,
+          "top1": 11,
+          "total": 12,
+          "abstain": 2,
+          "elapsed_ms": 0.787
+        },
+        "holdout": {
+          "correct": 10,
+          "top1": 16,
+          "total": 24,
+          "abstain": 12,
+          "elapsed_ms": 1.365
+        },
+        "retention": {
+          "correct": 29,
+          "top1": 30,
+          "total": 30,
+          "abstain": 1,
+          "elapsed_ms": 1.295
+        },
+        "parameters": 16614,
+        "file_bytes": 128832,
+        "sha256": "9cabb6ac298f0550b7f241ce2e75913c894fdf2420078852eaf3c82e6c2131f5",
+        "train_seconds": 0.04316400900006556
+      },
+      "continued": {
+        "dev": {
+          "correct": 11,
+          "top1": 11,
+          "total": 12,
+          "abstain": 0,
+          "elapsed_ms": 1.211
+        },
+        "holdout": {
+          "correct": 20,
+          "top1": 23,
+          "total": 24,
+          "abstain": 4,
+          "elapsed_ms": 2.155
+        },
+        "retention": {
+          "correct": 30,
+          "top1": 30,
+          "total": 30,
+          "abstain": 0,
+          "elapsed_ms": 1.333
+        },
+        "parameters": 16614,
+        "file_bytes": 128981,
+        "sha256": "213f9978c4031def6a372dade1da42557379c816a9ecfa4f0942272f65cd87af",
+        "train_seconds": 0.04654199500009781
+      },
+      "widened": {
+        "dev": {
+          "correct": 11,
+          "top1": 11,
+          "total": 12,
+          "abstain": 0,
+          "elapsed_ms": 0.941
+        },
+        "holdout": {
+          "correct": 19,
+          "top1": 23,
+          "total": 24,
+          "abstain": 5,
+          "elapsed_ms": 2.078
+        },
+        "retention": {
+          "correct": 30,
+          "top1": 30,
+          "total": 30,
+          "abstain": 0,
+          "elapsed_ms": 1.832
+        },
+        "parameters": 33222,
+        "file_bytes": 256102,
+        "sha256": "e81a6ef57a2a4c125eaec5c9ecebdea89483fe559131ba746937be8f29cc0692",
+        "train_seconds": 0.07537323199994717
+      },
+      "distilled": {
+        "dev": {
+          "correct": 11,
+          "top1": 11,
+          "total": 12,
+          "abstain": 0,
+          "elapsed_ms": 0.769
+        },
+        "holdout": {
+          "correct": 20,
+          "top1": 23,
+          "total": 24,
+          "abstain": 4,
+          "elapsed_ms": 1.815
+        },
+        "retention": {
+          "correct": 30,
+          "top1": 30,
+          "total": 30,
+          "abstain": 0,
+          "elapsed_ms": 1.106
+        },
+        "parameters": 16614,
+        "file_bytes": 128956,
+        "sha256": "2807e6375b772841f8cf89b3c6c5ec4ed29591e729b2d1b0169f81571d045276",
+        "train_seconds": 0.04227243300010741
+      },
+      "merged": {
+        "dev": {
+          "correct": 11,
+          "top1": 11,
+          "total": 12,
+          "abstain": 0,
+          "elapsed_ms": 0.65
+        },
+        "holdout": {
+          "correct": 20,
+          "top1": 23,
+          "total": 24,
+          "abstain": 4,
+          "elapsed_ms": 2.002
+        },
+        "retention": {
+          "correct": 30,
+          "top1": 30,
+          "total": 30,
+          "abstain": 0,
+          "elapsed_ms": 1.386
+        },
+        "parameters": 16614,
+        "file_bytes": 128916,
+        "sha256": "068ad04d927ec34c762f0ce1fc7a5d465e6dcaf2227a4b5129894f0439595dd5",
+        "train_seconds": 0
+      },
+      "evolved": {
+        "dev": {
+          "correct": 11,
+          "top1": 11,
+          "total": 12,
+          "abstain": 0,
+          "elapsed_ms": 0.961
+        },
+        "holdout": {
+          "correct": 20,
+          "top1": 23,
+          "total": 24,
+          "abstain": 4,
+          "elapsed_ms": 2.25
+        },
+        "retention": {
+          "correct": 30,
+          "top1": 30,
+          "total": 30,
+          "abstain": 0,
+          "elapsed_ms": 1.818
+        },
+        "parameters": 16614,
+        "file_bytes": 128931,
+        "sha256": "023a31c2124d4a7db6c38374143e078e371204bc1c68c262e85328131a363ab9",
+        "train_seconds": 0
+      },
+      "pruned": {
+        "dev": {
+          "correct": 11,
+          "top1": 11,
+          "total": 12,
+          "abstain": 0,
+          "elapsed_ms": 0.602
+        },
+        "holdout": {
+          "correct": 20,
+          "top1": 23,
+          "total": 24,
+          "abstain": 4,
+          "elapsed_ms": 2.333
+        },
+        "retention": {
+          "correct": 30,
+          "top1": 30,
+          "total": 30,
+          "abstain": 0,
+          "elapsed_ms": 1.319
+        },
+        "parameters": 16614,
+        "file_bytes": 83864,
+        "sha256": "d6285153a0cfbda518cac7640b0e74012a7a7bae5015f06a8039c87c1d8cdfc2",
+        "train_seconds": 0
+      },
+      "int8_roundtrip": {
+        "dev": {
+          "correct": 11,
+          "top1": 11,
+          "total": 12,
+          "abstain": 0,
+          "elapsed_ms": 0.716
+        },
+        "holdout": {
+          "correct": 20,
+          "top1": 23,
+          "total": 24,
+          "abstain": 4,
+          "elapsed_ms": 1.554
+        },
+        "retention": {
+          "correct": 30,
+          "top1": 30,
+          "total": 30,
+          "abstain": 0,
+          "elapsed_ms": 1.338
+        },
+        "parameters": 16614,
+        "file_bytes": 27619,
+        "sha256": "49d251903b24498d65f67729fbf563b41c95e955e92ec6347f16c993d21281f4",
+        "train_seconds": 0
+      }
+    },
+    "int8_bytes": 15471,
+    "pruned_fraction": 0.4000244140625,
+    "ensemble_holdout": {
+      "correct": 20,
+      "total": 24
+    }
+  },
+  "adapters": {
+    "nexus-i20-qwen.zip": {
+      "base": {
+        "repo": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+        "revision": "ea99d3edbfc6669b8b24cbaa6a98ec0e857f0155",
+        "sha256": "f9523886352217ded3aeeef552b381af79d568c6d49a4b9e423288cea56b0a44",
+        "license": "apache-2.0"
+      },
+      "source_zip_sha256": "dd888b795bf919740003580dc2717587de535190bd73e593d8b8dcd99e53615a",
+      "source_adapter_sha256": [
+        "08c58c2701b86215df51ab4059fbfcbf7ea353dbefc30377724bd64d4bd2c91b",
+        "aec3f2f969bfb9a4eaa639de614b25a6206423dfc40ee7f755eb78d46db937ed"
+      ],
+      "modules": 48,
+      "exact_blend_max_probe_relative_error": 1.7530015987028438e-16,
+      "rank8_mean_probe_relative_error": 0.11183542938421094,
+      "rank8_max_probe_relative_error": 0.2294680953985764,
+      "outputs": {
+        "16": {
+          "sha256": "65e53b37d98ead5ecbfaf87cd1744f2edd42def835d4974ced735ce709ac8541",
+          "bytes": 4338000
+        },
+        "8": {
+          "sha256": "8c9db62b5b63302d543f73f35e09f3b66c82525f84b9ad46bbfd57f9c4a23311",
+          "bytes": 2175168
+        }
+      },
+      "language_inference_verified": false,
+      "promoted": false
+    },
+    "nexus-i20-smollm2.zip": {
+      "base": {
+        "repo": "HuggingFaceTB/SmolLM2-135M-Instruct",
+        "revision": "1aa2c784701448c41116d0470738b551c29a99d2",
+        "sha256": "5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c",
+        "license": "apache-2.0"
+      },
+      "source_zip_sha256": "dbddb44ae1b9b38dee3db0895c266c47f59d25bf3e5095081fefe706a755af29",
+      "source_adapter_sha256": [
+        "499a7148cf4940208c2013cd2da586241e6564b08f01673f5577db75a68ee29d",
+        "98ea5829070f40847fddb79a356f8d551bac97e9540566b5ea9ebdd4a3469514"
+      ],
+      "modules": 60,
+      "exact_blend_max_probe_relative_error": 2.0464551222568725e-16,
+      "rank8_mean_probe_relative_error": 0.06134695974663915,
+      "rank8_max_probe_relative_error": 0.14427738918582111,
+      "outputs": {
+        "16": {
+          "sha256": "0aad3d305b2a9ca77201ec27e8f870c54346b9092f2f4cb545ae772f0956df93",
+          "bytes": 3702168
+        },
+        "8": {
+          "sha256": "22097154195fc46bfce55265d0c71cc2ac512a1499756a36ae9a0d207517ea99",
+          "bytes": 1858776
+        }
+      },
+      "language_inference_verified": false,
+      "promoted": false
+    }
+  }
+}
