@@ -1,0 +1,38 @@
+# Nexus — I130 closeout and I131 resume handoff
+
+**Handoff to the original Nexus bootstrapping agent or the next authorized agent in this project.** Continue the original architecture, do not recreate it. The historical N01–N45 research remains preserved; integration is at I130 of the current I160 plan. I130 is an experiment milestone, not an already deployed integration.
+
+## Start here
+- Repository: SouthPaw302/NeuralMesh, branch `sandbox-brain`, source checkpoint `90dc80ab7194fa4929a1033292a393b89c6c2e35`.
+- Production main verified `a5fc44aa1441cf82878b731a4d88debd69e15ed8`; release/nexus-addition verified `0db2aa459fa8941280d0edca5ad3b5ae13709daa`. Preserve both; the release branch is a candidate, not a current integration.
+- I131–I140 is the next authorized research batch when the user says to proceed. Use Nexus sandbox first, one bounded CPU runner if necessary; no micro pushes or unnecessary runner use. Do not silently merge main, deploy, overwrite original weights or activate paid OpenAI. User explicitly left OpenAI disabled.
+- The project brain's durable receipts, source and model adapters are the continuation mechanism. Restore via exact verified checkpoint references in the private handoff/Second Brain; do not retrain or regenerate already verified artifacts. Use the GitHub connector for repo access, Drive for durable weights, Library for small checkpoint/receipt. Avoid duplicate large Library files.
+- Original boot instructions: `nexus/n01` at the N01 reference commit `cd19f60a771ea3168d7f3ee701ff64c466a6a2b1`. N01 established portable local inference, not intelligence; never redo it merely to resume.
+
+## Architecture and state
+NeuralMesh is the existing operational chat, model selector, swarm, scheduler and Second Brain. Nexus is an additive research lab and federated project-brain runtime, model engineering platform, verified-experience and Pulse network. Local sandbox, authorized GitHub/Drive, and future CPU PC work together; **do not install a sandbox inside NeuralMesh**. ChatGPT account authorization is a separate optional supported integration, not sandbox access, not API entitlement, and not a reason to scrape browser sessions or transfer tokens into GitHub. Physical external PC and credentialed live project execution remain pending. Preserve existing project functionality and route to actual project interfaces (GodRender, LibertyDJ, etc.), not just repo links. GUI final phase should use prior psychological design research, customer-friendly interfaces and persistent chat.
+
+## What is actually qualified
+- I81–I90 existing authenticated loopback gateway, typed receipts and federation; I120 reran I90 21 checks, I80 37 and client 4 (62 remote regression checks, successful run 50965605529).
+- I101–I110 UI work partially qualified: contract/HTML checks, audio fixture and local arithmetic verified; live browser rendering/canvas/voice and hosted activation not done.
+- I120 real CPU inference Qwen3.5-4B Q4_K_M 18/18 strict common test (12 shared + 6 grounded), peak 6.82 GiB, weight 3.03 GB; LFM3-1.7B Q4 5/18 strict, manual content 14/18; Qwen3.5 remains leading executive candidate, NOT promoted. Run 50965605610.
+- I120 original synthetic router 10/24, continued 20/24, retention 30/30; 40% first-layer pruning and INT8 dequantized roundtrip retained score. Actual local LoRA factor merging/SVD and widening/distillation/evolution performed. No broad generalization claim.
+- I120 PC bridge pull-only, existing signed gateway, 16 local HTTP/subprocess checks; existing gateway regression clean. Physical PC not connected. Language result unverified; no arbitrary shell commands, no inbound PC port required. User building a PC; ask for actual specs when available.
+- I130 1.54B Qwen2.5-Instruct CPU LoRA, 1,089,536 trainable parameters, 18 optimizer steps per arm; baseline 4/18, replay control 5/18, candidate 7/18 (domain only 2/12), restored exactly, peak 9.0 GiB, candidate training 40.58 s. Not production-ready. Prior 4B comparison uses different test. Real base lock and trained adapter saved.
+- I130 exact reconstructed rank16/rank8 Qwen and SmolLM2 adapters all byte-identical to I120. Qwen base/trained/merged/compressed 12/12/10/10 of 18; Smol 2/5/5/5. No advantage over original trained adapters. Preserve all, don't promote.
+- I130 Phi-4 Mini Q4 14/18 strict same shared test, 4.18 GiB peak; alternative candidate. Gemma and Nemotron not newly qualified.
+- I130 continual router: new holdout prior 14/18, replay 15/18, cycles 16/16/15; dev-selected cycle3 15/18, retention 30/30. Matched 240-epoch replay also 15/18; retain I120 router, not automatically promote.
+- I130 one CPU runner completed run 50974906543, artifact 17511339469. Initial validation run 50974824268 failed YAML before any runner; corrected. Artifact archive SHA256 987d223f97085c6598644581817a340ab207b42828bd586c14225ebc82c47735. Base checkpoint weights not bundled, exact references are.
+- Benchmarks are authored narrow/synthetic or shared prompts; not blind external, general intelligence or production readiness. Use semantic+exact metrics separately; do not tune on heldout, distinguish prior results from fresh inference. No autonomous model promotion. All further deployments and live external integrations require proper authorization.
+
+## Remaining list (I131–I160)
+I131 expand source-backed training data; I132 continue 1.5B specialist; I133 larger 3B–4B training if resources admit; I134 knowledge distillation; I135 Gemma/Nemotron other families; I136 project specialist models; I137 alternative architectures; I138 bounded model evolution; I139 collective intelligence vs individual controls; I140 qualification and checkpoint.
+I141 unify sandbox/runner/PC capacity; I142 physical PC bridge; I143 CPU/GPU qualification; I144 distributed inference; I145 distributed training; I146 persistent cache; I147 resource allocation; I148 cross-project specialist execution; I149 Pulse feedback; I150 stress qualification.
+I151 supported ChatGPT account authorization subject to eligibility/owner approval (currently disabled); I152 durable authorization across deployments/revocation; I153 NeuralMesh–Nexus orchestration; I154 qualified model integration; I155 actual project app destinations; I156 interactive workspaces; I157 research-informed UI; I158 end-to-end qualification; I159 snapshot/additive merge/rollback review; I160 owner-approved main merge and deployment qualification. The list is a plan, not completion evidence.
+
+## Resume instructions
+1. Read this handoff and I130 qualification receipt. Verify branch heads and checkpoint SHA256s before changes.
+2. Restore I101–I110 full checkpoint plus I111–I120 and I121–I130 increments and I130 trained adapters if not already present. Validate manifests, safely extract, keep original immutable. Exact private restore references are in the Second Brain handoff.
+3. Existing I131 entry point: inspect `nexus/integration_121_130/{README.md,language.py,corpus.py,dataset.json,evolution.py}`, `nexus/integration_111_120/{engineering.py,cpu_bridge.py,admission.py}` and original I11–I20 model locks. Preserve source checkpoints; do not restart at I01.
+4. Start I131 with larger source-grounded train/dev/holdout datasets, provenance, data licensing and project permissions, avoiding secrets/private prompts; use independent task families and verify labels. Consider teacher distillation from strong qualified model only if resource budget supports it. Keep a matched update control and track retention.
+5. One consolidated batch commit, measured checks, clear blockers, immutable checkpoint and receipt. Update project handoff at next batch. Keep numerical results and raw receipts, not merely summaries.
