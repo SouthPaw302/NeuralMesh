@@ -2,7 +2,7 @@ name: Nexus I121-I130 model development
 on:
   push:
     branches: [sandbox-brain]
-    paths: ['nexus/integration_121_130/language.py']
+    paths: ['nexus/integration_121_130/language.py', '.github/workflows/nexus-i130-model-development.yml']
 permissions:
   contents: read
   actions: read
@@ -36,15 +36,18 @@ jobs:
           "$RUNNER_TEMP/i130-env/bin/pip" install transformers==4.51.3 peft==0.15.2 huggingface_hub==0.30.2 safetensors==0.5.3 numpy==2.2.5
       - name: Qualify rank-16 and rank-8 adapter variants
         timeout-minutes: 8
-        run: "$RUNNER_TEMP/i130-env/bin/python" nexus/integration_121_130/language.py merge "$RUNNER_TEMP/i130-results/merge" --source "$RUNNER_TEMP/source"
+        run: |
+          "$RUNNER_TEMP/i130-env/bin/python" nexus/integration_121_130/language.py merge "$RUNNER_TEMP/i130-results/merge" --source "$RUNNER_TEMP/source"
       - name: Train larger NeuralMesh specialist with equal-budget control
         if: always()
         timeout-minutes: 15
-        run: "$RUNNER_TEMP/i130-env/bin/python" nexus/integration_121_130/language.py train "$RUNNER_TEMP/i130-results/large"
+        run: |
+          "$RUNNER_TEMP/i130-env/bin/python" nexus/integration_121_130/language.py train "$RUNNER_TEMP/i130-results/large"
       - name: Qualify additional Phi model family
         if: always()
         timeout-minutes: 4
-        run: "$RUNNER_TEMP/i130-env/bin/python" nexus/integration_121_130/phi.py "$RUNNER_TEMP/i130-results/phi"
+        run: |
+          "$RUNNER_TEMP/i130-env/bin/python" nexus/integration_121_130/phi.py "$RUNNER_TEMP/i130-results/phi"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
