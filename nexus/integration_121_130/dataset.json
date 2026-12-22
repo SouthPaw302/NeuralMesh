@@ -1,0 +1,338 @@
+{
+  "train": [
+    {
+      "id": "d0",
+      "q": "Which system is the research laboratory? Reply with only the answer.",
+      "a": "Nexus",
+      "group": "domain"
+    },
+    {
+      "id": "d1",
+      "q": "Which system orchestrates operational specialist agents? Reply with only the answer.",
+      "a": "NeuralMesh",
+      "group": "domain"
+    },
+    {
+      "id": "d2",
+      "q": "Which branch receives Nexus development? Reply with only the answer.",
+      "a": "sandbox-brain",
+      "group": "domain"
+    },
+    {
+      "id": "d3",
+      "q": "Which branch remains untouched in research batches? Reply with only the answer.",
+      "a": "main",
+      "group": "domain"
+    },
+    {
+      "id": "d4",
+      "q": "Does a trained checkpoint automatically replace the deployed model? Reply with only the answer.",
+      "a": "no",
+      "group": "domain"
+    },
+    {
+      "id": "d5",
+      "q": "What persists verified project experiences? Reply with only the answer.",
+      "a": "project brain",
+      "group": "domain"
+    },
+    {
+      "id": "d6",
+      "q": "Are separate project grants implicitly global? Reply with only the answer.",
+      "a": "no",
+      "group": "domain"
+    },
+    {
+      "id": "d7",
+      "q": "What status is used for independently checked typed CPU results? Reply with only the answer.",
+      "a": "verified",
+      "group": "domain"
+    },
+    {
+      "id": "d8",
+      "q": "What status is used for a CPU worker language result before verification? Reply with only the answer.",
+      "a": "unverified-language",
+      "group": "domain"
+    },
+    {
+      "id": "d9",
+      "q": "What state is a submitted CPU job before any worker claims it? Reply with only the answer.",
+      "a": "queued",
+      "group": "domain"
+    },
+    {
+      "id": "d10",
+      "q": "What state is a CPU job after its worker claims it? Reply with only the answer.",
+      "a": "leased",
+      "group": "domain"
+    },
+    {
+      "id": "d11",
+      "q": "What state does a CPU lease reach after its deadline? Reply with only the answer.",
+      "a": "expired",
+      "group": "domain"
+    },
+    {
+      "id": "r0",
+      "q": "What is 12 plus 19? Reply with only the answer.",
+      "a": "31",
+      "group": "replay"
+    },
+    {
+      "id": "r1",
+      "q": "What is 7 times 8? Reply with only the answer.",
+      "a": "56",
+      "group": "replay"
+    },
+    {
+      "id": "r2",
+      "q": "Classify: I like this result. positive or negative? Reply with only the answer.",
+      "a": "positive",
+      "group": "replay"
+    },
+    {
+      "id": "r3",
+      "q": "Which ID is in: completed job K81? Reply with only the answer.",
+      "a": "K81",
+      "group": "replay"
+    },
+    {
+      "id": "r4",
+      "q": "What is the median of 1, 4, 9? Reply with only the answer.",
+      "a": "4",
+      "group": "replay"
+    },
+    {
+      "id": "r5",
+      "q": "What is the temperature of an unspecified computer? Reply with only the answer.",
+      "a": "unknown",
+      "group": "replay"
+    }
+  ],
+  "control": [
+    {
+      "id": "r0",
+      "q": "What is 12 plus 19? Reply with only the answer.",
+      "a": "31",
+      "group": "replay"
+    },
+    {
+      "id": "r1",
+      "q": "What is 7 times 8? Reply with only the answer.",
+      "a": "56",
+      "group": "replay"
+    },
+    {
+      "id": "r2",
+      "q": "Classify: I like this result. positive or negative? Reply with only the answer.",
+      "a": "positive",
+      "group": "replay"
+    },
+    {
+      "id": "r3",
+      "q": "Which ID is in: completed job K81? Reply with only the answer.",
+      "a": "K81",
+      "group": "replay"
+    },
+    {
+      "id": "r4",
+      "q": "What is the median of 1, 4, 9? Reply with only the answer.",
+      "a": "4",
+      "group": "replay"
+    },
+    {
+      "id": "r5",
+      "q": "What is the temperature of an unspecified computer? Reply with only the answer.",
+      "a": "unknown",
+      "group": "replay"
+    },
+    {
+      "id": "r0",
+      "q": "What is 12 plus 19? Reply with only the answer.",
+      "a": "31",
+      "group": "replay"
+    },
+    {
+      "id": "r1",
+      "q": "What is 7 times 8? Reply with only the answer.",
+      "a": "56",
+      "group": "replay"
+    },
+    {
+      "id": "r2",
+      "q": "Classify: I like this result. positive or negative? Reply with only the answer.",
+      "a": "positive",
+      "group": "replay"
+    },
+    {
+      "id": "r3",
+      "q": "Which ID is in: completed job K81? Reply with only the answer.",
+      "a": "K81",
+      "group": "replay"
+    },
+    {
+      "id": "r4",
+      "q": "What is the median of 1, 4, 9? Reply with only the answer.",
+      "a": "4",
+      "group": "replay"
+    },
+    {
+      "id": "r5",
+      "q": "What is the temperature of an unspecified computer? Reply with only the answer.",
+      "a": "unknown",
+      "group": "replay"
+    },
+    {
+      "id": "r0",
+      "q": "What is 12 plus 19? Reply with only the answer.",
+      "a": "31",
+      "group": "replay"
+    },
+    {
+      "id": "r1",
+      "q": "What is 7 times 8? Reply with only the answer.",
+      "a": "56",
+      "group": "replay"
+    },
+    {
+      "id": "r2",
+      "q": "Classify: I like this result. positive or negative? Reply with only the answer.",
+      "a": "positive",
+      "group": "replay"
+    },
+    {
+      "id": "r3",
+      "q": "Which ID is in: completed job K81? Reply with only the answer.",
+      "a": "K81",
+      "group": "replay"
+    },
+    {
+      "id": "r4",
+      "q": "What is the median of 1, 4, 9? Reply with only the answer.",
+      "a": "4",
+      "group": "replay"
+    },
+    {
+      "id": "r5",
+      "q": "What is the temperature of an unspecified computer? Reply with only the answer.",
+      "a": "unknown",
+      "group": "replay"
+    }
+  ],
+  "holdout": [
+    {
+      "id": "h0",
+      "q": "Name the research system rather than the production orchestrator. Reply with only the answer.",
+      "a": "Nexus",
+      "group": "domain"
+    },
+    {
+      "id": "h1",
+      "q": "Which project is the deployed orchestration system? Reply with only the answer.",
+      "a": "NeuralMesh",
+      "group": "domain"
+    },
+    {
+      "id": "h2",
+      "q": "Name the research branch, rather than main. Reply with only the answer.",
+      "a": "sandbox-brain",
+      "group": "domain"
+    },
+    {
+      "id": "h3",
+      "q": "Name the production branch preserved during experiments. Reply with only the answer.",
+      "a": "main",
+      "group": "domain"
+    },
+    {
+      "id": "h4",
+      "q": "Is model promotion automatic after successful training? Reply with only the answer.",
+      "a": "no",
+      "group": "domain"
+    },
+    {
+      "id": "h5",
+      "q": "Which component stores verified experiences for a project? Reply with only the answer.",
+      "a": "project brain",
+      "group": "domain"
+    },
+    {
+      "id": "h6",
+      "q": "Does authorization on one project automatically grant access to all? Reply with only the answer.",
+      "a": "no",
+      "group": "domain"
+    },
+    {
+      "id": "h7",
+      "q": "What is the status of a CPU typed result after independent checking? Reply with only the answer.",
+      "a": "verified",
+      "group": "domain"
+    },
+    {
+      "id": "h8",
+      "q": "Give the receipt status of an unverified language generation. Reply with only the answer.",
+      "a": "unverified-language",
+      "group": "domain"
+    },
+    {
+      "id": "h9",
+      "q": "Name the state of a job awaiting an authenticated worker. Reply with only the answer.",
+      "a": "queued",
+      "group": "domain"
+    },
+    {
+      "id": "h10",
+      "q": "Name the state of a job assigned a lease. Reply with only the answer.",
+      "a": "leased",
+      "group": "domain"
+    },
+    {
+      "id": "h11",
+      "q": "Name the state of a job with a timed-out lease. Reply with only the answer.",
+      "a": "expired",
+      "group": "domain"
+    },
+    {
+      "id": "g0",
+      "q": "What is 43 minus 16? Reply with only the answer.",
+      "a": "27",
+      "group": "general"
+    },
+    {
+      "id": "g1",
+      "q": "What is 9 times 7? Reply with only the answer.",
+      "a": "63",
+      "group": "general"
+    },
+    {
+      "id": "g2",
+      "q": "Extract receipt ID from: run W28 finished. Reply with only the answer.",
+      "a": "W28",
+      "group": "general"
+    },
+    {
+      "id": "g3",
+      "q": "What is the median of 3, 8, 12? Reply with only the answer.",
+      "a": "8",
+      "group": "general"
+    },
+    {
+      "id": "g4",
+      "q": "What is the current CPU usage of an unidentified host? Reply with only the answer.",
+      "a": "unknown",
+      "group": "unknown"
+    },
+    {
+      "id": "g5",
+      "q": "Which file was created yesterday by an unspecified project? Reply with only the answer.",
+      "a": "unknown",
+      "group": "unknown"
+    }
+  ],
+  "sources": [
+    "nexus/integration_01_10/MASTER_PLAN.md",
+    "nexus/integration_111_120/cpu_bridge.py",
+    "nexus/integration_81_90/gateway.py"
+  ],
+  "scope": "authored project facts and small arithmetic/extraction tasks, not a blind external benchmark"
+}

@@ -1,0 +1,54 @@
+name: Nexus I121-I130 model development
+on:
+  push:
+    branches: [sandbox-brain]
+    paths: ['nexus/integration_121_130/language.py']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: nexus-i130-model-development
+  cancel-in-progress: false
+jobs:
+  research:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 29
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_DISABLE_XET: '1'
+      TOKENIZERS_PARALLELISM: 'false'
+      OPENBLAS_NUM_THREADS: '2'
+      OMP_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Restore existing I20 adapter artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 50774894725 --repo "${{ github.repository }}" --name nexus-i20-smollm2 --dir "$RUNNER_TEMP/source/smollm2"
+          gh run download 50774894725 --repo "${{ github.repository }}" --name nexus-i20-qwen --dir "$RUNNER_TEMP/source/qwen"
+      - name: Install pinned CPU runtime
+        run: |
+          python -m venv "$RUNNER_TEMP/i130-env"
+          "$RUNNER_TEMP/i130-env/bin/pip" install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
+          "$RUNNER_TEMP/i130-env/bin/pip" install transformers==4.51.3 peft==0.15.2 huggingface_hub==0.30.2 safetensors==0.5.3 numpy==2.2.5
+      - name: Qualify rank-16 and rank-8 adapter variants
+        timeout-minutes: 8
+        run: "$RUNNER_TEMP/i130-env/bin/python" nexus/integration_121_130/language.py merge "$RUNNER_TEMP/i130-results/merge" --source "$RUNNER_TEMP/source"
+      - name: Train larger NeuralMesh specialist with equal-budget control
+        if: always()
+        timeout-minutes: 15
+        run: "$RUNNER_TEMP/i130-env/bin/python" nexus/integration_121_130/language.py train "$RUNNER_TEMP/i130-results/large"
+      - name: Qualify additional Phi model family
+        if: always()
+        timeout-minutes: 4
+        run: "$RUNNER_TEMP/i130-env/bin/python" nexus/integration_121_130/phi.py "$RUNNER_TEMP/i130-results/phi"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: nexus-i130-model-research-results
+          path: ${{ runner.temp }}/i130-results
+          if-no-files-found: warn
+          retention-days: 30
