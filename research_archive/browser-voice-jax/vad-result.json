@@ -1,0 +1,98 @@
+{
+  "source": "upstream pinned Jax Silero VAD",
+  "weights_sha256": "4f3fdab67906abfd608cb7f3e15072eec752b3d09000360c5da752b92d556b9f",
+  "threshold": 0.5,
+  "min_voiced_frames": 3,
+  "synthetic_speech": true,
+  "results": [
+    {
+      "name": "silence",
+      "label": "non-speech",
+      "frames": 93,
+      "voiced": 0,
+      "ratio": 0,
+      "peak": 0.008910670729111222,
+      "detected": false,
+      "pass": true,
+      "p50ms": 1.0970050000000242,
+      "p95ms": 2.8557369999999764
+    },
+    {
+      "name": "pinkish_noise",
+      "label": "non-speech",
+      "frames": 93,
+      "voiced": 0,
+      "ratio": 0,
+      "peak": 0.02369550031613665,
+      "detected": false,
+      "pass": true,
+      "p50ms": 0.9906740000000127,
+      "p95ms": 1.6816160000000195
+    },
+    {
+      "name": "sine_440",
+      "label": "non-speech",
+      "frames": 93,
+      "voiced": 0,
+      "ratio": 0,
+      "peak": 0.0045994151675138074,
+      "detected": false,
+      "pass": true,
+      "p50ms": 0.8649540000000115,
+      "p95ms": 2.907504000000017
+    },
+    {
+      "name": "speech_slt",
+      "label": "speech",
+      "frames": 113,
+      "voiced": 100,
+      "ratio": 0.8849557522123894,
+      "peak": 0.9999961414109297,
+      "detected": true,
+      "pass": true,
+      "p50ms": 1.112828000000036,
+      "p95ms": 2.983559000000014
+    },
+    {
+      "name": "speech_rms",
+      "label": "speech",
+      "frames": 97,
+      "voiced": 88,
+      "ratio": 0.9072164948453608,
+      "peak": 0.9999919469693453,
+      "detected": true,
+      "pass": true,
+      "p50ms": 1.1747819999999365,
+      "p95ms": 2.161119000000099
+    },
+    {
+      "name": "speech_quiet",
+      "label": "speech",
+      "frames": 113,
+      "voiced": 100,
+      "ratio": 0.8849557522123894,
+      "peak": 0.9999905228472183,
+      "detected": true,
+      "pass": true,
+      "p50ms": 1.04874099999995,
+      "p95ms": 1.4986800000000358
+    },
+    {
+      "name": "speech_plus_noise",
+      "label": "speech",
+      "frames": 97,
+      "voiced": 87,
+      "ratio": 0.8969072164948454,
+      "peak": 0.9999915778897819,
+      "detected": true,
+      "pass": true,
+      "p50ms": 1.0899730000001,
+      "p95ms": 2.1297420000000784
+    }
+  ],
+  "p50ms": 1.0487210000000005,
+  "p95ms": 2.3016509999999926,
+  "passed": 7,
+  "total": 7,
+  "limits": "Fixture classification only; not a full conversation or independent ASR quality test."
+}
