@@ -1,0 +1,82 @@
+{
+  "native_receipt": {
+    "schema": "NEXUS/EXPERIMENT/1",
+    "project": "repo-c002de2cbe26c588cc60",
+    "id": "KEET-P04-083ccb7183",
+    "backend": "keet-bridge-receipt-verification",
+    "anchor": "70c793c419e2ac548d885f88bc2fa2e09e6e1dfead1037f0399ac600ee48fed0",
+    "result": {
+      "promoted": false,
+      "worker_receipt_verified": true,
+      "deduplicated": true,
+      "peer_tests": 5,
+      "roundtrip_ms": 28,
+      "actual_keet_message_delivered": false,
+      "backend": "authorized ephemeral Vercel worker",
+      "github_runner_minutes": 0
+    },
+    "lineage": {
+      "data": {
+        "domain": "software",
+        "artifact_sha": "70c793c419e2ac548d885f88bc2fa2e09e6e1dfead1037f0399ac600ee48fed0",
+        "parents": [
+          "027effc045d9658260f5b3539d42ea6719cf7eb277eeb28163925dbd4a23917b"
+        ],
+        "operator": "nexus-host"
+      },
+      "sha256": "4186fad441d7260c659baf020b0884b7736c279bf152b435160f668e541f5b3b"
+    },
+    "elapsed_seconds": 0.0049408360000597895,
+    "promoted": false
+  },
+  "worker_result": {
+    "elapsed_ms": 144,
+    "error_present": false,
+    "native_exit": 0,
+    "passed_tests": 5,
+    "test_scope": "private loopback DHT; no real Keet room",
+    "tests": {
+      "hypercore-persistent-reopen": {
+        "pass": true,
+        "persisted_entry_verified": true
+      },
+      "hypercore-signed-log-replication": {
+        "entry_sha256": "83e6e9a383a08ae7e95d9032c6ae0fc0f3f530e5fa825aadc0ce29e26d40e926",
+        "length": 1,
+        "pass": true,
+        "read_only_replica": true
+      },
+      "hyperswarm-peer-discovery-and-encrypted-roundtrip": {
+        "elapsed_ms": 28,
+        "pass": true,
+        "payload_sha256": "4e0274f3ed09c1148abdd83d2614502567eb35660a02a9b44d93832e980a6fd3",
+        "peer_count": [
+          1,
+          1
+        ],
+        "reply_sha256": "7faed91f961d8dab96cb2a2b94c1af61f440e872735305b873bc76c036c756b7"
+      },
+      "keet-identity-attestation": {
+        "device_public_key_sha256": "faf2dda263d4aa2b06db942c99a8a9f92176bef05b1ed8b7fc6f3c2fb517d974",
+        "identity_public_key_sha256": "59d81416481cb7d96380a08c41c7e4f8f402b3bbd5880babf86453ea326de74a",
+        "pass": true,
+        "tamper_rejected": true
+      },
+      "private-dht-boot": {
+        "loopback_only": true,
+        "nodes": 3,
+        "pass": true
+      }
+    }
+  },
+  "worker_status": "passed",
+  "replay_semantically_identical": true,
+  "journal_rows": 1,
+  "provisioned_ms": 78675,
+  "active_cpu_ms": 6570,
+  "stopped": true,
+  "network_policy": "registry.npmjs.org only; no exposed ports",
+  "live_keet_message": false,
+  "local_tests": 10,
+  "github_actions": 0
+}
