@@ -1,0 +1,79 @@
+{
+  "schema": "nexus.keet.p02.sanitized.v1",
+  "date": "2026-12-26",
+  "status": "passed-local-protocol/blocked-official-client",
+  "environment": {
+    "provider": "Vercel Sandbox Hobby",
+    "persistent": false,
+    "vcpu": 1,
+    "memory_gb": 2,
+    "linux": "6.18.67",
+    "os": "Ubuntu 26.04.1 LTS",
+    "node": "24.24.0",
+    "network_scope": "private loopback DHT; explicit synthetic peers; no exposed ports",
+    "state": "stopped",
+    "provisioned_seconds": 240.408,
+    "active_cpu_seconds": 19.41
+  },
+  "source": {
+    "commit": "97e5f279c70d6efde843d1099c7b073d6d219c52",
+    "native_proof_git_blob": "891673568a951d9f088b531e26e0593a515dd32f",
+    "package_lock_git_blob": "bb1e793e00674bd1f45d8b22176570aafe5cd615",
+    "package_git_blob": "38a2513bb31a41df89de89b48aedeab6a518bfc0",
+    "install": "npm ci --ignore-scripts --no-audit --no-fund",
+    "installed_packages": 92,
+    "install_exit": 0
+  },
+  "native_test": {
+    "provider_exit": 0,
+    "command_duration_ms": 743,
+    "receipt_elapsed_ms": 124,
+    "passed": 5,
+    "total": 5,
+    "tests": [
+      {
+        "name": "Keet identity attestation and tamper rejection",
+        "status": "pass"
+      },
+      {
+        "name": "three-node private HyperDHT bootstrap",
+        "status": "pass"
+      },
+      {
+        "name": "two Hyperswarm peers discover and verify exact public keys; encrypted authenticated message/reply",
+        "status": "pass",
+        "elapsed_ms": 25,
+        "peer_counts": [
+          1,
+          1
+        ]
+      },
+      {
+        "name": "Hypercore signed-log replication over separate authenticated DHT stream; read-only replica",
+        "status": "pass"
+      },
+      {
+        "name": "persisted Hypercore reopen and exact entry verification",
+        "status": "pass"
+      }
+    ]
+  },
+  "official_client": {
+    "version": "4.28.3",
+    "archive": "https://static.keet.io/downloads/latest/Keet-x64.tar.gz",
+    "sha256": "33563eecf27fc41c8f458a040950c271422a3b1cefc24bd6c7ad0e278d3fe22b",
+    "archive_matches_p01": true,
+    "extraction": "pass",
+    "startup": "blocked",
+    "exit_code": 127,
+    "reason": "missing libglib-2.0.so.0 and additional GTK/X11/NSS libraries; no display",
+    "dependency_install": "failed: DNS resolution for official Ubuntu repositories",
+    "dependency_install_exit": 100
+  },
+  "limitations": [
+    "No public DHT, external identities, unknown rooms, NAT traversal or actual Keet client room interoperability tested.",
+    "No GitHub Actions dispatched. No credentials, identity keys or provider access identifiers included.",
+    "Proof is a sanitized summary of observed output, not a cryptographic attestation by the provider."
+  ],
+  "original_native_receipt_sha256": "bade5ddb89a3bb41acf826224b4ebf28a2cb3abc31512e5bd94c0a816846dd6d"
+}
