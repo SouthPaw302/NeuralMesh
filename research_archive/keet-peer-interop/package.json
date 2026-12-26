@@ -1,0 +1,1 @@
+{"name":"nexus-keet-proof","version":"0.1.0","private":true,"dependencies":{"hyperswarm":"4.17.2","hyperdht":"6.37.0","hypercore":"11.43.2","keet-identity-key":"3.2.0","corestore":"7.16.1","compact-encoding":"3.7.1","blind-peering":"2.15.0"}}

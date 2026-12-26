@@ -1,0 +1,22 @@
+{
+  "scope": "private loopback testnet, no public rooms or production data",
+  "tests": {
+    "keet-identity-attestation": {
+      "pass": true,
+      "identity_public_key_sha256": "ffd8349a902dc1b0ec52f3953bd6232b9b338a4cd507d84934aaf980622c4c93",
+      "device_public_key_sha256": "7f28e37e593151c936121433d015693ad0aef95b8d28a11afffd1da5c71a0d3a",
+      "tamper_rejected": true
+    }
+  },
+  "versions": {
+    "hyperswarm": "4.17.2",
+    "hyperdht": "6.37.0",
+    "hypercore": "11.43.2",
+    "keet-identity-key": "3.2.0",
+    "corestore": "7.16.1",
+    "compact-encoding": "3.7.1",
+    "blind-peering": "2.15.0"
+  },
+  "elapsed_ms": 14,
+  "error": "Error: operation not permitted\n    at new NetworkInterfaces ($WORKSPACE/keet-lab/node_modules/udx-native/lib/network-interfaces.js:13:13)\n    at UDX.watchNetworkInterfaces ($WORKSPACE/keet-lab/node_modules/udx-native/lib/udx.js:91:21)\n    at new IO ($WORKSPACE/keet-lab/node_modules/dht-rpc/lib/io.js:39:34)\n    at new DHT ($WORKSPACE/keet-lab/node_modules/dht-rpc/index.js:41:15)\n    at new HyperDHT ($WORKSPACE/keet-lab/node_modules/hyperdht/index.js:31:5)\n    at createTestnet ($WORKSPACE/keet-lab/node_modules/hyperdht/testnet.js:14:17)\n    at main ($WORKSPACE/keet-lab/native-proof.cjs:34:20)"
+}

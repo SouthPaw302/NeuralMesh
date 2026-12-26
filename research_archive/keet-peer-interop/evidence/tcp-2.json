@@ -1,0 +1,22 @@
+{
+  "scope": "two independent OS processes, direct IPv4 localhost TCP, Hypercore Noise replication; no DHT or Keet room",
+  "worker_exit": [
+    {
+      "code": 0
+    },
+    {
+      "code": 0
+    }
+  ],
+  "logs": [
+    "",
+    ""
+  ],
+  "pass": true,
+  "exchange_ms": 705,
+  "distinct_processes": true,
+  "request_verified": true,
+  "reply_verified": true,
+  "reply_sha256": "ff9ac6af3e7dfff56490919d6a8bc695d1afd94a694a8d627d8e6f42123bbc12",
+  "request_sha256": "e51bb568a4eec49ba8472e543576092ae922afeba78a5156c41440b15cedc8d0"
+}

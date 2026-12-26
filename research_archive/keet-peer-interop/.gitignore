@@ -1,0 +1,8 @@
+node_modules/
+.npm-cache/
+*-state/
+*-test/
+*-proof.json
+!evidence/*-proof.json
+*.AppImage
+*.tar.gz

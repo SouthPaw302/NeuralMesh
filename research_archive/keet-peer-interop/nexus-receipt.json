@@ -1,0 +1,49 @@
+{
+  "anchor": "33dc1618f7596c2431e621409a2eb8aad22c56e7c89b292ae38e86fa96faf8a4",
+  "backend": "keet-interoperability-proof",
+  "elapsed_seconds": 5.275937068000076,
+  "id": "KEET-P01-febc81c649",
+  "lineage": {
+    "data": {
+      "artifact_sha": "33dc1618f7596c2431e621409a2eb8aad22c56e7c89b292ae38e86fa96faf8a4",
+      "domain": "software",
+      "operator": "nexus-host",
+      "parents": [
+        "3a28c7730e0fd20977b37cbf7530e54e214c629e01b1cf10bd153c071f780fd8"
+      ]
+    },
+    "sha256": "b7adb5a673a67c9e5f17ed86d6c72e4787c2a0f042bcbfd2cd36800061887036"
+  },
+  "project": "nexus-integration",
+  "promoted": false,
+  "result": {
+    "dht": {
+      "blocker": "EPERM on UDX network-interface watcher",
+      "exit": 1,
+      "pass": false
+    },
+    "github_runners": 0,
+    "native_identity": true,
+    "official_client": {
+      "app_version": "4.28.3",
+      "core": "4.28.4",
+      "exit": -5,
+      "room_join_verified": false,
+      "socket_permission_denied": true,
+      "store": "6.28.17"
+    },
+    "official_download_sha256": "33563eecf27fc41c8f458a040950c271422a3b1cefc24bd6c7ad0e278d3fe22b",
+    "promoted": false,
+    "scope": "Private synthetic local proof. True DHT and official Keet rooms remain unqualified.",
+    "storage_and_replication": true,
+    "tcp_two_processes": {
+      "elapsed_ms": [
+        753,
+        705,
+        696
+      ],
+      "passed": 3
+    }
+  },
+  "schema": "NEXUS/EXPERIMENT/1"
+}

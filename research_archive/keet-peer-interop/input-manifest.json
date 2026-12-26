@@ -1,0 +1,13 @@
+{
+  "checksums": {
+    "package.json": "01d51e6593c875b139da36fa76200225bcd95e99a4b2adee5192e8c88dd31bbe",
+    "package-lock.json": "e709bd20fdf1a8dce785859e70281726a99d1d906f9f378439ba4b7b5a5e71e8",
+    "native-proof.cjs": "0d0f597a95294e166f80f89b554f84467b2a80e6cbfb7f3ba82041c9cb11db95",
+    "storage-proof.cjs": "923b9bcd6b14861609e36a9af0c8cf10998992f0ad3d8c45332ef5945baad795",
+    "tcp-peer-proof.cjs": "32c1626b8a683e43d13b9116cbd48c0e7028e6765372bc2b8b983d817b7e22f5",
+    "nexus_keethp.py": "77c34aaa7923828b55f03b177cc1f84f434330a8b5ed58499e37a6437d3357fb",
+    "official-client/squashfs-root/Keet": "22c9a270398df8c10980cf5607c41f3f6fccb52d943cd29b3f415c7535681d09",
+    "official-client/squashfs-root/resources/app/dep-versions.json": "7073300e276f1798645285bc1e15fde1fc2f84bf03bb065765da1c87829c03fc"
+  },
+  "official_download_sha256": "33563eecf27fc41c8f458a040950c271422a3b1cefc24bd6c7ad0e278d3fe22b"
+}

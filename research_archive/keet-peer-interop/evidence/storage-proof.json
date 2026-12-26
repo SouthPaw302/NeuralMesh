@@ -1,0 +1,31 @@
+{
+  "scope": "in-process real Hypercore protocol, not UDP or Keet rooms",
+  "tests": {
+    "portable-identity-and-message-signature": {
+      "pass": true,
+      "identity_restored": true,
+      "tampered_payload_rejected": true,
+      "public_key_sha256": "1d0bab9fb48f1ed53d4ce5d7799e663f14a330e3a5b32ede5dbb1d8b6b62b432"
+    },
+    "encrypted-hypercore-replication": {
+      "pass": true,
+      "elapsed_ms": 20,
+      "message_sha256": "9b51966fe045356657ff4f3a0e96fe22922f5bb9586325bf6f4548aa0dbd07f8",
+      "replica_writable": false,
+      "blocks": 1,
+      "verified_attestation": true
+    },
+    "persistent-log-reopen": {
+      "pass": true,
+      "block_matches": true
+    }
+  },
+  "socket_probes": {
+    "tcp_loopback": {
+      "allowed": true
+    },
+    "udp_loopback": {
+      "allowed": true
+    }
+  }
+}

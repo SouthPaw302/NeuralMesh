@@ -1,0 +1,14 @@
+{
+  "@holepunchto/keet-core": "4.28.4",
+  "@holepunchto/keet-store": "6.28.17",
+  "@holepunchto/keet-call-client": "1.0.2",
+  "@holepunchto/keet-core-api": "2.14.2",
+  "@holepunchto/keet-core-schemas": "2.17.0",
+  "hyperswarm": "4.17.2",
+  "hyperdht": "6.37.0",
+  "hypercore": "11.43.2",
+  "keet-identity-key": "3.2.0",
+  "corestore": "7.16.1",
+  "compact-encoding": "3.7.1",
+  "blind-peering": "2.15.0"
+}

@@ -1,0 +1,43 @@
+const assert=require('node:assert/strict')
+const fs=require('node:fs/promises'),path=require('node:path'),crypto=require('node:crypto'),net=require('node:net'),dgram=require('node:dgram')
+const {performance}=require('node:perf_hooks')
+const Hypercore=require('hypercore'),Identity=require('keet-identity-key')
+const DHT=require('hyperdht')
+const out=path.resolve(process.argv[2]||'storage-proof.json')
+const state=path.resolve(process.argv[3]||'storage-test')
+const result={scope:'in-process real Hypercore protocol, not UDP or Keet rooms',tests:{},socket_probes:{}}
+const sha=x=>crypto.createHash('sha256').update(x).digest('hex')
+const t=(name,detail)=>{result.tests[name]={pass:true,...detail};console.log('PASS',name,JSON.stringify(detail))}
+const timeout=(p,ms,label)=>Promise.race([p,new Promise((_,rej)=>{const id=setTimeout(()=>rej(new Error('timeout '+label)),ms);id.unref()})])
+async function tcp(){return new Promise(resolve=>{let s=net.createServer();s.once('error',e=>resolve({allowed:false,code:e.code}));s.listen(0,'127.0.0.1',()=>s.close(()=>resolve({allowed:true})))})}
+async function udp(){return new Promise(resolve=>{let s=dgram.createSocket('udp4');s.once('error',e=>{resolve({allowed:false,code:e.code});try{s.close()}catch{}});s.bind(0,'127.0.0.1',()=>s.close(()=>resolve({allowed:true})))})}
+async function main(){
+ await fs.mkdir(state,{recursive:true})
+ const seed=crypto.randomBytes(32),dev=DHT.keyPair(),identity=await Identity.from({seed})
+ const identity2=await Identity.from({seed})
+ assert.deepEqual(identity.identityPublicKey,identity2.identityPublicKey)
+ const record={operation:'NEXUS_RECEIPT_CHECK',id:crypto.randomUUID(),sender:'Nexus A',text:'durable test message'}
+ const msg=Buffer.from(JSON.stringify(record))
+ const proof=await identity.bootstrap(dev.publicKey), signed=Identity.attestData(msg,dev,proof)
+ const verified=Identity.verify(signed,msg,{expectedIdentity:identity.identityPublicKey,expectedDevice:dev.publicKey})
+ assert(verified); assert.equal(Identity.verify(signed,Buffer.from('tampered')),null)
+ t('portable-identity-and-message-signature',{identity_restored:true,tampered_payload_rejected:true,public_key_sha256:sha(identity.identityPublicKey)})
+ const writer=new Hypercore(path.join(state,'writer'),{valueEncoding:'json'});await writer.ready()
+ await writer.append({record,proof:signed.toString('hex')})
+ const reader=new Hypercore(path.join(state,'reader'),writer.key,{valueEncoding:'json'});await reader.ready()
+ const st=performance.now()
+ const a=writer.replicate(true),b=reader.replicate(false)
+ a.on('error',e=>console.log('writer stream:',e.message));b.on('error',e=>console.log('reader stream:',e.message))
+ a.pipe(b).pipe(a)
+ const block=await timeout(reader.get(0),8000,'in-process replication')
+ assert.deepEqual(block.record,record);assert(Identity.verify(Buffer.from(block.proof,'hex'),Buffer.from(JSON.stringify(block.record)),{expectedIdentity:identity.identityPublicKey}))
+ assert.equal(reader.writable,false)
+ t('encrypted-hypercore-replication',{elapsed_ms:Math.round(performance.now()-st),message_sha256:sha(msg),replica_writable:reader.writable,blocks:reader.length,verified_attestation:true})
+ a.destroy();b.destroy();await reader.close();await writer.close()
+ const restored=new Hypercore(path.join(state,'reader'),{valueEncoding:'json'});await restored.ready();assert.deepEqual((await restored.get(0,{wait:false})).record,record);await restored.close()
+ t('persistent-log-reopen',{block_matches:true})
+ identity.clear();identity2.clear();seed.fill(0);dev.secretKey.fill(0)
+ result.socket_probes.tcp_loopback=await tcp();result.socket_probes.udp_loopback=await udp()
+ console.log('socket probes',JSON.stringify(result.socket_probes))
+}
+main().catch(e=>{console.error(e);result.error=e.stack;process.exitCode=1}).finally(async()=>{await fs.writeFile(out,JSON.stringify(result,null,2));console.log('saved receipt')})
