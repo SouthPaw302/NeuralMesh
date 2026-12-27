@@ -1,0 +1,23 @@
+{
+  "source_commit": "fcf045f9fb9d458f9e1574bd4036cd2fb63b3697",
+  "source_url": "https://github.com/jacobfa/Attractor",
+  "license": "MIT",
+  "files": {
+    "LICENSE": "b0d3dc609fb6d9429f0313d2adac7b79a12e505f5f5e5329749fb8b71e9d51b8",
+    "experiments/attractor_puzzles/trm/debug_eval.py": "04c3f46c1d47a5d435e10114f9430cb970d263ee4e6b5b037b0adf092a23ab37",
+    "experiments/attractor_puzzles/trm/train_trm_deq.py": "de14c15b2bc1e97161b53990af3cc8b88ec68d827ac5b91ec6dbfb1cbe2e90dd",
+    "experiments/attractor_puzzles/trm/trm.py": "80ee3fdd167f22799b52f7ac87dbb7527cda9cfecda2b64e55cb11655ec041d4",
+    "experiments/attractor_puzzles/trm/train_trm.py": "100d0afb3290736bd586443487f231acb54147c63f6ac5c09ebdd10b700071b6",
+    "experiments/attractor_puzzles/trm/arc_evaluator.py": "6a1f0f41ee86b99fb0fafb2dc8e1d18112fecda2411c22afee41d7af193a206e",
+    "experiments/attractor_puzzles/trm/trm_deq.py": "f51a635f60b338bfb8d044550a50fab5f515d8334057b2763badbc099e34fec5",
+    "experiments/attractor_puzzles/trm/losses_deq.py": "f16a29bc7a5074cd37f1b559ff6171a4b01d23372f404db5bb7becb57e226bfc",
+    "experiments/attractor_puzzles/trm/losses.py": "1fa6d4af0f4554a3fb2009d1a11d80c50abab9710453995785093b5c355596c3",
+    "experiments/attractor_puzzles/trm/sparse_embedding.py": "ba84b8c140687d1ef39bb7683c9d545f3f5cb8d72727382eabf5c261b6d48673",
+    "experiments/attractor_puzzles/trm/common.py": "fa749ad9b68ac0852f9cda157baa3a9c2ff8abaee973751b32b7cd010a4cf859",
+    "experiments/attractor_puzzles/trm/layers.py": "5344dc472c22d11fd902c2762219967514c9018b28780be6f805ba8c8c3c1351",
+    "experiments/attractor_puzzles/trm/ema.py": "10f4dcbcda44dc044e51aeefa1344cc06e89b42c9d782d012dc018310e98c609",
+    "experiments/attractor_puzzles/trm/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "protocol_sha256": "03133c03853c1b453b7992849d8fd9361e36341b7faa7cc39a653731a9bdb8cd",
+  "harness_sha256": "8c57dbb9eaf483567ba6a8fbb6493ab38ec6424f5d750b28d496b48774b10e1e"
+}

@@ -1,0 +1,21 @@
+{
+  "scope":"RL05 new procedural binary associative-memory learnability study, not an RL02 rerun or reproduction of Sakana paper",
+  "source_revision":"bbd20a0cefab40398e27b8118ecd2ed92d5729c0",
+  "source_url":"https://github.com/SakanaAI/plastic-rnns.git",
+  "training_seeds":[473,907],
+  "holdout_seeds":[81041,91837],
+  "arms":{"plastic_ctm":24,"ctm":32,"plastic_rnn":32,"rnn":43},
+  "ladder_steps":[200,600,1200],
+  "batch":16,
+  "adam_lr":0.003,
+  "clip":10,
+  "support_copy_loss_weight":0.25,
+  "association_query_loss_weight":1,
+  "heldout_episodes":128,
+  "total_sequence_length":18,
+  "task":"Two independent binary symbols in A and B. Each stage independently assigns labels by a fair random bijection. Each support set repeats both labeled examples twice; test both A symbols before B support, then both A and B after B support. Randomized support/query order and 0-2 idle delays; exact same task streams across arms. Support input labels visible; queries and idle have all-zero label features. Direct-copy support labels contribute separately weighted auxiliary loss and held-out diagnostic. Test set includes all four assignment combinations equally and flip-counterpart with identical ordering, changing only support labels. Mapping assignment refreshed each episode, held-out seeds entirely fresh; combinations are deliberately shared across splits (not an unseen mapping-pair generalization claim).",
+  "controls":"Chance=0.5 exactly for counterbalanced test. Analytical dictionary captures each observed support and retrieves by symbol, strictly causal. Direct copy control requires positive heldout support classification. Same-checkpoint no fast-weight feedback ablation at every ladder stage. No postholdout selection, tuning, early-stop or additional training. Each arm same steps/batch, approximate matched params, not compute matched.",
+  "metrics":"support_copy, A_immediate, A_retention, B_after_switch, mean_association, flip_both_correct, flip_prediction_sensitive, oracle, latency, loss and checkpoint hashes",
+  "gate":"Descriptive exploratory positive-learning gate: final mean association >=0.70, immediate >=0.70, A retention>=0.60 in BOTH paired seeds; direct support copy >=0.90. Plastic advantage only if plastic improves final mean association over ordinary counterpart AND same-checkpoint ablation by >=0.05 in BOTH seeds; no generalized promotion.",
+  "meaning":"Episodic fast-weight adaptation and memory retention, not durable model learning at inference. Outer learned weights retained as checkpoints; test state reset every episode."
+}
