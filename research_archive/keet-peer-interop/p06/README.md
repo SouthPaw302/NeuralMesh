@@ -1,0 +1,9 @@
+# P06 — Native runner-free messaging plane
+
+Two independent native Nexus listener processes, two logical endpoints, SQLite inboxes, HMAC text envelopes, bounded expiry/payload, fixed peer route, durable acknowledgments, replay suppression and restart recovery. No AI model needed. Listeners bind exclusively to 127.0.0.1. This is a local message plane, not a Keet-compatible DHT implementation or access to a remote network. It never executes commands or arbitrary destinations from incoming text.
+
+## Verify
+Run `python qualify.py` (Python standard library only). Original experiment registered in the restored native Nexus ledger, with P05 verified return evidence as lineage. Receipt: KEET-P06-331c46436d. 10/10 checks, 100 durable messages, median 0.68 ms and p95 2.09 ms in this run; no Vercel or GitHub runners. Processes stopped at the end; test storage was synthetic. A fresh 32-byte key is generated for each local qualification, never published.
+
+## Architecture
+Keet peer (reachable compatible host, independently authorized) ↔ fixed recipient transport adapter ↔ Nexus inbox/outbox (local listener/sender) ↔ optional Cortex/model. Keep delivery and model inference separate; stable message IDs and durable receipts record whether a message is accepted locally or externally delivered. The Keet-facing peer must stay online on a permitted network and use the official protocol. It can be a lightweight daemon, rather than a compute runner, but native sandbox denies the required network-interface/Unix sockets (P03). P05 verified the official GUI on an authorized separate worker; P06 does not bypass native restrictions. A hosted HTTP frontend or background function cannot by itself replace that peer. Next gate: choose an authorized, durable peer host and qualify the Keet-side adapter; no new compute or deployment in P06.

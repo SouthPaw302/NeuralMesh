@@ -1,0 +1,42 @@
+{
+  "schema": "NEXUS/EXPERIMENT/1",
+  "project": "repo-c002de2cbe26c588cc60",
+  "id": "KEET-P06-331c46436d",
+  "backend": "native-listener-sender",
+  "anchor": "dacc11ea49b098993e060b71a98d225f59341afafe351cfd2966c40932ae4ddc",
+  "result": {
+    "promoted": false,
+    "scope": "loopback-only, no live Keet messages",
+    "checks": {
+      "distinct_processes": true,
+      "bidirectional": true,
+      "tamper_rejected": true,
+      "wrong_key_rejected": true,
+      "unapproved_route_rejected": true,
+      "expired_rejected": true,
+      "duplicate_ack_and_journal": true,
+      "id_conflict_rejected": true,
+      "restart_preserves_ack": true,
+      "100_durable_receipts": true
+    },
+    "messages": 100,
+    "median_ms": 0.6817490000230464,
+    "p95_ms": 2.091510000013841,
+    "external_workers": 0,
+    "github_actions": 0,
+    "vercel_sandboxes": 0
+  },
+  "lineage": {
+    "data": {
+      "domain": "software",
+      "artifact_sha": "dacc11ea49b098993e060b71a98d225f59341afafe351cfd2966c40932ae4ddc",
+      "parents": [
+        "b1da46dc37ab95ca391b5cac3e8459ced017b36580702ee8e61a5be0096dd2ff"
+      ],
+      "operator": "nexus-host"
+    },
+    "sha256": "341b09f2a31184d1f6f0d076531a500828e5f7542df453818cf34d88a9ec296e"
+  },
+  "elapsed_seconds": 0.404851807,
+  "promoted": false
+}
