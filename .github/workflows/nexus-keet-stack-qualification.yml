@@ -48,7 +48,7 @@ jobs:
           assert "error" not in r and len(r["tests"]) == 5 and all(v["pass"] for v in r["tests"].values())
           print(json.dumps({"private_peer_tests":len(r["tests"]),"roundtrip_ms":r["tests"]["hyperswarm-peer-discovery-and-encrypted-roundtrip"]["elapsed_ms"],"actual_keet_messages":0}))
           PY
-      - name: Official Keet core headless startup (fresh synthetic profile)
+      - name: Official Keet core headless startup (diagnostic, fresh synthetic profile)
         working-directory: research_archive/keet-peer-interop
         run: |
           set -euo pipefail
