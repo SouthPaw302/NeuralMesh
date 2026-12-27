@@ -1,0 +1,13 @@
+{
+  "schema": "NEXUS/KEET/IDENTITY-CREATE/1",
+  "run_id": 52047443070,
+  "job_id": 160930301024,
+  "commit": "d05059618aaa4bc6cb942845aaa9bf33c5a67207",
+  "identity_created": true,
+  "display_name_verified": true,
+  "cipher_bytes": 517368,
+  "cipher_sha256": "e670d873600d95d2b20b567314328357a7419cd0173139e7c2dbff02a93400a5",
+  "private_drive_verified": true,
+  "independent_decryption_verified": true,
+  "contacts_sent": 0
+}
