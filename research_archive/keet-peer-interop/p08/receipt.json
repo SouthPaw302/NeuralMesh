@@ -1,0 +1,38 @@
+{
+  "schema": "NEXUS/EXPERIMENT/1",
+  "project": "repo-c002de2cbe26c588cc60",
+  "id": "KEET-P08-7856f6d735",
+  "backend": "native-keet-readiness",
+  "anchor": "61b942fe702552f0450e2825574617886d2ffc90d3069ec1160390b91073ae37",
+  "result": {
+    "promoted": false,
+    "wire_contract_tests": 7,
+    "prior_service_tests": 20,
+    "preflight": {
+      "AF_UNIX": "PermissionError:1",
+      "AF_NETLINK": "PermissionError:1",
+      "keet_core_worker": false,
+      "keet_app_manifest": false
+    },
+    "preflight_exit": 2,
+    "live_keet_daemon_qualified": false,
+    "actual_keet_messages": 0,
+    "github_actions": 0,
+    "vercel_sandboxes": 0,
+    "external_workers": 0,
+    "upstream_daemon_blob": "57e5590d2b3670042cd0bcc3b9ce373a8cce8fc0"
+  },
+  "lineage": {
+    "data": {
+      "domain": "software",
+      "artifact_sha": "61b942fe702552f0450e2825574617886d2ffc90d3069ec1160390b91073ae37",
+      "parents": [
+        "c88715a0b20d6a4c7173d485d67af600be3d2d840d71a20221a293fd754f550c"
+      ],
+      "operator": "nexus-host"
+    },
+    "sha256": "96d6dcb452965a527d66018fea2f56aa36f8bcae3d8be4273152519f33285e81"
+  },
+  "elapsed_seconds": 1.0216954219999934,
+  "promoted": false
+}
