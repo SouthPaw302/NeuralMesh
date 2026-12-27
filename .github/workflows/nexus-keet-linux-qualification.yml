@@ -1,9 +1,6 @@
 name: Nexus Keet Linux client qualification
 on:
   workflow_dispatch:
-  push:
-    branches: [research/keet-peer-interop]
-    paths: [.github/workflows/nexus-keet-linux-qualification.yml]
 permissions:
   contents: read
 jobs:

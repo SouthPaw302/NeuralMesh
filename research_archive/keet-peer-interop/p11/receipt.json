@@ -1,0 +1,15 @@
+{
+  "schema": "NEXUS/KEET/LINUX-UI-PROBE/1",
+  "workflow_run_id": 52045373240,
+  "job_id": 160923592611,
+  "commit": "5399ebb8f1b53b0f44eb7d0dbb7164530c6a4c18",
+  "archive_sha256": "33563eecf27fc41c8f458a040950c271422a3b1cefc24bd6c7ad0e278d3fe22b",
+  "official_linux_app_alive": true,
+  "visible_keet_windows": 1,
+  "accessibility_nodes": 0,
+  "ocr_verified_welcome_screen": true,
+  "synthetic_profile": true,
+  "actual_keet_messages": 0,
+  "persistent_service": false,
+  "hosted_jobs": 3
+}
