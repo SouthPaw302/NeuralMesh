@@ -1,0 +1,16 @@
+# P07 — Nexus persistent messaging service bridge
+
+Reuses P04 canonical HMAC envelope/receipt utilities and P06 native peer transport. The external runner launch is replaced by a durable HTTP message service. Signed operations: submit (fixed peer alias), status, and receive (cursor). Outbox and inbox are separate durable journals. Sender claims queued messages once, expiry bounded, and preserves unknown outcomes as indeterminate after interruption rather than sending twice. Receipts distinguish fixture reception, transport submission, and actual recipient delivery (the latter is not claimed here). Listener collects inert incoming text; no automatic reply or model system instruction is triggered.
+
+Architecture: Nexus/controller → signed local service endpoint → single-owner outbox → Keet adapter → approved direct conversation. Keet adapter → persistent native inbox → Nexus/controller. Models are optional consumers, not infrastructure. No arbitrary URLs, shell commands, recipient identifiers or profile credentials are accepted from requests.
+
+## Qualification
+- 14/14 service and integration checks with three separate native processes (actual P06 peer, inbound receiver and persistent HTTP service), signed requests, durable acknowledgments, inbound cursor, idempotency across restart, rejection of expired/invalid/other-peer requests, and crash-before-receipt reconciliation.
+- 6/6 adapter tests, including a real synthetic child process over stdio JSONL; room binding and transport_submitted distinct from delivery.
+- Native Nexus job KEET-P07-7d3ac74340 (anchor c88715a0b20d6a4c7173d485d67af600be3d2d840d71a20221a293fd754f550c), verified lineage from P06. Zero external workers, GitHub Actions or Vercel sessions.
+- P05 live Keet GUI proved a real two-way conversation, but P07 has not sent any real Keet message. Local service is loopback-only; tests stop all processes.
+
+## Keet daemon candidate
+Reviewed public JSONL source from [Keet-cli commit 82ee3f93](https://github.com/projectreturn/Keet-cli/blob/82ee3f93f9fa2b67e2ce8e75fc13f5b8076d234d/src/daemon.js). keet_adapter.py consumes only current, send and messages. jsonl_rpc.py uses one already authorized process's stdin/stdout with correlation IDs and a timeout. run_keet_service.py is a deliberately unqualified live launch entry point for an existing compatible, expressly authorized persistent host, reviewed pinned CLI and dependencies, separate dedicated profile, and one explicitly verified direct conversation. It will not install software, auto-join or launch a runner. Keep keys, room identifiers, profiles and raw conversations out of Git and logs. Do not use the same profile with Keet desktop and CLI concurrently. The daemon returns a bounded recent message window, so complete historical catch-up is not guaranteed; live qualification must cover reconnect, burst/gap handling, and actual recipient receipts. A separately approved authenticated private path to the service is needed for remote access; no public exposed endpoint or generic network proxy. Native sandbox socket permissions are unchanged.
+
+Run python qualify.py and python -m unittest -v test_adapter.py test_rpc.py; all use synthetic payloads, keys and loopback. Host deployment and live adapter qualification are pending.

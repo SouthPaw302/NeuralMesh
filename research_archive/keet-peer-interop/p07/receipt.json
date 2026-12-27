@@ -1,0 +1,47 @@
+{
+  "schema": "NEXUS/EXPERIMENT/1",
+  "project": "repo-c002de2cbe26c588cc60",
+  "id": "KEET-P07-7d3ac74340",
+  "backend": "native-service-bridge",
+  "anchor": "c88715a0b20d6a4c7173d485d67af600be3d2d840d71a20221a293fd754f550c",
+  "result": {
+    "promoted": false,
+    "checks": {
+      "queue_admission": true,
+      "transport_ack": true,
+      "duplicate_submit_no_resend": true,
+      "exactly_one_peer_entry": true,
+      "conflict_rejected": true,
+      "peer_scope": true,
+      "wrong_key": true,
+      "expired": true,
+      "inbound_listener": true,
+      "cursor": true,
+      "restart_receipt": true,
+      "restart_inbox": true,
+      "interrupted_no_auto_resend": true,
+      "single_send_after_restart": true
+    },
+    "transport": "actual separate native P06 peer; HTTP listener loopback only",
+    "actual_keet_messages": 0,
+    "external_workers": 0,
+    "github_actions": 0,
+    "vercel_sandboxes": 0,
+    "adapter_contract_tests": 6,
+    "live_keet_daemon_qualified": false,
+    "local_service_tests": 14
+  },
+  "lineage": {
+    "data": {
+      "domain": "software",
+      "artifact_sha": "c88715a0b20d6a4c7173d485d67af600be3d2d840d71a20221a293fd754f550c",
+      "parents": [
+        "dacc11ea49b098993e060b71a98d225f59341afafe351cfd2966c40932ae4ddc"
+      ],
+      "operator": "nexus-host"
+    },
+    "sha256": "86a9bb9aa09f3f0333afe6c1210bb095dca146b1b3fe5880eea48b28d64da096"
+  },
+  "elapsed_seconds": 0.7409313590000011,
+  "promoted": false
+}
