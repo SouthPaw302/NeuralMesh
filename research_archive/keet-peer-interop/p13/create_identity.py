@@ -47,6 +47,35 @@ def grab():
                 lines.append((label,x1,y1,x2,y2))
         return lines
     finally:screenshot.unlink(missing_ok=True)
+def cyan_button(region):
+    """Find a wide turquoise button in the verified screen region."""
+    get_window()
+    screenshot=root/"button.png"
+    try:
+        subprocess.run(["import","-window",win,str(screenshot)],check=True,timeout=10,capture_output=True)
+        dims=cmd(["identify","-format","%w %h",str(screenshot)]).split()
+        w,h=map(int,dims)
+        data=subprocess.run(["convert",str(screenshot),"-depth","8","rgb:-"],check=True,timeout=8,capture_output=True).stdout
+        if len(data)!=w*h*3:raise RuntimeError("unexpected frame")
+        x1,y1,x2,y2=region(w,h)
+        rows=[]
+        for y in range(max(0,y1),min(h,y2)):
+            start=None
+            for x in range(max(0,x1),min(w,x2)+1):
+                if x<min(w,x2):
+                    r,g,b=data[(y*w+x)*3:(y*w+x)*3+3]
+                    is_cyan=(r<100 and g>135 and b>135 and g-r>55 and b-r>55)
+                else:is_cyan=False
+                if is_cyan and start is None:start=x
+                if not is_cyan and start is not None:
+                    if x-start>=45:rows.append((x-start,start,x,y))
+                    start=None
+        if not rows:raise RuntimeError("primary button not visible")
+        length,a,b,y=max(rows)
+        nearby=[j for j in rows if abs((j[1]+j[2])//2-(a+b)//2)<25 and j[0]>=length*.65 and abs(j[3]-y)<50]
+        if len(nearby)<5:raise RuntimeError("not a button")
+        return ("verified visual button",a,min(j[3] for j in nearby),b,max(j[3] for j in nearby))
+    finally:screenshot.unlink(missing_ok=True)
 def normal(s):return re.sub(r"[^a-z0-9]+"," ",s.lower()).strip()
 def found(lines,*labels):
     options={normal(x) for x in labels}
@@ -83,7 +112,14 @@ try:
             stdout=log,stderr=log,start_new_session=True)
         lines=wait_for(lambda z:found(z,"Get started with Keet","Get started") and contains(z,"already use Keet"),45)
         stage="welcome_verified"
-        click(found(lines,"Get started with Keet","Get started"))
+        primary=found(lines,"Get started")
+        if not primary:
+            anchor=found(lines,"I already use Keet","lalready use Keet")
+            if not anchor:raise RuntimeError("welcome link anchor missing")
+            _,ax1,ay1,ax2,ay2=anchor
+            cx=(ax1+ax2)//2;cy=(ay1+ay2)//2
+            primary=cyan_button(lambda w,h:(cx-180,cy-140,cx+180,cy-5))
+        click(primary)
         lines=wait_for(lambda z:contains(z,"set up your profile") and contains(z,"display name"),25)
         stage="profile_form_verified"
         field=found(lines,"Display name","Display name required")
@@ -91,12 +127,14 @@ try:
         # no text appears. Only the dedicated test display name is entered.
         click(field,dy=28)
         cmd(["xdotool","type","--clearmodifiers","Nexus Test 2"])
-        try:lines=wait_for(lambda z:contains(z,"Nexus Test 2") and found(z,"Agree and continue","Agree & continue"),8)
+        try:lines=wait_for(lambda z:contains(z,"Nexus Test 2") and contains(z,"Privacy Statement"),8)
         except RuntimeError:
             lines=grab();click(found(lines,"Display name","Display name required"));cmd(["xdotool","key","Tab"]);cmd(["xdotool","type","--clearmodifiers","Nexus Test 2"])
             lines=wait_for(lambda z:contains(z,"Nexus Test 2") and found(z,"Agree and continue","Agree & continue"),8)
         stage="display_name_verified"
-        click(found(lines,"Agree and continue","Agree & continue"))
+        primary=found(lines,"Agree and continue","Agree & continue")
+        if not primary:primary=cyan_button(lambda w,h:(0,int(h*.65),int(w*.42),h))
+        click(primary)
         stage="creation_submitted"
         lines=wait_for(lambda z:contains(z,"Welcome to Keet") and (contains(z,"Start chat") or contains(z,"Share profile")),100)
         profile_created=True;stage="welcome_profile_verified"

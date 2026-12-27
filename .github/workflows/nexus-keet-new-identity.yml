@@ -38,7 +38,7 @@ jobs:
           curl --fail --location --retry 1 --max-time 70 -o "$work/Keet-x64.tar.gz" https://static.keet.io/downloads/latest/Keet-x64.tar.gz
           echo "33563eecf27fc41c8f458a040950c271422a3b1cefc24bd6c7ad0e278d3fe22b  $work/Keet-x64.tar.gz" | sha256sum -c -
           (cd "$work" && tar -xzf Keet-x64.tar.gz && chmod u+x Keet.AppImage && timeout 30 ./Keet.AppImage --appimage-extract >/dev/null)
-      - name: Create dedicated test profile and seal ciphertext
+      - name: Create dedicated test profile using verified visual controls
         run: |
           set -eu
           work="$RUNNER_TEMP/keet-p13"
