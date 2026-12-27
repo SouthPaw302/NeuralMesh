@@ -1,0 +1,21 @@
+{
+  "previous_commit": "a4057ddaea1a40a996f0b67da9c11984884c8d70",
+  "fixtures_sha256": "c89a5441323e448cef2c07b28a0bdf46b4552ab7d3c8126c92964da53b303720",
+  "calibration_truth_sha256": "a0c6d14e158af7341e29f8917759d318af80d362926e4d53ac00d68d3221caf9",
+  "holdout_truth_sha256": "64840f87241befeb239d5037b4f851f57dea14a628c6b4dac000f7ab53bdd13a",
+  "calibration": 12,
+  "holdout": 24,
+  "policies": [
+    "cortex_unverified",
+    "cortex_deterministic_verifier",
+    "deterministic_router",
+    "flat_review",
+    "fixed_det_triangles",
+    "adaptive_det_triangles"
+  ],
+  "budget_generated": 240,
+  "retry_limit": 2,
+  "hard_gate": "zero wrong released deterministic values requiring exact checker; semantic results clearly provisional",
+  "promotion_gate": "Adaptive must match/beat Cortex + deterministic verifier correctness and abstention rate, no more wrong releases, median active inference and aggregate input+output tokens <= 110% of verifier control. Also compare matched direct routing and flat independent review; topology gain requires improvement over these controls, otherwise no claim of scientific superiority.",
+  "stop": "once evaluated, no retuning on this holdout; no production merge."
+}

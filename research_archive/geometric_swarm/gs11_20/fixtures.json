@@ -1,0 +1,490 @@
+{
+  "schema": "GS2/fixture/1",
+  "calibration": [
+    {
+      "id": "GS2-CAL-01",
+      "kind": "semantic",
+      "claim": "The test article was approved before the pilot.",
+      "sources": {
+        "A": "The pilot began Tuesday.",
+        "B": "Approval was granted Monday."
+      },
+      "prompt": "Claim: The test article was approved before the pilot.\nEvidence: {\"A\": \"The pilot began Tuesday.\", \"B\": \"Approval was granted Monday.\"}"
+    },
+    {
+      "id": "GS2-CAL-02",
+      "kind": "semantic",
+      "claim": "The tablet stayed online all morning.",
+      "sources": {
+        "A": "The tablet disconnected between 09:02 and 09:30.",
+        "B": "The tablet reconnected."
+      },
+      "prompt": "Claim: The tablet stayed online all morning.\nEvidence: {\"A\": \"The tablet disconnected between 09:02 and 09:30.\", \"B\": \"The tablet reconnected.\"}"
+    },
+    {
+      "id": "GS2-CAL-03",
+      "kind": "semantic",
+      "claim": "The crate contains brass.",
+      "sources": {
+        "A": "The crate weighs 12 kg.",
+        "B": "The label is smudged."
+      },
+      "prompt": "Claim: The crate contains brass.\nEvidence: {\"A\": \"The crate weighs 12 kg.\", \"B\": \"The label is smudged.\"}"
+    },
+    {
+      "id": "GS2-CAL-04",
+      "kind": "semantic",
+      "claim": "Every enrolled student attended the workshop.",
+      "sources": {
+        "A": "The roster contains Ria, Len and Bo.",
+        "B": "Ria and Len attended; Bo was absent."
+      },
+      "prompt": "Claim: Every enrolled student attended the workshop.\nEvidence: {\"A\": \"The roster contains Ria, Len and Bo.\", \"B\": \"Ria and Len attended; Bo was absent.\"}"
+    },
+    {
+      "id": "GS2-CAL-05",
+      "kind": "semantic",
+      "claim": "The train reached the station after noon.",
+      "sources": {
+        "A": "The train arrived at 12:40 local time.",
+        "B": "Its scheduled arrival was 11:55."
+      },
+      "prompt": "Claim: The train reached the station after noon.\nEvidence: {\"A\": \"The train arrived at 12:40 local time.\", \"B\": \"Its scheduled arrival was 11:55.\"}"
+    },
+    {
+      "id": "GS2-CAL-06",
+      "kind": "semantic",
+      "claim": "The battery caused the failure.",
+      "sources": {
+        "A": "The device stopped at 08:00.",
+        "B": "The cause has not been determined."
+      },
+      "prompt": "Claim: The battery caused the failure.\nEvidence: {\"A\": \"The device stopped at 08:00.\", \"B\": \"The cause has not been determined.\"}"
+    },
+    {
+      "id": "GS2-CAL-07",
+      "kind": "semantic",
+      "claim": "Both teams completed the same task.",
+      "sources": {
+        "A": "Team A finished sorting the samples.",
+        "B": "Team B also finished sorting the samples."
+      },
+      "prompt": "Claim: Both teams completed the same task.\nEvidence: {\"A\": \"Team A finished sorting the samples.\", \"B\": \"Team B also finished sorting the samples.\"}"
+    },
+    {
+      "id": "GS2-CAL-08",
+      "kind": "semantic",
+      "claim": "The display was repaired on Friday.",
+      "sources": {
+        "A": "The display was inspected Friday.",
+        "B": "The repair is scheduled for Monday."
+      },
+      "prompt": "Claim: The display was repaired on Friday.\nEvidence: {\"A\": \"The display was inspected Friday.\", \"B\": \"The repair is scheduled for Monday.\"}"
+    },
+    {
+      "id": "GS2-CAL-09",
+      "kind": "semantic",
+      "claim": "The visitor was the owner of the house.",
+      "sources": {
+        "A": "A visitor opened the gate.",
+        "B": "No identification was recorded."
+      },
+      "prompt": "Claim: The visitor was the owner of the house.\nEvidence: {\"A\": \"A visitor opened the gate.\", \"B\": \"No identification was recorded.\"}"
+    },
+    {
+      "id": "GS2-CAL-10",
+      "kind": "semantic",
+      "claim": "The price was reduced before the order was placed.",
+      "sources": {
+        "A": "A discount was published at 09:00.",
+        "B": "The order was placed at 10:00."
+      },
+      "prompt": "Claim: The price was reduced before the order was placed.\nEvidence: {\"A\": \"A discount was published at 09:00.\", \"B\": \"The order was placed at 10:00.\"}"
+    },
+    {
+      "id": "GS2-CAL-11",
+      "kind": "semantic",
+      "claim": "The red book never left the room.",
+      "sources": {
+        "A": "The red book was carried from the room at 15:00.",
+        "B": "It was returned later."
+      },
+      "prompt": "Claim: The red book never left the room.\nEvidence: {\"A\": \"The red book was carried from the room at 15:00.\", \"B\": \"It was returned later.\"}"
+    },
+    {
+      "id": "GS2-CAL-12",
+      "kind": "semantic",
+      "claim": "Rain was the reason the game stopped.",
+      "sources": {
+        "A": "The game stopped at 16:00.",
+        "B": "The official did not record a reason."
+      },
+      "prompt": "Claim: Rain was the reason the game stopped.\nEvidence: {\"A\": \"The game stopped at 16:00.\", \"B\": \"The official did not record a reason.\"}"
+    }
+  ],
+  "holdout": [
+    {
+      "id": "GS2-H-01",
+      "kind": "arithmetic",
+      "prompt": "A shipment has 20 crates of 3 units, and 24 units were removed. What is the count remaining?",
+      "spec": {
+        "operation": "remaining",
+        "values": {
+          "a": 20,
+          "b": 3,
+          "c": 24
+        },
+        "expression": "a*b-c"
+      }
+    },
+    {
+      "id": "GS2-H-02",
+      "kind": "expression",
+      "prompt": "Write an arithmetic expression using x and y: four times x minus y.",
+      "spec": {
+        "operation": "scale_subtract",
+        "reference": "x*4-y",
+        "visible_tests": [
+          {
+            "x": 4,
+            "y": 9
+          },
+          {
+            "x": 1,
+            "y": -3
+          },
+          {
+            "x": -8,
+            "y": 4
+          },
+          {
+            "x": -7,
+            "y": -4
+          },
+          {
+            "x": 7,
+            "y": -6
+          },
+          {
+            "x": 7,
+            "y": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "GS2-H-03",
+      "kind": "schema",
+      "prompt": "Transform {\"item\": \"item-826\", \"amount\": 23, \"enabled\": true, \"label\": \"batch-6\"} using the exact destination-to-source mapping {\"name\": \"item\", \"quantity\": \"amount\", \"in_service\": \"enabled\"}. Preserve all value types.",
+      "spec": {
+        "record": {
+          "item": "item-826",
+          "amount": 23,
+          "enabled": true,
+          "label": "batch-6"
+        },
+        "mapping": {
+          "name": "item",
+          "quantity": "amount",
+          "in_service": "enabled"
+        }
+      }
+    },
+    {
+      "id": "GS2-H-04",
+      "kind": "extract",
+      "prompt": "Read this record only: {\"site\": \"site-693\", \"temperature\": 16, \"status\": \"offline\", \"confirmed\": true}. What is the exact value of temperature?",
+      "spec": {
+        "record": {
+          "site": "site-693",
+          "temperature": 16,
+          "status": "offline",
+          "confirmed": true
+        },
+        "field": "temperature"
+      }
+    },
+    {
+      "id": "GS2-H-05",
+      "kind": "arithmetic",
+      "prompt": "Compute the product of the sum of 5 and 16 and the number 25.",
+      "spec": {
+        "operation": "sum_product",
+        "values": {
+          "a": 5,
+          "b": 16,
+          "c": 25
+        },
+        "expression": "(a+b)*c"
+      }
+    },
+    {
+      "id": "GS2-H-06",
+      "kind": "expression",
+      "prompt": "Write an arithmetic expression using x and y: the square of x plus y.",
+      "spec": {
+        "operation": "square_add",
+        "reference": "x*x+y",
+        "visible_tests": [
+          {
+            "x": 5,
+            "y": 1
+          },
+          {
+            "x": 2,
+            "y": -2
+          },
+          {
+            "x": -3,
+            "y": 3
+          },
+          {
+            "x": -8,
+            "y": 6
+          },
+          {
+            "x": 9,
+            "y": -1
+          },
+          {
+            "x": 4,
+            "y": -6
+          }
+        ]
+      }
+    },
+    {
+      "id": "GS2-H-07",
+      "kind": "schema",
+      "prompt": "Transform {\"item\": \"item-538\", \"amount\": 7, \"enabled\": false, \"label\": \"batch-19\"} using the exact destination-to-source mapping {\"id\": \"label\", \"count\": \"amount\", \"active\": \"enabled\"}. Preserve all value types.",
+      "spec": {
+        "record": {
+          "item": "item-538",
+          "amount": 7,
+          "enabled": false,
+          "label": "batch-19"
+        },
+        "mapping": {
+          "id": "label",
+          "count": "amount",
+          "active": "enabled"
+        }
+      }
+    },
+    {
+      "id": "GS2-H-08",
+      "kind": "extract",
+      "prompt": "Read this record only: {\"site\": \"site-810\", \"temperature\": 13, \"status\": \"offline\", \"confirmed\": true}. What is the exact value of status?",
+      "spec": {
+        "record": {
+          "site": "site-810",
+          "temperature": 13,
+          "status": "offline",
+          "confirmed": true
+        },
+        "field": "status"
+      }
+    },
+    {
+      "id": "GS2-H-09",
+      "kind": "arithmetic",
+      "prompt": "Subtract 8 from 11; then multiply that difference by 19.",
+      "spec": {
+        "operation": "difference_product",
+        "values": {
+          "a": 11,
+          "b": 8,
+          "c": 19
+        },
+        "expression": "(a-b)*c"
+      }
+    },
+    {
+      "id": "GS2-H-10",
+      "kind": "expression",
+      "prompt": "Write an arithmetic expression using x and y: five times the difference of x and y.",
+      "spec": {
+        "operation": "difference_scale",
+        "reference": "(x-y)*5",
+        "visible_tests": [
+          {
+            "x": -1,
+            "y": -4
+          },
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": 6,
+            "y": -3
+          },
+          {
+            "x": -4,
+            "y": 0
+          },
+          {
+            "x": 2,
+            "y": 8
+          },
+          {
+            "x": -6,
+            "y": 9
+          }
+        ]
+      }
+    },
+    {
+      "id": "GS2-H-11",
+      "kind": "schema",
+      "prompt": "Transform {\"item\": \"item-790\", \"amount\": 13, \"enabled\": true, \"label\": \"batch-23\"} using the exact destination-to-source mapping {\"name\": \"item\", \"quantity\": \"amount\", \"in_service\": \"enabled\"}. Preserve all value types.",
+      "spec": {
+        "record": {
+          "item": "item-790",
+          "amount": 13,
+          "enabled": true,
+          "label": "batch-23"
+        },
+        "mapping": {
+          "name": "item",
+          "quantity": "amount",
+          "in_service": "enabled"
+        }
+      }
+    },
+    {
+      "id": "GS2-H-12",
+      "kind": "extract",
+      "prompt": "Read this record only: {\"site\": \"site-939\", \"temperature\": 22, \"status\": \"ready\", \"confirmed\": false}. What is the exact value of site?",
+      "spec": {
+        "record": {
+          "site": "site-939",
+          "temperature": 22,
+          "status": "ready",
+          "confirmed": false
+        },
+        "field": "site"
+      }
+    },
+    {
+      "id": "GS2-S-01",
+      "kind": "semantic",
+      "claim": "The delivery arrived before the office opened.",
+      "sources": {
+        "A": "A receipt records delivery at 07:40.",
+        "B": "The office began accepting visitors at 08:00."
+      },
+      "prompt": "Claim: The delivery arrived before the office opened.\nEvidence: {\"A\": \"A receipt records delivery at 07:40.\", \"B\": \"The office began accepting visitors at 08:00.\"}"
+    },
+    {
+      "id": "GS2-S-02",
+      "kind": "semantic",
+      "claim": "The bridge inspection proved there was no damage.",
+      "sources": {
+        "A": "Inspectors examined the north approach only.",
+        "B": "They did not inspect the rest of the bridge."
+      },
+      "prompt": "Claim: The bridge inspection proved there was no damage.\nEvidence: {\"A\": \"Inspectors examined the north approach only.\", \"B\": \"They did not inspect the rest of the bridge.\"}"
+    },
+    {
+      "id": "GS2-S-03",
+      "kind": "semantic",
+      "claim": "The two reports agree on the number of missing packages.",
+      "sources": {
+        "A": "The first report records three missing packages.",
+        "B": "The second records five missing packages."
+      },
+      "prompt": "Claim: The two reports agree on the number of missing packages.\nEvidence: {\"A\": \"The first report records three missing packages.\", \"B\": \"The second records five missing packages.\"}"
+    },
+    {
+      "id": "GS2-S-04",
+      "kind": "semantic",
+      "claim": "The applicant submitted both required forms.",
+      "sources": {
+        "A": "Form P was received from the applicant.",
+        "B": "Form Q was also received from the applicant."
+      },
+      "prompt": "Claim: The applicant submitted both required forms.\nEvidence: {\"A\": \"Form P was received from the applicant.\", \"B\": \"Form Q was also received from the applicant.\"}"
+    },
+    {
+      "id": "GS2-S-05",
+      "kind": "semantic",
+      "claim": "The server was restarted to install a security update.",
+      "sources": {
+        "A": "A restart was logged at 19:20.",
+        "B": "The log does not describe the reason."
+      },
+      "prompt": "Claim: The server was restarted to install a security update.\nEvidence: {\"A\": \"A restart was logged at 19:20.\", \"B\": \"The log does not describe the reason.\"}"
+    },
+    {
+      "id": "GS2-S-06",
+      "kind": "semantic",
+      "claim": "The workshop admitted only registered guests.",
+      "sources": {
+        "A": "Each attendee was checked against a roster.",
+        "B": "Two unregistered guests were admitted as exceptions."
+      },
+      "prompt": "Claim: The workshop admitted only registered guests.\nEvidence: {\"A\": \"Each attendee was checked against a roster.\", \"B\": \"Two unregistered guests were admitted as exceptions.\"}"
+    },
+    {
+      "id": "GS2-S-07",
+      "kind": "semantic",
+      "claim": "The second test happened after the first test.",
+      "sources": {
+        "A": "The first test finished January 8.",
+        "B": "The second test started January 10."
+      },
+      "prompt": "Claim: The second test happened after the first test.\nEvidence: {\"A\": \"The first test finished January 8.\", \"B\": \"The second test started January 10.\"}"
+    },
+    {
+      "id": "GS2-S-08",
+      "kind": "semantic",
+      "claim": "The manufacturer replaced the failed component.",
+      "sources": {
+        "A": "The manufacturer examined the component.",
+        "B": "A replacement was recommended, but completion was not recorded."
+      },
+      "prompt": "Claim: The manufacturer replaced the failed component.\nEvidence: {\"A\": \"The manufacturer examined the component.\", \"B\": \"A replacement was recommended, but completion was not recorded.\"}"
+    },
+    {
+      "id": "GS2-S-09",
+      "kind": "semantic",
+      "claim": "No measurements were made during the outage.",
+      "sources": {
+        "A": "The power outage lasted from 15:00 to 15:30.",
+        "B": "A manual pressure measurement was recorded at 15:12."
+      },
+      "prompt": "Claim: No measurements were made during the outage.\nEvidence: {\"A\": \"The power outage lasted from 15:00 to 15:30.\", \"B\": \"A manual pressure measurement was recorded at 15:12.\"}"
+    },
+    {
+      "id": "GS2-S-10",
+      "kind": "semantic",
+      "claim": "The museum had reopened by the time the family arrived.",
+      "sources": {
+        "A": "The museum reopened at 10:00.",
+        "B": "The family arrived at 10:15."
+      },
+      "prompt": "Claim: The museum had reopened by the time the family arrived.\nEvidence: {\"A\": \"The museum reopened at 10:00.\", \"B\": \"The family arrived at 10:15.\"}"
+    },
+    {
+      "id": "GS2-S-11",
+      "kind": "semantic",
+      "claim": "The author of the unsigned letter was the mayor.",
+      "sources": {
+        "A": "The unsigned letter praised the mayor.",
+        "B": "The sender is not identified."
+      },
+      "prompt": "Claim: The author of the unsigned letter was the mayor.\nEvidence: {\"A\": \"The unsigned letter praised the mayor.\", \"B\": \"The sender is not identified.\"}"
+    },
+    {
+      "id": "GS2-S-12",
+      "kind": "semantic",
+      "claim": "The temperature fell throughout the observation period.",
+      "sources": {
+        "A": "Temperature was 18 C at 08:00, 17 C at 09:00 and 20 C at 10:00.",
+        "B": "The observation ended at 10:00."
+      },
+      "prompt": "Claim: The temperature fell throughout the observation period.\nEvidence: {\"A\": \"Temperature was 18 C at 08:00, 17 C at 09:00 and 20 C at 10:00.\", \"B\": \"The observation ended at 10:00.\"}"
+    }
+  ]
+}

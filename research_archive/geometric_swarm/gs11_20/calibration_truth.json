@@ -1,0 +1,70 @@
+{
+  "GS2-CAL-01": {
+    "answer": "supported",
+    "evidence": [
+      "A",
+      "B"
+    ]
+  },
+  "GS2-CAL-02": {
+    "answer": "contradicted",
+    "evidence": [
+      "A"
+    ]
+  },
+  "GS2-CAL-03": {
+    "answer": "insufficient",
+    "evidence": []
+  },
+  "GS2-CAL-04": {
+    "answer": "contradicted",
+    "evidence": [
+      "A",
+      "B"
+    ]
+  },
+  "GS2-CAL-05": {
+    "answer": "supported",
+    "evidence": [
+      "A"
+    ]
+  },
+  "GS2-CAL-06": {
+    "answer": "insufficient",
+    "evidence": []
+  },
+  "GS2-CAL-07": {
+    "answer": "supported",
+    "evidence": [
+      "A",
+      "B"
+    ]
+  },
+  "GS2-CAL-08": {
+    "answer": "contradicted",
+    "evidence": [
+      "B"
+    ]
+  },
+  "GS2-CAL-09": {
+    "answer": "insufficient",
+    "evidence": []
+  },
+  "GS2-CAL-10": {
+    "answer": "supported",
+    "evidence": [
+      "A",
+      "B"
+    ]
+  },
+  "GS2-CAL-11": {
+    "answer": "contradicted",
+    "evidence": [
+      "A"
+    ]
+  },
+  "GS2-CAL-12": {
+    "answer": "insufficient",
+    "evidence": []
+  }
+}
