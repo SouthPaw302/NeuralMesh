@@ -1,0 +1,93 @@
+{
+  "parent_checkpoint": "cb15c9314c1b6738cfc2d1e19a3d1b50a5585c2597582a489ece56ab3160de05",
+  "prior_job": "GS10-21c156878c79",
+  "native_job": {
+    "schema": "NEXUS/EXPERIMENT/1",
+    "project": "nexus-integration",
+    "id": "GS20-ed3600c40490",
+    "backend": "gs20-verifier-isolation",
+    "anchor": "3cdcfa28f56aa08446be953172bf1f79ee9781e2db195aacc1104e1583c09f2f",
+    "result": {
+      "prereg_commit": "d459c189447daeacacf4ad8395a6a25f1518d5df",
+      "trials": 144,
+      "engineering": {
+        "zero_wrong_hard_releases": true,
+        "zero_llm_calls_on_routed_hard_tasks": true,
+        "all_token_budgets": true,
+        "all_trials": 144
+      },
+      "promotion_gate": {
+        "accuracy": false,
+        "abstention": false,
+        "wrong": true,
+        "active": true,
+        "tokens": false
+      },
+      "promotion_eligible": false,
+      "topology_value_supported": false,
+      "replay": {
+        "calibration": {
+          "events": 36,
+          "hard_verifier_events": 0,
+          "hard_accepts": 0,
+          "semantic_verifier_events": 12,
+          "semantic_agreement": 0,
+          "semantic_symbolic_flags": 0,
+          "readouts": 0,
+          "shuffled_replay_passed": true
+        },
+        "fixed": {
+          "events": 154,
+          "hard_verifier_events": 12,
+          "hard_accepts": 12,
+          "semantic_verifier_events": 35,
+          "semantic_agreement": 1,
+          "semantic_symbolic_flags": 0,
+          "readouts": 13,
+          "shuffled_replay_passed": true
+        },
+        "adaptive": {
+          "events": 146,
+          "hard_verifier_events": 12,
+          "hard_accepts": 12,
+          "semantic_verifier_events": 32,
+          "semantic_agreement": 2,
+          "semantic_symbolic_flags": 0,
+          "readouts": 14,
+          "shuffled_replay_passed": true
+        }
+      },
+      "same_candidate_hard_gate": {
+        "cases": 12,
+        "original_correct": 5,
+        "original_wrong": 7,
+        "accepted": 5,
+        "correct_accepted": 5,
+        "wrong_accepted": 0,
+        "blocked_wrong": 7,
+        "separate_measured_control_same_candidate": 12
+      },
+      "github_actions": 0,
+      "promoted": false
+    },
+    "lineage": {
+      "data": {
+        "domain": "science",
+        "artifact_sha": "3cdcfa28f56aa08446be953172bf1f79ee9781e2db195aacc1104e1583c09f2f",
+        "parents": [
+          "574cf01c5952f495745584c137641ffaece09015155f2c40f3de0edd4da6b776",
+          "cb15c9314c1b6738cfc2d1e19a3d1b50a5585c2597582a489ece56ab3160de05"
+        ],
+        "operator": "nexus-host"
+      },
+      "sha256": "6197b1fce5f8296cd836eb0ef3ce9763ef3235802dc5db0380a593d7b19ae250"
+    },
+    "elapsed_seconds": 0.2568887200000063,
+    "promoted": false
+  },
+  "checkpoint": {
+    "anchor": "a21bdb9279ece2f95d1dc726c0e20f7f2cb7c08554a21ed9c24806c1f9a15ab2",
+    "sha256": "69268bdeb97d2f676df14fb725f200becb1615eb174633f0692a3c134f5693b4"
+  },
+  "scope": "Actual native qualification of independently replayed fresh benchmark evidence; no retraining or promotion."
+}

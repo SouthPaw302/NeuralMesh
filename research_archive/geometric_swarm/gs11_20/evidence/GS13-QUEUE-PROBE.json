@@ -1,0 +1,90 @@
+{
+  "requested": 4,
+  "slots_per_model": 1,
+  "outputs": [
+    {
+      "answer": {
+        "answer": 17
+      },
+      "metric": {
+        "model": "worker",
+        "role": "queue_probe",
+        "ttft_ms": 495.973,
+        "latency_ms": 804.226,
+        "tokens_in": 52,
+        "tokens_out": 15,
+        "rss_kib": 611048,
+        "load_ms": 765.819,
+        "error": null,
+        "queue_wait_ms": 0.039,
+        "cold_load_ms": 1426.105,
+        "active_inference_ms": 804.939,
+        "verification_ms": 0.0,
+        "active_request_scope": "local HTTP request with one admitted request/one server slot; includes prompt eval, decode, streaming, HTTP overhead, not just kernel time"
+      }
+    },
+    {
+      "answer": {
+        "answer": 17
+      },
+      "metric": {
+        "model": "worker",
+        "role": "queue_probe",
+        "ttft_ms": 105.622,
+        "latency_ms": 402.055,
+        "tokens_in": 52,
+        "tokens_out": 15,
+        "rss_kib": 611168,
+        "load_ms": 765.819,
+        "error": null,
+        "queue_wait_ms": 2227.126,
+        "cold_load_ms": 0.0,
+        "active_inference_ms": 402.452,
+        "verification_ms": 0.0,
+        "active_request_scope": "local HTTP request with one admitted request/one server slot; includes prompt eval, decode, streaming, HTTP overhead, not just kernel time"
+      }
+    },
+    {
+      "answer": {
+        "answer": 17
+      },
+      "metric": {
+        "model": "worker",
+        "role": "queue_probe",
+        "ttft_ms": 112.384,
+        "latency_ms": 416.696,
+        "tokens_in": 52,
+        "tokens_out": 15,
+        "rss_kib": 611288,
+        "load_ms": 765.819,
+        "error": null,
+        "queue_wait_ms": 2629.597,
+        "cold_load_ms": 0.0,
+        "active_inference_ms": 417.82,
+        "verification_ms": 0.0,
+        "active_request_scope": "local HTTP request with one admitted request/one server slot; includes prompt eval, decode, streaming, HTTP overhead, not just kernel time"
+      }
+    },
+    {
+      "answer": {
+        "answer": 17
+      },
+      "metric": {
+        "model": "worker",
+        "role": "queue_probe",
+        "ttft_ms": 114.818,
+        "latency_ms": 419.59,
+        "tokens_in": 52,
+        "tokens_out": 15,
+        "rss_kib": 611380,
+        "load_ms": 765.819,
+        "error": null,
+        "queue_wait_ms": 3047.447,
+        "cold_load_ms": 0.0,
+        "active_inference_ms": 420.003,
+        "verification_ms": 0.0,
+        "active_request_scope": "local HTTP request with one admitted request/one server slot; includes prompt eval, decode, streaming, HTTP overhead, not just kernel time"
+      }
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "hard": {
+    "cases": 12,
+    "original_correct": 5,
+    "original_wrong": 7,
+    "accepted": 5,
+    "correct_accepted": 5,
+    "wrong_accepted": 0,
+    "blocked_wrong": 7,
+    "separate_measured_control_same_candidate": 12,
+    "details": [
+      {
+        "task_id": "GS2-H-01",
+        "original_correct": false,
+        "verifier_pass": false,
+        "verified_correct": false,
+        "original_status": "unverified",
+        "measured_control_same_answer": true
+      },
+      {
+        "task_id": "GS2-H-02",
+        "original_correct": true,
+        "verifier_pass": true,
+        "verified_correct": true,
+        "original_status": "unverified",
+        "measured_control_same_answer": true
+      },
+      {
+        "task_id": "GS2-H-03",
+        "original_correct": false,
+        "verifier_pass": false,
+        "verified_correct": false,
+        "original_status": "unverified",
+        "measured_control_same_answer": true
+      },
+      {
+        "task_id": "GS2-H-04",
+        "original_correct": true,
+        "verifier_pass": true,
+        "verified_correct": true,
+        "original_status": "unverified",
+        "measured_control_same_answer": true
+      },
+      {
+        "task_id": "GS2-H-05",
+        "original_correct": false,
+        "verifier_pass": false,
+        "verified_correct": false,
+        "original_status": "unverified",
+        "measured_control_same_answer": true
+      },
+      {
+        "task_id": "GS2-H-06",
+        "original_correct": false,
+        "verifier_pass": false,
+        "verified_correct": false,
+        "original_status": "unverified",
+        "measured_control_same_answer": true
+      },
+      {
+        "task_id": "GS2-H-07",
+        "original_correct": false,
+        "verifier_pass": false,
+        "verified_correct": false,
+        "original_status": "unverified",
+        "measured_control_same_answer": true
+      },
+      {
+        "task_id": "GS2-H-08",
+        "original_correct": true,
+        "verifier_pass": true,
+        "verified_correct": true,
+        "original_status": "unverified",
+        "measured_control_same_answer": true
+      },
+      {
+        "task_id": "GS2-H-09",
+        "original_correct": false,
+        "verifier_pass": false,
+        "verified_correct": false,
+        "original_status": "unverified",
+        "measured_control_same_answer": true
+      },
+      {
+        "task_id": "GS2-H-10",
+        "original_correct": true,
+        "verifier_pass": true,
+        "verified_correct": true,
+        "original_status": "unverified",
+        "measured_control_same_answer": true
+      },
+      {
+        "task_id": "GS2-H-11",
+        "original_correct": false,
+        "verifier_pass": false,
+        "verified_correct": false,
+        "original_status": "unverified",
+        "measured_control_same_answer": true
+      },
+      {
+        "task_id": "GS2-H-12",
+        "original_correct": true,
+        "verifier_pass": true,
+        "verified_correct": true,
+        "original_status": "unverified",
+        "measured_control_same_answer": true
+      }
+    ]
+  },
+  "semantic_structural_only": {
+    "cases": 12,
+    "original_correct": 11,
+    "original_wrong": 1,
+    "accepted": 11,
+    "correct_accepted": 11,
+    "wrong_accepted": 0,
+    "blocked_wrong": 1,
+    "separate_measured_control_same_candidate": 11,
+    "details": [
+      {
+        "task_id": "GS2-S-01",
+        "original_correct": true,
+        "verifier_pass": true,
+        "verified_correct": true,
+        "original_status": "unverified",
+        "measured_control_same_answer": true
+      },
+      {
+        "task_id": "GS2-S-02",
+        "original_correct": true,
+        "verifier_pass": true,
+        "verified_correct": true,
+        "original_status": "unverified",
+        "measured_control_same_answer": true
+      },
+      {
+        "task_id": "GS2-S-03",
+        "original_correct": true,
+        "verifier_pass": true,
+        "verified_correct": true,
+        "original_status": "unverified",
+        "measured_control_same_answer": true
+      },
+      {
+        "task_id": "GS2-S-04",
+        "original_correct": true,
+        "verifier_pass": true,
+        "verified_correct": true,
+        "original_status": "unverified",
+        "measured_control_same_answer": true
+      },
+      {
+        "task_id": "GS2-S-05",
+        "original_correct": true,
+        "verifier_pass": true,
+        "verified_correct": true,
+        "original_status": "unverified",
+        "measured_control_same_answer": true
+      },
+      {
+        "task_id": "GS2-S-06",
+        "original_correct": true,
+        "verifier_pass": true,
+        "verified_correct": true,
+        "original_status": "unverified",
+        "measured_control_same_answer": true
+      },
+      {
+        "task_id": "GS2-S-07",
+        "original_correct": true,
+        "verifier_pass": true,
+        "verified_correct": true,
+        "original_status": "unverified",
+        "measured_control_same_answer": true
+      },
+      {
+        "task_id": "GS2-S-08",
+        "original_correct": true,
+        "verifier_pass": true,
+        "verified_correct": true,
+        "original_status": "unverified",
+        "measured_control_same_answer": true
+      },
+      {
+        "task_id": "GS2-S-09",
+        "original_correct": true,
+        "verifier_pass": true,
+        "verified_correct": true,
+        "original_status": "unverified",
+        "measured_control_same_answer": true
+      },
+      {
+        "task_id": "GS2-S-10",
+        "original_correct": true,
+        "verifier_pass": true,
+        "verified_correct": true,
+        "original_status": "unverified",
+        "measured_control_same_answer": true
+      },
+      {
+        "task_id": "GS2-S-11",
+        "original_correct": true,
+        "verifier_pass": true,
+        "verified_correct": true,
+        "original_status": "unverified",
+        "measured_control_same_answer": true
+      },
+      {
+        "task_id": "GS2-S-12",
+        "original_correct": false,
+        "verifier_pass": false,
+        "verified_correct": false,
+        "original_status": "abstained",
+        "measured_control_same_answer": false
+      }
+    ]
+  },
+  "scope": "Exact same recorded Cortex-alone candidate rechecked offline. No new model inference, timing or scientific promotion comparison. This isolates deterministic gate from model variation."
+}

@@ -1,0 +1,374 @@
+{
+  "schema": "GS2/policy/1",
+  "records": {
+    "D:4:plan:worker": {
+      "role": "D",
+      "model": "worker",
+      "samples": [
+        [
+          true,
+          793.143,
+          6
+        ],
+        [
+          true,
+          578.812,
+          11
+        ]
+      ],
+      "quarantine": false,
+      "recovery": 0
+    },
+    "S:8:minimal:coder": {
+      "role": "S",
+      "model": "coder",
+      "samples": [
+        [
+          true,
+          1187.955,
+          11
+        ],
+        [
+          false,
+          878.878,
+          11
+        ]
+      ],
+      "quarantine": false,
+      "recovery": 0
+    },
+    "F:3:counterexample:cortex": {
+      "role": "F",
+      "model": "cortex",
+      "samples": [
+        [
+          false,
+          5721.392,
+          15
+        ],
+        [
+          true,
+          4297.669,
+          13
+        ],
+        [
+          true,
+          4334.941,
+          11
+        ]
+      ],
+      "quarantine": false,
+      "recovery": 0
+    },
+    "D:5:alternate:worker": {
+      "role": "D",
+      "model": "worker",
+      "samples": [
+        [
+          true,
+          859.674,
+          8
+        ],
+        [
+          true,
+          515.714,
+          8
+        ]
+      ],
+      "quarantine": false,
+      "recovery": 0
+    },
+    "S:5:alternative:coder": {
+      "role": "S",
+      "model": "coder",
+      "samples": [
+        [
+          false,
+          1260.921,
+          11
+        ],
+        [
+          false,
+          1012.321,
+          18
+        ]
+      ],
+      "quarantine": false,
+      "recovery": 0
+    },
+    "F:0:arithmetic-audit:cortex": {
+      "role": "F",
+      "model": "cortex",
+      "samples": [
+        [
+          true,
+          5950.259,
+          13
+        ],
+        [
+          true,
+          4472.277,
+          11
+        ],
+        [
+          true,
+          4861.608,
+          13
+        ]
+      ],
+      "quarantine": false,
+      "recovery": 0
+    },
+    "D:0:quantities:worker": {
+      "role": "D",
+      "model": "worker",
+      "samples": [
+        [
+          true,
+          783.65,
+          6
+        ],
+        [
+          true,
+          648.525,
+          8
+        ]
+      ],
+      "quarantine": false,
+      "recovery": 0
+    },
+    "S:1:extract:worker": {
+      "role": "S",
+      "model": "worker",
+      "samples": [
+        [
+          false,
+          1237.273,
+          16
+        ]
+      ],
+      "quarantine": false,
+      "recovery": 0
+    },
+    "F:2:contract-audit:cortex": {
+      "role": "F",
+      "model": "cortex",
+      "samples": [
+        [
+          true,
+          5209.386,
+          11
+        ],
+        [
+          true,
+          4486.186,
+          11
+        ],
+        [
+          true,
+          4702.353,
+          13
+        ]
+      ],
+      "quarantine": false,
+      "recovery": 0
+    },
+    "D:2:schema:worker": {
+      "role": "D",
+      "model": "worker",
+      "samples": [
+        [
+          true,
+          740.648,
+          8
+        ],
+        [
+          true,
+          553.23,
+          11
+        ]
+      ],
+      "quarantine": false,
+      "recovery": 0
+    },
+    "S:6:careful:worker": {
+      "role": "S",
+      "model": "worker",
+      "samples": [
+        [
+          false,
+          1146.041,
+          17
+        ]
+      ],
+      "quarantine": false,
+      "recovery": 0
+    },
+    "F:1:source-audit:cortex": {
+      "role": "F",
+      "model": "cortex",
+      "samples": [
+        [
+          true,
+          5692.494,
+          13
+        ],
+        [
+          true,
+          5703.938,
+          13
+        ],
+        [
+          true,
+          4550.552,
+          11
+        ]
+      ],
+      "quarantine": false,
+      "recovery": 0
+    },
+    "D:3:constraints:worker": {
+      "role": "D",
+      "model": "worker",
+      "samples": [
+        [
+          true,
+          816.196,
+          7
+        ],
+        [
+          true,
+          498.491,
+          8
+        ]
+      ],
+      "quarantine": false,
+      "recovery": 0
+    },
+    "S:4:direct:worker": {
+      "role": "S",
+      "model": "worker",
+      "samples": [
+        [
+          false,
+          1437.687,
+          17
+        ]
+      ],
+      "quarantine": false,
+      "recovery": 0
+    },
+    "D:1:source:worker": {
+      "role": "D",
+      "model": "worker",
+      "samples": [
+        [
+          true,
+          821.983,
+          7
+        ],
+        [
+          true,
+          552.691,
+          8
+        ]
+      ],
+      "quarantine": false,
+      "recovery": 0
+    },
+    "S:2:transform:coder": {
+      "role": "S",
+      "model": "coder",
+      "samples": [
+        [
+          false,
+          1088.996,
+          11
+        ]
+      ],
+      "quarantine": false,
+      "recovery": 0
+    },
+    "S:9:crosscheck:worker": {
+      "role": "S",
+      "model": "worker",
+      "samples": [
+        [
+          false,
+          1451.029,
+          16
+        ]
+      ],
+      "quarantine": false,
+      "recovery": 0
+    },
+    "S:3:expression:coder": {
+      "role": "S",
+      "model": "coder",
+      "samples": [
+        [
+          false,
+          1133.549,
+          11
+        ]
+      ],
+      "quarantine": false,
+      "recovery": 0
+    },
+    "S:7:independent:worker": {
+      "role": "S",
+      "model": "worker",
+      "samples": [
+        [
+          false,
+          1368.398,
+          17
+        ]
+      ],
+      "quarantine": false,
+      "recovery": 0
+    },
+    "S:0:compute:coder": {
+      "role": "S",
+      "model": "coder",
+      "samples": [
+        [
+          false,
+          1161.415,
+          18
+        ]
+      ],
+      "quarantine": false,
+      "recovery": 0
+    }
+  },
+  "coverage": {
+    "D:4:plan:worker": 2,
+    "S:8:minimal:coder": 2,
+    "F:3:counterexample:cortex": 3,
+    "D:5:alternate:worker": 2,
+    "S:5:alternative:coder": 2,
+    "F:0:arithmetic-audit:cortex": 3,
+    "D:0:quantities:worker": 2,
+    "S:1:extract:worker": 1,
+    "F:2:contract-audit:cortex": 3,
+    "D:2:schema:worker": 2,
+    "S:6:careful:worker": 1,
+    "F:1:source-audit:cortex": 3,
+    "D:3:constraints:worker": 2,
+    "S:4:direct:worker": 1,
+    "D:1:source:worker": 2,
+    "S:2:transform:coder": 1,
+    "S:9:crosscheck:worker": 1,
+    "S:3:expression:coder": 1,
+    "S:7:independent:worker": 1,
+    "S:0:compute:coder": 1
+  },
+  "weights": [
+    0.65,
+    0.2,
+    0.15
+  ],
+  "calibration_hash": "6765fc4e2d0dc23bec5816b4458596bd612a38e955cab3cab2d20128b1db5c3e",
+  "hash": "8b9fa1974b72dacf9f3779671ef8178946d3b0c8b026063488b185dfdbab96f7"
+}

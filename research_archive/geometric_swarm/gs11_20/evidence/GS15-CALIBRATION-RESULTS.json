@@ -1,0 +1,1694 @@
+[
+  {
+    "task_id": "GS2-CAL-01",
+    "kind": "semantic",
+    "policy": "cal",
+    "answer": null,
+    "status": "abstained",
+    "wall_ms": 15744.843,
+    "queue_wait_ms": 0.045,
+    "cold_load_ms": 7605.238,
+    "active_inference_ms": 7702.49,
+    "verification_ms": 0.018557,
+    "deterministic_compute_ms": 0.0,
+    "calls": 3,
+    "falsifier_llm_calls": 1,
+    "tokens_in": 373,
+    "tokens_out": 32,
+    "tokens_complete": true,
+    "remaining_budget": 208,
+    "trace": [
+      {
+        "role": "D:plan",
+        "model": "worker",
+        "prompt_sha256": "6fe1d037413556dbd87a699213fe79a5aaba9c4723e9e1f8a940a3d6bd93720d",
+        "output": {
+          "focus": "Approval"
+        },
+        "raw": "{\"focus\":\"Approval\"}",
+        "metric": {
+          "model": "worker",
+          "role": "D:plan",
+          "ttft_ms": 652.726,
+          "latency_ms": 792.347,
+          "tokens_in": 91,
+          "tokens_out": 6,
+          "rss_kib": 616176,
+          "load_ms": 765.819,
+          "error": null,
+          "queue_wait_ms": 0.012,
+          "cold_load_ms": 0.0,
+          "active_inference_ms": 793.143,
+          "verification_ms": 0.0,
+          "active_request_scope": "local HTTP request with one admitted request/one server slot; includes prompt eval, decode, streaming, HTTP overhead, not just kernel time"
+        }
+      },
+      {
+        "role": "S:minimal",
+        "model": "coder",
+        "prompt_sha256": "d9631bcbb77484262f77607479290c2a8d62dc73f8bf077f0bd56436ea941a65",
+        "output": {
+          "answer": "supported",
+          "evidence": [
+            "A"
+          ]
+        },
+        "raw": "{\"answer\":\"supported\",\"evidence\":[\"A\"]}",
+        "metric": {
+          "model": "coder",
+          "role": "S:minimal",
+          "ttft_ms": 933.371,
+          "latency_ms": 1187.535,
+          "tokens_in": 141,
+          "tokens_out": 11,
+          "rss_kib": 616768,
+          "load_ms": 766.198,
+          "error": null,
+          "queue_wait_ms": 0.018,
+          "cold_load_ms": 1173.75,
+          "active_inference_ms": 1187.955,
+          "verification_ms": 0.0,
+          "active_request_scope": "local HTTP request with one admitted request/one server slot; includes prompt eval, decode, streaming, HTTP overhead, not just kernel time"
+        }
+      },
+      {
+        "role": "F:counterexample",
+        "model": "cortex",
+        "prompt_sha256": "1bd4573ce2a00dedc67d5649a7ffdffd8b86b7b24f50e35033127f53ace6c412",
+        "output": {
+          "answer": "contradicted",
+          "evidence": [
+            "A",
+            "B"
+          ]
+        },
+        "raw": "{\"answer\":\"contradicted\",\"evidence\":[\"A\",\"B\"]}",
+        "metric": {
+          "model": "cortex",
+          "role": "F:counterexample",
+          "ttft_ms": 4318.753,
+          "latency_ms": 5717.234,
+          "tokens_in": 141,
+          "tokens_out": 15,
+          "rss_kib": 4942856,
+          "load_ms": 3396.863,
+          "error": null,
+          "queue_wait_ms": 0.015,
+          "cold_load_ms": 6431.488,
+          "active_inference_ms": 5721.392,
+          "verification_ms": 0.0,
+          "active_request_scope": "local HTTP request with one admitted request/one server slot; includes prompt eval, decode, streaming, HTTP overhead, not just kernel time"
+        }
+      }
+    ],
+    "hop_timings": [
+      {
+        "role": "D:plan",
+        "queue_wait_ms": 0.012,
+        "cold_load_ms": 0.0,
+        "active_inference_ms": 793.143,
+        "verification_ms": 0.0
+      },
+      {
+        "role": "S:minimal",
+        "queue_wait_ms": 0.018,
+        "cold_load_ms": 1173.75,
+        "active_inference_ms": 1187.955,
+        "verification_ms": 0.0
+      },
+      {
+        "role": "F:counterexample",
+        "queue_wait_ms": 0.015,
+        "cold_load_ms": 6431.488,
+        "active_inference_ms": 5721.392,
+        "verification_ms": 0.0
+      },
+      {
+        "role": "F:semantic_agreement_verification",
+        "queue_wait_ms": 0.0,
+        "cold_load_ms": 0.0,
+        "active_inference_ms": 0.0,
+        "verification_ms": 0.018557,
+        "deterministic_compute_ms": 0.0
+      }
+    ],
+    "attempts": 1,
+    "triangles": [
+      [
+        "D:4:plan:worker",
+        "S:8:minimal:coder",
+        "F:3:counterexample:cortex"
+      ]
+    ]
+  },
+  {
+    "task_id": "GS2-CAL-02",
+    "kind": "semantic",
+    "policy": "cal",
+    "answer": null,
+    "status": "abstained",
+    "wall_ms": 8102.57,
+    "queue_wait_ms": 0.031,
+    "cold_load_ms": 0.0,
+    "active_inference_ms": 8070.854,
+    "verification_ms": 0.0133,
+    "deterministic_compute_ms": 0.0,
+    "calls": 3,
+    "falsifier_llm_calls": 1,
+    "tokens_in": 410,
+    "tokens_out": 32,
+    "tokens_complete": true,
+    "remaining_budget": 208,
+    "trace": [
+      {
+        "role": "D:alternate",
+        "model": "worker",
+        "prompt_sha256": "3f6594fd577b620faa22b5ee9a027e7ba0f3eda2259d74fc89a82db08ce513fc",
+        "output": {
+          "focus": "disconnection issue"
+        },
+        "raw": "{\"focus\":\"disconnection issue\"}",
+        "metric": {
+          "model": "worker",
+          "role": "D:alternate",
+          "ttft_ms": 662.274,
+          "latency_ms": 858.668,
+          "tokens_in": 102,
+          "tokens_out": 8,
+          "rss_kib": 618388,
+          "load_ms": 765.819,
+          "error": null,
+          "queue_wait_ms": 0.01,
+          "cold_load_ms": 0.0,
+          "active_inference_ms": 859.674,
+          "verification_ms": 0.0,
+          "active_request_scope": "local HTTP request with one admitted request/one server slot; includes prompt eval, decode, streaming, HTTP overhead, not just kernel time"
+        }
+      },
+      {
+        "role": "S:alternative",
+        "model": "coder",
+        "prompt_sha256": "311850cc892778edbd70bbfdc6284b707aa3f3993c6aba553e4e89719c20c0c0",
+        "output": {
+          "answer": "supported",
+          "evidence": [
+            "A"
+          ]
+        },
+        "raw": "{\"answer\":\"supported\",\"evidence\":[\"A\"]}",
+        "metric": {
+          "model": "coder",
+          "role": "S:alternative",
+          "ttft_ms": 1018.744,
+          "latency_ms": 1260.348,
+          "tokens_in": 154,
+          "tokens_out": 11,
+          "rss_kib": 620872,
+          "load_ms": 766.198,
+          "error": null,
+          "queue_wait_ms": 0.01,
+          "cold_load_ms": 0.0,
+          "active_inference_ms": 1260.921,
+          "verification_ms": 0.0,
+          "active_request_scope": "local HTTP request with one admitted request/one server slot; includes prompt eval, decode, streaming, HTTP overhead, not just kernel time"
+        }
+      },
+      {
+        "role": "F:arithmetic-audit",
+        "model": "cortex",
+        "prompt_sha256": "4f20b162efb6cae04ce346519e59d2f0a2cda5e40436f4b2aa81baa5bd0744e6",
+        "output": {
+          "answer": "contradicted",
+          "evidence": [
+            "A"
+          ]
+        },
+        "raw": "{\"answer\":\"contradicted\",\"evidence\":[\"A\"]}",
+        "metric": {
+          "model": "cortex",
+          "role": "F:arithmetic-audit",
+          "ttft_ms": 4739.691,
+          "latency_ms": 5949.539,
+          "tokens_in": 154,
+          "tokens_out": 13,
+          "rss_kib": 5104032,
+          "load_ms": 3396.863,
+          "error": null,
+          "queue_wait_ms": 0.011,
+          "cold_load_ms": 0.0,
+          "active_inference_ms": 5950.259,
+          "verification_ms": 0.0,
+          "active_request_scope": "local HTTP request with one admitted request/one server slot; includes prompt eval, decode, streaming, HTTP overhead, not just kernel time"
+        }
+      }
+    ],
+    "hop_timings": [
+      {
+        "role": "D:alternate",
+        "queue_wait_ms": 0.01,
+        "cold_load_ms": 0.0,
+        "active_inference_ms": 859.674,
+        "verification_ms": 0.0
+      },
+      {
+        "role": "S:alternative",
+        "queue_wait_ms": 0.01,
+        "cold_load_ms": 0.0,
+        "active_inference_ms": 1260.921,
+        "verification_ms": 0.0
+      },
+      {
+        "role": "F:arithmetic-audit",
+        "queue_wait_ms": 0.011,
+        "cold_load_ms": 0.0,
+        "active_inference_ms": 5950.259,
+        "verification_ms": 0.0
+      },
+      {
+        "role": "F:semantic_agreement_verification",
+        "queue_wait_ms": 0.0,
+        "cold_load_ms": 0.0,
+        "active_inference_ms": 0.0,
+        "verification_ms": 0.0133,
+        "deterministic_compute_ms": 0.0
+      }
+    ],
+    "attempts": 1,
+    "triangles": [
+      [
+        "D:5:alternate:worker",
+        "S:5:alternative:coder",
+        "F:0:arithmetic-audit:cortex"
+      ]
+    ]
+  },
+  {
+    "task_id": "GS2-CAL-03",
+    "kind": "semantic",
+    "policy": "cal",
+    "answer": null,
+    "status": "abstained",
+    "wall_ms": 7256.144,
+    "queue_wait_ms": 0.10700000000000001,
+    "cold_load_ms": 0.0,
+    "active_inference_ms": 7230.309,
+    "verification_ms": 0.005378,
+    "deterministic_compute_ms": 0.0,
+    "calls": 3,
+    "falsifier_llm_calls": 1,
+    "tokens_in": 378,
+    "tokens_out": 33,
+    "tokens_complete": true,
+    "remaining_budget": 207,
+    "trace": [
+      {
+        "role": "D:quantities",
+        "model": "worker",
+        "prompt_sha256": "66db3628dc0f9c7218694362f09001f300f14ceb68b2913bdeffc38e3bdb68de",
+        "output": {
+          "focus": "Evidence"
+        },
+        "raw": "{\"focus\":\"Evidence\"}",
+        "metric": {
+          "model": "worker",
+          "role": "D:quantities",
+          "ttft_ms": 639.192,
+          "latency_ms": 783.24,
+          "tokens_in": 93,
+          "tokens_out": 6,
+          "rss_kib": 618484,
+          "load_ms": 765.819,
+          "error": null,
+          "queue_wait_ms": 0.011,
+          "cold_load_ms": 0.0,
+          "active_inference_ms": 783.65,
+          "verification_ms": 0.0,
+          "active_request_scope": "local HTTP request with one admitted request/one server slot; includes prompt eval, decode, streaming, HTTP overhead, not just kernel time"
+        }
+      },
+      {
+        "role": "S:extract",
+        "model": "worker",
+        "prompt_sha256": "1ea7c8583cc7ba62a462c390d2586fd7d98fef46748c76711591cdefacff54f1",
+        "output": {
+          "answer": "supported|contricted",
+          "evidence": [
+            "A",
+            "B"
+          ]
+        },
+        "raw": "{\"answer\":\"supported|contricted\",\"evidence\":[\"A\",\"B\"]}",
+        "metric": {
+          "model": "worker",
+          "role": "S:extract",
+          "ttft_ms": 820.58,
+          "latency_ms": 1236.71,
+          "tokens_in": 142,
+          "tokens_out": 16,
+          "rss_kib": 624244,
+          "load_ms": 765.819,
+          "error": null,
+          "queue_wait_ms": 0.011,
+          "cold_load_ms": 0.0,
+          "active_inference_ms": 1237.273,
+          "verification_ms": 0.0,
+          "active_request_scope": "local HTTP request with one admitted request/one server slot; includes prompt eval, decode, streaming, HTTP overhead, not just kernel time"
+        }
+      },
+      {
+        "role": "F:contract-audit",
+        "model": "cortex",
+        "prompt_sha256": "61864f969f12b4b70a7f708e6b2f1d3002ca6cbbaf89fabea29915360e66a4cb",
+        "output": {
+          "answer": "insufficient",
+          "evidence": []
+        },
+        "raw": "{\"answer\":\"insufficient\",\"evidence\":[]}",
+        "metric": {
+          "model": "cortex",
+          "role": "F:contract-audit",
+          "ttft_ms": 4211.821,
+          "latency_ms": 5208.275,
+          "tokens_in": 143,
+          "tokens_out": 11,
+          "rss_kib": 5263904,
+          "load_ms": 3396.863,
+          "error": null,
+          "queue_wait_ms": 0.085,
+          "cold_load_ms": 0.0,
+          "active_inference_ms": 5209.386,
+          "verification_ms": 0.0,
+          "active_request_scope": "local HTTP request with one admitted request/one server slot; includes prompt eval, decode, streaming, HTTP overhead, not just kernel time"
+        }
+      }
+    ],
+    "hop_timings": [
+      {
+        "role": "D:quantities",
+        "queue_wait_ms": 0.011,
+        "cold_load_ms": 0.0,
+        "active_inference_ms": 783.65,
+        "verification_ms": 0.0
+      },
+      {
+        "role": "S:extract",
+        "queue_wait_ms": 0.011,
+        "cold_load_ms": 0.0,
+        "active_inference_ms": 1237.273,
+        "verification_ms": 0.0
+      },
+      {
+        "role": "F:contract-audit",
+        "queue_wait_ms": 0.085,
+        "cold_load_ms": 0.0,
+        "active_inference_ms": 5209.386,
+        "verification_ms": 0.0
+      },
+      {
+        "role": "F:semantic_agreement_verification",
+        "queue_wait_ms": 0.0,
+        "cold_load_ms": 0.0,
+        "active_inference_ms": 0.0,
+        "verification_ms": 0.005378,
+        "deterministic_compute_ms": 0.0
+      }
+    ],
+    "attempts": 1,
+    "triangles": [
+      [
+        "D:0:quantities:worker",
+        "S:1:extract:worker",
+        "F:2:contract-audit:cortex"
+      ]
+    ]
+  },
+  {
+    "task_id": "GS2-CAL-04",
+    "kind": "semantic",
+    "policy": "cal",
+    "answer": null,
+    "status": "abstained",
+    "wall_ms": 7604.358,
+    "queue_wait_ms": 0.032,
+    "cold_load_ms": 0.0,
+    "active_inference_ms": 7579.183,
+    "verification_ms": 0.005698,
+    "deterministic_compute_ms": 0.0,
+    "calls": 3,
+    "falsifier_llm_calls": 1,
+    "tokens_in": 400,
+    "tokens_out": 38,
+    "tokens_complete": true,
+    "remaining_budget": 202,
+    "trace": [
+      {
+        "role": "D:schema",
+        "model": "worker",
+        "prompt_sha256": "91deb69f1a02f74bea0e2289e585bc5d520ec5d6de08ac85c766c7ebec46fabb",
+        "output": {
+          "focus": "Bo was absent"
+        },
+        "raw": "{\"focus\":\"Bo was absent\"}",
+        "metric": {
+          "model": "worker",
+          "role": "D:schema",
+          "ttft_ms": 611.971,
+          "latency_ms": 740.185,
+          "tokens_in": 99,
+          "tokens_out": 8,
+          "rss_kib": 626148,
+          "load_ms": 765.819,
+          "error": null,
+          "queue_wait_ms": 0.01,
+          "cold_load_ms": 0.0,
+          "active_inference_ms": 740.648,
+          "verification_ms": 0.0,
+          "active_request_scope": "local HTTP request with one admitted request/one server slot; includes prompt eval, decode, streaming, HTTP overhead, not just kernel time"
+        }
+      },
+      {
+        "role": "S:careful",
+        "model": "worker",
+        "prompt_sha256": "252d4ea6387d030e445b40eb58a12957c825616c7521f7a2055be0427d18dd04",
+        "output": {
+          "answer": "supported|contradicted",
+          "evidence": [
+            "A",
+            "B"
+          ]
+        },
+        "raw": "{\"answer\":\"supported|contradicted\",\"evidence\":[\"A\",\"B\"]}",
+        "metric": {
+          "model": "worker",
+          "role": "S:careful",
+          "ttft_ms": 728.932,
+          "latency_ms": 1145.435,
+          "tokens_in": 152,
+          "tokens_out": 17,
+          "rss_kib": 628336,
+          "load_ms": 765.819,
+          "error": null,
+          "queue_wait_ms": 0.011,
+          "cold_load_ms": 0.0,
+          "active_inference_ms": 1146.041,
+          "verification_ms": 0.0,
+          "active_request_scope": "local HTTP request with one admitted request/one server slot; includes prompt eval, decode, streaming, HTTP overhead, not just kernel time"
+        }
+      },
+      {
+        "role": "F:source-audit",
+        "model": "cortex",
+        "prompt_sha256": "405a930432205183b81aa4d125363c648c9f4bc639ab66a128f416ed7548adba",
+        "output": {
+          "answer": "contradicted",
+          "evidence": [
+            "B"
+          ]
+        },
+        "raw": "{\"answer\":\"contradicted\",\"evidence\":[\"B\"]}",
+        "metric": {
+          "model": "cortex",
+          "role": "F:source-audit",
+          "ttft_ms": 4491.002,
+          "latency_ms": 5691.874,
+          "tokens_in": 149,
+          "tokens_out": 13,
+          "rss_kib": 5423340,
+          "load_ms": 3396.863,
+          "error": null,
+          "queue_wait_ms": 0.011,
+          "cold_load_ms": 0.0,
+          "active_inference_ms": 5692.494,
+          "verification_ms": 0.0,
+          "active_request_scope": "local HTTP request with one admitted request/one server slot; includes prompt eval, decode, streaming, HTTP overhead, not just kernel time"
+        }
+      }
+    ],
+    "hop_timings": [
+      {
+        "role": "D:schema",
+        "queue_wait_ms": 0.01,
+        "cold_load_ms": 0.0,
+        "active_inference_ms": 740.648,
+        "verification_ms": 0.0
+      },
+      {
+        "role": "S:careful",
+        "queue_wait_ms": 0.011,
+        "cold_load_ms": 0.0,
+        "active_inference_ms": 1146.041,
+        "verification_ms": 0.0
+      },
+      {
+        "role": "F:source-audit",
+        "queue_wait_ms": 0.011,
+        "cold_load_ms": 0.0,
+        "active_inference_ms": 5692.494,
+        "verification_ms": 0.0
+      },
+      {
+        "role": "F:semantic_agreement_verification",
+        "queue_wait_ms": 0.0,
+        "cold_load_ms": 0.0,
+        "active_inference_ms": 0.0,
+        "verification_ms": 0.005698,
+        "deterministic_compute_ms": 0.0
+      }
+    ],
+    "attempts": 1,
+    "triangles": [
+      [
+        "D:2:schema:worker",
+        "S:6:careful:worker",
+        "F:1:source-audit:cortex"
+      ]
+    ]
+  },
+  {
+    "task_id": "GS2-CAL-05",
+    "kind": "semantic",
+    "policy": "cal",
+    "answer": null,
+    "status": "abstained",
+    "wall_ms": 6751.3,
+    "queue_wait_ms": 0.032,
+    "cold_load_ms": 0.0,
+    "active_inference_ms": 6726.16,
+    "verification_ms": 0.005598,
+    "deterministic_compute_ms": 0.0,
+    "calls": 3,
+    "falsifier_llm_calls": 1,
+    "tokens_in": 414,
+    "tokens_out": 35,
+    "tokens_complete": true,
+    "remaining_budget": 205,
+    "trace": [
+      {
+        "role": "D:constraints",
+        "model": "worker",
+        "prompt_sha256": "50613a1bbf78ba418108d851b3a5c1e6095df730df1974e8fef3f09a6665da82",
+        "output": {
+          "focus": "Evidence"
+        },
+        "raw": "{\"focus\":\"Evidence\"}",
+        "metric": {
+          "model": "worker",
+          "role": "D:constraints",
+          "ttft_ms": 650.311,
+          "latency_ms": 815.628,
+          "tokens_in": 104,
+          "tokens_out": 7,
+          "rss_kib": 630596,
+          "load_ms": 765.819,
+          "error": null,
+          "queue_wait_ms": 0.01,
+          "cold_load_ms": 0.0,
+          "active_inference_ms": 816.196,
+          "verification_ms": 0.0,
+          "active_request_scope": "local HTTP request with one admitted request/one server slot; includes prompt eval, decode, streaming, HTTP overhead, not just kernel time"
+        }
+      },
+      {
+        "role": "S:direct",
+        "model": "worker",
+        "prompt_sha256": "7a25fb6785fb236d7d372c1ddb6e2be587ce1a2e79af7a702f29ea3eeecc0090",
+        "output": {
+          "answer": "supported|contradicted",
+          "evidence": [
+            "A",
+            "B"
+          ]
+        },
+        "raw": "{\"answer\":\"supported|contradicted\",\"evidence\":[\"A\",\"B\"]}",
+        "metric": {
+          "model": "worker",
+          "role": "S:direct",
+          "ttft_ms": 1011.972,
+          "latency_ms": 1437.213,
+          "tokens_in": 154,
+          "tokens_out": 17,
+          "rss_kib": 632264,
+          "load_ms": 765.819,
+          "error": null,
+          "queue_wait_ms": 0.01,
+          "cold_load_ms": 0.0,
+          "active_inference_ms": 1437.687,
+          "verification_ms": 0.0,
+          "active_request_scope": "local HTTP request with one admitted request/one server slot; includes prompt eval, decode, streaming, HTTP overhead, not just kernel time"
+        }
+      },
+      {
+        "role": "F:arithmetic-audit",
+        "model": "cortex",
+        "prompt_sha256": "dc76c001682596492470208f3ad173d1fb4d47addc6c2d5d6528cc58ff831bc9",
+        "output": {
+          "answer": "supported",
+          "evidence": [
+            "A"
+          ]
+        },
+        "raw": "{\"answer\":\"supported\",\"evidence\":[\"A\"]}",
+        "metric": {
+          "model": "cortex",
+          "role": "F:arithmetic-audit",
+          "ttft_ms": 3483.975,
+          "latency_ms": 4471.612,
+          "tokens_in": 156,
+          "tokens_out": 11,
+          "rss_kib": 5423644,
+          "load_ms": 3396.863,
+          "error": null,
+          "queue_wait_ms": 0.012,
+          "cold_load_ms": 0.0,
+          "active_inference_ms": 4472.277,
+          "verification_ms": 0.0,
+          "active_request_scope": "local HTTP request with one admitted request/one server slot; includes prompt eval, decode, streaming, HTTP overhead, not just kernel time"
+        }
+      }
+    ],
+    "hop_timings": [
+      {
+        "role": "D:constraints",
+        "queue_wait_ms": 0.01,
+        "cold_load_ms": 0.0,
+        "active_inference_ms": 816.196,
+        "verification_ms": 0.0
+      },
+      {
+        "role": "S:direct",
+        "queue_wait_ms": 0.01,
+        "cold_load_ms": 0.0,
+        "active_inference_ms": 1437.687,
+        "verification_ms": 0.0
+      },
+      {
+        "role": "F:arithmetic-audit",
+        "queue_wait_ms": 0.012,
+        "cold_load_ms": 0.0,
+        "active_inference_ms": 4472.277,
+        "verification_ms": 0.0
+      },
+      {
+        "role": "F:semantic_agreement_verification",
+        "queue_wait_ms": 0.0,
+        "cold_load_ms": 0.0,
+        "active_inference_ms": 0.0,
+        "verification_ms": 0.005598,
+        "deterministic_compute_ms": 0.0
+      }
+    ],
+    "attempts": 1,
+    "triangles": [
+      [
+        "D:3:constraints:worker",
+        "S:4:direct:worker",
+        "F:0:arithmetic-audit:cortex"
+      ]
+    ]
+  },
+  {
+    "task_id": "GS2-CAL-06",
+    "kind": "semantic",
+    "policy": "cal",
+    "answer": null,
+    "status": "abstained",
+    "wall_ms": 6429.12,
+    "queue_wait_ms": 0.031,
+    "cold_load_ms": 0.0,
+    "active_inference_ms": 6397.165,
+    "verification_ms": 0.012309,
+    "deterministic_compute_ms": 0.0,
+    "calls": 3,
+    "falsifier_llm_calls": 1,
+    "tokens_in": 390,
+    "tokens_out": 29,
+    "tokens_complete": true,
+    "remaining_budget": 211,
+    "trace": [
+      {
+        "role": "D:source",
+        "model": "worker",
+        "prompt_sha256": "e1e49ee9fa7d83ffb069c0cff7cc723b78eb486624ada5d9498fa4fa13ec13ef",
+        "output": {
+          "focus": "cause determination"
+        },
+        "raw": "{\"focus\":\"cause determination\"}",
+        "metric": {
+          "model": "worker",
+          "role": "D:source",
+          "ttft_ms": 656.573,
+          "latency_ms": 821.441,
+          "tokens_in": 96,
+          "tokens_out": 7,
+          "rss_kib": 634468,
+          "load_ms": 765.819,
+          "error": null,
+          "queue_wait_ms": 0.009,
+          "cold_load_ms": 0.0,
+          "active_inference_ms": 821.983,
+          "verification_ms": 0.0,
+          "active_request_scope": "local HTTP request with one admitted request/one server slot; includes prompt eval, decode, streaming, HTTP overhead, not just kernel time"
+        }
+      },
+      {
+        "role": "S:transform",
+        "model": "coder",
+        "prompt_sha256": "678b44d20123877d69f583a17a0210c2206d8b465beff878ea8892ea156a074a",
+        "output": {
+          "answer": "supported",
+          "evidence": [
+            "A"
+          ]
+        },
+        "raw": "{\"answer\":\"supported\",\"evidence\":[\"A\"]}",
+        "metric": {
+          "model": "coder",
+          "role": "S:transform",
+          "ttft_ms": 814.531,
+          "latency_ms": 1088.384,
+          "tokens_in": 147,
+          "tokens_out": 11,
+          "rss_kib": 622972,
+          "load_ms": 766.198,
+          "error": null,
+          "queue_wait_ms": 0.011,
+          "cold_load_ms": 0.0,
+          "active_inference_ms": 1088.996,
+          "verification_ms": 0.0,
+          "active_request_scope": "local HTTP request with one admitted request/one server slot; includes prompt eval, decode, streaming, HTTP overhead, not just kernel time"
+        }
+      },
+      {
+        "role": "F:contract-audit",
+        "model": "cortex",
+        "prompt_sha256": "223bab67271a2145a6e164b0008bbf80ae5cf85fa5f4bde5da9ddb0b7d351ce9",
+        "output": {
+          "answer": "insufficient",
+          "evidence": []
+        },
+        "raw": "{\"answer\":\"insufficient\",\"evidence\":[]}",
+        "metric": {
+          "model": "cortex",
+          "role": "F:contract-audit",
+          "ttft_ms": 3490.359,
+          "latency_ms": 4485.565,
+          "tokens_in": 147,
+          "tokens_out": 11,
+          "rss_kib": 5424232,
+          "load_ms": 3396.863,
+          "error": null,
+          "queue_wait_ms": 0.011,
+          "cold_load_ms": 0.0,
+          "active_inference_ms": 4486.186,
+          "verification_ms": 0.0,
+          "active_request_scope": "local HTTP request with one admitted request/one server slot; includes prompt eval, decode, streaming, HTTP overhead, not just kernel time"
+        }
+      }
+    ],
+    "hop_timings": [
+      {
+        "role": "D:source",
+        "queue_wait_ms": 0.009,
+        "cold_load_ms": 0.0,
+        "active_inference_ms": 821.983,
+        "verification_ms": 0.0
+      },
+      {
+        "role": "S:transform",
+        "queue_wait_ms": 0.011,
+        "cold_load_ms": 0.0,
+        "active_inference_ms": 1088.996,
+        "verification_ms": 0.0
+      },
+      {
+        "role": "F:contract-audit",
+        "queue_wait_ms": 0.011,
+        "cold_load_ms": 0.0,
+        "active_inference_ms": 4486.186,
+        "verification_ms": 0.0
+      },
+      {
+        "role": "F:semantic_agreement_verification",
+        "queue_wait_ms": 0.0,
+        "cold_load_ms": 0.0,
+        "active_inference_ms": 0.0,
+        "verification_ms": 0.012309,
+        "deterministic_compute_ms": 0.0
+      }
+    ],
+    "attempts": 1,
+    "triangles": [
+      [
+        "D:1:source:worker",
+        "S:2:transform:coder",
+        "F:2:contract-audit:cortex"
+      ]
+    ]
+  },
+  {
+    "task_id": "GS2-CAL-07",
+    "kind": "semantic",
+    "policy": "cal",
+    "answer": null,
+    "status": "abstained",
+    "wall_ms": 7707.769,
+    "queue_wait_ms": 0.03,
+    "cold_load_ms": 0.0,
+    "active_inference_ms": 7670.6810000000005,
+    "verification_ms": 0.036724,
+    "deterministic_compute_ms": 0.0,
+    "calls": 3,
+    "falsifier_llm_calls": 1,
+    "tokens_in": 385,
+    "tokens_out": 37,
+    "tokens_complete": true,
+    "remaining_budget": 203,
+    "trace": [
+      {
+        "role": "D:alternate",
+        "model": "worker",
+        "prompt_sha256": "79f5a585a1870bf4819b13ac296fc1d9c55438e048c4348a2217d184c3e72f47",
+        "output": {
+          "focus": "evidence issue"
+        },
+        "raw": "{\"focus\":\"evidence issue\"}",
+        "metric": {
+          "model": "worker",
+          "role": "D:alternate",
+          "ttft_ms": 348.581,
+          "latency_ms": 515.28,
+          "tokens_in": 94,
+          "tokens_out": 8,
+          "rss_kib": 634492,
+          "load_ms": 765.819,
+          "error": null,
+          "queue_wait_ms": 0.01,
+          "cold_load_ms": 0.0,
+          "active_inference_ms": 515.714,
+          "verification_ms": 0.0,
+          "active_request_scope": "local HTTP request with one admitted request/one server slot; includes prompt eval, decode, streaming, HTTP overhead, not just kernel time"
+        }
+      },
+      {
+        "role": "S:crosscheck",
+        "model": "worker",
+        "prompt_sha256": "a296dbb81538abe9e19a47def82471343f72e4e7ef0425e671addc734927ff0c",
+        "output": {
+          "answer": "supported|insufficient",
+          "evidence": [
+            "A",
+            "B"
+          ]
+        },
+        "raw": "{\"answer\":\"supported|insufficient\",\"evidence\":[\"A\",\"B\"]}",
+        "metric": {
+          "model": "worker",
+          "role": "S:crosscheck",
+          "ttft_ms": 1017.636,
+          "latency_ms": 1450.533,
+          "tokens_in": 146,
+          "tokens_out": 16,
+          "rss_kib": 634584,
+          "load_ms": 765.819,
+          "error": null,
+          "queue_wait_ms": 0.01,
+          "cold_load_ms": 0.0,
+          "active_inference_ms": 1451.029,
+          "verification_ms": 0.0,
+          "active_request_scope": "local HTTP request with one admitted request/one server slot; includes prompt eval, decode, streaming, HTTP overhead, not just kernel time"
+        }
+      },
+      {
+        "role": "F:source-audit",
+        "model": "cortex",
+        "prompt_sha256": "e6de212c0c5ff4ad68354881efb762bb193f6d23e4c30d12850d464909a6f16e",
+        "output": {
+          "answer": "supported",
+          "evidence": [
+            "A",
+            "B"
+          ]
+        },
+        "raw": "{\"answer\":\"supported\",\"evidence\":[\"A\",\"B\"]}",
+        "metric": {
+          "model": "cortex",
+          "role": "F:source-audit",
+          "ttft_ms": 4493.62,
+          "latency_ms": 5702.33,
+          "tokens_in": 145,
+          "tokens_out": 13,
+          "rss_kib": 5583816,
+          "load_ms": 3396.863,
+          "error": null,
+          "queue_wait_ms": 0.01,
+          "cold_load_ms": 0.0,
+          "active_inference_ms": 5703.938,
+          "verification_ms": 0.0,
+          "active_request_scope": "local HTTP request with one admitted request/one server slot; includes prompt eval, decode, streaming, HTTP overhead, not just kernel time"
+        }
+      }
+    ],
+    "hop_timings": [
+      {
+        "role": "D:alternate",
+        "queue_wait_ms": 0.01,
+        "cold_load_ms": 0.0,
+        "active_inference_ms": 515.714,
+        "verification_ms": 0.0
+      },
+      {
+        "role": "S:crosscheck",
+        "queue_wait_ms": 0.01,
+        "cold_load_ms": 0.0,
+        "active_inference_ms": 1451.029,
+        "verification_ms": 0.0
+      },
+      {
+        "role": "F:source-audit",
+        "queue_wait_ms": 0.01,
+        "cold_load_ms": 0.0,
+        "active_inference_ms": 5703.938,
+        "verification_ms": 0.0
+      },
+      {
+        "role": "F:semantic_agreement_verification",
+        "queue_wait_ms": 0.0,
+        "cold_load_ms": 0.0,
+        "active_inference_ms": 0.0,
+        "verification_ms": 0.036724,
+        "deterministic_compute_ms": 0.0
+      }
+    ],
+    "attempts": 1,
+    "triangles": [
+      [
+        "D:5:alternate:worker",
+        "S:9:crosscheck:worker",
+        "F:1:source-audit:cortex"
+      ]
+    ]
+  },
+  {
+    "task_id": "GS2-CAL-08",
+    "kind": "semantic",
+    "policy": "cal",
+    "answer": null,
+    "status": "abstained",
+    "wall_ms": 6046.815,
+    "queue_wait_ms": 0.033,
+    "cold_load_ms": 0.0,
+    "active_inference_ms": 5984.448,
+    "verification_ms": 0.012879,
+    "deterministic_compute_ms": 0.0,
+    "calls": 3,
+    "falsifier_llm_calls": 1,
+    "tokens_in": 381,
+    "tokens_out": 35,
+    "tokens_complete": true,
+    "remaining_budget": 205,
+    "trace": [
+      {
+        "role": "D:schema",
+        "model": "worker",
+        "prompt_sha256": "0d55f8eecfacf50f2f9cb5982d941f072561a0ecd603035e3e7229fd2ef27fed",
+        "output": {
+          "focus": "The repair is scheduled for Monday"
+        },
+        "raw": "{\"focus\":\"The repair is scheduled for Monday\"}",
+        "metric": {
+          "model": "worker",
+          "role": "D:schema",
+          "ttft_ms": 291.122,
+          "latency_ms": 552.778,
+          "tokens_in": 92,
+          "tokens_out": 11,
+          "rss_kib": 636536,
+          "load_ms": 765.819,
+          "error": null,
+          "queue_wait_ms": 0.009,
+          "cold_load_ms": 0.0,
+          "active_inference_ms": 553.23,
+          "verification_ms": 0.0,
+          "active_request_scope": "local HTTP request with one admitted request/one server slot; includes prompt eval, decode, streaming, HTTP overhead, not just kernel time"
+        }
+      },
+      {
+        "role": "S:expression",
+        "model": "coder",
+        "prompt_sha256": "b39364ed1955bd0d2f070cd2e76a27fb158c342b6a49894634611c4574234f20",
+        "output": {
+          "answer": "supported",
+          "evidence": [
+            "B"
+          ]
+        },
+        "raw": "{\"answer\":\"supported\",\"evidence\":[\"B\"]}",
+        "metric": {
+          "model": "coder",
+          "role": "S:expression",
+          "ttft_ms": 858.543,
+          "latency_ms": 1133.08,
+          "tokens_in": 147,
+          "tokens_out": 11,
+          "rss_kib": 624956,
+          "load_ms": 766.198,
+          "error": null,
+          "queue_wait_ms": 0.013,
+          "cold_load_ms": 0.0,
+          "active_inference_ms": 1133.549,
+          "verification_ms": 0.0,
+          "active_request_scope": "local HTTP request with one admitted request/one server slot; includes prompt eval, decode, streaming, HTTP overhead, not just kernel time"
+        }
+      },
+      {
+        "role": "F:counterexample",
+        "model": "cortex",
+        "prompt_sha256": "69585d5fd312ed1874954029c337344907d368faf19296783fb6fe067d2fa35f",
+        "output": {
+          "answer": "contradicted",
+          "evidence": [
+            "B"
+          ]
+        },
+        "raw": "{\"answer\":\"contradicted\",\"evidence\":[\"B\"]}",
+        "metric": {
+          "model": "cortex",
+          "role": "F:counterexample",
+          "ttft_ms": 3117.386,
+          "latency_ms": 4296.975,
+          "tokens_in": 142,
+          "tokens_out": 13,
+          "rss_kib": 5583988,
+          "load_ms": 3396.863,
+          "error": null,
+          "queue_wait_ms": 0.011,
+          "cold_load_ms": 0.0,
+          "active_inference_ms": 4297.669,
+          "verification_ms": 0.0,
+          "active_request_scope": "local HTTP request with one admitted request/one server slot; includes prompt eval, decode, streaming, HTTP overhead, not just kernel time"
+        }
+      }
+    ],
+    "hop_timings": [
+      {
+        "role": "D:schema",
+        "queue_wait_ms": 0.009,
+        "cold_load_ms": 0.0,
+        "active_inference_ms": 553.23,
+        "verification_ms": 0.0
+      },
+      {
+        "role": "S:expression",
+        "queue_wait_ms": 0.013,
+        "cold_load_ms": 0.0,
+        "active_inference_ms": 1133.549,
+        "verification_ms": 0.0
+      },
+      {
+        "role": "F:counterexample",
+        "queue_wait_ms": 0.011,
+        "cold_load_ms": 0.0,
+        "active_inference_ms": 4297.669,
+        "verification_ms": 0.0
+      },
+      {
+        "role": "F:semantic_agreement_verification",
+        "queue_wait_ms": 0.0,
+        "cold_load_ms": 0.0,
+        "active_inference_ms": 0.0,
+        "verification_ms": 0.012879,
+        "deterministic_compute_ms": 0.0
+      }
+    ],
+    "attempts": 1,
+    "triangles": [
+      [
+        "D:2:schema:worker",
+        "S:3:expression:coder",
+        "F:3:counterexample:cortex"
+      ]
+    ]
+  },
+  {
+    "task_id": "GS2-CAL-09",
+    "kind": "semantic",
+    "policy": "cal",
+    "answer": null,
+    "status": "abstained",
+    "wall_ms": 6229.607,
+    "queue_wait_ms": 0.026999999999999996,
+    "cold_load_ms": 0.0,
+    "active_inference_ms": 6201.83,
+    "verification_ms": 0.003806,
+    "deterministic_compute_ms": 0.0,
+    "calls": 3,
+    "falsifier_llm_calls": 1,
+    "tokens_in": 378,
+    "tokens_out": 36,
+    "tokens_complete": true,
+    "remaining_budget": 204,
+    "trace": [
+      {
+        "role": "D:constraints",
+        "model": "worker",
+        "prompt_sha256": "9cc7846f856d0d917ef958f8ecb3b66c7f2207735c9e919748c76d4155938cd8",
+        "output": {
+          "focus": "evidence issue"
+        },
+        "raw": "{\"focus\":\"evidence issue\"}",
+        "metric": {
+          "model": "worker",
+          "role": "D:constraints",
+          "ttft_ms": 334.768,
+          "latency_ms": 498.018,
+          "tokens_in": 92,
+          "tokens_out": 8,
+          "rss_kib": 636548,
+          "load_ms": 765.819,
+          "error": null,
+          "queue_wait_ms": 0.009,
+          "cold_load_ms": 0.0,
+          "active_inference_ms": 498.491,
+          "verification_ms": 0.0,
+          "active_request_scope": "local HTTP request with one admitted request/one server slot; includes prompt eval, decode, streaming, HTTP overhead, not just kernel time"
+        }
+      },
+      {
+        "role": "S:independent",
+        "model": "worker",
+        "prompt_sha256": "550b2faeb23d70a05a1d4035b4c627adfca300f823618da44a7017f0fa2746be",
+        "output": {
+          "answer": "insufficient",
+          "evidence": [],
+          "evidence_ids": [
+            "B"
+          ]
+        },
+        "raw": "{\"answer\":\"insufficient\",\"evidence\":[],\"evidence_ids\":[\"B\"]}",
+        "metric": {
+          "model": "worker",
+          "role": "S:independent",
+          "ttft_ms": 935.478,
+          "latency_ms": 1367.951,
+          "tokens_in": 144,
+          "tokens_out": 17,
+          "rss_kib": 636560,
+          "load_ms": 765.819,
+          "error": null,
+          "queue_wait_ms": 0.009,
+          "cold_load_ms": 0.0,
+          "active_inference_ms": 1368.398,
+          "verification_ms": 0.0,
+          "active_request_scope": "local HTTP request with one admitted request/one server slot; includes prompt eval, decode, streaming, HTTP overhead, not just kernel time"
+        }
+      },
+      {
+        "role": "F:counterexample",
+        "model": "cortex",
+        "prompt_sha256": "08e62ed8dd18e57eb2dc6071bbbfc67613cc00206d5e03f5b29c0067e3e3738b",
+        "output": {
+          "answer": "insufficient",
+          "evidence": []
+        },
+        "raw": "{\"answer\":\"insufficient\",\"evidence\":[]}",
+        "metric": {
+          "model": "cortex",
+          "role": "F:counterexample",
+          "ttft_ms": 3343.859,
+          "latency_ms": 4334.458,
+          "tokens_in": 142,
+          "tokens_out": 11,
+          "rss_kib": 5743320,
+          "load_ms": 3396.863,
+          "error": null,
+          "queue_wait_ms": 0.009,
+          "cold_load_ms": 0.0,
+          "active_inference_ms": 4334.941,
+          "verification_ms": 0.0,
+          "active_request_scope": "local HTTP request with one admitted request/one server slot; includes prompt eval, decode, streaming, HTTP overhead, not just kernel time"
+        }
+      }
+    ],
+    "hop_timings": [
+      {
+        "role": "D:constraints",
+        "queue_wait_ms": 0.009,
+        "cold_load_ms": 0.0,
+        "active_inference_ms": 498.491,
+        "verification_ms": 0.0
+      },
+      {
+        "role": "S:independent",
+        "queue_wait_ms": 0.009,
+        "cold_load_ms": 0.0,
+        "active_inference_ms": 1368.398,
+        "verification_ms": 0.0
+      },
+      {
+        "role": "F:counterexample",
+        "queue_wait_ms": 0.009,
+        "cold_load_ms": 0.0,
+        "active_inference_ms": 4334.941,
+        "verification_ms": 0.0
+      },
+      {
+        "role": "F:semantic_agreement_verification",
+        "queue_wait_ms": 0.0,
+        "cold_load_ms": 0.0,
+        "active_inference_ms": 0.0,
+        "verification_ms": 0.003806,
+        "deterministic_compute_ms": 0.0
+      }
+    ],
+    "attempts": 1,
+    "triangles": [
+      [
+        "D:3:constraints:worker",
+        "S:7:independent:worker",
+        "F:3:counterexample:cortex"
+      ]
+    ]
+  },
+  {
+    "task_id": "GS2-CAL-10",
+    "kind": "semantic",
+    "policy": "cal",
+    "answer": null,
+    "status": "abstained",
+    "wall_ms": 6701.702,
+    "queue_wait_ms": 0.031,
+    "cold_load_ms": 0.0,
+    "active_inference_ms": 6671.548,
+    "verification_ms": 0.005328,
+    "deterministic_compute_ms": 0.0,
+    "calls": 3,
+    "falsifier_llm_calls": 1,
+    "tokens_in": 422,
+    "tokens_out": 39,
+    "tokens_complete": true,
+    "remaining_budget": 201,
+    "trace": [
+      {
+        "role": "D:quantities",
+        "model": "worker",
+        "prompt_sha256": "94c5687cff9bc727ede8dcca6c28e0a56495926d24a4d904751a3e1bf715d26f",
+        "output": {
+          "focus": "evidence issue"
+        },
+        "raw": "{\"focus\":\"evidence issue\"}",
+        "metric": {
+          "model": "worker",
+          "role": "D:quantities",
+          "ttft_ms": 482.16,
+          "latency_ms": 647.987,
+          "tokens_in": 107,
+          "tokens_out": 8,
+          "rss_kib": 638492,
+          "load_ms": 765.819,
+          "error": null,
+          "queue_wait_ms": 0.01,
+          "cold_load_ms": 0.0,
+          "active_inference_ms": 648.525,
+          "verification_ms": 0.0,
+          "active_request_scope": "local HTTP request with one admitted request/one server slot; includes prompt eval, decode, streaming, HTTP overhead, not just kernel time"
+        }
+      },
+      {
+        "role": "S:compute",
+        "model": "coder",
+        "prompt_sha256": "13c49805419c2058bc7447748f7ce9e1c260ad9c5a197f7fc79354c112b49a5f",
+        "output": {
+          "answer": "supported|contradicted|insufficient",
+          "evidence": [
+            "A"
+          ]
+        },
+        "raw": "{\"answer\":\"supported|contradicted|insufficient\",\"evidence\":[\"A\"]}",
+        "metric": {
+          "model": "coder",
+          "role": "S:compute",
+          "ttft_ms": 732.097,
+          "latency_ms": 1160.5,
+          "tokens_in": 157,
+          "tokens_out": 18,
+          "rss_kib": 627076,
+          "load_ms": 766.198,
+          "error": null,
+          "queue_wait_ms": 0.011,
+          "cold_load_ms": 0.0,
+          "active_inference_ms": 1161.415,
+          "verification_ms": 0.0,
+          "active_request_scope": "local HTTP request with one admitted request/one server slot; includes prompt eval, decode, streaming, HTTP overhead, not just kernel time"
+        }
+      },
+      {
+        "role": "F:arithmetic-audit",
+        "model": "cortex",
+        "prompt_sha256": "b2772507093e513dd4bd3ceeaf090797a746bf6730e56e36e112179d0ae5c819",
+        "output": {
+          "answer": "supported",
+          "evidence": [
+            "A",
+            "B"
+          ]
+        },
+        "raw": "{\"answer\":\"supported\",\"evidence\":[\"A\",\"B\"]}",
+        "metric": {
+          "model": "cortex",
+          "role": "F:arithmetic-audit",
+          "ttft_ms": 3644.699,
+          "latency_ms": 4861.211,
+          "tokens_in": 158,
+          "tokens_out": 13,
+          "rss_kib": 5743184,
+          "load_ms": 3396.863,
+          "error": null,
+          "queue_wait_ms": 0.01,
+          "cold_load_ms": 0.0,
+          "active_inference_ms": 4861.608,
+          "verification_ms": 0.0,
+          "active_request_scope": "local HTTP request with one admitted request/one server slot; includes prompt eval, decode, streaming, HTTP overhead, not just kernel time"
+        }
+      }
+    ],
+    "hop_timings": [
+      {
+        "role": "D:quantities",
+        "queue_wait_ms": 0.01,
+        "cold_load_ms": 0.0,
+        "active_inference_ms": 648.525,
+        "verification_ms": 0.0
+      },
+      {
+        "role": "S:compute",
+        "queue_wait_ms": 0.011,
+        "cold_load_ms": 0.0,
+        "active_inference_ms": 1161.415,
+        "verification_ms": 0.0
+      },
+      {
+        "role": "F:arithmetic-audit",
+        "queue_wait_ms": 0.01,
+        "cold_load_ms": 0.0,
+        "active_inference_ms": 4861.608,
+        "verification_ms": 0.0
+      },
+      {
+        "role": "F:semantic_agreement_verification",
+        "queue_wait_ms": 0.0,
+        "cold_load_ms": 0.0,
+        "active_inference_ms": 0.0,
+        "verification_ms": 0.005328,
+        "deterministic_compute_ms": 0.0
+      }
+    ],
+    "attempts": 1,
+    "triangles": [
+      [
+        "D:0:quantities:worker",
+        "S:0:compute:coder",
+        "F:0:arithmetic-audit:cortex"
+      ]
+    ]
+  },
+  {
+    "task_id": "GS2-CAL-11",
+    "kind": "semantic",
+    "policy": "cal",
+    "answer": null,
+    "status": "abstained",
+    "wall_ms": 6293.359,
+    "queue_wait_ms": 0.028,
+    "cold_load_ms": 0.0,
+    "active_inference_ms": 6267.365,
+    "verification_ms": 0.005469,
+    "deterministic_compute_ms": 0.0,
+    "calls": 3,
+    "falsifier_llm_calls": 1,
+    "tokens_in": 405,
+    "tokens_out": 39,
+    "tokens_complete": true,
+    "remaining_budget": 201,
+    "trace": [
+      {
+        "role": "D:source",
+        "model": "worker",
+        "prompt_sha256": "d075d965c912c45b70d59417c73dc80fbc42fd1e47e8654a2619d178117e5b02",
+        "output": {
+          "focus": "evidence issue"
+        },
+        "raw": "{\"focus\":\"evidence issue\"}",
+        "metric": {
+          "model": "worker",
+          "role": "D:source",
+          "ttft_ms": 376.963,
+          "latency_ms": 552.161,
+          "tokens_in": 101,
+          "tokens_out": 8,
+          "rss_kib": 638504,
+          "load_ms": 765.819,
+          "error": null,
+          "queue_wait_ms": 0.01,
+          "cold_load_ms": 0.0,
+          "active_inference_ms": 552.691,
+          "verification_ms": 0.0,
+          "active_request_scope": "local HTTP request with one admitted request/one server slot; includes prompt eval, decode, streaming, HTTP overhead, not just kernel time"
+        }
+      },
+      {
+        "role": "S:alternative",
+        "model": "coder",
+        "prompt_sha256": "a11f39a2692f90e8f2884aea93f2d06b2e4ca24f644aae0a3b2772d9a6e30e4d",
+        "output": {
+          "answer": "supported|contradicted|insufficient",
+          "evidence": [
+            "B"
+          ]
+        },
+        "raw": "{\"answer\":\"supported|contradicted|insufficient\",\"evidence\":[\"B\"]}",
+        "metric": {
+          "model": "coder",
+          "role": "S:alternative",
+          "ttft_ms": 673.967,
+          "latency_ms": 1011.977,
+          "tokens_in": 152,
+          "tokens_out": 18,
+          "rss_kib": 629268,
+          "load_ms": 766.198,
+          "error": null,
+          "queue_wait_ms": 0.01,
+          "cold_load_ms": 0.0,
+          "active_inference_ms": 1012.321,
+          "verification_ms": 0.0,
+          "active_request_scope": "local HTTP request with one admitted request/one server slot; includes prompt eval, decode, streaming, HTTP overhead, not just kernel time"
+        }
+      },
+      {
+        "role": "F:contract-audit",
+        "model": "cortex",
+        "prompt_sha256": "90495ec21f489d57b274d37ed0c4a76ef7debfb39a5ad296765961fe17eb5998",
+        "output": {
+          "answer": "contradicted",
+          "evidence": [
+            "A"
+          ]
+        },
+        "raw": "{\"answer\":\"contradicted\",\"evidence\":[\"A\"]}",
+        "metric": {
+          "model": "cortex",
+          "role": "F:contract-audit",
+          "ttft_ms": 3514.655,
+          "latency_ms": 4701.992,
+          "tokens_in": 152,
+          "tokens_out": 13,
+          "rss_kib": 5743624,
+          "load_ms": 3396.863,
+          "error": null,
+          "queue_wait_ms": 0.008,
+          "cold_load_ms": 0.0,
+          "active_inference_ms": 4702.353,
+          "verification_ms": 0.0,
+          "active_request_scope": "local HTTP request with one admitted request/one server slot; includes prompt eval, decode, streaming, HTTP overhead, not just kernel time"
+        }
+      }
+    ],
+    "hop_timings": [
+      {
+        "role": "D:source",
+        "queue_wait_ms": 0.01,
+        "cold_load_ms": 0.0,
+        "active_inference_ms": 552.691,
+        "verification_ms": 0.0
+      },
+      {
+        "role": "S:alternative",
+        "queue_wait_ms": 0.01,
+        "cold_load_ms": 0.0,
+        "active_inference_ms": 1012.321,
+        "verification_ms": 0.0
+      },
+      {
+        "role": "F:contract-audit",
+        "queue_wait_ms": 0.008,
+        "cold_load_ms": 0.0,
+        "active_inference_ms": 4702.353,
+        "verification_ms": 0.0
+      },
+      {
+        "role": "F:semantic_agreement_verification",
+        "queue_wait_ms": 0.0,
+        "cold_load_ms": 0.0,
+        "active_inference_ms": 0.0,
+        "verification_ms": 0.005469,
+        "deterministic_compute_ms": 0.0
+      }
+    ],
+    "attempts": 1,
+    "triangles": [
+      [
+        "D:1:source:worker",
+        "S:5:alternative:coder",
+        "F:2:contract-audit:cortex"
+      ]
+    ]
+  },
+  {
+    "task_id": "GS2-CAL-12",
+    "kind": "semantic",
+    "policy": "cal",
+    "answer": null,
+    "status": "abstained",
+    "wall_ms": 6036.02,
+    "queue_wait_ms": 0.031,
+    "cold_load_ms": 0.0,
+    "active_inference_ms": 6008.242,
+    "verification_ms": 0.011828,
+    "deterministic_compute_ms": 0.0,
+    "calls": 3,
+    "falsifier_llm_calls": 1,
+    "tokens_in": 403,
+    "tokens_out": 33,
+    "tokens_complete": true,
+    "remaining_budget": 207,
+    "trace": [
+      {
+        "role": "D:plan",
+        "model": "worker",
+        "prompt_sha256": "6f6e6f608ff9815111376f83b54f012a2d3b8f34649c65d9455493620254cc56",
+        "output": {
+          "focus": "The reason for the game stopping"
+        },
+        "raw": "{\"focus\":\"The reason for the game stopping\"}",
+        "metric": {
+          "model": "worker",
+          "role": "D:plan",
+          "ttft_ms": 310.414,
+          "latency_ms": 578.401,
+          "tokens_in": 99,
+          "tokens_out": 11,
+          "rss_kib": 638516,
+          "load_ms": 765.819,
+          "error": null,
+          "queue_wait_ms": 0.01,
+          "cold_load_ms": 0.0,
+          "active_inference_ms": 578.812,
+          "verification_ms": 0.0,
+          "active_request_scope": "local HTTP request with one admitted request/one server slot; includes prompt eval, decode, streaming, HTTP overhead, not just kernel time"
+        }
+      },
+      {
+        "role": "S:minimal",
+        "model": "coder",
+        "prompt_sha256": "aab5077cf3c291a07928846ada1f8deeeb04d0acbbdf9cce6a96a2f568c973fb",
+        "output": {
+          "answer": "supported",
+          "evidence": [
+            "A"
+          ]
+        },
+        "raw": "{\"answer\":\"supported\",\"evidence\":[\"A\"]}",
+        "metric": {
+          "model": "coder",
+          "role": "S:minimal",
+          "ttft_ms": 631.15,
+          "latency_ms": 878.308,
+          "tokens_in": 154,
+          "tokens_out": 11,
+          "rss_kib": 631396,
+          "load_ms": 766.198,
+          "error": null,
+          "queue_wait_ms": 0.01,
+          "cold_load_ms": 0.0,
+          "active_inference_ms": 878.878,
+          "verification_ms": 0.0,
+          "active_request_scope": "local HTTP request with one admitted request/one server slot; includes prompt eval, decode, streaming, HTTP overhead, not just kernel time"
+        }
+      },
+      {
+        "role": "F:source-audit",
+        "model": "cortex",
+        "prompt_sha256": "d552c5563987e2cdd80412faffec9ecafdf5da89e7d451b7a8a137f0318932ba",
+        "output": {
+          "answer": "insufficient",
+          "evidence": []
+        },
+        "raw": "{\"answer\":\"insufficient\",\"evidence\":[]}",
+        "metric": {
+          "model": "cortex",
+          "role": "F:source-audit",
+          "ttft_ms": 3561.108,
+          "latency_ms": 4549.906,
+          "tokens_in": 150,
+          "tokens_out": 11,
+          "rss_kib": 5743872,
+          "load_ms": 3396.863,
+          "error": null,
+          "queue_wait_ms": 0.011,
+          "cold_load_ms": 0.0,
+          "active_inference_ms": 4550.552,
+          "verification_ms": 0.0,
+          "active_request_scope": "local HTTP request with one admitted request/one server slot; includes prompt eval, decode, streaming, HTTP overhead, not just kernel time"
+        }
+      }
+    ],
+    "hop_timings": [
+      {
+        "role": "D:plan",
+        "queue_wait_ms": 0.01,
+        "cold_load_ms": 0.0,
+        "active_inference_ms": 578.812,
+        "verification_ms": 0.0
+      },
+      {
+        "role": "S:minimal",
+        "queue_wait_ms": 0.01,
+        "cold_load_ms": 0.0,
+        "active_inference_ms": 878.878,
+        "verification_ms": 0.0
+      },
+      {
+        "role": "F:source-audit",
+        "queue_wait_ms": 0.011,
+        "cold_load_ms": 0.0,
+        "active_inference_ms": 4550.552,
+        "verification_ms": 0.0
+      },
+      {
+        "role": "F:semantic_agreement_verification",
+        "queue_wait_ms": 0.0,
+        "cold_load_ms": 0.0,
+        "active_inference_ms": 0.0,
+        "verification_ms": 0.011828,
+        "deterministic_compute_ms": 0.0
+      }
+    ],
+    "attempts": 1,
+    "triangles": [
+      [
+        "D:4:plan:worker",
+        "S:8:minimal:coder",
+        "F:1:source-audit:cortex"
+      ]
+    ]
+  }
+]

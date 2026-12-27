@@ -1,0 +1,1058 @@
+[
+  {
+    "attempt": 0,
+    "claim_id": "d2299173-9207-5a7a-b529-91bddb182aa0",
+    "confidence_score": 0.5,
+    "envelope_hash": "6b1f0cf6df8f54533017555e1298a4ecd3842c6757d7ab23faea33f5ea7af234",
+    "lineage_hops": [
+      "d4"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "d4",
+    "parents": [],
+    "payload": {
+      "focus": "Approval",
+      "valid": true
+    },
+    "payload_hash": "40916bb04ff6dda82505d39479ad9db8524c67b5ceca0eaeac77e4a7e28aa1e2",
+    "profile": "plan",
+    "role": "D",
+    "run_id": "a1b4d936-a8a4-4109-9f98-be68196f8731",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "GS2-CAL-01"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "57757d76-5e78-5ae7-acb2-a2a2b0399b16",
+    "confidence_score": 0.5,
+    "envelope_hash": "ca4be08379a8a2ee913605b34b49f82792182d9beb7a4c3a0cc9b7bc33a4ee7f",
+    "lineage_hops": [
+      "d4",
+      "s8"
+    ],
+    "model_revision": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF@ebb2015119c907b064c512bf053e945850b5875f",
+    "node_id": "s8",
+    "parents": [
+      "6b1f0cf6df8f54533017555e1298a4ecd3842c6757d7ab23faea33f5ea7af234"
+    ],
+    "payload": {
+      "answer": {
+        "answer": "supported",
+        "evidence": [
+          "A"
+        ]
+      }
+    },
+    "payload_hash": "3c7f80f1e401aa1e9a931971acab817b88e3e466a3b668a17609ea74ecbdf7e5",
+    "profile": "minimal",
+    "role": "S",
+    "run_id": "a1b4d936-a8a4-4109-9f98-be68196f8731",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "GS2-CAL-01"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "3d4d93ad-98a8-5bcb-9e8a-78ee607f7e59",
+    "confidence_score": 0.5,
+    "envelope_hash": "cb6f2bf7f3da0500779ffb012336b70f87dff9fd002866ee8077f0ab19d4d3b9",
+    "lineage_hops": [
+      "d4",
+      "s8",
+      "f3"
+    ],
+    "model_revision": "ggml-org/Qwen3.5-4B-GGUF@8d43d974efc48399cb58957ad49c8b26bf5a109c",
+    "node_id": "f3",
+    "parents": [
+      "6b1f0cf6df8f54533017555e1298a4ecd3842c6757d7ab23faea33f5ea7af234",
+      "ca4be08379a8a2ee913605b34b49f82792182d9beb7a4c3a0cc9b7bc33a4ee7f"
+    ],
+    "payload": {
+      "accepted": false,
+      "answer_ref": "ca4be08379a8a2ee913605b34b49f82792182d9beb7a4c3a0cc9b7bc33a4ee7f",
+      "independent_judge": {
+        "answer": "contradicted",
+        "evidence": [
+          "A",
+          "B"
+        ]
+      },
+      "verification_class": "semantic_supported"
+    },
+    "payload_hash": "b8063fcbe96df8adf05375b48449155c1d42a445db12577a1bb62d6c1a2ecd94",
+    "profile": "counterexample",
+    "role": "F",
+    "run_id": "a1b4d936-a8a4-4109-9f98-be68196f8731",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "GS2-CAL-01"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "af4261ca-caa3-56c4-9fd7-786399eac090",
+    "confidence_score": 0.5,
+    "envelope_hash": "8e779a852fd2443716095043538352da2041afb314f77aecc3ec2fc1eec0da27",
+    "lineage_hops": [
+      "d5"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "d5",
+    "parents": [],
+    "payload": {
+      "focus": "disconnection issue",
+      "valid": true
+    },
+    "payload_hash": "e3751668f813999b659e2727c1b5bf1a515e1909adcf967e7c4cc5debb0e7d7c",
+    "profile": "alternate",
+    "role": "D",
+    "run_id": "a1b4d936-a8a4-4109-9f98-be68196f8731",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "GS2-CAL-02"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "a5ac80be-8f7c-5821-8aca-6edd8f719480",
+    "confidence_score": 0.5,
+    "envelope_hash": "e0a56da1e3c565100d80c1fdbbaf6aadbf338a6960bc3ab0d56c60b1d107c39a",
+    "lineage_hops": [
+      "d5",
+      "s5"
+    ],
+    "model_revision": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF@ebb2015119c907b064c512bf053e945850b5875f",
+    "node_id": "s5",
+    "parents": [
+      "8e779a852fd2443716095043538352da2041afb314f77aecc3ec2fc1eec0da27"
+    ],
+    "payload": {
+      "answer": {
+        "answer": "supported",
+        "evidence": [
+          "A"
+        ]
+      }
+    },
+    "payload_hash": "3c7f80f1e401aa1e9a931971acab817b88e3e466a3b668a17609ea74ecbdf7e5",
+    "profile": "alternative",
+    "role": "S",
+    "run_id": "a1b4d936-a8a4-4109-9f98-be68196f8731",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "GS2-CAL-02"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "dbf5df3e-336a-5710-869b-b11ffbc9ff23",
+    "confidence_score": 0.5,
+    "envelope_hash": "78be9028fbc96b2663c9db8f48a2a2b282d9f2269543ae1b4679c427b48a34ec",
+    "lineage_hops": [
+      "d5",
+      "s5",
+      "f0"
+    ],
+    "model_revision": "ggml-org/Qwen3.5-4B-GGUF@8d43d974efc48399cb58957ad49c8b26bf5a109c",
+    "node_id": "f0",
+    "parents": [
+      "8e779a852fd2443716095043538352da2041afb314f77aecc3ec2fc1eec0da27",
+      "e0a56da1e3c565100d80c1fdbbaf6aadbf338a6960bc3ab0d56c60b1d107c39a"
+    ],
+    "payload": {
+      "accepted": false,
+      "answer_ref": "e0a56da1e3c565100d80c1fdbbaf6aadbf338a6960bc3ab0d56c60b1d107c39a",
+      "independent_judge": {
+        "answer": "contradicted",
+        "evidence": [
+          "A"
+        ]
+      },
+      "verification_class": "semantic_supported"
+    },
+    "payload_hash": "f2737b53d5126ecc18dffb4185cc168397e7fea22a58957ecc6eb9aaebfbaf97",
+    "profile": "arithmetic-audit",
+    "role": "F",
+    "run_id": "a1b4d936-a8a4-4109-9f98-be68196f8731",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "GS2-CAL-02"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "32dfc195-feb4-5784-b0c5-597fed1026d7",
+    "confidence_score": 0.5,
+    "envelope_hash": "4dcf62acb3e8a823b7d87d12108c4a5e98b6cbb4fed791e8ceb8a6cbcadaf706",
+    "lineage_hops": [
+      "d0"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "d0",
+    "parents": [],
+    "payload": {
+      "focus": "Evidence",
+      "valid": true
+    },
+    "payload_hash": "3f1018983e22014bc9df5679c1cceda3d988eb01eccd3c5f2bf708d6fcb3f7c5",
+    "profile": "quantities",
+    "role": "D",
+    "run_id": "a1b4d936-a8a4-4109-9f98-be68196f8731",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "GS2-CAL-03"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "5dc49665-78ea-53d5-ba06-17520952bb63",
+    "confidence_score": 0.5,
+    "envelope_hash": "890161d8ff58f528bfd033e22178812910136c95cb4bf021809747e3550ab954",
+    "lineage_hops": [
+      "d0",
+      "s1"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "s1",
+    "parents": [
+      "4dcf62acb3e8a823b7d87d12108c4a5e98b6cbb4fed791e8ceb8a6cbcadaf706"
+    ],
+    "payload": {
+      "answer": {
+        "answer": "supported|contricted",
+        "evidence": [
+          "A",
+          "B"
+        ]
+      }
+    },
+    "payload_hash": "4281d5e01bb698ddebcb6496c2bc934c3899f0f8cf6d4996e0009da93491c4b3",
+    "profile": "extract",
+    "role": "S",
+    "run_id": "a1b4d936-a8a4-4109-9f98-be68196f8731",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "GS2-CAL-03"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "c6763a6f-9d4a-5e01-9075-f68628a5dda3",
+    "confidence_score": 0.5,
+    "envelope_hash": "9b58316c2bdeb02c1f054248d576b79fd8e568a1d04e992d1d6ac338412982c3",
+    "lineage_hops": [
+      "d0",
+      "s1",
+      "f2"
+    ],
+    "model_revision": "ggml-org/Qwen3.5-4B-GGUF@8d43d974efc48399cb58957ad49c8b26bf5a109c",
+    "node_id": "f2",
+    "parents": [
+      "4dcf62acb3e8a823b7d87d12108c4a5e98b6cbb4fed791e8ceb8a6cbcadaf706",
+      "890161d8ff58f528bfd033e22178812910136c95cb4bf021809747e3550ab954"
+    ],
+    "payload": {
+      "accepted": false,
+      "answer_ref": "890161d8ff58f528bfd033e22178812910136c95cb4bf021809747e3550ab954",
+      "independent_judge": {
+        "answer": "insufficient",
+        "evidence": []
+      },
+      "verification_class": "semantic_supported"
+    },
+    "payload_hash": "618f5cb5030311b41bd7acb96025227436e3c07e2e54c00352affe222b3ca232",
+    "profile": "contract-audit",
+    "role": "F",
+    "run_id": "a1b4d936-a8a4-4109-9f98-be68196f8731",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "GS2-CAL-03"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "5ffc6701-9ca9-5e4c-8ca2-711958ff0df1",
+    "confidence_score": 0.5,
+    "envelope_hash": "92a543c9a3806158a60dc422b181c72a8d6f6000945a877da6a3a8bd7a82811a",
+    "lineage_hops": [
+      "d2"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "d2",
+    "parents": [],
+    "payload": {
+      "focus": "Bo was absent",
+      "valid": true
+    },
+    "payload_hash": "e566e92623716ab7a0636af2df91899f49ad806800879cec461fc38d86513183",
+    "profile": "schema",
+    "role": "D",
+    "run_id": "a1b4d936-a8a4-4109-9f98-be68196f8731",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "GS2-CAL-04"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "d12cfa50-96c9-5e18-86dc-d0b65b6e360b",
+    "confidence_score": 0.5,
+    "envelope_hash": "c6c9e1a29f5d0e508b4b43334fa1271e0e9b4ca222c3695d188986e2b3ed9807",
+    "lineage_hops": [
+      "d2",
+      "s6"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "s6",
+    "parents": [
+      "92a543c9a3806158a60dc422b181c72a8d6f6000945a877da6a3a8bd7a82811a"
+    ],
+    "payload": {
+      "answer": {
+        "answer": "supported|contradicted",
+        "evidence": [
+          "A",
+          "B"
+        ]
+      }
+    },
+    "payload_hash": "6030892896e84e54766731bfb94444400c74a8745f7d9873cc78257e1fed829a",
+    "profile": "careful",
+    "role": "S",
+    "run_id": "a1b4d936-a8a4-4109-9f98-be68196f8731",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "GS2-CAL-04"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "4c01e054-b77a-5dfc-adbd-a81f49a6316c",
+    "confidence_score": 0.5,
+    "envelope_hash": "3d0e07816d6bb3c7d30f2e2e46e29d5df3424dc5c07abb95bf398121073a191a",
+    "lineage_hops": [
+      "d2",
+      "s6",
+      "f1"
+    ],
+    "model_revision": "ggml-org/Qwen3.5-4B-GGUF@8d43d974efc48399cb58957ad49c8b26bf5a109c",
+    "node_id": "f1",
+    "parents": [
+      "92a543c9a3806158a60dc422b181c72a8d6f6000945a877da6a3a8bd7a82811a",
+      "c6c9e1a29f5d0e508b4b43334fa1271e0e9b4ca222c3695d188986e2b3ed9807"
+    ],
+    "payload": {
+      "accepted": false,
+      "answer_ref": "c6c9e1a29f5d0e508b4b43334fa1271e0e9b4ca222c3695d188986e2b3ed9807",
+      "independent_judge": {
+        "answer": "contradicted",
+        "evidence": [
+          "B"
+        ]
+      },
+      "verification_class": "semantic_supported"
+    },
+    "payload_hash": "0aac45a989220032d89aeddaa1d7180cc118a6eaf823f21debdef3e672d3191d",
+    "profile": "source-audit",
+    "role": "F",
+    "run_id": "a1b4d936-a8a4-4109-9f98-be68196f8731",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "GS2-CAL-04"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "8fb2b445-e2f3-5564-83b2-912831b90e27",
+    "confidence_score": 0.5,
+    "envelope_hash": "b4c0a0e7e2da2b34bf4eaf719e30227aebc51c620b423c010ad0d0cb819698b5",
+    "lineage_hops": [
+      "d3"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "d3",
+    "parents": [],
+    "payload": {
+      "focus": "Evidence",
+      "valid": true
+    },
+    "payload_hash": "3f1018983e22014bc9df5679c1cceda3d988eb01eccd3c5f2bf708d6fcb3f7c5",
+    "profile": "constraints",
+    "role": "D",
+    "run_id": "a1b4d936-a8a4-4109-9f98-be68196f8731",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "GS2-CAL-05"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "175c7657-fe73-5e39-b2db-d821b3bc5444",
+    "confidence_score": 0.5,
+    "envelope_hash": "f22b64a151a6515e39a75d8a8909bd7723a076c849829c5771d0bb2ecfa33ad6",
+    "lineage_hops": [
+      "d3",
+      "s4"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "s4",
+    "parents": [
+      "b4c0a0e7e2da2b34bf4eaf719e30227aebc51c620b423c010ad0d0cb819698b5"
+    ],
+    "payload": {
+      "answer": {
+        "answer": "supported|contradicted",
+        "evidence": [
+          "A",
+          "B"
+        ]
+      }
+    },
+    "payload_hash": "6030892896e84e54766731bfb94444400c74a8745f7d9873cc78257e1fed829a",
+    "profile": "direct",
+    "role": "S",
+    "run_id": "a1b4d936-a8a4-4109-9f98-be68196f8731",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "GS2-CAL-05"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "b74b9752-0c9b-58f0-a7a1-462495f5e32e",
+    "confidence_score": 0.5,
+    "envelope_hash": "23efa82842cbf4a9acdd0d99b00df9eb327bf7658ead322e48178374a4158df1",
+    "lineage_hops": [
+      "d3",
+      "s4",
+      "f0"
+    ],
+    "model_revision": "ggml-org/Qwen3.5-4B-GGUF@8d43d974efc48399cb58957ad49c8b26bf5a109c",
+    "node_id": "f0",
+    "parents": [
+      "b4c0a0e7e2da2b34bf4eaf719e30227aebc51c620b423c010ad0d0cb819698b5",
+      "f22b64a151a6515e39a75d8a8909bd7723a076c849829c5771d0bb2ecfa33ad6"
+    ],
+    "payload": {
+      "accepted": false,
+      "answer_ref": "f22b64a151a6515e39a75d8a8909bd7723a076c849829c5771d0bb2ecfa33ad6",
+      "independent_judge": {
+        "answer": "supported",
+        "evidence": [
+          "A"
+        ]
+      },
+      "verification_class": "semantic_supported"
+    },
+    "payload_hash": "ff7e7572c312980045bb5a034008d84159e0f155cb480775b353f4be9454591c",
+    "profile": "arithmetic-audit",
+    "role": "F",
+    "run_id": "a1b4d936-a8a4-4109-9f98-be68196f8731",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "GS2-CAL-05"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "c7d3734c-5f45-5f6e-aff2-b57c97b79abe",
+    "confidence_score": 0.5,
+    "envelope_hash": "ddebe7418a3305b3007a935e16e4a80651d63244d721640e2b5f449ce3413fdd",
+    "lineage_hops": [
+      "d1"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "d1",
+    "parents": [],
+    "payload": {
+      "focus": "cause determination",
+      "valid": true
+    },
+    "payload_hash": "2dd0ab2bba959c1b77c37038940d913ca5ad8c0623aa20963c3396e3ac3565f6",
+    "profile": "source",
+    "role": "D",
+    "run_id": "a1b4d936-a8a4-4109-9f98-be68196f8731",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "GS2-CAL-06"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "07b5568e-6e28-5951-9d49-15c915841e36",
+    "confidence_score": 0.5,
+    "envelope_hash": "d6c7d2945798eeb8ff638a15eb9ba2a60dfee1bd94824beec76524f97e27575b",
+    "lineage_hops": [
+      "d1",
+      "s2"
+    ],
+    "model_revision": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF@ebb2015119c907b064c512bf053e945850b5875f",
+    "node_id": "s2",
+    "parents": [
+      "ddebe7418a3305b3007a935e16e4a80651d63244d721640e2b5f449ce3413fdd"
+    ],
+    "payload": {
+      "answer": {
+        "answer": "supported",
+        "evidence": [
+          "A"
+        ]
+      }
+    },
+    "payload_hash": "3c7f80f1e401aa1e9a931971acab817b88e3e466a3b668a17609ea74ecbdf7e5",
+    "profile": "transform",
+    "role": "S",
+    "run_id": "a1b4d936-a8a4-4109-9f98-be68196f8731",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "GS2-CAL-06"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "9c4910ef-3eba-5e01-94fe-3dd7da089cb8",
+    "confidence_score": 0.5,
+    "envelope_hash": "0a35f694a92dd77dfeff4e8ab19f2a6d8d257dae7f06062db6adf42c1c52aefb",
+    "lineage_hops": [
+      "d1",
+      "s2",
+      "f2"
+    ],
+    "model_revision": "ggml-org/Qwen3.5-4B-GGUF@8d43d974efc48399cb58957ad49c8b26bf5a109c",
+    "node_id": "f2",
+    "parents": [
+      "d6c7d2945798eeb8ff638a15eb9ba2a60dfee1bd94824beec76524f97e27575b",
+      "ddebe7418a3305b3007a935e16e4a80651d63244d721640e2b5f449ce3413fdd"
+    ],
+    "payload": {
+      "accepted": false,
+      "answer_ref": "d6c7d2945798eeb8ff638a15eb9ba2a60dfee1bd94824beec76524f97e27575b",
+      "independent_judge": {
+        "answer": "insufficient",
+        "evidence": []
+      },
+      "verification_class": "semantic_supported"
+    },
+    "payload_hash": "9b81cb8dfedfd2ca781564e343b6836c62c8f384e3e466ae75ce47257fd3d15a",
+    "profile": "contract-audit",
+    "role": "F",
+    "run_id": "a1b4d936-a8a4-4109-9f98-be68196f8731",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "GS2-CAL-06"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "d3430c7d-4ce2-54fc-bd82-9a068b383db6",
+    "confidence_score": 0.5,
+    "envelope_hash": "49f2ebb786265d4c65067b2a40014a5a95324b2ecdd61ae9d5bc464caa829fdf",
+    "lineage_hops": [
+      "d5"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "d5",
+    "parents": [],
+    "payload": {
+      "focus": "evidence issue",
+      "valid": true
+    },
+    "payload_hash": "5d8a6d251249e42d28b453c0686457181e40b58cae9e89d5a46398276794206d",
+    "profile": "alternate",
+    "role": "D",
+    "run_id": "a1b4d936-a8a4-4109-9f98-be68196f8731",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "GS2-CAL-07"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "295b4e71-eb3d-5642-94cb-a05a4bd11212",
+    "confidence_score": 0.5,
+    "envelope_hash": "c01661c14ca19a8abf62131df9509254ce02bae5da2b2a7e0214fc49c19edd59",
+    "lineage_hops": [
+      "d5",
+      "s9"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "s9",
+    "parents": [
+      "49f2ebb786265d4c65067b2a40014a5a95324b2ecdd61ae9d5bc464caa829fdf"
+    ],
+    "payload": {
+      "answer": {
+        "answer": "supported|insufficient",
+        "evidence": [
+          "A",
+          "B"
+        ]
+      }
+    },
+    "payload_hash": "d0b14945d82438c8ec9ce6ec2cc518926008781cb076f49c039d41e3484d478a",
+    "profile": "crosscheck",
+    "role": "S",
+    "run_id": "a1b4d936-a8a4-4109-9f98-be68196f8731",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "GS2-CAL-07"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "ab074a6c-dc5a-51bb-af77-8544f36d6c8b",
+    "confidence_score": 0.5,
+    "envelope_hash": "803ea8c699312e9808fdcef616680b8830298a57635fd0e93266995e69e30ce5",
+    "lineage_hops": [
+      "d5",
+      "s9",
+      "f1"
+    ],
+    "model_revision": "ggml-org/Qwen3.5-4B-GGUF@8d43d974efc48399cb58957ad49c8b26bf5a109c",
+    "node_id": "f1",
+    "parents": [
+      "49f2ebb786265d4c65067b2a40014a5a95324b2ecdd61ae9d5bc464caa829fdf",
+      "c01661c14ca19a8abf62131df9509254ce02bae5da2b2a7e0214fc49c19edd59"
+    ],
+    "payload": {
+      "accepted": false,
+      "answer_ref": "c01661c14ca19a8abf62131df9509254ce02bae5da2b2a7e0214fc49c19edd59",
+      "independent_judge": {
+        "answer": "supported",
+        "evidence": [
+          "A",
+          "B"
+        ]
+      },
+      "verification_class": "semantic_supported"
+    },
+    "payload_hash": "746781a0bb522fc1d0027fc3b96f6031dd7859be0575b77b7a0821fe2bc479de",
+    "profile": "source-audit",
+    "role": "F",
+    "run_id": "a1b4d936-a8a4-4109-9f98-be68196f8731",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "GS2-CAL-07"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "abd00dc2-2540-5647-84d3-24eab3c69323",
+    "confidence_score": 0.5,
+    "envelope_hash": "d9f9ae15843e3b210334d46d8f1236c769f456dd511b0a394baa4b9a6eb940e3",
+    "lineage_hops": [
+      "d2"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "d2",
+    "parents": [],
+    "payload": {
+      "focus": "The repair is scheduled for Monday",
+      "valid": true
+    },
+    "payload_hash": "223c7f74828bc158c5560d132687ff1d792a2357a19eebec160cdc5dc3fa50c5",
+    "profile": "schema",
+    "role": "D",
+    "run_id": "a1b4d936-a8a4-4109-9f98-be68196f8731",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "GS2-CAL-08"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "0c3b20c7-e792-529e-8bee-62110dd2a657",
+    "confidence_score": 0.5,
+    "envelope_hash": "fc91d3d66da8cbeb3817f75967538e6732e68768c01182bf55d9005978ea2d81",
+    "lineage_hops": [
+      "d2",
+      "s3"
+    ],
+    "model_revision": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF@ebb2015119c907b064c512bf053e945850b5875f",
+    "node_id": "s3",
+    "parents": [
+      "d9f9ae15843e3b210334d46d8f1236c769f456dd511b0a394baa4b9a6eb940e3"
+    ],
+    "payload": {
+      "answer": {
+        "answer": "supported",
+        "evidence": [
+          "B"
+        ]
+      }
+    },
+    "payload_hash": "a739744001ed9ebd0de93da45d082405994a6d70d92ff099465dc313ca95447f",
+    "profile": "expression",
+    "role": "S",
+    "run_id": "a1b4d936-a8a4-4109-9f98-be68196f8731",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "GS2-CAL-08"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "41abbfa1-8da4-5930-b6f1-b984e281dd55",
+    "confidence_score": 0.5,
+    "envelope_hash": "99c0306b8a8aa0180c5b774e9a91439ed3f324f71dbf110b5a081380c1bf8963",
+    "lineage_hops": [
+      "d2",
+      "s3",
+      "f3"
+    ],
+    "model_revision": "ggml-org/Qwen3.5-4B-GGUF@8d43d974efc48399cb58957ad49c8b26bf5a109c",
+    "node_id": "f3",
+    "parents": [
+      "d9f9ae15843e3b210334d46d8f1236c769f456dd511b0a394baa4b9a6eb940e3",
+      "fc91d3d66da8cbeb3817f75967538e6732e68768c01182bf55d9005978ea2d81"
+    ],
+    "payload": {
+      "accepted": false,
+      "answer_ref": "fc91d3d66da8cbeb3817f75967538e6732e68768c01182bf55d9005978ea2d81",
+      "independent_judge": {
+        "answer": "contradicted",
+        "evidence": [
+          "B"
+        ]
+      },
+      "verification_class": "semantic_supported"
+    },
+    "payload_hash": "47643a5bcf2c6925c8235da88749de9bfd888bcbf7d70a9a0b8746f64a5b0757",
+    "profile": "counterexample",
+    "role": "F",
+    "run_id": "a1b4d936-a8a4-4109-9f98-be68196f8731",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "GS2-CAL-08"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "eefa7f35-1fc6-5fa5-8288-be7e25735a34",
+    "confidence_score": 0.5,
+    "envelope_hash": "c919dbce4f5180529e342941de7f39b2727f44981feeaeb9172a027cdaf882e9",
+    "lineage_hops": [
+      "d3"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "d3",
+    "parents": [],
+    "payload": {
+      "focus": "evidence issue",
+      "valid": true
+    },
+    "payload_hash": "5d8a6d251249e42d28b453c0686457181e40b58cae9e89d5a46398276794206d",
+    "profile": "constraints",
+    "role": "D",
+    "run_id": "a1b4d936-a8a4-4109-9f98-be68196f8731",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "GS2-CAL-09"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "2369e0fe-4b84-5dba-a326-8938eca364c5",
+    "confidence_score": 0.5,
+    "envelope_hash": "2a7a8c2dcc5a7b8591c5d0b93e940dbb27c243e48c608f77556f63fc96321ef1",
+    "lineage_hops": [
+      "d3",
+      "s7"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "s7",
+    "parents": [
+      "c919dbce4f5180529e342941de7f39b2727f44981feeaeb9172a027cdaf882e9"
+    ],
+    "payload": {
+      "answer": {
+        "answer": "insufficient",
+        "evidence": [],
+        "evidence_ids": [
+          "B"
+        ]
+      }
+    },
+    "payload_hash": "f1a2df6a28c8d04ef2213a734a80df00f49c59525e833e73f1f889e18481746f",
+    "profile": "independent",
+    "role": "S",
+    "run_id": "a1b4d936-a8a4-4109-9f98-be68196f8731",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "GS2-CAL-09"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "661bf6a2-ab39-5bc4-9f20-8b8b0ed82e6f",
+    "confidence_score": 0.5,
+    "envelope_hash": "d3d257f1a93eeacaa1bf68e294753156875f715f27e24bb30a6ffdad0d506da7",
+    "lineage_hops": [
+      "d3",
+      "s7",
+      "f3"
+    ],
+    "model_revision": "ggml-org/Qwen3.5-4B-GGUF@8d43d974efc48399cb58957ad49c8b26bf5a109c",
+    "node_id": "f3",
+    "parents": [
+      "2a7a8c2dcc5a7b8591c5d0b93e940dbb27c243e48c608f77556f63fc96321ef1",
+      "c919dbce4f5180529e342941de7f39b2727f44981feeaeb9172a027cdaf882e9"
+    ],
+    "payload": {
+      "accepted": false,
+      "answer_ref": "2a7a8c2dcc5a7b8591c5d0b93e940dbb27c243e48c608f77556f63fc96321ef1",
+      "independent_judge": {
+        "answer": "insufficient",
+        "evidence": []
+      },
+      "verification_class": "semantic_supported"
+    },
+    "payload_hash": "6ded04103df3aa8e612c8242d521379efc00ccd4e2e1ce9045ad36b64bd29a17",
+    "profile": "counterexample",
+    "role": "F",
+    "run_id": "a1b4d936-a8a4-4109-9f98-be68196f8731",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "GS2-CAL-09"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "cac79ad5-e0b0-5514-b2a4-da7920b0feb4",
+    "confidence_score": 0.5,
+    "envelope_hash": "56f86325f51069749bd0529b1157aa917c31eeb38b48ac245c5da6b86ae77b40",
+    "lineage_hops": [
+      "d0"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "d0",
+    "parents": [],
+    "payload": {
+      "focus": "evidence issue",
+      "valid": true
+    },
+    "payload_hash": "5d8a6d251249e42d28b453c0686457181e40b58cae9e89d5a46398276794206d",
+    "profile": "quantities",
+    "role": "D",
+    "run_id": "a1b4d936-a8a4-4109-9f98-be68196f8731",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "GS2-CAL-10"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "0f3500d9-a6c4-57e2-928c-a7bae54f071d",
+    "confidence_score": 0.5,
+    "envelope_hash": "94fe5ca16185f87ccb390aa4f354ee8ee2c46b2248f70fd7d63d87b274bf0937",
+    "lineage_hops": [
+      "d0",
+      "s0"
+    ],
+    "model_revision": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF@ebb2015119c907b064c512bf053e945850b5875f",
+    "node_id": "s0",
+    "parents": [
+      "56f86325f51069749bd0529b1157aa917c31eeb38b48ac245c5da6b86ae77b40"
+    ],
+    "payload": {
+      "answer": {
+        "answer": "supported|contradicted|insufficient",
+        "evidence": [
+          "A"
+        ]
+      }
+    },
+    "payload_hash": "e2c5259c57dba4c14a68b7169f8f21501925950cd6c7fce176ff8b76d134d2a9",
+    "profile": "compute",
+    "role": "S",
+    "run_id": "a1b4d936-a8a4-4109-9f98-be68196f8731",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "GS2-CAL-10"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "750f1064-1864-52f6-9d6f-23275f32e1b8",
+    "confidence_score": 0.5,
+    "envelope_hash": "63fae18eacab41e32d85d761f02d7f7d450e6cd3564f149699e678d298d58b0e",
+    "lineage_hops": [
+      "d0",
+      "s0",
+      "f0"
+    ],
+    "model_revision": "ggml-org/Qwen3.5-4B-GGUF@8d43d974efc48399cb58957ad49c8b26bf5a109c",
+    "node_id": "f0",
+    "parents": [
+      "56f86325f51069749bd0529b1157aa917c31eeb38b48ac245c5da6b86ae77b40",
+      "94fe5ca16185f87ccb390aa4f354ee8ee2c46b2248f70fd7d63d87b274bf0937"
+    ],
+    "payload": {
+      "accepted": false,
+      "answer_ref": "94fe5ca16185f87ccb390aa4f354ee8ee2c46b2248f70fd7d63d87b274bf0937",
+      "independent_judge": {
+        "answer": "supported",
+        "evidence": [
+          "A",
+          "B"
+        ]
+      },
+      "verification_class": "semantic_supported"
+    },
+    "payload_hash": "7187e7a3b6180c04f1a19d689fe4b2c1cb416c2212c7d018815a0acf9147b630",
+    "profile": "arithmetic-audit",
+    "role": "F",
+    "run_id": "a1b4d936-a8a4-4109-9f98-be68196f8731",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "GS2-CAL-10"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "0e70be8d-ccf5-5f97-8932-d579f6a95f69",
+    "confidence_score": 0.5,
+    "envelope_hash": "53bb17a3546fe2fb511b07bd68117289017995c57b89ec1ee61bccd4bff21825",
+    "lineage_hops": [
+      "d1"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "d1",
+    "parents": [],
+    "payload": {
+      "focus": "evidence issue",
+      "valid": true
+    },
+    "payload_hash": "5d8a6d251249e42d28b453c0686457181e40b58cae9e89d5a46398276794206d",
+    "profile": "source",
+    "role": "D",
+    "run_id": "a1b4d936-a8a4-4109-9f98-be68196f8731",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "GS2-CAL-11"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "87a36116-fed6-59ea-995f-bf79792b9d9d",
+    "confidence_score": 0.5,
+    "envelope_hash": "13c401a71b50baa0864f684e4746c4b7cc13469a2295bd1d9f43fcb308f34ee9",
+    "lineage_hops": [
+      "d1",
+      "s5"
+    ],
+    "model_revision": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF@ebb2015119c907b064c512bf053e945850b5875f",
+    "node_id": "s5",
+    "parents": [
+      "53bb17a3546fe2fb511b07bd68117289017995c57b89ec1ee61bccd4bff21825"
+    ],
+    "payload": {
+      "answer": {
+        "answer": "supported|contradicted|insufficient",
+        "evidence": [
+          "B"
+        ]
+      }
+    },
+    "payload_hash": "6c6770ea5ab965d08182137b4b91796974b93f98dfcefeb84537ba05febec31e",
+    "profile": "alternative",
+    "role": "S",
+    "run_id": "a1b4d936-a8a4-4109-9f98-be68196f8731",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "GS2-CAL-11"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "daf20b1c-3079-5472-af9d-4c4236d8a1a2",
+    "confidence_score": 0.5,
+    "envelope_hash": "e1584ef8e245da63fbf1c726fb0a47d74faa9c3b392d48444dde5869e3bf4a33",
+    "lineage_hops": [
+      "d1",
+      "s5",
+      "f2"
+    ],
+    "model_revision": "ggml-org/Qwen3.5-4B-GGUF@8d43d974efc48399cb58957ad49c8b26bf5a109c",
+    "node_id": "f2",
+    "parents": [
+      "13c401a71b50baa0864f684e4746c4b7cc13469a2295bd1d9f43fcb308f34ee9",
+      "53bb17a3546fe2fb511b07bd68117289017995c57b89ec1ee61bccd4bff21825"
+    ],
+    "payload": {
+      "accepted": false,
+      "answer_ref": "13c401a71b50baa0864f684e4746c4b7cc13469a2295bd1d9f43fcb308f34ee9",
+      "independent_judge": {
+        "answer": "contradicted",
+        "evidence": [
+          "A"
+        ]
+      },
+      "verification_class": "semantic_supported"
+    },
+    "payload_hash": "2e95a23820a607fb5ba0a8f64da1108dd9fe55bf9092061a3233a7a8b29b56e9",
+    "profile": "contract-audit",
+    "role": "F",
+    "run_id": "a1b4d936-a8a4-4109-9f98-be68196f8731",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "GS2-CAL-11"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "ecaa0005-7c7f-504d-817d-65ce91e1c2ae",
+    "confidence_score": 0.5,
+    "envelope_hash": "fe4d8910a2fda5e8c742fcdabf687af24e5e651e4c2afacce1d1af919fb0489e",
+    "lineage_hops": [
+      "d4"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "d4",
+    "parents": [],
+    "payload": {
+      "focus": "The reason for the game stopping",
+      "valid": true
+    },
+    "payload_hash": "967a90cf21272cbecafe4c215907023ef4d150a64fc899c4e844c84819954c17",
+    "profile": "plan",
+    "role": "D",
+    "run_id": "a1b4d936-a8a4-4109-9f98-be68196f8731",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "GS2-CAL-12"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "a27f3b80-5ed0-5036-9f8a-efdd3a4bb718",
+    "confidence_score": 0.5,
+    "envelope_hash": "07ccc554ed3795de983267afb0c16b14334ebf7ea27794e3482d7a4b5fdede9d",
+    "lineage_hops": [
+      "d4",
+      "s8"
+    ],
+    "model_revision": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF@ebb2015119c907b064c512bf053e945850b5875f",
+    "node_id": "s8",
+    "parents": [
+      "fe4d8910a2fda5e8c742fcdabf687af24e5e651e4c2afacce1d1af919fb0489e"
+    ],
+    "payload": {
+      "answer": {
+        "answer": "supported",
+        "evidence": [
+          "A"
+        ]
+      }
+    },
+    "payload_hash": "3c7f80f1e401aa1e9a931971acab817b88e3e466a3b668a17609ea74ecbdf7e5",
+    "profile": "minimal",
+    "role": "S",
+    "run_id": "a1b4d936-a8a4-4109-9f98-be68196f8731",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "GS2-CAL-12"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "8c65c7de-861a-55ad-91ab-0afecb38de4b",
+    "confidence_score": 0.5,
+    "envelope_hash": "ae0729e4e6e045b1a6219f9e5a64302ffe9490b0f84b5a396edc4653b4912055",
+    "lineage_hops": [
+      "d4",
+      "s8",
+      "f1"
+    ],
+    "model_revision": "ggml-org/Qwen3.5-4B-GGUF@8d43d974efc48399cb58957ad49c8b26bf5a109c",
+    "node_id": "f1",
+    "parents": [
+      "07ccc554ed3795de983267afb0c16b14334ebf7ea27794e3482d7a4b5fdede9d",
+      "fe4d8910a2fda5e8c742fcdabf687af24e5e651e4c2afacce1d1af919fb0489e"
+    ],
+    "payload": {
+      "accepted": false,
+      "answer_ref": "07ccc554ed3795de983267afb0c16b14334ebf7ea27794e3482d7a4b5fdede9d",
+      "independent_judge": {
+        "answer": "insufficient",
+        "evidence": []
+      },
+      "verification_class": "semantic_supported"
+    },
+    "payload_hash": "2a7b5642b8b77869b7a734e3f8bdf627017f5183050401b8993753d1e4998124",
+    "profile": "source-audit",
+    "role": "F",
+    "run_id": "a1b4d936-a8a4-4109-9f98-be68196f8731",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "GS2-CAL-12"
+  }
+]

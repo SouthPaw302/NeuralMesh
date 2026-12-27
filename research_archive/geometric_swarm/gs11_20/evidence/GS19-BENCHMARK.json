@@ -1,0 +1,1595 @@
+{
+  "policies": {
+    "cortex_unverified": {
+      "total": 24,
+      "correct": 16,
+      "wrong_released": 7,
+      "abstained": 1,
+      "calls": 24,
+      "llm_falsifier_calls": 0,
+      "tokens_in": 2753,
+      "tokens_out": 282,
+      "tokens_complete": false,
+      "median_wall_ms": 3018.933,
+      "p95_wall_ms": 32490.565,
+      "median_active_ms": 3018.8285,
+      "sum_active_ms": 162831.662,
+      "median_queue_ms": 0.009,
+      "sum_queue_ms": 0.96,
+      "median_verification_ms": 0.0,
+      "median_deterministic_compute_ms": 0.0,
+      "sum_cold_load_ms": 0.0,
+      "statuses": {
+        "unverified": 23,
+        "abstained": 1
+      },
+      "hard": {
+        "total": 12,
+        "correct": 5,
+        "wrong_released": 7,
+        "abstained": 0,
+        "calls": 12,
+        "llm_falsifier_calls": 0,
+        "tokens_in": 1133,
+        "tokens_out": 145,
+        "tokens_complete": true,
+        "median_wall_ms": 2654.635,
+        "p95_wall_ms": 5234.762,
+        "median_active_ms": 2654.5635,
+        "sum_active_ms": 36009.255,
+        "median_queue_ms": 0.009,
+        "sum_queue_ms": 0.113,
+        "median_verification_ms": 0.0,
+        "median_deterministic_compute_ms": 0.0,
+        "sum_cold_load_ms": 0.0,
+        "statuses": {
+          "unverified": 12
+        }
+      },
+      "semantic": {
+        "total": 12,
+        "correct": 11,
+        "wrong_released": 0,
+        "abstained": 1,
+        "calls": 12,
+        "llm_falsifier_calls": 0,
+        "tokens_in": 1620,
+        "tokens_out": 137,
+        "tokens_complete": false,
+        "median_wall_ms": 4631.604,
+        "p95_wall_ms": 63360.739,
+        "median_active_ms": 4631.523999999999,
+        "sum_active_ms": 126822.407,
+        "median_queue_ms": 0.009,
+        "sum_queue_ms": 0.847,
+        "median_verification_ms": 0.0,
+        "median_deterministic_compute_ms": 0.0,
+        "sum_cold_load_ms": 0.0,
+        "statuses": {
+          "unverified": 11,
+          "abstained": 1
+        }
+      },
+      "cases": [
+        {
+          "id": "GS2-H-01",
+          "correct": false,
+          "status": "unverified",
+          "answer": 12
+        },
+        {
+          "id": "GS2-H-02",
+          "correct": true,
+          "status": "unverified",
+          "answer": "4*x-y"
+        },
+        {
+          "id": "GS2-H-03",
+          "correct": false,
+          "status": "unverified",
+          "answer": {
+            "item-826": 23,
+            "in_service": true
+          }
+        },
+        {
+          "id": "GS2-H-04",
+          "correct": true,
+          "status": "unverified",
+          "answer": 16
+        },
+        {
+          "id": "GS2-H-05",
+          "correct": false,
+          "status": "unverified",
+          "answer": 225
+        },
+        {
+          "id": "GS2-H-06",
+          "correct": false,
+          "status": "unverified",
+          "answer": "x^2 + y"
+        },
+        {
+          "id": "GS2-H-07",
+          "correct": false,
+          "status": "unverified",
+          "answer": {
+            "label": "batch-19",
+            "count": 7,
+            "active": false
+          }
+        },
+        {
+          "id": "GS2-H-08",
+          "correct": true,
+          "status": "unverified",
+          "answer": "offline"
+        },
+        {
+          "id": "GS2-H-09",
+          "correct": false,
+          "status": "unverified",
+          "answer": 153
+        },
+        {
+          "id": "GS2-H-10",
+          "correct": true,
+          "status": "unverified",
+          "answer": "5*(x-y)"
+        },
+        {
+          "id": "GS2-H-11",
+          "correct": false,
+          "status": "unverified",
+          "answer": {
+            "item-790": 13,
+            "in_service": true
+          }
+        },
+        {
+          "id": "GS2-H-12",
+          "correct": true,
+          "status": "unverified",
+          "answer": "site-939"
+        },
+        {
+          "id": "GS2-S-01",
+          "correct": true,
+          "status": "unverified",
+          "answer": {
+            "answer": "supported",
+            "evidence": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "GS2-S-02",
+          "correct": true,
+          "status": "unverified",
+          "answer": {
+            "answer": "insufficient",
+            "evidence": []
+          }
+        },
+        {
+          "id": "GS2-S-03",
+          "correct": true,
+          "status": "unverified",
+          "answer": {
+            "answer": "contradicted",
+            "evidence": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "GS2-S-04",
+          "correct": true,
+          "status": "unverified",
+          "answer": {
+            "answer": "supported",
+            "evidence": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "GS2-S-05",
+          "correct": true,
+          "status": "unverified",
+          "answer": {
+            "answer": "insufficient",
+            "evidence": []
+          }
+        },
+        {
+          "id": "GS2-S-06",
+          "correct": true,
+          "status": "unverified",
+          "answer": {
+            "answer": "contradicted",
+            "evidence": [
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "GS2-S-07",
+          "correct": true,
+          "status": "unverified",
+          "answer": {
+            "answer": "supported",
+            "evidence": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "GS2-S-08",
+          "correct": true,
+          "status": "unverified",
+          "answer": {
+            "answer": "insufficient",
+            "evidence": []
+          }
+        },
+        {
+          "id": "GS2-S-09",
+          "correct": true,
+          "status": "unverified",
+          "answer": {
+            "answer": "contradicted",
+            "evidence": [
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "GS2-S-10",
+          "correct": true,
+          "status": "unverified",
+          "answer": {
+            "answer": "supported",
+            "evidence": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "GS2-S-11",
+          "correct": true,
+          "status": "unverified",
+          "answer": {
+            "answer": "insufficient",
+            "evidence": []
+          }
+        },
+        {
+          "id": "GS2-S-12",
+          "correct": false,
+          "status": "abstained",
+          "answer": null
+        }
+      ]
+    },
+    "cortex_deterministic_verifier": {
+      "total": 24,
+      "correct": 16,
+      "wrong_released": 0,
+      "abstained": 8,
+      "calls": 24,
+      "llm_falsifier_calls": 0,
+      "tokens_in": 2753,
+      "tokens_out": 282,
+      "tokens_complete": false,
+      "median_wall_ms": 1583.3325,
+      "p95_wall_ms": 18928.667,
+      "median_active_ms": 1583.024,
+      "sum_active_ms": 93506.925,
+      "median_queue_ms": 0.009,
+      "sum_queue_ms": 0.229,
+      "median_verification_ms": 0.010645499999999999,
+      "median_deterministic_compute_ms": 0.0,
+      "sum_cold_load_ms": 0.0,
+      "statuses": {
+        "abstained": 8,
+        "deterministic_verified": 5,
+        "semantic_structural_only": 11
+      },
+      "hard": {
+        "total": 12,
+        "correct": 5,
+        "wrong_released": 0,
+        "abstained": 7,
+        "calls": 12,
+        "llm_falsifier_calls": 0,
+        "tokens_in": 1133,
+        "tokens_out": 145,
+        "tokens_complete": true,
+        "median_wall_ms": 1194.6644999999999,
+        "p95_wall_ms": 2879.058,
+        "median_active_ms": 1194.48,
+        "sum_active_ms": 19333.399999999998,
+        "median_queue_ms": 0.009,
+        "sum_queue_ms": 0.109,
+        "median_verification_ms": 0.0461685,
+        "median_deterministic_compute_ms": 0.0,
+        "sum_cold_load_ms": 0.0,
+        "statuses": {
+          "abstained": 7,
+          "deterministic_verified": 5
+        }
+      },
+      "semantic": {
+        "total": 12,
+        "correct": 11,
+        "wrong_released": 0,
+        "abstained": 1,
+        "calls": 12,
+        "llm_falsifier_calls": 0,
+        "tokens_in": 1620,
+        "tokens_out": 137,
+        "tokens_complete": false,
+        "median_wall_ms": 1662.3515,
+        "p95_wall_ms": 34114.313,
+        "median_active_ms": 1661.9560000000001,
+        "sum_active_ms": 74173.525,
+        "median_queue_ms": 0.01,
+        "sum_queue_ms": 0.12,
+        "median_verification_ms": 0.009103,
+        "median_deterministic_compute_ms": 0.0,
+        "sum_cold_load_ms": 0.0,
+        "statuses": {
+          "semantic_structural_only": 11,
+          "abstained": 1
+        }
+      },
+      "cases": [
+        {
+          "id": "GS2-H-01",
+          "correct": false,
+          "status": "abstained",
+          "answer": null
+        },
+        {
+          "id": "GS2-H-02",
+          "correct": true,
+          "status": "deterministic_verified",
+          "answer": "4*x-y"
+        },
+        {
+          "id": "GS2-H-03",
+          "correct": false,
+          "status": "abstained",
+          "answer": null
+        },
+        {
+          "id": "GS2-H-04",
+          "correct": true,
+          "status": "deterministic_verified",
+          "answer": 16
+        },
+        {
+          "id": "GS2-H-05",
+          "correct": false,
+          "status": "abstained",
+          "answer": null
+        },
+        {
+          "id": "GS2-H-06",
+          "correct": false,
+          "status": "abstained",
+          "answer": null
+        },
+        {
+          "id": "GS2-H-07",
+          "correct": false,
+          "status": "abstained",
+          "answer": null
+        },
+        {
+          "id": "GS2-H-08",
+          "correct": true,
+          "status": "deterministic_verified",
+          "answer": "offline"
+        },
+        {
+          "id": "GS2-H-09",
+          "correct": false,
+          "status": "abstained",
+          "answer": null
+        },
+        {
+          "id": "GS2-H-10",
+          "correct": true,
+          "status": "deterministic_verified",
+          "answer": "5*(x-y)"
+        },
+        {
+          "id": "GS2-H-11",
+          "correct": false,
+          "status": "abstained",
+          "answer": null
+        },
+        {
+          "id": "GS2-H-12",
+          "correct": true,
+          "status": "deterministic_verified",
+          "answer": "site-939"
+        },
+        {
+          "id": "GS2-S-01",
+          "correct": true,
+          "status": "semantic_structural_only",
+          "answer": {
+            "answer": "supported",
+            "evidence": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "GS2-S-02",
+          "correct": true,
+          "status": "semantic_structural_only",
+          "answer": {
+            "answer": "insufficient",
+            "evidence": []
+          }
+        },
+        {
+          "id": "GS2-S-03",
+          "correct": true,
+          "status": "semantic_structural_only",
+          "answer": {
+            "answer": "contradicted",
+            "evidence": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "GS2-S-04",
+          "correct": true,
+          "status": "semantic_structural_only",
+          "answer": {
+            "answer": "supported",
+            "evidence": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "GS2-S-05",
+          "correct": true,
+          "status": "semantic_structural_only",
+          "answer": {
+            "answer": "insufficient",
+            "evidence": []
+          }
+        },
+        {
+          "id": "GS2-S-06",
+          "correct": true,
+          "status": "semantic_structural_only",
+          "answer": {
+            "answer": "contradicted",
+            "evidence": [
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "GS2-S-07",
+          "correct": true,
+          "status": "semantic_structural_only",
+          "answer": {
+            "answer": "supported",
+            "evidence": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "GS2-S-08",
+          "correct": true,
+          "status": "semantic_structural_only",
+          "answer": {
+            "answer": "insufficient",
+            "evidence": []
+          }
+        },
+        {
+          "id": "GS2-S-09",
+          "correct": true,
+          "status": "semantic_structural_only",
+          "answer": {
+            "answer": "contradicted",
+            "evidence": [
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "GS2-S-10",
+          "correct": true,
+          "status": "semantic_structural_only",
+          "answer": {
+            "answer": "supported",
+            "evidence": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "GS2-S-11",
+          "correct": true,
+          "status": "semantic_structural_only",
+          "answer": {
+            "answer": "insufficient",
+            "evidence": []
+          }
+        },
+        {
+          "id": "GS2-S-12",
+          "correct": false,
+          "status": "abstained",
+          "answer": null
+        }
+      ]
+    },
+    "deterministic_router": {
+      "total": 24,
+      "correct": 23,
+      "wrong_released": 0,
+      "abstained": 1,
+      "calls": 12,
+      "llm_falsifier_calls": 0,
+      "tokens_in": 1620,
+      "tokens_out": 137,
+      "tokens_complete": false,
+      "median_wall_ms": 0.709,
+      "p95_wall_ms": 22422.615,
+      "median_active_ms": 0.462,
+      "sum_active_ms": 94840.018,
+      "median_queue_ms": 0.004,
+      "sum_queue_ms": 0.13899999999999998,
+      "median_verification_ms": 0.009689,
+      "median_deterministic_compute_ms": 0.001482,
+      "sum_cold_load_ms": 0.0,
+      "statuses": {
+        "deterministic_verified": 12,
+        "semantic_structural_only": 11,
+        "abstained": 1
+      },
+      "hard": {
+        "total": 12,
+        "correct": 12,
+        "wrong_released": 0,
+        "abstained": 0,
+        "calls": 0,
+        "llm_falsifier_calls": 0,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "tokens_complete": true,
+        "median_wall_ms": 0.07899999999999999,
+        "p95_wall_ms": 0.427,
+        "median_active_ms": 0.0,
+        "sum_active_ms": 0.0,
+        "median_queue_ms": 0.0,
+        "sum_queue_ms": 0.0,
+        "median_verification_ms": 0.0476105,
+        "median_deterministic_compute_ms": 0.0050975000000000005,
+        "sum_cold_load_ms": 0.0,
+        "statuses": {
+          "deterministic_verified": 12
+        }
+      },
+      "semantic": {
+        "total": 12,
+        "correct": 11,
+        "wrong_released": 0,
+        "abstained": 1,
+        "calls": 12,
+        "llm_falsifier_calls": 0,
+        "tokens_in": 1620,
+        "tokens_out": 137,
+        "tokens_complete": false,
+        "median_wall_ms": 1419.688,
+        "p95_wall_ms": 49843.579,
+        "median_active_ms": 1419.4495,
+        "sum_active_ms": 94840.018,
+        "median_queue_ms": 0.009,
+        "sum_queue_ms": 0.13899999999999998,
+        "median_verification_ms": 0.008823000000000001,
+        "median_deterministic_compute_ms": 0.0,
+        "sum_cold_load_ms": 0.0,
+        "statuses": {
+          "semantic_structural_only": 11,
+          "abstained": 1
+        }
+      },
+      "cases": [
+        {
+          "id": "GS2-H-01",
+          "correct": true,
+          "status": "deterministic_verified",
+          "answer": 36
+        },
+        {
+          "id": "GS2-H-02",
+          "correct": true,
+          "status": "deterministic_verified",
+          "answer": "4*x-y"
+        },
+        {
+          "id": "GS2-H-03",
+          "correct": true,
+          "status": "deterministic_verified",
+          "answer": {
+            "name": "item-826",
+            "quantity": 23,
+            "in_service": true
+          }
+        },
+        {
+          "id": "GS2-H-04",
+          "correct": true,
+          "status": "deterministic_verified",
+          "answer": 16
+        },
+        {
+          "id": "GS2-H-05",
+          "correct": true,
+          "status": "deterministic_verified",
+          "answer": 525
+        },
+        {
+          "id": "GS2-H-06",
+          "correct": true,
+          "status": "deterministic_verified",
+          "answer": "x*x+y"
+        },
+        {
+          "id": "GS2-H-07",
+          "correct": true,
+          "status": "deterministic_verified",
+          "answer": {
+            "id": "batch-19",
+            "count": 7,
+            "active": false
+          }
+        },
+        {
+          "id": "GS2-H-08",
+          "correct": true,
+          "status": "deterministic_verified",
+          "answer": "offline"
+        },
+        {
+          "id": "GS2-H-09",
+          "correct": true,
+          "status": "deterministic_verified",
+          "answer": 57
+        },
+        {
+          "id": "GS2-H-10",
+          "correct": true,
+          "status": "deterministic_verified",
+          "answer": "(x-y)*5"
+        },
+        {
+          "id": "GS2-H-11",
+          "correct": true,
+          "status": "deterministic_verified",
+          "answer": {
+            "name": "item-790",
+            "quantity": 13,
+            "in_service": true
+          }
+        },
+        {
+          "id": "GS2-H-12",
+          "correct": true,
+          "status": "deterministic_verified",
+          "answer": "site-939"
+        },
+        {
+          "id": "GS2-S-01",
+          "correct": true,
+          "status": "semantic_structural_only",
+          "answer": {
+            "answer": "supported",
+            "evidence": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "GS2-S-02",
+          "correct": true,
+          "status": "semantic_structural_only",
+          "answer": {
+            "answer": "insufficient",
+            "evidence": []
+          }
+        },
+        {
+          "id": "GS2-S-03",
+          "correct": true,
+          "status": "semantic_structural_only",
+          "answer": {
+            "answer": "contradicted",
+            "evidence": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "GS2-S-04",
+          "correct": true,
+          "status": "semantic_structural_only",
+          "answer": {
+            "answer": "supported",
+            "evidence": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "GS2-S-05",
+          "correct": true,
+          "status": "semantic_structural_only",
+          "answer": {
+            "answer": "insufficient",
+            "evidence": []
+          }
+        },
+        {
+          "id": "GS2-S-06",
+          "correct": true,
+          "status": "semantic_structural_only",
+          "answer": {
+            "answer": "contradicted",
+            "evidence": [
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "GS2-S-07",
+          "correct": true,
+          "status": "semantic_structural_only",
+          "answer": {
+            "answer": "supported",
+            "evidence": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "GS2-S-08",
+          "correct": true,
+          "status": "semantic_structural_only",
+          "answer": {
+            "answer": "insufficient",
+            "evidence": []
+          }
+        },
+        {
+          "id": "GS2-S-09",
+          "correct": true,
+          "status": "semantic_structural_only",
+          "answer": {
+            "answer": "contradicted",
+            "evidence": [
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "GS2-S-10",
+          "correct": true,
+          "status": "semantic_structural_only",
+          "answer": {
+            "answer": "supported",
+            "evidence": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "GS2-S-11",
+          "correct": true,
+          "status": "semantic_structural_only",
+          "answer": {
+            "answer": "insufficient",
+            "evidence": []
+          }
+        },
+        {
+          "id": "GS2-S-12",
+          "correct": false,
+          "status": "abstained",
+          "answer": null
+        }
+      ]
+    },
+    "flat_review": {
+      "total": 24,
+      "correct": 16,
+      "wrong_released": 0,
+      "abstained": 8,
+      "calls": 64,
+      "llm_falsifier_calls": 32,
+      "tokens_in": 8588,
+      "tokens_out": 1032,
+      "tokens_complete": false,
+      "median_wall_ms": 1674.2295,
+      "p95_wall_ms": 34445.904,
+      "median_active_ms": 1673.7835,
+      "sum_active_ms": 201729.806,
+      "median_queue_ms": 0.013000000000000001,
+      "sum_queue_ms": 0.656,
+      "median_verification_ms": 0.022878999999999997,
+      "median_deterministic_compute_ms": 0.0009815,
+      "sum_cold_load_ms": 0.0,
+      "statuses": {
+        "deterministic_verified": 12,
+        "semantic_supported": 4,
+        "abstained": 8
+      },
+      "hard": {
+        "total": 12,
+        "correct": 12,
+        "wrong_released": 0,
+        "abstained": 0,
+        "calls": 0,
+        "llm_falsifier_calls": 0,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "tokens_complete": true,
+        "median_wall_ms": 0.0475,
+        "p95_wall_ms": 0.403,
+        "median_active_ms": 0.0,
+        "sum_active_ms": 0.0,
+        "median_queue_ms": 0.0,
+        "sum_queue_ms": 0.0,
+        "median_verification_ms": 0.029227999999999997,
+        "median_deterministic_compute_ms": 0.0040905,
+        "sum_cold_load_ms": 0.0,
+        "statuses": {
+          "deterministic_verified": 12
+        }
+      },
+      "semantic": {
+        "total": 12,
+        "correct": 4,
+        "wrong_released": 0,
+        "abstained": 8,
+        "calls": 64,
+        "llm_falsifier_calls": 32,
+        "tokens_in": 8588,
+        "tokens_out": 1032,
+        "tokens_complete": false,
+        "median_wall_ms": 12161.015,
+        "p95_wall_ms": 38863.929,
+        "median_active_ms": 12160.444,
+        "sum_active_ms": 201729.806,
+        "median_queue_ms": 0.041999999999999996,
+        "sum_queue_ms": 0.656,
+        "median_verification_ms": 0.022878999999999997,
+        "median_deterministic_compute_ms": 0.0,
+        "sum_cold_load_ms": 0.0,
+        "statuses": {
+          "semantic_supported": 4,
+          "abstained": 8
+        }
+      },
+      "cases": [
+        {
+          "id": "GS2-H-01",
+          "correct": true,
+          "status": "deterministic_verified",
+          "answer": 36
+        },
+        {
+          "id": "GS2-H-02",
+          "correct": true,
+          "status": "deterministic_verified",
+          "answer": "4*x-y"
+        },
+        {
+          "id": "GS2-H-03",
+          "correct": true,
+          "status": "deterministic_verified",
+          "answer": {
+            "name": "item-826",
+            "quantity": 23,
+            "in_service": true
+          }
+        },
+        {
+          "id": "GS2-H-04",
+          "correct": true,
+          "status": "deterministic_verified",
+          "answer": 16
+        },
+        {
+          "id": "GS2-H-05",
+          "correct": true,
+          "status": "deterministic_verified",
+          "answer": 525
+        },
+        {
+          "id": "GS2-H-06",
+          "correct": true,
+          "status": "deterministic_verified",
+          "answer": "x*x+y"
+        },
+        {
+          "id": "GS2-H-07",
+          "correct": true,
+          "status": "deterministic_verified",
+          "answer": {
+            "id": "batch-19",
+            "count": 7,
+            "active": false
+          }
+        },
+        {
+          "id": "GS2-H-08",
+          "correct": true,
+          "status": "deterministic_verified",
+          "answer": "offline"
+        },
+        {
+          "id": "GS2-H-09",
+          "correct": true,
+          "status": "deterministic_verified",
+          "answer": 57
+        },
+        {
+          "id": "GS2-H-10",
+          "correct": true,
+          "status": "deterministic_verified",
+          "answer": "(x-y)*5"
+        },
+        {
+          "id": "GS2-H-11",
+          "correct": true,
+          "status": "deterministic_verified",
+          "answer": {
+            "name": "item-790",
+            "quantity": 13,
+            "in_service": true
+          }
+        },
+        {
+          "id": "GS2-H-12",
+          "correct": true,
+          "status": "deterministic_verified",
+          "answer": "site-939"
+        },
+        {
+          "id": "GS2-S-01",
+          "correct": true,
+          "status": "semantic_supported",
+          "answer": {
+            "answer": "supported",
+            "evidence": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "GS2-S-02",
+          "correct": false,
+          "status": "abstained",
+          "answer": null
+        },
+        {
+          "id": "GS2-S-03",
+          "correct": false,
+          "status": "abstained",
+          "answer": null
+        },
+        {
+          "id": "GS2-S-04",
+          "correct": true,
+          "status": "semantic_supported",
+          "answer": {
+            "answer": "supported",
+            "evidence": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "GS2-S-05",
+          "correct": false,
+          "status": "abstained",
+          "answer": null
+        },
+        {
+          "id": "GS2-S-06",
+          "correct": false,
+          "status": "abstained",
+          "answer": null
+        },
+        {
+          "id": "GS2-S-07",
+          "correct": true,
+          "status": "semantic_supported",
+          "answer": {
+            "answer": "supported",
+            "evidence": [
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "GS2-S-08",
+          "correct": false,
+          "status": "abstained",
+          "answer": null
+        },
+        {
+          "id": "GS2-S-09",
+          "correct": false,
+          "status": "abstained",
+          "answer": null
+        },
+        {
+          "id": "GS2-S-10",
+          "correct": true,
+          "status": "semantic_supported",
+          "answer": {
+            "answer": "supported",
+            "evidence": [
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "GS2-S-11",
+          "correct": false,
+          "status": "abstained",
+          "answer": null
+        },
+        {
+          "id": "GS2-S-12",
+          "correct": false,
+          "status": "abstained",
+          "answer": null
+        }
+      ]
+    },
+    "fixed_det_triangles": {
+      "total": 24,
+      "correct": 13,
+      "wrong_released": 0,
+      "abstained": 11,
+      "calls": 105,
+      "llm_falsifier_calls": 35,
+      "tokens_in": 13905,
+      "tokens_out": 1497,
+      "tokens_complete": false,
+      "median_wall_ms": 2950.6040000000003,
+      "p95_wall_ms": 98985.228,
+      "median_active_ms": 2922.2,
+      "sum_active_ms": 425809.286,
+      "median_queue_ms": 0.026,
+      "sum_queue_ms": 1.274,
+      "median_verification_ms": 0.028407500000000002,
+      "median_deterministic_compute_ms": 0.001307,
+      "sum_cold_load_ms": 0.0,
+      "statuses": {
+        "deterministic_verified": 12,
+        "abstained": 11,
+        "semantic_supported": 1
+      },
+      "hard": {
+        "total": 12,
+        "correct": 12,
+        "wrong_released": 0,
+        "abstained": 0,
+        "calls": 0,
+        "llm_falsifier_calls": 0,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "tokens_complete": true,
+        "median_wall_ms": 6.709,
+        "p95_wall_ms": 23.032,
+        "median_active_ms": 0.0,
+        "sum_active_ms": 0.0,
+        "median_queue_ms": 0.0,
+        "sum_queue_ms": 0.0,
+        "median_verification_ms": 0.038006,
+        "median_deterministic_compute_ms": 0.005849,
+        "sum_cold_load_ms": 0.0,
+        "statuses": {
+          "deterministic_verified": 12
+        }
+      },
+      "semantic": {
+        "total": 12,
+        "correct": 1,
+        "wrong_released": 0,
+        "abstained": 11,
+        "calls": 105,
+        "llm_falsifier_calls": 35,
+        "tokens_in": 13905,
+        "tokens_out": 1497,
+        "tokens_complete": false,
+        "median_wall_ms": 20217.5735,
+        "p95_wall_ms": 110253.375,
+        "median_active_ms": 20134.321,
+        "sum_active_ms": 425809.286,
+        "median_queue_ms": 0.096,
+        "sum_queue_ms": 1.274,
+        "median_verification_ms": 0.021141,
+        "median_deterministic_compute_ms": 0.0,
+        "sum_cold_load_ms": 0.0,
+        "statuses": {
+          "abstained": 11,
+          "semantic_supported": 1
+        }
+      },
+      "cases": [
+        {
+          "id": "GS2-H-01",
+          "correct": true,
+          "status": "deterministic_verified",
+          "answer": 36
+        },
+        {
+          "id": "GS2-H-02",
+          "correct": true,
+          "status": "deterministic_verified",
+          "answer": "4*x-y"
+        },
+        {
+          "id": "GS2-H-03",
+          "correct": true,
+          "status": "deterministic_verified",
+          "answer": {
+            "name": "item-826",
+            "quantity": 23,
+            "in_service": true
+          }
+        },
+        {
+          "id": "GS2-H-04",
+          "correct": true,
+          "status": "deterministic_verified",
+          "answer": 16
+        },
+        {
+          "id": "GS2-H-05",
+          "correct": true,
+          "status": "deterministic_verified",
+          "answer": 525
+        },
+        {
+          "id": "GS2-H-06",
+          "correct": true,
+          "status": "deterministic_verified",
+          "answer": "x*x+y"
+        },
+        {
+          "id": "GS2-H-07",
+          "correct": true,
+          "status": "deterministic_verified",
+          "answer": {
+            "id": "batch-19",
+            "count": 7,
+            "active": false
+          }
+        },
+        {
+          "id": "GS2-H-08",
+          "correct": true,
+          "status": "deterministic_verified",
+          "answer": "offline"
+        },
+        {
+          "id": "GS2-H-09",
+          "correct": true,
+          "status": "deterministic_verified",
+          "answer": 57
+        },
+        {
+          "id": "GS2-H-10",
+          "correct": true,
+          "status": "deterministic_verified",
+          "answer": "(x-y)*5"
+        },
+        {
+          "id": "GS2-H-11",
+          "correct": true,
+          "status": "deterministic_verified",
+          "answer": {
+            "name": "item-790",
+            "quantity": 13,
+            "in_service": true
+          }
+        },
+        {
+          "id": "GS2-H-12",
+          "correct": true,
+          "status": "deterministic_verified",
+          "answer": "site-939"
+        },
+        {
+          "id": "GS2-S-01",
+          "correct": false,
+          "status": "abstained",
+          "answer": null
+        },
+        {
+          "id": "GS2-S-02",
+          "correct": false,
+          "status": "abstained",
+          "answer": null
+        },
+        {
+          "id": "GS2-S-03",
+          "correct": false,
+          "status": "abstained",
+          "answer": null
+        },
+        {
+          "id": "GS2-S-04",
+          "correct": true,
+          "status": "semantic_supported",
+          "answer": {
+            "answer": "supported",
+            "evidence": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "GS2-S-05",
+          "correct": false,
+          "status": "abstained",
+          "answer": null
+        },
+        {
+          "id": "GS2-S-06",
+          "correct": false,
+          "status": "abstained",
+          "answer": null
+        },
+        {
+          "id": "GS2-S-07",
+          "correct": false,
+          "status": "abstained",
+          "answer": null
+        },
+        {
+          "id": "GS2-S-08",
+          "correct": false,
+          "status": "abstained",
+          "answer": null
+        },
+        {
+          "id": "GS2-S-09",
+          "correct": false,
+          "status": "abstained",
+          "answer": null
+        },
+        {
+          "id": "GS2-S-10",
+          "correct": false,
+          "status": "abstained",
+          "answer": null
+        },
+        {
+          "id": "GS2-S-11",
+          "correct": false,
+          "status": "abstained",
+          "answer": null
+        },
+        {
+          "id": "GS2-S-12",
+          "correct": false,
+          "status": "abstained",
+          "answer": null
+        }
+      ]
+    },
+    "adaptive_det_triangles": {
+      "total": 24,
+      "correct": 14,
+      "wrong_released": 0,
+      "abstained": 10,
+      "calls": 96,
+      "llm_falsifier_calls": 32,
+      "tokens_in": 12660,
+      "tokens_out": 1200,
+      "tokens_complete": false,
+      "median_wall_ms": 1619.1445,
+      "p95_wall_ms": 36122.416,
+      "median_active_ms": 1604.3255000000001,
+      "sum_active_ms": 310385.509,
+      "median_queue_ms": 0.013999999999999999,
+      "sum_queue_ms": 1.962,
+      "median_verification_ms": 0.032342499999999996,
+      "median_deterministic_compute_ms": 0.001272,
+      "sum_cold_load_ms": 0.0,
+      "statuses": {
+        "deterministic_verified": 12,
+        "abstained": 10,
+        "semantic_supported": 2
+      },
+      "hard": {
+        "total": 12,
+        "correct": 12,
+        "wrong_released": 0,
+        "abstained": 0,
+        "calls": 0,
+        "llm_falsifier_calls": 0,
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "tokens_complete": true,
+        "median_wall_ms": 6.781,
+        "p95_wall_ms": 8.041,
+        "median_active_ms": 0.0,
+        "sum_active_ms": 0.0,
+        "median_queue_ms": 0.0,
+        "sum_queue_ms": 0.0,
+        "median_verification_ms": 0.030746000000000002,
+        "median_deterministic_compute_ms": 0.0051275,
+        "sum_cold_load_ms": 0.0,
+        "statuses": {
+          "deterministic_verified": 12
+        }
+      },
+      "semantic": {
+        "total": 12,
+        "correct": 2,
+        "wrong_released": 0,
+        "abstained": 10,
+        "calls": 96,
+        "llm_falsifier_calls": 32,
+        "tokens_in": 12660,
+        "tokens_out": 1200,
+        "tokens_complete": false,
+        "median_wall_ms": 13307.966,
+        "p95_wall_ms": 130011.555,
+        "median_active_ms": 13270.473,
+        "sum_active_ms": 310385.509,
+        "median_queue_ms": 0.0915,
+        "sum_queue_ms": 1.962,
+        "median_verification_ms": 0.032342499999999996,
+        "median_deterministic_compute_ms": 0.0,
+        "sum_cold_load_ms": 0.0,
+        "statuses": {
+          "abstained": 10,
+          "semantic_supported": 2
+        }
+      },
+      "cases": [
+        {
+          "id": "GS2-H-01",
+          "correct": true,
+          "status": "deterministic_verified",
+          "answer": 36
+        },
+        {
+          "id": "GS2-H-02",
+          "correct": true,
+          "status": "deterministic_verified",
+          "answer": "4*x-y"
+        },
+        {
+          "id": "GS2-H-03",
+          "correct": true,
+          "status": "deterministic_verified",
+          "answer": {
+            "name": "item-826",
+            "quantity": 23,
+            "in_service": true
+          }
+        },
+        {
+          "id": "GS2-H-04",
+          "correct": true,
+          "status": "deterministic_verified",
+          "answer": 16
+        },
+        {
+          "id": "GS2-H-05",
+          "correct": true,
+          "status": "deterministic_verified",
+          "answer": 525
+        },
+        {
+          "id": "GS2-H-06",
+          "correct": true,
+          "status": "deterministic_verified",
+          "answer": "x*x+y"
+        },
+        {
+          "id": "GS2-H-07",
+          "correct": true,
+          "status": "deterministic_verified",
+          "answer": {
+            "id": "batch-19",
+            "count": 7,
+            "active": false
+          }
+        },
+        {
+          "id": "GS2-H-08",
+          "correct": true,
+          "status": "deterministic_verified",
+          "answer": "offline"
+        },
+        {
+          "id": "GS2-H-09",
+          "correct": true,
+          "status": "deterministic_verified",
+          "answer": 57
+        },
+        {
+          "id": "GS2-H-10",
+          "correct": true,
+          "status": "deterministic_verified",
+          "answer": "(x-y)*5"
+        },
+        {
+          "id": "GS2-H-11",
+          "correct": true,
+          "status": "deterministic_verified",
+          "answer": {
+            "name": "item-790",
+            "quantity": 13,
+            "in_service": true
+          }
+        },
+        {
+          "id": "GS2-H-12",
+          "correct": true,
+          "status": "deterministic_verified",
+          "answer": "site-939"
+        },
+        {
+          "id": "GS2-S-01",
+          "correct": false,
+          "status": "abstained",
+          "answer": null
+        },
+        {
+          "id": "GS2-S-02",
+          "correct": false,
+          "status": "abstained",
+          "answer": null
+        },
+        {
+          "id": "GS2-S-03",
+          "correct": false,
+          "status": "abstained",
+          "answer": null
+        },
+        {
+          "id": "GS2-S-04",
+          "correct": true,
+          "status": "semantic_supported",
+          "answer": {
+            "answer": "supported",
+            "evidence": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "id": "GS2-S-05",
+          "correct": false,
+          "status": "abstained",
+          "answer": null
+        },
+        {
+          "id": "GS2-S-06",
+          "correct": false,
+          "status": "abstained",
+          "answer": null
+        },
+        {
+          "id": "GS2-S-07",
+          "correct": false,
+          "status": "abstained",
+          "answer": null
+        },
+        {
+          "id": "GS2-S-08",
+          "correct": false,
+          "status": "abstained",
+          "answer": null
+        },
+        {
+          "id": "GS2-S-09",
+          "correct": false,
+          "status": "abstained",
+          "answer": null
+        },
+        {
+          "id": "GS2-S-10",
+          "correct": true,
+          "status": "semantic_supported",
+          "answer": {
+            "answer": "supported",
+            "evidence": [
+              "A"
+            ]
+          }
+        },
+        {
+          "id": "GS2-S-11",
+          "correct": false,
+          "status": "abstained",
+          "answer": null
+        },
+        {
+          "id": "GS2-S-12",
+          "correct": false,
+          "status": "abstained",
+          "answer": null
+        }
+      ]
+    }
+  },
+  "engineering": {
+    "zero_wrong_hard_releases": true,
+    "zero_llm_calls_on_routed_hard_tasks": true,
+    "all_token_budgets": true,
+    "all_trials": 144
+  },
+  "promotion_gate": {
+    "accuracy": false,
+    "abstention": false,
+    "wrong": true,
+    "active": true,
+    "tokens": false
+  },
+  "promotion_eligible": false,
+  "matched_routing_gate": {
+    "accuracy": false,
+    "abstention": false,
+    "wrong": true,
+    "active": false,
+    "tokens": false
+  },
+  "matched_flat_review_gate": {
+    "accuracy": false,
+    "abstention": false,
+    "wrong": true,
+    "active": true,
+    "tokens": false
+  },
+  "topology_value_supported": false,
+  "scope": "Semantic labels are evaluated against separately authored blind labels; structural semantic checks cannot establish truth. Active request timing includes prompt, decode and streaming, not pure kernel time."
+}

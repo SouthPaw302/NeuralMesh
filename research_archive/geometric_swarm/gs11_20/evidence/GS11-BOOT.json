@@ -1,0 +1,48 @@
+{
+  "source_commit": "a4057ddaea1a40a996f0b67da9c11984884c8d70",
+  "restored_snapshot": "26dc8108119ccc0e5262e048542afb652525c670704adf80b62995f776d462ab",
+  "restored_prior_job": "GS10-21c156878c79",
+  "restored_prior_anchor": "574cf01c5952f495745584c137641ffaece09015155f2c40f3de0edd4da6b776",
+  "native_job": {
+    "data": {
+      "receipt": {
+        "id": "GS11-BOOT-f5591d56f935",
+        "input_sha256": "09db2bcc63c4c1f79385e20a633b94c8f6743c224f37912d225c1b3fcf94026f",
+        "kind": "arithmetic",
+        "result": {
+          "count": 3,
+          "max": 100,
+          "min": 11,
+          "sum": 131
+        },
+        "result_sha256": "22d46d336a59d3b0418587b2e3ec7aab8dfee97c052755b45eef4a8633fafa77",
+        "status": "done"
+      },
+      "row": {
+        "description": "GS11 verified native checkpoint and audit",
+        "id": "GS11-BOOT-f5591d56f935",
+        "kind": "arithmetic",
+        "payload": {
+          "values": [
+            11,
+            20,
+            100
+          ]
+        }
+      },
+      "source": "nexus-integration"
+    },
+    "sha256": "839d9806773f2489e5ebffa64fc7479d7a68a312b3d963514ef68cd97c8e6d28"
+  },
+  "ledger_before": {
+    "done": 6
+  },
+  "ledger_after": {
+    "done": 7
+  },
+  "checkpoint": {
+    "anchor": "cb15c9314c1b6738cfc2d1e19a3d1b50a5585c2597582a489ece56ab3160de05",
+    "sha256": "039c9ec84abad8c927035cbaedd08f11f22046c25b318c23b3a79793f7145683"
+  },
+  "runner_dispatches": 0
+}

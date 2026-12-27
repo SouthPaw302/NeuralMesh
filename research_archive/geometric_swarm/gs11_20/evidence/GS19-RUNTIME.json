@@ -1,0 +1,29 @@
+{
+  "peak_physical_calls": 1,
+  "loads": [
+    {
+      "model": "worker",
+      "load_ms": 765.8188300000006,
+      "slots": 1,
+      "revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67"
+    },
+    {
+      "model": "coder",
+      "load_ms": 766.1984570000868,
+      "slots": 1,
+      "revision": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF@ebb2015119c907b064c512bf053e945850b5875f"
+    },
+    {
+      "model": "cortex",
+      "load_ms": 3396.8631760000108,
+      "slots": 1,
+      "revision": "ggml-org/Qwen3.5-4B-GGUF@8d43d974efc48399cb58957ad49c8b26bf5a109c"
+    }
+  ],
+  "cache_hits": 747,
+  "cache_misses": 45,
+  "holdout_truth_opened": false,
+  "calibration_profiles_covered": 20,
+  "weights_changed": false,
+  "github_actions": 0
+}

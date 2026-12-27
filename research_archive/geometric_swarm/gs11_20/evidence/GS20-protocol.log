@@ -1,0 +1,17 @@
+test_all_hard_routes (test_protocol.Test.test_all_hard_routes) ... ok
+test_duplicate (test_protocol.Test.test_duplicate) ... ok
+test_hard_f_no_llm (test_protocol.Test.test_hard_f_no_llm) ... ok
+test_hard_solver (test_protocol.Test.test_hard_solver) ... ok
+test_hard_wrong_rehashed (test_protocol.Test.test_hard_wrong_rehashed) ... ok
+test_readout_exact (test_protocol.Test.test_readout_exact) ... ok
+test_seed_fresh (test_protocol.Test.test_seed_fresh) ... ok
+test_sem_agreement_not_hard (test_protocol.Test.test_sem_agreement_not_hard) ... ok
+test_sem_cannot_certify (test_protocol.Test.test_sem_cannot_certify) ... ok
+test_sem_disagreement_rejected (test_protocol.Test.test_sem_disagreement_rejected) ... ok
+test_sem_structure (test_protocol.Test.test_sem_structure) ... ok
+test_wrong_pinned_model (test_protocol.Test.test_wrong_pinned_model) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.021s
+
+OK
