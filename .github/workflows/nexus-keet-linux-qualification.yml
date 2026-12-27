@@ -26,7 +26,7 @@ jobs:
           curl --fail --location --retry 1 --max-time 60 -o "$work/Keet-x64.tar.gz" https://static.keet.io/downloads/latest/Keet-x64.tar.gz
           echo "33563eecf27fc41c8f458a040950c271422a3b1cefc24bd6c7ad0e278d3fe22b  $work/Keet-x64.tar.gz" | sha256sum -c -
           (cd "$work" && tar -xzf Keet-x64.tar.gz && chmod u+x Keet.AppImage && timeout 30 ./Keet.AppImage --appimage-extract >/dev/null)
-      - name: Launch official app on a virtual display; inspect synthetic UI
+      - name: Launch extracted official app with its AppImage directory; inspect synthetic UI
         run: |
           work="$RUNNER_TEMP/keet-linux-p11"
           timeout 95 xvfb-run -a -s '-screen 0 1280x800x24' dbus-run-session -- /usr/bin/python3 research_archive/keet-peer-interop/p11/gui_probe.py "$work/fixture" "$work/squashfs-root/AppRun"

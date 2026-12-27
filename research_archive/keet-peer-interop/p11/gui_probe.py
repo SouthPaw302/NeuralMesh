@@ -10,7 +10,7 @@ for name in ("home","config","cache","data","state"):
 env=dict(os.environ)
 env.update(HOME=str(ROOT/"home"), XDG_CONFIG_HOME=str(ROOT/"config"),
            XDG_CACHE_HOME=str(ROOT/"cache"), XDG_DATA_HOME=str(ROOT/"data"),
-           XDG_STATE_HOME=str(ROOT/"state"), NO_AT_BRIDGE="0")
+           XDG_STATE_HOME=str(ROOT/"state"), NO_AT_BRIDGE="0", APPDIR=str(APP.parent))
 # Fresh GUI profile, standard Electron accessibility flag, normal sandbox.
 p=None
 def result_tree():
