@@ -1,0 +1,66 @@
+{
+  "source_commit": "6fc9b6b5bbab42adb650fc5527bd7c9f356fe33d",
+  "parent_checkpoint": "dee12419ed2fc88de24b78835392c376fe815d1472b2a09625a1fe76be3c01e2",
+  "prior_jobs": {
+    "trm": {
+      "id": "RL-trm-e1887119e4",
+      "anchor": "bc4506b1cc7aa809842bd9b90432aaab857822e17ed9ff6ebcd8af1ad6123d9c",
+      "seconds": 96.33888390900006,
+      "output_files": 7
+    },
+    "plastic": {
+      "id": "RL-plastic-3e225c81ee",
+      "anchor": "0e37e551189025dcc33e4e6cb85758d6c52891aa56ab2ae279f7d522a683d38c",
+      "seconds": 83.70045286599998,
+      "output_files": 16
+    },
+    "attractor": {
+      "id": "RL-attractor-7d36e34d13",
+      "anchor": "468476a00773681e7eb286ca54468ab7142d245a990de2fcf735b7c814f38253",
+      "seconds": 61.659085980999976,
+      "output_files": 11
+    }
+  },
+  "native_job": {
+    "data": {
+      "receipt": {
+        "id": "RL04-BOOT-8827022562e0",
+        "input_sha256": "6ec1b9442c3a806307f2119375283033f0ba5059808a7444dc6f3ca29db87d33",
+        "kind": "arithmetic",
+        "result": {
+          "count": 3,
+          "max": 6,
+          "min": 4,
+          "sum": 15
+        },
+        "result_sha256": "e2c479d0b2f59513befd08880692d9905a738f060389183b4ffd1a244555470b",
+        "status": "done"
+      },
+      "row": {
+        "description": "Recurrent learnability follow-up boot",
+        "id": "RL04-BOOT-8827022562e0",
+        "kind": "arithmetic",
+        "payload": {
+          "values": [
+            4,
+            5,
+            6
+          ]
+        }
+      },
+      "source": "nexus-integration"
+    },
+    "sha256": "3181ad19cade9de5de7c566f6523300bb151e7c26c1ff692d42d02c3a0cdc98d"
+  },
+  "checkpoint": {
+    "anchor": "cfd535f2136a9759c8bc9cd5063559fd1e4469e06d62e54f7a4b3264a782d90f",
+    "sha256": "154cce2f89fbc790ca550349e6938419d2f8807bcf4fefc2944aa4445f8fb117"
+  },
+  "ledger_before": {
+    "done": 8
+  },
+  "ledger_after": {
+    "done": 9
+  },
+  "runner_dispatches": 0
+}

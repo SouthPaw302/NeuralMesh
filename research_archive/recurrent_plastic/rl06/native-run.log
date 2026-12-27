@@ -1,0 +1,36 @@
+TRAIN 71 deq 200 6.74111620299999 [200, 0.126304492354393]
+TRAIN 71 deq 600 15.937805117999972 [600, 0.15140198171138763]
+TRAIN 71 deq 1200 30.08424071899998 [1200, 0.1211250051856041]
+TRAIN 71 fixed5 200 9.49537482300002 [200, 0.1216784417629242]
+TRAIN 71 fixed5 600 26.14501122500002 [600, 0.12743262946605682]
+TRAIN 71 fixed5 1200 41.988392470000065 [1200, 0.12994053959846497]
+TRAIN 71 fixed1 200 1.6492163660000188 [200, 0.12466355413198471]
+TRAIN 71 fixed1 600 9.103901253999993 [600, 0.13558511435985565]
+TRAIN 71 fixed1 1200 17.050834389999977 [1200, 0.14186321198940277]
+TRAIN 83 fixed1 200 1.7440595829999666 [200, 0.1286105066537857]
+TRAIN 83 fixed1 600 6.354826849999995 [600, 0.1973094940185547]
+TRAIN 83 fixed1 1200 18.573539794999988 [1200, 0.11695045232772827]
+TRAIN 83 fixed5 200 12.561181483000041 [200, 0.15564388036727905]
+TRAIN 83 fixed5 600 36.237990911 [600, 0.19974513351917267]
+TRAIN 83 fixed5 1200 53.361835762000055 [1200, 0.11731661111116409]
+TRAIN 83 deq 200 3.0274343449999606 [200, 0.1488470584154129]
+TRAIN 83 deq 600 14.154995850999967 [600, 0.22805064916610718]
+TRAIN 83 deq 1200 27.890993957999967 [1200, 0.13835208117961884]
+EVAL 71 deq 200 {'identity': 128, 'easy': 121, 'medium': 8, 'hard': 0}
+EVAL 71 deq 600 {'identity': 128, 'easy': 121, 'medium': 14, 'hard': 0}
+EVAL 71 deq 1200 {'identity': 128, 'easy': 124, 'medium': 26, 'hard': 0}
+EVAL 71 fixed5 200 {'identity': 128, 'easy': 108, 'medium': 6, 'hard': 0}
+EVAL 71 fixed5 600 {'identity': 128, 'easy': 121, 'medium': 24, 'hard': 0}
+EVAL 71 fixed5 1200 {'identity': 128, 'easy': 117, 'medium': 38, 'hard': 3}
+EVAL 71 fixed1 200 {'identity': 128, 'easy': 119, 'medium': 2, 'hard': 0}
+EVAL 71 fixed1 600 {'identity': 128, 'easy': 125, 'medium': 17, 'hard': 0}
+EVAL 71 fixed1 1200 {'identity': 128, 'easy': 124, 'medium': 29, 'hard': 1}
+EVAL 83 fixed1 200 {'identity': 128, 'easy': 121, 'medium': 13, 'hard': 0}
+EVAL 83 fixed1 600 {'identity': 128, 'easy': 124, 'medium': 24, 'hard': 1}
+EVAL 83 fixed1 1200 {'identity': 128, 'easy': 125, 'medium': 43, 'hard': 1}
+EVAL 83 fixed5 200 {'identity': 128, 'easy': 98, 'medium': 2, 'hard': 0}
+EVAL 83 fixed5 600 {'identity': 128, 'easy': 120, 'medium': 20, 'hard': 1}
+EVAL 83 fixed5 1200 {'identity': 128, 'easy': 126, 'medium': 30, 'hard': 2}
+EVAL 83 deq 200 {'identity': 128, 'easy': 102, 'medium': 6, 'hard': 0}
+EVAL 83 deq 600 {'identity': 128, 'easy': 120, 'medium': 18, 'hard': 0}
+EVAL 83 deq 1200 {'identity': 128, 'easy': 121, 'medium': 25, 'hard': 1}

@@ -1,0 +1,51 @@
+{
+  "schema": "NEXUS/EXPERIMENT/1",
+  "project": "nexus-integration",
+  "id": "RL-rl06-5643a206ac",
+  "backend": "learnability-rl06",
+  "anchor": "b1aeddcd4cc8e5a2eff7f4dbfccad7d7d9e48cc9b67f351adf79732aa1128eb1",
+  "result": {
+    "promoted": false,
+    "experiment": "rl06",
+    "exit_code": 0,
+    "completed": true,
+    "seconds": 201.69493197700007,
+    "outputs": [
+      "results.json",
+      "data.npz",
+      "deq-71-1200.pt",
+      "deq-71-200.pt",
+      "deq-71-600.pt",
+      "deq-83-1200.pt",
+      "deq-83-200.pt",
+      "deq-83-600.pt",
+      "fixed1-71-1200.pt",
+      "fixed1-71-200.pt",
+      "fixed1-71-600.pt",
+      "fixed1-83-1200.pt",
+      "fixed1-83-200.pt",
+      "fixed1-83-600.pt",
+      "fixed5-71-1200.pt",
+      "fixed5-71-200.pt",
+      "fixed5-71-600.pt",
+      "fixed5-83-1200.pt",
+      "fixed5-83-200.pt",
+      "fixed5-83-600.pt"
+    ],
+    "prereg_commit": "94d03165eb89b83a8cf810ca7441c46e440d074c"
+  },
+  "lineage": {
+    "data": {
+      "domain": "science",
+      "artifact_sha": "b1aeddcd4cc8e5a2eff7f4dbfccad7d7d9e48cc9b67f351adf79732aa1128eb1",
+      "parents": [
+        "cfd535f2136a9759c8bc9cd5063559fd1e4469e06d62e54f7a4b3264a782d90f",
+        "dee12419ed2fc88de24b78835392c376fe815d1472b2a09625a1fe76be3c01e2"
+      ],
+      "operator": "nexus-host"
+    },
+    "sha256": "3f3697a0c3c96e13810d1c0b9f70d21f30fb34ee25e9820b1c6ea734b30b9dc4"
+  },
+  "elapsed_seconds": 201.762135902,
+  "promoted": false
+}

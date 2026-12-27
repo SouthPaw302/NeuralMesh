@@ -1,0 +1,32 @@
+{
+  "jobs": {
+    "rl04": {
+      "id": "RL-rl04-3056ea0a89",
+      "anchor": "5558a6cfbfc3cdc3055be23809252790c79a8bfb1f821ebce551bf6754b9d0a3",
+      "seconds": 165.632218748,
+      "checkpoints": 12
+    },
+    "rl05": {
+      "id": "RL-rl05-9ed2d84357",
+      "anchor": "1bca67fb84db625fcf5ee81d00adbad51eadd328a87c428f68eb0b1e96d06723",
+      "seconds": 289.172110448,
+      "checkpoints": 24
+    },
+    "rl06": {
+      "id": "RL-rl06-5643a206ac",
+      "anchor": "b1aeddcd4cc8e5a2eff7f4dbfccad7d7d9e48cc9b67f351adf79732aa1128eb1",
+      "seconds": 201.69493197700007,
+      "checkpoints": 18
+    }
+  },
+  "training_trajectories": 18,
+  "checkpoints": 54,
+  "native_boot": "RL04-BOOT-8827022562e0",
+  "checkpoint": {
+    "anchor": "15c19c27f7834f61b263720da8687d289d23c410cc4b254f17b261301263045a",
+    "sha256": "d8ca89d7e6499d89995cf55825627b8c667d4a097343489bde58515bb3fdc803"
+  },
+  "engineering": "PASS",
+  "no_promotion": true,
+  "actions_used": 0
+}

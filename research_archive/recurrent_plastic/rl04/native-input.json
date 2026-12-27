@@ -1,0 +1,30 @@
+{
+  "name": "rl04",
+  "argv": [
+    "run.py"
+  ],
+  "input_sha256": {
+    "run.py": "20230c1ee361df88b7b6bca3ddaf4ff104f50f33b989a96390a10f99ebaa40aa",
+    "PROTOCOL.md": "d01beb101f0fe3b4b5cad04701704df7befc82c546e7fe4edd743f0a1054c108"
+  },
+  "output_globs": [
+    "results.json",
+    "weights-*.pt"
+  ],
+  "required": [
+    "results.json",
+    "weights-7401-recurrent-198.pt",
+    "weights-7401-recurrent-600.pt",
+    "weights-7401-recurrent-1200.pt",
+    "weights-7401-reset_control-198.pt",
+    "weights-7401-reset_control-600.pt",
+    "weights-7401-reset_control-1200.pt",
+    "weights-7402-recurrent-198.pt",
+    "weights-7402-recurrent-600.pt",
+    "weights-7402-recurrent-1200.pt",
+    "weights-7402-reset_control-198.pt",
+    "weights-7402-reset_control-600.pt",
+    "weights-7402-reset_control-1200.pt"
+  ],
+  "prereg_commit": "94d03165eb89b83a8cf810ca7441c46e440d074c"
+}

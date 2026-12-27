@@ -1,0 +1,39 @@
+{
+  "name": "rl06",
+  "argv": [
+    "run.py"
+  ],
+  "input_sha256": {
+    "run.py": "8c57dbb9eaf483567ba6a8fbb6493ab38ec6424f5d750b28d496b48774b10e1e",
+    "protocol.json": "03133c03853c1b453b7992849d8fd9361e36341b7faa7cc39a653731a9bdb8cd",
+    "source-manifest.json": "f0366e62b806f4cd730a157b537edda4362a3d434c0d5680145429c735a7e90c"
+  },
+  "output_globs": [
+    "results.json",
+    "data.npz",
+    "*.pt"
+  ],
+  "required": [
+    "results.json",
+    "data.npz",
+    "deq-71-200.pt",
+    "deq-71-600.pt",
+    "deq-71-1200.pt",
+    "fixed5-71-200.pt",
+    "fixed5-71-600.pt",
+    "fixed5-71-1200.pt",
+    "fixed1-71-200.pt",
+    "fixed1-71-600.pt",
+    "fixed1-71-1200.pt",
+    "deq-83-200.pt",
+    "deq-83-600.pt",
+    "deq-83-1200.pt",
+    "fixed5-83-200.pt",
+    "fixed5-83-600.pt",
+    "fixed5-83-1200.pt",
+    "fixed1-83-200.pt",
+    "fixed1-83-600.pt",
+    "fixed1-83-1200.pt"
+  ],
+  "prereg_commit": "94d03165eb89b83a8cf810ca7441c46e440d074c"
+}

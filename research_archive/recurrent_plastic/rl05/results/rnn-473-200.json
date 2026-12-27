@@ -1,0 +1,24 @@
+{
+  "arm": "rnn",
+  "seed": 473,
+  "test_seed": 81041,
+  "step": 200,
+  "parameters": 2496,
+  "training_seconds_cumulative": 1.3136173170000802,
+  "loss_last50": 0.43067710936069487,
+  "checkpoint_sha256": "9318ddd00b0848e0ebe46a6ad683889307a22ce2401aa2ab38c135ee609d050b",
+  "holdout": {
+    "support_copy": 1.0,
+    "A_immediate": 1.0,
+    "A_retention": 1.0,
+    "B_after_switch": 0.556640625,
+    "mean_association": 0.8522135416666666,
+    "flip_both_correct": 0.7786458333333334,
+    "flip_prediction_sensitive": 0.8528645833333334,
+    "oracle": 1.0,
+    "copy_labels": 2048,
+    "association_labels": 1536,
+    "test_seconds": 0.09836286500001279
+  },
+  "ablation": null
+}

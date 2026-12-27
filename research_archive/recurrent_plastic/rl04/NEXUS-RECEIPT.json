@@ -1,0 +1,44 @@
+{
+  "schema": "NEXUS/EXPERIMENT/1",
+  "project": "nexus-integration",
+  "id": "RL-rl04-3056ea0a89",
+  "backend": "learnability-rl04",
+  "anchor": "5558a6cfbfc3cdc3055be23809252790c79a8bfb1f821ebce551bf6754b9d0a3",
+  "result": {
+    "promoted": false,
+    "experiment": "rl04",
+    "exit_code": 0,
+    "completed": true,
+    "seconds": 165.632218748,
+    "outputs": [
+      "results.json",
+      "weights-7401-recurrent-1200.pt",
+      "weights-7401-recurrent-198.pt",
+      "weights-7401-recurrent-600.pt",
+      "weights-7401-reset_control-1200.pt",
+      "weights-7401-reset_control-198.pt",
+      "weights-7401-reset_control-600.pt",
+      "weights-7402-recurrent-1200.pt",
+      "weights-7402-recurrent-198.pt",
+      "weights-7402-recurrent-600.pt",
+      "weights-7402-reset_control-1200.pt",
+      "weights-7402-reset_control-198.pt",
+      "weights-7402-reset_control-600.pt"
+    ],
+    "prereg_commit": "94d03165eb89b83a8cf810ca7441c46e440d074c"
+  },
+  "lineage": {
+    "data": {
+      "domain": "science",
+      "artifact_sha": "5558a6cfbfc3cdc3055be23809252790c79a8bfb1f821ebce551bf6754b9d0a3",
+      "parents": [
+        "cfd535f2136a9759c8bc9cd5063559fd1e4469e06d62e54f7a4b3264a782d90f",
+        "dee12419ed2fc88de24b78835392c376fe815d1472b2a09625a1fe76be3c01e2"
+      ],
+      "operator": "nexus-host"
+    },
+    "sha256": "4c649f68fec19e5d7c5eaddbb2d1de6dd49d1d8ba169a5e681b90f074a58ee8a"
+  },
+  "elapsed_seconds": 165.65775402600002,
+  "promoted": false
+}
