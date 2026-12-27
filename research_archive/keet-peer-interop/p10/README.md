@@ -1,3 +1,9 @@
 # P10 — hosted qualification
 
 The branch-scoped, five-minute-limited workflow ran successfully on standard GitHub-hosted Ubuntu. It passed 30 service/adapter/mailbox checks, 5 private DHT/identity/log checks, and both socket capability checks. Encrypted private peer roundtrip 15 ms. Run https://github.com/SouthPaw302/NeuralMesh/actions/runs/52043928381. This is not actual Keet room messaging. No live account or personal data was included. Main remained unchanged. Next: official pinned Keet Core on a fresh synthetic profile and then a separately approved paired profile.
+
+## Official client boot result
+
+Two follow-up hosted runs (52044050853, 52044144900) repeated the 35 green checks, verified the exact official 4.28.3 archive SHA-256, extracted the client and failed the independent CLI fresh-profile boot. The diagnostic identified MODULE_NOT_FOUND: bare-sidecar. The extracted bundle was audited locally with the same archive digest: bare-sidecar has only native prebuild files, not a resolvable JavaScript module; framed-stream, tiny-buffer-rpc, and the scoped Keet Core RPC client are also not resolvable as separate packages. The packaged official worker exists. Thus this third-party CLI does not match the currently bundled desktop distribution. Do not use unreviewed replacements or claim that Keet chat is operational.
+
+The owner-private Drive mailbox has been provisioned under the existing NeuralMesh private results folder with separate requests/ and receipts/ directories. ACL readback shows owner and existing NeuralMesh service account only. No live sync or Dot event trigger has been established; the connected event schema supports GitHub PR notifications, not Drive file creation or Keet messages. A first live pairing requires an explicitly supported compatible Keet client integration and a persistent approved runtime. The research workflow was restored to manual-only to avoid further accidental runs.

@@ -1,10 +1,7 @@
-# One research-branch qualification, no production or identity data.
+# Manual qualification, no production or identity data.
 name: Nexus Keet stack qualification
 on:
   workflow_dispatch:
-  push:
-    branches: [research/keet-peer-interop]
-    paths: [.github/workflows/nexus-keet-stack-qualification.yml]
 permissions:
   contents: read
 jobs:
@@ -48,24 +45,3 @@ jobs:
           assert "error" not in r and len(r["tests"]) == 5 and all(v["pass"] for v in r["tests"].values())
           print(json.dumps({"private_peer_tests":len(r["tests"]),"roundtrip_ms":r["tests"]["hyperswarm-peer-discovery-and-encrypted-roundtrip"]["elapsed_ms"],"actual_keet_messages":0}))
           PY
-      - name: Official Keet core headless startup (diagnostic, fresh synthetic profile)
-        working-directory: research_archive/keet-peer-interop
-        run: |
-          set -euo pipefail
-          work="$RUNNER_TEMP/keet-core-proof"
-          mkdir -p "$work" "$work/profile" "$work/app"
-          curl --fail --location --retry 1 --max-time 60 -o "$work/Keet-x64.tar.gz" https://static.keet.io/downloads/latest/Keet-x64.tar.gz
-          echo "33563eecf27fc41c8f458a040950c271422a3b1cefc24bd6c7ad0e278d3fe22b  $work/Keet-x64.tar.gz" | sha256sum -c -
-          tar -xzf "$work/Keet-x64.tar.gz" -C "$work/app"
-          image="$(find "$work/app" -type f -iname '*.AppImage' -print -quit)"
-          test -n "$image"
-          chmod u+x "$image"
-          (cd "$work" && timeout 25 "$image" --appimage-extract >/dev/null)
-          app="$(find "$work/squashfs-root" -path '*/resources/app/.webpack/main/workers/core/index.mjs' -print -quit)"
-          test -n "$app"
-          app="${app%/.webpack/main/workers/core/index.mjs}"
-          git clone --quiet https://github.com/projectreturn/Keet-cli.git "$work/cli"
-          git -C "$work/cli" checkout --quiet --detach 82ee3f93f9fa2b67e2ce8e75fc13f5b8076d234d
-          cp p10/core-probe.mjs "$work/cli/core-probe.mjs"
-          KEET_APP_PATH="$app" KEET_APP_STORAGE="$work/profile" timeout 45 node "$work/cli/core-probe.mjs"
-          rm -rf "$work/profile"
