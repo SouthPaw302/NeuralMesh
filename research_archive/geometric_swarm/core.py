@@ -163,10 +163,10 @@ def checker(task,answer,blind=False):
 
 class Bus:
     """SQLite append-only claim journal with parent closure, independent verification and deterministic replay."""
-    def __init__(self,path,topology,tasks,run):
+    def __init__(self,path,topology,tasks,run,model_revisions=None):
         self.db=sqlite3.connect(path);self.db.execute("pragma journal_mode=WAL")
         self.db.execute("create table if not exists events(run text, task text, claim text, hash text primary key, body text not null, unique(run,task,claim))")
-        self.top=topology;self.tasks={t["id"]:t for t in tasks};self.run=run
+        self.top=topology;self.tasks={t["id"]:t for t in tasks};self.run=run;self.model_revisions=dict(model_revisions or {})
         self.db.commit()
     def get(self,h):
         row=self.db.execute("select body from events where hash=?",(h,)).fetchone()
@@ -175,6 +175,7 @@ class Bus:
     def admit(self,e):
         validation(e);require(e["run_id"]==self.run and e["task_id"] in self.tasks,"run/task mismatch")
         n=self.top.nodes.get(e["node_id"]);require(n is not None and n.role==e["role"] and n.profile==e["profile"],"node mismatch")
+        if self.model_revisions:require(e["model_revision"]==self.model_revisions.get(n.model),"pinned model revision mismatch")
         require([self.top.nodes.get(i).role if i in self.top.nodes else None for i in e["lineage_hops"]]==list(ROLES[:len(e["lineage_hops"])]),"lineage roles")
         pp=[self.get(h) for h in e["parents"]]
         require(all(p["run_id"]==e["run_id"] and p["task_id"]==e["task_id"] for p in pp),"cross-task parent")
@@ -186,6 +187,7 @@ class Bus:
             require(len(pp)==2 and {p["role"] for p in pp}=={"D","S"},"triangle parent closure")
             d=next(p for p in pp if p["role"]=="D");s=next(p for p in pp if p["role"]=="S")
             require(s["parents"]==[d["envelope_hash"]] and s["attempt"]==e["attempt"] and e["lineage_hops"]==s["lineage_hops"]+[e["node_id"]] and self.top.valid(d["node_id"],s["node_id"],e["node_id"]),"triangle lineage")
+            require(e["payload"].get("answer_ref")==s["envelope_hash"],"falsifier answer reference mismatch")
             checked=checker(t,s["payload"].get("answer"))
             expected=checked is True
             require(e["symbolic_verified"]==expected and e["payload"].get("check")==checked,"untrusted verification flag")

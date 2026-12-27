@@ -36,3 +36,6 @@ Independent expression evaluation uses 17 unseen input pairs. Zero unsupported c
 - Smit et al., [Should we be going MAD?](https://arxiv.org/abs/2311.17371).
 - [llama.cpp server](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md), [Ollama local model management](https://docs.ollama.com/faq).
 - NeuralMesh [Stage 7](../../docs/STAGE7_SEMANTIC_BUS.md), [Stage 13](../../docs/STAGE13_DISTRIBUTED_REASONING.md), [Stage 14](../../docs/STAGE14_ADAPTIVE_CONNECTIONS.md), [Stage 17](../../docs/STAGE17_RESOURCE_ALLOCATION.md).
+
+## Run outcome
+See [RESULTS](RESULTS.md). The specified scientific superiority gate failed while engineering passed; no promotion. The final code additionally enforces pinned model revision and falsifier exact answer reference, requalified by two tests and a replay of all original packets, not new model results.

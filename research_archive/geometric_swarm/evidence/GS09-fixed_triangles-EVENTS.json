@@ -1,0 +1,5455 @@
+[
+  {
+    "attempt": 0,
+    "claim_id": "ba6240ed-6cfb-5772-bd65-62f8f84ec068",
+    "confidence_score": 0.5,
+    "envelope_hash": "88db3b28ad6f5c1be884633a7d2afbde06f7b32aafcdb893ff5349d17b52d10f",
+    "lineage_hops": [
+      "d0"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "d0",
+    "parents": [],
+    "payload": {
+      "focus": "multiply",
+      "metric": {
+        "error": null,
+        "latency_ms": 411.336,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "D:quantities",
+        "rss_kib": 641544,
+        "tokens_in": 68,
+        "tokens_out": 6,
+        "ttft_ms": 262.308
+      },
+      "valid": true
+    },
+    "payload_hash": "e02df374976eab52af517094a7eacc68178a9bfe3bd0773bfc2ca3f80eebdc21",
+    "profile": "quantities",
+    "role": "D",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-01"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "9b6c93e3-cef7-50aa-a568-ee1f49cea579",
+    "confidence_score": 0.5,
+    "envelope_hash": "0c2386bcb892a0c2eb896242675c7ebb296b3e719065d9c9b2a72120d39c6636",
+    "lineage_hops": [
+      "d0",
+      "s0"
+    ],
+    "model_revision": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF@ebb2015119c907b064c512bf053e945850b5875f",
+    "node_id": "s0",
+    "parents": [
+      "88db3b28ad6f5c1be884633a7d2afbde06f7b32aafcdb893ff5349d17b52d10f"
+    ],
+    "payload": {
+      "answer": 45,
+      "metric": {
+        "error": null,
+        "latency_ms": 686.65,
+        "load_ms": 624.772,
+        "model": "coder",
+        "role": "S:compute",
+        "rss_kib": 629712,
+        "tokens_in": 76,
+        "tokens_out": 15,
+        "ttft_ms": 398.777
+      }
+    },
+    "payload_hash": "ca6a49b466a6640621a3aad389821c48421a31449aff55afd3ceefe3fe03190d",
+    "profile": "compute",
+    "role": "S",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-01"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "abf9dfb4-470c-5213-a171-ae1a5c5b4ac9",
+    "confidence_score": 1.0,
+    "envelope_hash": "0491ede5c47683c5e3769216f2fa7eb1b28f114a9b95e84c36885e149ec337c6",
+    "lineage_hops": [
+      "d0",
+      "s0",
+      "f0"
+    ],
+    "model_revision": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF@ebb2015119c907b064c512bf053e945850b5875f",
+    "node_id": "f0",
+    "parents": [
+      "0c2386bcb892a0c2eb896242675c7ebb296b3e719065d9c9b2a72120d39c6636",
+      "88db3b28ad6f5c1be884633a7d2afbde06f7b32aafcdb893ff5349d17b52d10f"
+    ],
+    "payload": {
+      "accepted": true,
+      "answer_ref": "0c2386bcb892a0c2eb896242675c7ebb296b3e719065d9c9b2a72120d39c6636",
+      "check": true,
+      "metric": {
+        "error": null,
+        "latency_ms": 539.278,
+        "load_ms": 624.772,
+        "model": "coder",
+        "role": "F:arithmetic-audit",
+        "rss_kib": 629724,
+        "tokens_in": 87,
+        "tokens_out": 7,
+        "ttft_ms": 379.103
+      },
+      "verdict": "pass"
+    },
+    "payload_hash": "ccb74eec2511c6e12ba3a308ba46d94292d8ab259e6e4f319f7379fa638d0e38",
+    "profile": "arithmetic-audit",
+    "role": "F",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": true,
+    "task_id": "hold-01"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "7fa5541d-785d-5510-8ac0-19cb3eb5ca79",
+    "confidence_score": 1.0,
+    "envelope_hash": "e1cdb933c72f004b7a113f57bd72f382c2b6e99be207fceef0da61428ea08497",
+    "lineage_hops": [
+      "d0",
+      "s0",
+      "f0",
+      "cortex"
+    ],
+    "model_revision": "ggml-org/Qwen3.5-4B-GGUF@8d43d974efc48399cb58957ad49c8b26bf5a109c",
+    "node_id": "cortex",
+    "parents": [
+      "0491ede5c47683c5e3769216f2fa7eb1b28f114a9b95e84c36885e149ec337c6"
+    ],
+    "payload": {
+      "answer": 45,
+      "claims": [
+        "0491ede5c47683c5e3769216f2fa7eb1b28f114a9b95e84c36885e149ec337c6"
+      ],
+      "metric": {
+        "error": null,
+        "latency_ms": 3617.45,
+        "load_ms": 3546.355,
+        "model": "cortex",
+        "role": "C:readout",
+        "rss_kib": 4934104,
+        "tokens_in": 83,
+        "tokens_out": 8,
+        "ttft_ms": 2920.321
+      }
+    },
+    "payload_hash": "16bd01aba31a81a309d67eeea9e07184634745a9fa7c31aaddb4e133fc9c6860",
+    "profile": "readout",
+    "role": "C",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": true,
+    "task_id": "hold-01"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "e89f7509-3dc9-55ff-983f-db7465717879",
+    "confidence_score": 0.5,
+    "envelope_hash": "38b5528bb983765652754134d3d39eb0e41dd9230168602f43382d5db27c52ff",
+    "lineage_hops": [
+      "d1"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "d1",
+    "parents": [],
+    "payload": {
+      "focus": "station",
+      "metric": {
+        "error": null,
+        "latency_ms": 648.612,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "D:source",
+        "rss_kib": 641556,
+        "tokens_in": 101,
+        "tokens_out": 6,
+        "ttft_ms": 501.703
+      },
+      "valid": true
+    },
+    "payload_hash": "1a982b2c74672e72d652cb9bbad023966de629ef56703982bfeaf6d9d1e2e52c",
+    "profile": "source",
+    "role": "D",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-02"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "f3d162ad-8ea4-59d6-9be7-dc69de5f208b",
+    "confidence_score": 0.5,
+    "envelope_hash": "8c4b34b6aa1933790d5e4de4c9cf7360c0589551d0ab0d6689bd7ea24f0154a8",
+    "lineage_hops": [
+      "d1",
+      "s1"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "s1",
+    "parents": [
+      "38b5528bb983765652754134d3d39eb0e41dd9230168602f43382d5db27c52ff"
+    ],
+    "payload": {
+      "answer": null,
+      "metric": {
+        "error": null,
+        "latency_ms": 1058.06,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "S:extract",
+        "rss_kib": 642532,
+        "tokens_in": 112,
+        "tokens_out": 10,
+        "ttft_ms": 802.513
+      }
+    },
+    "payload_hash": "496d53f70e0d08500edd14da6e72b5e014a9f45f4e16aab1b5428437a95701c2",
+    "profile": "extract",
+    "role": "S",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-02"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "96148f46-cb6e-5087-a579-6ac8f0fe1a16",
+    "confidence_score": 0.0,
+    "envelope_hash": "d4d6f2d59bb005e3a124adbdc3ea08e66912c1b7c75087e9edbdede731ba6d29",
+    "lineage_hops": [
+      "d1",
+      "s1",
+      "f1"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "f1",
+    "parents": [
+      "38b5528bb983765652754134d3d39eb0e41dd9230168602f43382d5db27c52ff",
+      "8c4b34b6aa1933790d5e4de4c9cf7360c0589551d0ab0d6689bd7ea24f0154a8"
+    ],
+    "payload": {
+      "accepted": false,
+      "answer_ref": "8c4b34b6aa1933790d5e4de4c9cf7360c0589551d0ab0d6689bd7ea24f0154a8",
+      "check": false,
+      "metric": {
+        "error": null,
+        "latency_ms": 720.442,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "F:source-audit",
+        "rss_kib": 643992,
+        "tokens_in": 118,
+        "tokens_out": 7,
+        "ttft_ms": 552.378
+      },
+      "verdict": "pass"
+    },
+    "payload_hash": "918dff0162ac1a6df4095795428b3b2850ffdccfa79663e68e282e1212169a32",
+    "profile": "source-audit",
+    "role": "F",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-02"
+  },
+  {
+    "attempt": 1,
+    "claim_id": "9c11e457-4cf5-54f2-9106-941c96ca0de9",
+    "confidence_score": 0.5,
+    "envelope_hash": "6442336b618d92a8a1ccb538c8411605e4ffaf354bd95344cb6be2fba563467d",
+    "lineage_hops": [
+      "d1"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "d1",
+    "parents": [],
+    "payload": {
+      "focus": "station",
+      "metric": {
+        "error": null,
+        "latency_ms": 177.555,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "D:source",
+        "rss_kib": 644000,
+        "tokens_in": 101,
+        "tokens_out": 6,
+        "ttft_ms": 32.54
+      },
+      "valid": true
+    },
+    "payload_hash": "19897b6831091d23ac25bf04e652fd431b08bc9d6f52139587f9a39b033c9790",
+    "profile": "source",
+    "role": "D",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-02"
+  },
+  {
+    "attempt": 1,
+    "claim_id": "1ab1275d-574c-5792-b5dd-6fa84deec5fc",
+    "confidence_score": 0.5,
+    "envelope_hash": "89592de168be27225e026081b29432cd624f22f1dff0caf89801694c79c0ddf7",
+    "lineage_hops": [
+      "d1",
+      "s1"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "s1",
+    "parents": [
+      "6442336b618d92a8a1ccb538c8411605e4ffaf354bd95344cb6be2fba563467d"
+    ],
+    "payload": {
+      "answer": null,
+      "metric": {
+        "error": null,
+        "latency_ms": 294.482,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "S:extract",
+        "rss_kib": 644008,
+        "tokens_in": 112,
+        "tokens_out": 10,
+        "ttft_ms": 33.394
+      }
+    },
+    "payload_hash": "fce1de34fa55f64eeadb83b4b76b659549376602ec9cbb0f6cbf4d6c60bbdb73",
+    "profile": "extract",
+    "role": "S",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-02"
+  },
+  {
+    "attempt": 1,
+    "claim_id": "262f40e5-29bd-575a-939a-93ece2b7a57f",
+    "confidence_score": 0.0,
+    "envelope_hash": "2ea9a5fe78ef4daf972e7aa0b625a60b7021a45eca52628e860bd43ebd253406",
+    "lineage_hops": [
+      "d1",
+      "s1",
+      "f2"
+    ],
+    "model_revision": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF@ebb2015119c907b064c512bf053e945850b5875f",
+    "node_id": "f2",
+    "parents": [
+      "6442336b618d92a8a1ccb538c8411605e4ffaf354bd95344cb6be2fba563467d",
+      "89592de168be27225e026081b29432cd624f22f1dff0caf89801694c79c0ddf7"
+    ],
+    "payload": {
+      "accepted": false,
+      "answer_ref": "89592de168be27225e026081b29432cd624f22f1dff0caf89801694c79c0ddf7",
+      "check": false,
+      "metric": {
+        "error": null,
+        "latency_ms": 748.2,
+        "load_ms": 624.772,
+        "model": "coder",
+        "role": "F:contract-audit",
+        "rss_kib": 631160,
+        "tokens_in": 118,
+        "tokens_out": 7,
+        "ttft_ms": 592.563
+      },
+      "verdict": "pass"
+    },
+    "payload_hash": "e35828062c1d0538478740f229b3cf808b27e4de2920dbf15fb62a4f9ab39101",
+    "profile": "contract-audit",
+    "role": "F",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-02"
+  },
+  {
+    "attempt": 2,
+    "claim_id": "5a8d373f-6b03-5fb8-b9ca-66ea793b8af0",
+    "confidence_score": 0.5,
+    "envelope_hash": "2b4396c768368792d8e776f9219912e19004e57e39eaca5835ef37175d1814e3",
+    "lineage_hops": [
+      "d1"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "d1",
+    "parents": [],
+    "payload": {
+      "focus": "station",
+      "metric": {
+        "error": null,
+        "latency_ms": 187.384,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "D:source",
+        "rss_kib": 644012,
+        "tokens_in": 101,
+        "tokens_out": 6,
+        "ttft_ms": 37.029
+      },
+      "valid": true
+    },
+    "payload_hash": "f29a5ea9bdbdb8fa14f0a11f9d1e417402bf92d84eb10a870d1d70f0477ce56b",
+    "profile": "source",
+    "role": "D",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-02"
+  },
+  {
+    "attempt": 2,
+    "claim_id": "83df2a14-762c-59b3-8838-bddffdfbe91b",
+    "confidence_score": 0.5,
+    "envelope_hash": "4eb47ee0378e7663bce198bdcf83d1923ac58315b4bd69e6274f0bef30031926",
+    "lineage_hops": [
+      "d1",
+      "s2"
+    ],
+    "model_revision": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF@ebb2015119c907b064c512bf053e945850b5875f",
+    "node_id": "s2",
+    "parents": [
+      "2b4396c768368792d8e776f9219912e19004e57e39eaca5835ef37175d1814e3"
+    ],
+    "payload": {
+      "answer": "Cedar72",
+      "metric": {
+        "error": null,
+        "latency_ms": 1215.681,
+        "load_ms": 624.772,
+        "model": "coder",
+        "role": "S:transform",
+        "rss_kib": 631168,
+        "tokens_in": 112,
+        "tokens_out": 17,
+        "ttft_ms": 877.883
+      }
+    },
+    "payload_hash": "933861f8da90e72590548870f51cd31f7219d908252f6833619f99f2cff64366",
+    "profile": "transform",
+    "role": "S",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-02"
+  },
+  {
+    "attempt": 2,
+    "claim_id": "f9b5f2db-b084-573f-90d7-3473ddd0e3d8",
+    "confidence_score": 1.0,
+    "envelope_hash": "6e230fcf022070625fdf78d559e09d852515192d6c4fffdb6004970f9b553593",
+    "lineage_hops": [
+      "d1",
+      "s2",
+      "f1"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "f1",
+    "parents": [
+      "2b4396c768368792d8e776f9219912e19004e57e39eaca5835ef37175d1814e3",
+      "4eb47ee0378e7663bce198bdcf83d1923ac58315b4bd69e6274f0bef30031926"
+    ],
+    "payload": {
+      "accepted": true,
+      "answer_ref": "4eb47ee0378e7663bce198bdcf83d1923ac58315b4bd69e6274f0bef30031926",
+      "check": true,
+      "metric": {
+        "error": null,
+        "latency_ms": 493.727,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "F:source-audit",
+        "rss_kib": 644016,
+        "tokens_in": 122,
+        "tokens_out": 7,
+        "ttft_ms": 319.926
+      },
+      "verdict": "pass"
+    },
+    "payload_hash": "2b6088c57af4aa3a81c359b62b6a77dd6d5d91f0f05f358e8336f0831f31ef72",
+    "profile": "source-audit",
+    "role": "F",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": true,
+    "task_id": "hold-02"
+  },
+  {
+    "attempt": 2,
+    "claim_id": "cd8d80fd-a589-5ace-89f1-0ef5b0a4abd4",
+    "confidence_score": 1.0,
+    "envelope_hash": "8556e6791302b2b9b82c2b5505ed408cbf54b43b2f280b15f5384223c8de6b3d",
+    "lineage_hops": [
+      "d1",
+      "s2",
+      "f1",
+      "cortex"
+    ],
+    "model_revision": "ggml-org/Qwen3.5-4B-GGUF@8d43d974efc48399cb58957ad49c8b26bf5a109c",
+    "node_id": "cortex",
+    "parents": [
+      "6e230fcf022070625fdf78d559e09d852515192d6c4fffdb6004970f9b553593"
+    ],
+    "payload": {
+      "answer": "Cedar72",
+      "claims": [
+        "6e230fcf022070625fdf78d559e09d852515192d6c4fffdb6004970f9b553593"
+      ],
+      "metric": {
+        "error": null,
+        "latency_ms": 3546.204,
+        "load_ms": 3995.637,
+        "model": "cortex",
+        "role": "C:readout",
+        "rss_kib": 5098924,
+        "tokens_in": 119,
+        "tokens_out": 10,
+        "ttft_ms": 2719.208
+      }
+    },
+    "payload_hash": "8b8c0e6ee4bd336a60fbf8d9a35bf54fc8e8b68c71c9e473bb75598dc9ae69ca",
+    "profile": "readout",
+    "role": "C",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": true,
+    "task_id": "hold-02"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "d6890c28-2a3a-50f1-a306-9ae14b091e35",
+    "confidence_score": 0.5,
+    "envelope_hash": "e4ffb3cd31c2d8f4474121abb348ce149013e2a4f17d216f7845ab41f5954ad3",
+    "lineage_hops": [
+      "d2"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "d2",
+    "parents": [],
+    "payload": {
+      "focus": "transform data",
+      "metric": {
+        "error": null,
+        "latency_ms": 771.707,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "D:schema",
+        "rss_kib": 638132,
+        "tokens_in": 119,
+        "tokens_out": 7,
+        "ttft_ms": 593.091
+      },
+      "valid": true
+    },
+    "payload_hash": "460082594d25f19c095edcc20e330edc2e18f18b4f39b87bae153d3c03b91acd",
+    "profile": "schema",
+    "role": "D",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-03"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "3d76fe9b-69a9-5e7f-86a9-57b2c4d9725a",
+    "confidence_score": 0.5,
+    "envelope_hash": "51408360899a28d6a9a34b5a8841c3d4d828c52983dcf009a22b8289d10b3029",
+    "lineage_hops": [
+      "d2",
+      "s2"
+    ],
+    "model_revision": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF@ebb2015119c907b064c512bf053e945850b5875f",
+    "node_id": "s2",
+    "parents": [
+      "e4ffb3cd31c2d8f4474121abb348ce149013e2a4f17d216f7845ab41f5954ad3"
+    ],
+    "payload": {
+      "answer": {
+        "active": true,
+        "name": "Alder25",
+        "units": 13
+      },
+      "metric": {
+        "error": null,
+        "latency_ms": 1649.219,
+        "load_ms": 624.772,
+        "model": "coder",
+        "role": "S:transform",
+        "rss_kib": 637680,
+        "tokens_in": 131,
+        "tokens_out": 38,
+        "ttft_ms": 751.172
+      }
+    },
+    "payload_hash": "cfddde936e94d6d9e2f3690b7b8b1b5b6a152f7a31d299a01d3f1e9d250b800e",
+    "profile": "transform",
+    "role": "S",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-03"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "152205d2-8698-5305-b0fc-f471ddda0d57",
+    "confidence_score": 0.0,
+    "envelope_hash": "318f581e18315beb6c2a3a106501fb26ed24d62c97e5666f9ab2d8a65ad02ae0",
+    "lineage_hops": [
+      "d2",
+      "s2",
+      "f3"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "f3",
+    "parents": [
+      "51408360899a28d6a9a34b5a8841c3d4d828c52983dcf009a22b8289d10b3029",
+      "e4ffb3cd31c2d8f4474121abb348ce149013e2a4f17d216f7845ab41f5954ad3"
+    ],
+    "payload": {
+      "accepted": false,
+      "answer_ref": "51408360899a28d6a9a34b5a8841c3d4d828c52983dcf009a22b8289d10b3029",
+      "check": false,
+      "metric": {
+        "error": null,
+        "latency_ms": 988.916,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "F:counterexample",
+        "rss_kib": 638136,
+        "tokens_in": 150,
+        "tokens_out": 7,
+        "ttft_ms": 808.614
+      },
+      "verdict": "pass"
+    },
+    "payload_hash": "b2d2a9f05a044ba1981e1f9c93b71dccbde07e82b5526900c8edf0e28623202d",
+    "profile": "counterexample",
+    "role": "F",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-03"
+  },
+  {
+    "attempt": 1,
+    "claim_id": "de6019aa-7f7c-57f0-b79e-8cb19d952c6e",
+    "confidence_score": 0.5,
+    "envelope_hash": "7334eff0ad53e7b05274db3d77fa254c042dfb977303c880b76835fa3b347821",
+    "lineage_hops": [
+      "d2"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "d2",
+    "parents": [],
+    "payload": {
+      "focus": "transform data",
+      "metric": {
+        "error": null,
+        "latency_ms": 211.967,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "D:schema",
+        "rss_kib": 640016,
+        "tokens_in": 119,
+        "tokens_out": 7,
+        "ttft_ms": 34.838
+      },
+      "valid": true
+    },
+    "payload_hash": "97d3999ee80107e67ed0f9113d896bbe7f45597d43e7fa238a4c25183166d658",
+    "profile": "schema",
+    "role": "D",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-03"
+  },
+  {
+    "attempt": 1,
+    "claim_id": "099f675a-e573-5309-bed2-7e94abfa67a4",
+    "confidence_score": 0.5,
+    "envelope_hash": "3683b629d60c0bc42821145892710e2cf08b84f0aaafeb3c006c08ab32625652",
+    "lineage_hops": [
+      "d2",
+      "s3"
+    ],
+    "model_revision": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF@ebb2015119c907b064c512bf053e945850b5875f",
+    "node_id": "s3",
+    "parents": [
+      "7334eff0ad53e7b05274db3d77fa254c042dfb977303c880b76835fa3b347821"
+    ],
+    "payload": {
+      "answer": {
+        "active": true,
+        "name": "Alder25",
+        "units": 13
+      },
+      "metric": {
+        "error": null,
+        "latency_ms": 1715.345,
+        "load_ms": 624.772,
+        "model": "coder",
+        "role": "S:expression",
+        "rss_kib": 639704,
+        "tokens_in": 131,
+        "tokens_out": 38,
+        "ttft_ms": 805.993
+      }
+    },
+    "payload_hash": "4796b6ef0aa456556848232b75d3d70737ac577f6e6fec24609c82423a9d7286",
+    "profile": "expression",
+    "role": "S",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-03"
+  },
+  {
+    "attempt": 1,
+    "claim_id": "8517b3e8-0b88-5a90-91ae-d9d9197bc807",
+    "confidence_score": 0.0,
+    "envelope_hash": "c9bbb3b6ab1c9866f80b0c711b20e0ccbd21099053b3720875eb10a813776b57",
+    "lineage_hops": [
+      "d2",
+      "s3",
+      "f0"
+    ],
+    "model_revision": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF@ebb2015119c907b064c512bf053e945850b5875f",
+    "node_id": "f0",
+    "parents": [
+      "3683b629d60c0bc42821145892710e2cf08b84f0aaafeb3c006c08ab32625652",
+      "7334eff0ad53e7b05274db3d77fa254c042dfb977303c880b76835fa3b347821"
+    ],
+    "payload": {
+      "accepted": false,
+      "answer_ref": "3683b629d60c0bc42821145892710e2cf08b84f0aaafeb3c006c08ab32625652",
+      "check": false,
+      "metric": {
+        "error": null,
+        "latency_ms": 1004.012,
+        "load_ms": 624.772,
+        "model": "coder",
+        "role": "F:arithmetic-audit",
+        "rss_kib": 639712,
+        "tokens_in": 152,
+        "tokens_out": 7,
+        "ttft_ms": 842.644
+      },
+      "verdict": "pass"
+    },
+    "payload_hash": "8aaf36de617f892f9aa883446c2e08f7c43ed6a6940639172863fd4389957549",
+    "profile": "arithmetic-audit",
+    "role": "F",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-03"
+  },
+  {
+    "attempt": 2,
+    "claim_id": "84fce996-7702-543c-9290-ed380603abdb",
+    "confidence_score": 0.5,
+    "envelope_hash": "4a8f132d22bfe8ba5ed44c7d3bf0646e664a2c9d61e7550ec11d14ccb8caf38c",
+    "lineage_hops": [
+      "d2"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "d2",
+    "parents": [],
+    "payload": {
+      "focus": "transform data",
+      "metric": {
+        "error": null,
+        "latency_ms": 215.68,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "D:schema",
+        "rss_kib": 640016,
+        "tokens_in": 119,
+        "tokens_out": 7,
+        "ttft_ms": 37.134
+      },
+      "valid": true
+    },
+    "payload_hash": "d80cf043d75fd14530996c842fc84b7e4b514076540b6d1855edbf5b6ba9978b",
+    "profile": "schema",
+    "role": "D",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-03"
+  },
+  {
+    "attempt": 2,
+    "claim_id": "3e0cc2e4-cb7f-5689-8017-353048ee2d5e",
+    "confidence_score": 0.5,
+    "envelope_hash": "1154693c65cc9b45365e6808d5cd4b9f5787601a52504b1f3d617fdb3e3c3fd6",
+    "lineage_hops": [
+      "d2",
+      "s3"
+    ],
+    "model_revision": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF@ebb2015119c907b064c512bf053e945850b5875f",
+    "node_id": "s3",
+    "parents": [
+      "4a8f132d22bfe8ba5ed44c7d3bf0646e664a2c9d61e7550ec11d14ccb8caf38c"
+    ],
+    "payload": {
+      "answer": {
+        "active": true,
+        "id": "Alder25",
+        "units": 13
+      },
+      "metric": {
+        "error": null,
+        "latency_ms": 1025.228,
+        "load_ms": 624.772,
+        "model": "coder",
+        "role": "S:expression",
+        "rss_kib": 641612,
+        "tokens_in": 131,
+        "tokens_out": 38,
+        "ttft_ms": 120.742
+      }
+    },
+    "payload_hash": "e9a5c26ab96bafed61444d9f3163c847c267c604a798e3416806a67ae5d48b57",
+    "profile": "expression",
+    "role": "S",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-03"
+  },
+  {
+    "attempt": 2,
+    "claim_id": "6d684f3f-66a8-5ba3-8c08-3ff548dc551b",
+    "confidence_score": 1.0,
+    "envelope_hash": "2989f86fd23ec44f6a7fd069037e9ed4736b7eec31fdb764c74e5900a7fac592",
+    "lineage_hops": [
+      "d2",
+      "s3",
+      "f2"
+    ],
+    "model_revision": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF@ebb2015119c907b064c512bf053e945850b5875f",
+    "node_id": "f2",
+    "parents": [
+      "1154693c65cc9b45365e6808d5cd4b9f5787601a52504b1f3d617fdb3e3c3fd6",
+      "4a8f132d22bfe8ba5ed44c7d3bf0646e664a2c9d61e7550ec11d14ccb8caf38c"
+    ],
+    "payload": {
+      "accepted": true,
+      "answer_ref": "1154693c65cc9b45365e6808d5cd4b9f5787601a52504b1f3d617fdb3e3c3fd6",
+      "check": true,
+      "metric": {
+        "error": null,
+        "latency_ms": 1029.781,
+        "load_ms": 624.772,
+        "model": "coder",
+        "role": "F:contract-audit",
+        "rss_kib": 641620,
+        "tokens_in": 151,
+        "tokens_out": 7,
+        "ttft_ms": 869.808
+      },
+      "verdict": "pass"
+    },
+    "payload_hash": "6ae97d452c330ccda3f0d05201c7a905436300238dc875abe1d2d6aa34cfd997",
+    "profile": "contract-audit",
+    "role": "F",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": true,
+    "task_id": "hold-03"
+  },
+  {
+    "attempt": 2,
+    "claim_id": "53b12f76-1cf0-541d-a825-694485ebd780",
+    "confidence_score": 1.0,
+    "envelope_hash": "9727c2bb2e23c34594f9c5478fe2773af3af38546fbcb6fd8160a3a443da3bbd",
+    "lineage_hops": [
+      "d2",
+      "s3",
+      "f2",
+      "cortex"
+    ],
+    "model_revision": "ggml-org/Qwen3.5-4B-GGUF@8d43d974efc48399cb58957ad49c8b26bf5a109c",
+    "node_id": "cortex",
+    "parents": [
+      "2989f86fd23ec44f6a7fd069037e9ed4736b7eec31fdb764c74e5900a7fac592"
+    ],
+    "payload": {
+      "answer": {
+        "active": true,
+        "id": "Alder25",
+        "units": 13
+      },
+      "claims": [
+        "2989f86fd23ec44f6a7fd069037e9ed4736b7eec31fdb764c74e5900a7fac592"
+      ],
+      "metric": {
+        "error": null,
+        "latency_ms": 8229.873,
+        "load_ms": 3995.637,
+        "model": "cortex",
+        "role": "C:readout",
+        "rss_kib": 5262960,
+        "tokens_in": 149,
+        "tokens_out": 25,
+        "ttft_ms": 5313.848
+      }
+    },
+    "payload_hash": "491c9a3dce888d83ddaec3eb7c9ebc7e7ef357d99a1a8998ba339beed1601e92",
+    "profile": "readout",
+    "role": "C",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": true,
+    "task_id": "hold-03"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "3840db03-b730-5c5a-be40-2b82afc7e4f5",
+    "confidence_score": 0.5,
+    "envelope_hash": "125db7a3c7c5ea70fd024203dbc21b55d983c61991df9ba943c4c8d44002249a",
+    "lineage_hops": [
+      "d3"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "d3",
+    "parents": [],
+    "payload": {
+      "focus": "twice x plus y",
+      "metric": {
+        "error": null,
+        "latency_ms": 328.086,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "D:constraints",
+        "rss_kib": 640028,
+        "tokens_in": 75,
+        "tokens_out": 10,
+        "ttft_ms": 48.681
+      },
+      "valid": true
+    },
+    "payload_hash": "4067e064f18a9895670d6151cd9c05b3ca8266d93c00dd60b4834387c600e21a",
+    "profile": "constraints",
+    "role": "D",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-04"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "d110ced2-35b7-5b42-b453-10866025a4b5",
+    "confidence_score": 0.5,
+    "envelope_hash": "e22231466ca86a8add8857c2659304b4fddbc48c6fb0f5a91a4c0f106f58a9db",
+    "lineage_hops": [
+      "d3",
+      "s4"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "s4",
+    "parents": [
+      "125db7a3c7c5ea70fd024203dbc21b55d983c61991df9ba943c4c8d44002249a"
+    ],
+    "payload": {
+      "answer": "2x + y",
+      "metric": {
+        "error": null,
+        "latency_ms": 1018.909,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "S:direct",
+        "rss_kib": 640036,
+        "tokens_in": 89,
+        "tokens_out": 17,
+        "ttft_ms": 577.122
+      }
+    },
+    "payload_hash": "a1782284532fabfafa9bf4cced7e3844afe65b193194d38465e9e64f29284369",
+    "profile": "direct",
+    "role": "S",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-04"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "bc770450-c8c0-50f5-9493-f687d4b39ef0",
+    "confidence_score": 0.0,
+    "envelope_hash": "9776209e5e7f3f4541d0270f1c224cd2711caf06a336813a494c4d4e4d35c92a",
+    "lineage_hops": [
+      "d3",
+      "s4",
+      "f0"
+    ],
+    "model_revision": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF@ebb2015119c907b064c512bf053e945850b5875f",
+    "node_id": "f0",
+    "parents": [
+      "125db7a3c7c5ea70fd024203dbc21b55d983c61991df9ba943c4c8d44002249a",
+      "e22231466ca86a8add8857c2659304b4fddbc48c6fb0f5a91a4c0f106f58a9db"
+    ],
+    "payload": {
+      "accepted": false,
+      "answer_ref": "e22231466ca86a8add8857c2659304b4fddbc48c6fb0f5a91a4c0f106f58a9db",
+      "check": false,
+      "metric": {
+        "error": null,
+        "latency_ms": 698.287,
+        "load_ms": 624.772,
+        "model": "coder",
+        "role": "F:arithmetic-audit",
+        "rss_kib": 641648,
+        "tokens_in": 97,
+        "tokens_out": 7,
+        "ttft_ms": 528.386
+      },
+      "verdict": "pass"
+    },
+    "payload_hash": "7d664f400e1960c3a15f679cb1f9af6eaca14717e1c9e5f25a9e6cf931266ad4",
+    "profile": "arithmetic-audit",
+    "role": "F",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-04"
+  },
+  {
+    "attempt": 1,
+    "claim_id": "e12a01c3-7faf-516f-95c2-76e8511b579c",
+    "confidence_score": 0.5,
+    "envelope_hash": "f33bdf4329838505485df88242d8339be03caca1434e3b06981f6e98f4500cf9",
+    "lineage_hops": [
+      "d3"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "d3",
+    "parents": [],
+    "payload": {
+      "focus": "twice x plus y",
+      "metric": {
+        "error": null,
+        "latency_ms": 312.418,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "D:constraints",
+        "rss_kib": 640036,
+        "tokens_in": 75,
+        "tokens_out": 10,
+        "ttft_ms": 38.181
+      },
+      "valid": true
+    },
+    "payload_hash": "a197087af54074a7d9860d8b2f8928112d7db4539fd70da2041058a08d77717d",
+    "profile": "constraints",
+    "role": "D",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-04"
+  },
+  {
+    "attempt": 1,
+    "claim_id": "027b2ae0-d7b4-5eff-98aa-6ae39eca3625",
+    "confidence_score": 0.5,
+    "envelope_hash": "f5ed72dddc6cd77a7d015a96a7abdfbc443a0c5ff22a50c242c6254063b5118d",
+    "lineage_hops": [
+      "d3",
+      "s4"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "s4",
+    "parents": [
+      "f33bdf4329838505485df88242d8339be03caca1434e3b06981f6e98f4500cf9"
+    ],
+    "payload": {
+      "answer": "2x + y",
+      "metric": {
+        "error": null,
+        "latency_ms": 512.9,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "S:direct",
+        "rss_kib": 640044,
+        "tokens_in": 89,
+        "tokens_out": 17,
+        "ttft_ms": 123.827
+      }
+    },
+    "payload_hash": "f6614893504ae92287b9efa6cd8d7c97ef4d3123497388d5c517ac8e75da9c2c",
+    "profile": "direct",
+    "role": "S",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-04"
+  },
+  {
+    "attempt": 1,
+    "claim_id": "067bdff6-df9e-54e3-867d-636fc45acc31",
+    "confidence_score": 0.0,
+    "envelope_hash": "ab2c8a6433db1bfa654c097f7ba4f13c2ac85e5bfed4abd2a2d7803dc86fe8ea",
+    "lineage_hops": [
+      "d3",
+      "s4",
+      "f1"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "f1",
+    "parents": [
+      "f33bdf4329838505485df88242d8339be03caca1434e3b06981f6e98f4500cf9",
+      "f5ed72dddc6cd77a7d015a96a7abdfbc443a0c5ff22a50c242c6254063b5118d"
+    ],
+    "payload": {
+      "accepted": false,
+      "answer_ref": "f5ed72dddc6cd77a7d015a96a7abdfbc443a0c5ff22a50c242c6254063b5118d",
+      "check": false,
+      "metric": {
+        "error": null,
+        "latency_ms": 645.6,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "F:source-audit",
+        "rss_kib": 640044,
+        "tokens_in": 96,
+        "tokens_out": 7,
+        "ttft_ms": 468.912
+      },
+      "verdict": "pass"
+    },
+    "payload_hash": "08a02241b8a82432e1ae39da81858ec13666209b202b85d675dc684d8c6de98f",
+    "profile": "source-audit",
+    "role": "F",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-04"
+  },
+  {
+    "attempt": 2,
+    "claim_id": "228aab1f-838a-5254-9577-bae47053812b",
+    "confidence_score": 0.5,
+    "envelope_hash": "3e8d72fa17c4177c6a60fd1545405c1ae2fa630be9c62a23d1f9dc815f838486",
+    "lineage_hops": [
+      "d3"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "d3",
+    "parents": [],
+    "payload": {
+      "focus": "twice x plus y",
+      "metric": {
+        "error": null,
+        "latency_ms": 300.18,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "D:constraints",
+        "rss_kib": 640048,
+        "tokens_in": 75,
+        "tokens_out": 10,
+        "ttft_ms": 32.882
+      },
+      "valid": true
+    },
+    "payload_hash": "48b4e2df5f166006ee1a3f8e9f1b1fe24a12920d4c2f3bd96c152d0280c9c6be",
+    "profile": "constraints",
+    "role": "D",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-04"
+  },
+  {
+    "attempt": 2,
+    "claim_id": "cd72c2aa-bf64-5884-b9a3-e82d741c11ea",
+    "confidence_score": 0.5,
+    "envelope_hash": "f9a8d652d7fe89bb3c246a1675cf80545968739d072edbd7998e2dd6e7eafc6f",
+    "lineage_hops": [
+      "d3",
+      "s4"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "s4",
+    "parents": [
+      "3e8d72fa17c4177c6a60fd1545405c1ae2fa630be9c62a23d1f9dc815f838486"
+    ],
+    "payload": {
+      "answer": "2x + y",
+      "metric": {
+        "error": null,
+        "latency_ms": 505.063,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "S:direct",
+        "rss_kib": 640052,
+        "tokens_in": 89,
+        "tokens_out": 17,
+        "ttft_ms": 121.83
+      }
+    },
+    "payload_hash": "e44a69ff7dcb8addaced6c4dc9bf0e455e00a14d40f966bbbf78db09bfe7e01c",
+    "profile": "direct",
+    "role": "S",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-04"
+  },
+  {
+    "attempt": 2,
+    "claim_id": "d77d6944-c7b2-5a3b-9916-bf100d50a361",
+    "confidence_score": 0.0,
+    "envelope_hash": "1b0fc29fa1fabad54066bb64f774eb2c9310e9bebf888ee317ab133fcc482364",
+    "lineage_hops": [
+      "d3",
+      "s4",
+      "f3"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "f3",
+    "parents": [
+      "3e8d72fa17c4177c6a60fd1545405c1ae2fa630be9c62a23d1f9dc815f838486",
+      "f9a8d652d7fe89bb3c246a1675cf80545968739d072edbd7998e2dd6e7eafc6f"
+    ],
+    "payload": {
+      "accepted": false,
+      "answer_ref": "f9a8d652d7fe89bb3c246a1675cf80545968739d072edbd7998e2dd6e7eafc6f",
+      "check": false,
+      "metric": {
+        "error": null,
+        "latency_ms": 880.321,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "F:counterexample",
+        "rss_kib": 640056,
+        "tokens_in": 95,
+        "tokens_out": 7,
+        "ttft_ms": 701.174
+      },
+      "verdict": "pass"
+    },
+    "payload_hash": "9a561323a3aac0cd1d1fabf78e0efdffb637da2e605f6e51cc6c691441ea9e01",
+    "profile": "counterexample",
+    "role": "F",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-04"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "93760e4b-bc0d-538a-b30d-c80ce80534d0",
+    "confidence_score": 0.5,
+    "envelope_hash": "c26a1177034aeb62729f20b62ae96fdbc10a4fbb5c6ae8d64ce7c23dc503359c",
+    "lineage_hops": [
+      "d4"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "d4",
+    "parents": [],
+    "payload": {
+      "focus": "subtask 1",
+      "metric": {
+        "error": null,
+        "latency_ms": 590.744,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "D:plan",
+        "rss_kib": 640100,
+        "tokens_in": 84,
+        "tokens_out": 9,
+        "ttft_ms": 351.924
+      },
+      "valid": true
+    },
+    "payload_hash": "5a950138adb24d93da9e90c87b6c5cc8f1cce441ee31437f070299facbc0f980",
+    "profile": "plan",
+    "role": "D",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-05"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "58670bb0-7901-5035-a74d-06afd48bcb68",
+    "confidence_score": 0.5,
+    "envelope_hash": "9bc484b8729f50a5a1e6068d7f1f1f4a692a9295a1a3b59d89a6a49bdc1a50eb",
+    "lineage_hops": [
+      "d4",
+      "s5"
+    ],
+    "model_revision": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF@ebb2015119c907b064c512bf053e945850b5875f",
+    "node_id": "s5",
+    "parents": [
+      "c26a1177034aeb62729f20b62ae96fdbc10a4fbb5c6ae8d64ce7c23dc503359c"
+    ],
+    "payload": {
+      "answer": 17,
+      "metric": {
+        "error": null,
+        "latency_ms": 844.533,
+        "load_ms": 624.772,
+        "model": "coder",
+        "role": "S:alternative",
+        "rss_kib": 643040,
+        "tokens_in": 96,
+        "tokens_out": 15,
+        "ttft_ms": 553.765
+      }
+    },
+    "payload_hash": "b0338641ac8a9e92481b51926a472532b5f3ef161359099fd562cb62671ee33f",
+    "profile": "alternative",
+    "role": "S",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-05"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "def5f6e6-85ae-5b31-9431-696a0c181b0f",
+    "confidence_score": 0.0,
+    "envelope_hash": "69d118cdef46b9aeb5a99432411e25f92bcf8f10f889ca35f5f28dfd06a4750f",
+    "lineage_hops": [
+      "d4",
+      "s5",
+      "f1"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "f1",
+    "parents": [
+      "9bc484b8729f50a5a1e6068d7f1f1f4a692a9295a1a3b59d89a6a49bdc1a50eb",
+      "c26a1177034aeb62729f20b62ae96fdbc10a4fbb5c6ae8d64ce7c23dc503359c"
+    ],
+    "payload": {
+      "accepted": false,
+      "answer_ref": "9bc484b8729f50a5a1e6068d7f1f1f4a692a9295a1a3b59d89a6a49bdc1a50eb",
+      "check": false,
+      "metric": {
+        "error": null,
+        "latency_ms": 741.902,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "F:source-audit",
+        "rss_kib": 640104,
+        "tokens_in": 103,
+        "tokens_out": 7,
+        "ttft_ms": 561.498
+      },
+      "verdict": "pass"
+    },
+    "payload_hash": "5e6f50a126a3d4eff1fb55d96e30a0f15196b947b5dbe1142980e55b0cbaaa3c",
+    "profile": "source-audit",
+    "role": "F",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-05"
+  },
+  {
+    "attempt": 1,
+    "claim_id": "5152089b-c622-5389-b33c-f00402a74a66",
+    "confidence_score": 0.5,
+    "envelope_hash": "87f4e5911086c90e66fe394d5d78b9c0a0498f9e20339870eec35c13df94279c",
+    "lineage_hops": [
+      "d4"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "d4",
+    "parents": [],
+    "payload": {
+      "focus": "subtask 1",
+      "metric": {
+        "error": null,
+        "latency_ms": 275.869,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "D:plan",
+        "rss_kib": 640108,
+        "tokens_in": 84,
+        "tokens_out": 9,
+        "ttft_ms": 37.944
+      },
+      "valid": true
+    },
+    "payload_hash": "94e09972af8f40d7fb3755d152b19ad93193e6801daec739fd31d162cca9b76f",
+    "profile": "plan",
+    "role": "D",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-05"
+  },
+  {
+    "attempt": 1,
+    "claim_id": "f727eb66-e038-54c2-9623-5e009d8050c8",
+    "confidence_score": 0.5,
+    "envelope_hash": "2b1c596f25260e38c08b4e5cc3e323aeae8bd71b53d050210670792e635ba603",
+    "lineage_hops": [
+      "d4",
+      "s5"
+    ],
+    "model_revision": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF@ebb2015119c907b064c512bf053e945850b5875f",
+    "node_id": "s5",
+    "parents": [
+      "87f4e5911086c90e66fe394d5d78b9c0a0498f9e20339870eec35c13df94279c"
+    ],
+    "payload": {
+      "answer": 17,
+      "metric": {
+        "error": null,
+        "latency_ms": 404.214,
+        "load_ms": 624.772,
+        "model": "coder",
+        "role": "S:alternative",
+        "rss_kib": 643044,
+        "tokens_in": 96,
+        "tokens_out": 15,
+        "ttft_ms": 114.264
+      }
+    },
+    "payload_hash": "87537350ee3ad71ad35cb7b0cf66e3a7303ea7514bd8f41a697f7a92ff52001e",
+    "profile": "alternative",
+    "role": "S",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-05"
+  },
+  {
+    "attempt": 1,
+    "claim_id": "a4bda1d5-84b4-57c1-85a3-1b05a3841b34",
+    "confidence_score": 0.0,
+    "envelope_hash": "94916cd1ea456c773e96ff380d773a6628adc258721c44b2a0ac7c544082bd53",
+    "lineage_hops": [
+      "d4",
+      "s5",
+      "f2"
+    ],
+    "model_revision": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF@ebb2015119c907b064c512bf053e945850b5875f",
+    "node_id": "f2",
+    "parents": [
+      "2b1c596f25260e38c08b4e5cc3e323aeae8bd71b53d050210670792e635ba603",
+      "87f4e5911086c90e66fe394d5d78b9c0a0498f9e20339870eec35c13df94279c"
+    ],
+    "payload": {
+      "accepted": false,
+      "answer_ref": "2b1c596f25260e38c08b4e5cc3e323aeae8bd71b53d050210670792e635ba603",
+      "check": false,
+      "metric": {
+        "error": null,
+        "latency_ms": 883.699,
+        "load_ms": 624.772,
+        "model": "coder",
+        "role": "F:contract-audit",
+        "rss_kib": 643048,
+        "tokens_in": 103,
+        "tokens_out": 7,
+        "ttft_ms": 723.167
+      },
+      "verdict": "pass"
+    },
+    "payload_hash": "55eb7415b82605858b7e9a54de2faeb8b84eb9a3df0ecde1e9397738a64c91bf",
+    "profile": "contract-audit",
+    "role": "F",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-05"
+  },
+  {
+    "attempt": 2,
+    "claim_id": "8e259d38-a9cd-5429-b46b-6b7175a31e73",
+    "confidence_score": 0.5,
+    "envelope_hash": "96f462eb48f493b15f5499489bc8682e9b1ccdd9d137ddb49850a7996b24e529",
+    "lineage_hops": [
+      "d4"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "d4",
+    "parents": [],
+    "payload": {
+      "focus": "subtask 1",
+      "metric": {
+        "error": null,
+        "latency_ms": 281.507,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "D:plan",
+        "rss_kib": 640112,
+        "tokens_in": 84,
+        "tokens_out": 9,
+        "ttft_ms": 38.2
+      },
+      "valid": true
+    },
+    "payload_hash": "813c53c326e390fce3e0ef2f9eb681f7eab0598adb2b9c9b6c80c05b73629fac",
+    "profile": "plan",
+    "role": "D",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-05"
+  },
+  {
+    "attempt": 2,
+    "claim_id": "225892a3-fe52-559c-8514-06ae23f167a2",
+    "confidence_score": 0.5,
+    "envelope_hash": "928d0327249e12665b444c5ab5f16e08478b41de9fe089bc24bbb136386810e9",
+    "lineage_hops": [
+      "d4",
+      "s8"
+    ],
+    "model_revision": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF@ebb2015119c907b064c512bf053e945850b5875f",
+    "node_id": "s8",
+    "parents": [
+      "96f462eb48f493b15f5499489bc8682e9b1ccdd9d137ddb49850a7996b24e529"
+    ],
+    "payload": {
+      "answer": 17,
+      "metric": {
+        "error": null,
+        "latency_ms": 858.286,
+        "load_ms": 624.772,
+        "model": "coder",
+        "role": "S:minimal",
+        "rss_kib": 643048,
+        "tokens_in": 96,
+        "tokens_out": 15,
+        "ttft_ms": 560.104
+      }
+    },
+    "payload_hash": "ff83fb6441a1bc1744e4e0420f48fc269a7c205abbfa48c70fafd5063f03a5fd",
+    "profile": "minimal",
+    "role": "S",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-05"
+  },
+  {
+    "attempt": 2,
+    "claim_id": "d1040e97-f8cd-551f-9cb6-9c897be5c761",
+    "confidence_score": 0.0,
+    "envelope_hash": "f44dea20b10f73d4a298d3671a45174f49284fa13469532d551f951791821567",
+    "lineage_hops": [
+      "d4",
+      "s8",
+      "f0"
+    ],
+    "model_revision": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF@ebb2015119c907b064c512bf053e945850b5875f",
+    "node_id": "f0",
+    "parents": [
+      "928d0327249e12665b444c5ab5f16e08478b41de9fe089bc24bbb136386810e9",
+      "96f462eb48f493b15f5499489bc8682e9b1ccdd9d137ddb49850a7996b24e529"
+    ],
+    "payload": {
+      "accepted": false,
+      "answer_ref": "928d0327249e12665b444c5ab5f16e08478b41de9fe089bc24bbb136386810e9",
+      "check": false,
+      "metric": {
+        "error": null,
+        "latency_ms": 496.457,
+        "load_ms": 624.772,
+        "model": "coder",
+        "role": "F:arithmetic-audit",
+        "rss_kib": 643052,
+        "tokens_in": 104,
+        "tokens_out": 7,
+        "ttft_ms": 336.055
+      },
+      "verdict": "pass"
+    },
+    "payload_hash": "757186fbcf3c22a84b53e504b625dfd1c6e0a353c2d69f8767cc94102b1e79cb",
+    "profile": "arithmetic-audit",
+    "role": "F",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-05"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "03e1e4cd-7635-5f2b-a591-bd8a71112ed3",
+    "confidence_score": 0.5,
+    "envelope_hash": "a43d6555f8661ccd583f92a9c4d89b6e64871ac1e366373cc21ca2cca2d8b60b",
+    "lineage_hops": [
+      "d5"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "d5",
+    "parents": [],
+    "payload": {
+      "focus": "city",
+      "metric": {
+        "error": null,
+        "latency_ms": 580.225,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "D:alternate",
+        "rss_kib": 641484,
+        "tokens_in": 101,
+        "tokens_out": 6,
+        "ttft_ms": 412.925
+      },
+      "valid": true
+    },
+    "payload_hash": "885fca1d9845377dc959ff428e0a02f28d1cb6a069ebbdbb1ccbff23b97c20a3",
+    "profile": "alternate",
+    "role": "D",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-06"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "7d3ee66a-4e17-56cd-a35c-4bc09b7c75cc",
+    "confidence_score": 0.5,
+    "envelope_hash": "49ef97d914249de842709d3f3ab6e9d4ae14ea313f35630045871dba3cfc5fbc",
+    "lineage_hops": [
+      "d5",
+      "s6"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "s6",
+    "parents": [
+      "a43d6555f8661ccd583f92a9c4d89b6e64871ac1e366373cc21ca2cca2d8b60b"
+    ],
+    "payload": {
+      "answer": "Reno",
+      "metric": {
+        "error": null,
+        "latency_ms": 753.511,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "S:careful",
+        "rss_kib": 641484,
+        "tokens_in": 113,
+        "tokens_out": 8,
+        "ttft_ms": 550.021
+      }
+    },
+    "payload_hash": "e40adb27be8ad6f119e29f057e1404f1ce76102653af672ddb532e797604afce",
+    "profile": "careful",
+    "role": "S",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-06"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "099d58e8-723d-5abd-b4f0-ee4b474fc00e",
+    "confidence_score": 1.0,
+    "envelope_hash": "3d3765166ae94fca1eeb72faa52476d737a9d8f44b9508243a499577d7a2391a",
+    "lineage_hops": [
+      "d5",
+      "s6",
+      "f3"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "f3",
+    "parents": [
+      "49ef97d914249de842709d3f3ab6e9d4ae14ea313f35630045871dba3cfc5fbc",
+      "a43d6555f8661ccd583f92a9c4d89b6e64871ac1e366373cc21ca2cca2d8b60b"
+    ],
+    "payload": {
+      "accepted": true,
+      "answer_ref": "49ef97d914249de842709d3f3ab6e9d4ae14ea313f35630045871dba3cfc5fbc",
+      "check": true,
+      "metric": {
+        "error": null,
+        "latency_ms": 711.37,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "F:counterexample",
+        "rss_kib": 641488,
+        "tokens_in": 119,
+        "tokens_out": 7,
+        "ttft_ms": 567.058
+      },
+      "verdict": "pass"
+    },
+    "payload_hash": "870d2f3047117b61c9f707756b33ace913082ba0ef4bdbcd33a2628f2a3e6ea4",
+    "profile": "counterexample",
+    "role": "F",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": true,
+    "task_id": "hold-06"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "c92ffc71-31d3-5363-bad8-e287ba556c97",
+    "confidence_score": 1.0,
+    "envelope_hash": "4d015049af86817bf4c3422eee4accddd643428e60b064328929a4c4561f0464",
+    "lineage_hops": [
+      "d5",
+      "s6",
+      "f3",
+      "cortex"
+    ],
+    "model_revision": "ggml-org/Qwen3.5-4B-GGUF@8d43d974efc48399cb58957ad49c8b26bf5a109c",
+    "node_id": "cortex",
+    "parents": [
+      "3d3765166ae94fca1eeb72faa52476d737a9d8f44b9508243a499577d7a2391a"
+    ],
+    "payload": {
+      "answer": "Reno",
+      "claims": [
+        "3d3765166ae94fca1eeb72faa52476d737a9d8f44b9508243a499577d7a2391a"
+      ],
+      "metric": {
+        "error": null,
+        "latency_ms": 4426.268,
+        "load_ms": 3995.637,
+        "model": "cortex",
+        "role": "C:readout",
+        "rss_kib": 5686252,
+        "tokens_in": 117,
+        "tokens_out": 8,
+        "ttft_ms": 3746.508
+      }
+    },
+    "payload_hash": "b19568da20a3ecb29dcc0cf9c5c8d0d4947bfcc910c0391755e5fd079c1fca0e",
+    "profile": "readout",
+    "role": "C",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": true,
+    "task_id": "hold-06"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "eac9d80e-6407-5864-a43d-c8a7ee07e6f7",
+    "confidence_score": 0.5,
+    "envelope_hash": "2b690fda69ecbc9b957e4661ae4d9a20c05667e6158e138d6e476fa99dfe343f",
+    "lineage_hops": [
+      "d0"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "d0",
+    "parents": [],
+    "payload": {
+      "focus": "transform data",
+      "metric": {
+        "error": null,
+        "latency_ms": 762.623,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "D:quantities",
+        "rss_kib": 641212,
+        "tokens_in": 114,
+        "tokens_out": 7,
+        "ttft_ms": 590.787
+      },
+      "valid": true
+    },
+    "payload_hash": "4dfa7be1ae2830c1b12ca87fdb05811e888d6cb15f3648a13d3d88dfecf23b89",
+    "profile": "quantities",
+    "role": "D",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-07"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "4f656fb0-c0df-5699-92e4-445c39e6a395",
+    "confidence_score": 0.5,
+    "envelope_hash": "d879dcca66c359c6facc016da011073518a81b37bcfd9891a5c75648af359011",
+    "lineage_hops": [
+      "d0",
+      "s4"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "s4",
+    "parents": [
+      "2b690fda69ecbc9b957e4661ae4d9a20c05667e6158e138d6e476fa99dfe343f"
+    ],
+    "payload": {
+      "answer": null,
+      "metric": {
+        "error": null,
+        "latency_ms": 1394.566,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "S:direct",
+        "rss_kib": 641212,
+        "tokens_in": 125,
+        "tokens_out": 25,
+        "ttft_ms": 767.048
+      }
+    },
+    "payload_hash": "379b76c4b71bd6cf82fa3dc09ce3cddad8eb30b84da1416e34910046e71789f8",
+    "profile": "direct",
+    "role": "S",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-07"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "32fb80ff-e66c-50f2-9aee-36ba034e3408",
+    "confidence_score": 0.0,
+    "envelope_hash": "91b8ad6328f9066bc4abaaba5fd5623478f5bd2d7b6840485806d5309fa60fd2",
+    "lineage_hops": [
+      "d0",
+      "s4",
+      "f1"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "f1",
+    "parents": [
+      "2b690fda69ecbc9b957e4661ae4d9a20c05667e6158e138d6e476fa99dfe343f",
+      "d879dcca66c359c6facc016da011073518a81b37bcfd9891a5c75648af359011"
+    ],
+    "payload": {
+      "accepted": false,
+      "answer_ref": "d879dcca66c359c6facc016da011073518a81b37bcfd9891a5c75648af359011",
+      "check": false,
+      "metric": {
+        "error": null,
+        "latency_ms": 878.724,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "F:source-audit",
+        "rss_kib": 641220,
+        "tokens_in": 130,
+        "tokens_out": 7,
+        "ttft_ms": 703.25
+      },
+      "verdict": "pass"
+    },
+    "payload_hash": "8e946ba82d9ca1549729e5c21ec92d9ae909c11016fe1ecece211ef864494cda",
+    "profile": "source-audit",
+    "role": "F",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-07"
+  },
+  {
+    "attempt": 1,
+    "claim_id": "29f81516-f2c9-5df4-8d17-6ba1beea2538",
+    "confidence_score": 0.5,
+    "envelope_hash": "422c658e0307924c3f96ce058367dd7cf88872da6f0efad4ad4568c4743347d3",
+    "lineage_hops": [
+      "d0"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "d0",
+    "parents": [],
+    "payload": {
+      "focus": "transform data",
+      "metric": {
+        "error": null,
+        "latency_ms": 209.352,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "D:quantities",
+        "rss_kib": 641484,
+        "tokens_in": 114,
+        "tokens_out": 7,
+        "ttft_ms": 35.196
+      },
+      "valid": true
+    },
+    "payload_hash": "e97d60a3a5362d441decdb30aa92c897379a5b97a387962141ae9ae9c7fb3ef0",
+    "profile": "quantities",
+    "role": "D",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-07"
+  },
+  {
+    "attempt": 1,
+    "claim_id": "9a9f7a88-d78d-5529-ab25-2c5d4f2ac1b3",
+    "confidence_score": 0.5,
+    "envelope_hash": "0c4f05d395026802b8e8404e9e23377e2bb0e505e6756a31919a3bbb6fcdcfc3",
+    "lineage_hops": [
+      "d0",
+      "s4"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "s4",
+    "parents": [
+      "422c658e0307924c3f96ce058367dd7cf88872da6f0efad4ad4568c4743347d3"
+    ],
+    "payload": {
+      "answer": null,
+      "metric": {
+        "error": null,
+        "latency_ms": 485.831,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "S:direct",
+        "rss_kib": 641492,
+        "tokens_in": 125,
+        "tokens_out": 17,
+        "ttft_ms": 31.629
+      }
+    },
+    "payload_hash": "422ba643aebefe92cf3be18fa5dd42242dabac556bdae6340a334b3c07d3d9a7",
+    "profile": "direct",
+    "role": "S",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-07"
+  },
+  {
+    "attempt": 1,
+    "claim_id": "60102f59-6116-5358-b2e6-de6662ac4a18",
+    "confidence_score": 0.0,
+    "envelope_hash": "2f0997a826a91c3c0131f64992b28fcef4ce83e0892fbb935a7407d926149c4e",
+    "lineage_hops": [
+      "d0",
+      "s4",
+      "f3"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "f3",
+    "parents": [
+      "0c4f05d395026802b8e8404e9e23377e2bb0e505e6756a31919a3bbb6fcdcfc3",
+      "422c658e0307924c3f96ce058367dd7cf88872da6f0efad4ad4568c4743347d3"
+    ],
+    "payload": {
+      "accepted": false,
+      "answer_ref": "0c4f05d395026802b8e8404e9e23377e2bb0e505e6756a31919a3bbb6fcdcfc3",
+      "check": false,
+      "metric": {
+        "error": null,
+        "latency_ms": 747.399,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "F:counterexample",
+        "rss_kib": 641496,
+        "tokens_in": 129,
+        "tokens_out": 7,
+        "ttft_ms": 571.069
+      },
+      "verdict": "pass"
+    },
+    "payload_hash": "0012f069f96e19d6becbcd51692021b9ae5db77650d8e10155d4c22ca4598a67",
+    "profile": "counterexample",
+    "role": "F",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-07"
+  },
+  {
+    "attempt": 2,
+    "claim_id": "a3e9dfca-41fd-5e5b-8851-efbfd8f95d6e",
+    "confidence_score": 0.5,
+    "envelope_hash": "bc7f2275ddc05a0e3c8e5671875c4145e10ab6ea53828a32acf9c5576ee1596c",
+    "lineage_hops": [
+      "d0"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "d0",
+    "parents": [],
+    "payload": {
+      "focus": "transform data",
+      "metric": {
+        "error": null,
+        "latency_ms": 207.032,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "D:quantities",
+        "rss_kib": 641496,
+        "tokens_in": 114,
+        "tokens_out": 7,
+        "ttft_ms": 32.299
+      },
+      "valid": true
+    },
+    "payload_hash": "5c546ef67f5e971f7f9c546fd7934d7628b1b8d99276125cf1889a1912ea9338",
+    "profile": "quantities",
+    "role": "D",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-07"
+  },
+  {
+    "attempt": 2,
+    "claim_id": "9a9f7907-baf0-5bac-9c39-eeb1f470d706",
+    "confidence_score": 0.5,
+    "envelope_hash": "f38dda73124a2b1a666daa4eb1ce3f92efbd45ecf6ad2d2e8ee79767160ae1c8",
+    "lineage_hops": [
+      "d0",
+      "s0"
+    ],
+    "model_revision": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF@ebb2015119c907b064c512bf053e945850b5875f",
+    "node_id": "s0",
+    "parents": [
+      "bc7f2275ddc05a0e3c8e5671875c4145e10ab6ea53828a32acf9c5576ee1596c"
+    ],
+    "payload": {
+      "answer": {
+        "count": 16,
+        "item": "Cedar92"
+      },
+      "metric": {
+        "error": null,
+        "latency_ms": 1422.87,
+        "load_ms": 624.772,
+        "model": "coder",
+        "role": "S:compute",
+        "rss_kib": 645676,
+        "tokens_in": 125,
+        "tokens_out": 32,
+        "ttft_ms": 678.618
+      }
+    },
+    "payload_hash": "d652880be5db1e791168054033d96bf94a16bccebc31c7d30ad6e1ac393c47df",
+    "profile": "compute",
+    "role": "S",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-07"
+  },
+  {
+    "attempt": 2,
+    "claim_id": "979add47-3261-5caa-8d69-253c6dd1fed9",
+    "confidence_score": 1.0,
+    "envelope_hash": "c40fb8938f4abe46837f3148bb2372af8b327dcb4b762968ea4d579555b337f7",
+    "lineage_hops": [
+      "d0",
+      "s0",
+      "f0"
+    ],
+    "model_revision": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF@ebb2015119c907b064c512bf053e945850b5875f",
+    "node_id": "f0",
+    "parents": [
+      "bc7f2275ddc05a0e3c8e5671875c4145e10ab6ea53828a32acf9c5576ee1596c",
+      "f38dda73124a2b1a666daa4eb1ce3f92efbd45ecf6ad2d2e8ee79767160ae1c8"
+    ],
+    "payload": {
+      "accepted": true,
+      "answer_ref": "f38dda73124a2b1a666daa4eb1ce3f92efbd45ecf6ad2d2e8ee79767160ae1c8",
+      "check": true,
+      "metric": {
+        "error": null,
+        "latency_ms": 781.411,
+        "load_ms": 624.772,
+        "model": "coder",
+        "role": "F:arithmetic-audit",
+        "rss_kib": 645676,
+        "tokens_in": 142,
+        "tokens_out": 7,
+        "ttft_ms": 629.661
+      },
+      "verdict": "pass"
+    },
+    "payload_hash": "934a3f6934c50090bfca70f7e610cf7f832f43f9e87f4d215fcc56add6f062de",
+    "profile": "arithmetic-audit",
+    "role": "F",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": true,
+    "task_id": "hold-07"
+  },
+  {
+    "attempt": 2,
+    "claim_id": "44be7452-6aef-5003-bb41-96fc76109225",
+    "confidence_score": 1.0,
+    "envelope_hash": "a49e8ce67558d3a663aefc5e06f12532fd12e00001095fc42344a681d1243ccd",
+    "lineage_hops": [
+      "d0",
+      "s0",
+      "f0",
+      "cortex"
+    ],
+    "model_revision": "ggml-org/Qwen3.5-4B-GGUF@8d43d974efc48399cb58957ad49c8b26bf5a109c",
+    "node_id": "cortex",
+    "parents": [
+      "c40fb8938f4abe46837f3148bb2372af8b327dcb4b762968ea4d579555b337f7"
+    ],
+    "payload": {
+      "answer": {
+        "count": 16,
+        "item": "Cedar92"
+      },
+      "claims": [
+        "c40fb8938f4abe46837f3148bb2372af8b327dcb4b762968ea4d579555b337f7"
+      ],
+      "metric": {
+        "error": null,
+        "latency_ms": 5169.759,
+        "load_ms": 3995.637,
+        "model": "cortex",
+        "role": "C:readout",
+        "rss_kib": 5684296,
+        "tokens_in": 139,
+        "tokens_out": 20,
+        "ttft_ms": 3480.231
+      }
+    },
+    "payload_hash": "ad0cde299f0cd4c82d0e37600957b15424cd4ccd1e1e42eac6a003cb3d95a7e5",
+    "profile": "readout",
+    "role": "C",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": true,
+    "task_id": "hold-07"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "455450b6-ca6e-5741-86e1-da163f3df702",
+    "confidence_score": 0.5,
+    "envelope_hash": "6316496aabcf8a063e9b6c32c8362b3199fbb735c93492e350070f47549a762f",
+    "lineage_hops": [
+      "d1"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "d1",
+    "parents": [],
+    "payload": {
+      "focus": "three times the sum",
+      "metric": {
+        "error": null,
+        "latency_ms": 491.034,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "D:source",
+        "rss_kib": 641500,
+        "tokens_in": 79,
+        "tokens_out": 9,
+        "ttft_ms": 277.692
+      },
+      "valid": true
+    },
+    "payload_hash": "1e8d6c8a3fedd7ea96345bb861bc936855b13afeb0b12fbe79dbd1714c620eca",
+    "profile": "source",
+    "role": "D",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-08"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "bde71a05-225e-525f-a475-02d7c09628c7",
+    "confidence_score": 0.5,
+    "envelope_hash": "bab8e78066858ff9bd3bf2034ade0b3c8158325ccbc9d7630a35f71e867cefb9",
+    "lineage_hops": [
+      "d1",
+      "s5"
+    ],
+    "model_revision": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF@ebb2015119c907b064c512bf053e945850b5875f",
+    "node_id": "s5",
+    "parents": [
+      "6316496aabcf8a063e9b6c32c8362b3199fbb735c93492e350070f47549a762f"
+    ],
+    "payload": {
+      "answer": "3 * (x + y)",
+      "metric": {
+        "error": null,
+        "latency_ms": 825.521,
+        "load_ms": 624.772,
+        "model": "coder",
+        "role": "S:alternative",
+        "rss_kib": 645684,
+        "tokens_in": 93,
+        "tokens_out": 19,
+        "ttft_ms": 486.463
+      }
+    },
+    "payload_hash": "30971646b21f1650ed521b673fca77131633ba72ba9e6343111974a995b7cbea",
+    "profile": "alternative",
+    "role": "S",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-08"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "06a1e783-374f-5a9c-9963-27a7ca873789",
+    "confidence_score": 1.0,
+    "envelope_hash": "704645b9cc9a1dc0588ac1a39e3bc4973f740dd710910f810dda298da6b04968",
+    "lineage_hops": [
+      "d1",
+      "s5",
+      "f2"
+    ],
+    "model_revision": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF@ebb2015119c907b064c512bf053e945850b5875f",
+    "node_id": "f2",
+    "parents": [
+      "6316496aabcf8a063e9b6c32c8362b3199fbb735c93492e350070f47549a762f",
+      "bab8e78066858ff9bd3bf2034ade0b3c8158325ccbc9d7630a35f71e867cefb9"
+    ],
+    "payload": {
+      "accepted": true,
+      "answer_ref": "bab8e78066858ff9bd3bf2034ade0b3c8158325ccbc9d7630a35f71e867cefb9",
+      "check": true,
+      "metric": {
+        "error": null,
+        "latency_ms": 569.252,
+        "load_ms": 624.772,
+        "model": "coder",
+        "role": "F:contract-audit",
+        "rss_kib": 645688,
+        "tokens_in": 102,
+        "tokens_out": 7,
+        "ttft_ms": 408.265
+      },
+      "verdict": "pass"
+    },
+    "payload_hash": "6246b7841ac1a0846ddd863c17d54e74b183f494626c1b65ed2bdb2be9613ff5",
+    "profile": "contract-audit",
+    "role": "F",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": true,
+    "task_id": "hold-08"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "15bb4c78-6187-5258-9df7-2d0246cf97f0",
+    "confidence_score": 1.0,
+    "envelope_hash": "37118604e20e076081c357a7e0ff723fdace9ca7d32f73f528e9cf6a65bd2711",
+    "lineage_hops": [
+      "d1",
+      "s5",
+      "f2",
+      "cortex"
+    ],
+    "model_revision": "ggml-org/Qwen3.5-4B-GGUF@8d43d974efc48399cb58957ad49c8b26bf5a109c",
+    "node_id": "cortex",
+    "parents": [
+      "704645b9cc9a1dc0588ac1a39e3bc4973f740dd710910f810dda298da6b04968"
+    ],
+    "payload": {
+      "answer": "3 * (x + y)",
+      "claims": [
+        "704645b9cc9a1dc0588ac1a39e3bc4973f740dd710910f810dda298da6b04968"
+      ],
+      "metric": {
+        "error": null,
+        "latency_ms": 3519.992,
+        "load_ms": 3995.637,
+        "model": "cortex",
+        "role": "C:readout",
+        "rss_kib": 5674732,
+        "tokens_in": 100,
+        "tokens_out": 13,
+        "ttft_ms": 2414.122
+      }
+    },
+    "payload_hash": "d6805d907bb3d02aa14a097f000d2e300df19340b0761663175c7d5628cd587a",
+    "profile": "readout",
+    "role": "C",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": true,
+    "task_id": "hold-08"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "06595228-27a1-5bbd-9ef5-4acd0391fe96",
+    "confidence_score": 0.5,
+    "envelope_hash": "8a23acab6524d362fefa7e525e51c3629617f23a79807aa631c283c654d867ed",
+    "lineage_hops": [
+      "d2"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "d2",
+    "parents": [],
+    "payload": {
+      "focus": "multiplication",
+      "metric": {
+        "error": null,
+        "latency_ms": 438.571,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "D:schema",
+        "rss_kib": 641276,
+        "tokens_in": 71,
+        "tokens_out": 7,
+        "ttft_ms": 266.771
+      },
+      "valid": true
+    },
+    "payload_hash": "4514b9290d28eecfcc671d2ae2b6b41a40fae2e806d921a0b60a25f518fa908c",
+    "profile": "schema",
+    "role": "D",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-09"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "2eec95ba-846f-5995-9dd8-b7cb3ea40b19",
+    "confidence_score": 0.5,
+    "envelope_hash": "d0ceef4f934f39ae52ac8ef2351e6c8bdab416764f3aff2d39b63c5ad07c5902",
+    "lineage_hops": [
+      "d2",
+      "s2"
+    ],
+    "model_revision": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF@ebb2015119c907b064c512bf053e945850b5875f",
+    "node_id": "s2",
+    "parents": [
+      "8a23acab6524d362fefa7e525e51c3629617f23a79807aa631c283c654d867ed"
+    ],
+    "payload": {
+      "answer": 128,
+      "metric": {
+        "error": null,
+        "latency_ms": 702.531,
+        "load_ms": 624.772,
+        "model": "coder",
+        "role": "S:transform",
+        "rss_kib": 645472,
+        "tokens_in": 80,
+        "tokens_out": 16,
+        "ttft_ms": 388.339
+      }
+    },
+    "payload_hash": "46bb8b8fdfb5d4afe1ee311d6822b361397221a704f2d4f898656d4585f8ef5d",
+    "profile": "transform",
+    "role": "S",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-09"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "1d32e412-3a0b-511d-9b01-5ae64aa8a42b",
+    "confidence_score": 0.0,
+    "envelope_hash": "fc8bb5cf539560e56eb7a2e853b9fe07d03bf023167effe50acf1b03a13811b2",
+    "lineage_hops": [
+      "d2",
+      "s2",
+      "f1"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "f1",
+    "parents": [
+      "8a23acab6524d362fefa7e525e51c3629617f23a79807aa631c283c654d867ed",
+      "d0ceef4f934f39ae52ac8ef2351e6c8bdab416764f3aff2d39b63c5ad07c5902"
+    ],
+    "payload": {
+      "accepted": false,
+      "answer_ref": "d0ceef4f934f39ae52ac8ef2351e6c8bdab416764f3aff2d39b63c5ad07c5902",
+      "check": false,
+      "metric": {
+        "error": null,
+        "latency_ms": 656.469,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "F:source-audit",
+        "rss_kib": 641280,
+        "tokens_in": 91,
+        "tokens_out": 7,
+        "ttft_ms": 482.48
+      },
+      "verdict": "pass"
+    },
+    "payload_hash": "6d0e3c5129c2c9a66742193d332a91aa78e20843c354696ec80277098e332230",
+    "profile": "source-audit",
+    "role": "F",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-09"
+  },
+  {
+    "attempt": 1,
+    "claim_id": "a8b7d30d-7779-5706-a3b4-e8884dd7feaa",
+    "confidence_score": 0.5,
+    "envelope_hash": "87e140b32cf6947eaafa01331447198ce458465de797ec1dbdee22422a8b477c",
+    "lineage_hops": [
+      "d2"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "d2",
+    "parents": [],
+    "payload": {
+      "focus": "multiplication",
+      "metric": {
+        "error": null,
+        "latency_ms": 206.377,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "D:schema",
+        "rss_kib": 641280,
+        "tokens_in": 71,
+        "tokens_out": 7,
+        "ttft_ms": 32.952
+      },
+      "valid": true
+    },
+    "payload_hash": "9c996eae1d04059b935b35de5e5e5253f312ed3ab7777e3c418cad654919e17b",
+    "profile": "schema",
+    "role": "D",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-09"
+  },
+  {
+    "attempt": 1,
+    "claim_id": "dbc4ce7c-7cb8-5b4c-909a-264ae7823414",
+    "confidence_score": 0.5,
+    "envelope_hash": "c40a66b54e5b855aedb9b66e5e177dae1d17f61f904a3e5c2d4888dbcb4c10dd",
+    "lineage_hops": [
+      "d2",
+      "s2"
+    ],
+    "model_revision": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF@ebb2015119c907b064c512bf053e945850b5875f",
+    "node_id": "s2",
+    "parents": [
+      "87e140b32cf6947eaafa01331447198ce458465de797ec1dbdee22422a8b477c"
+    ],
+    "payload": {
+      "answer": 128,
+      "metric": {
+        "error": null,
+        "latency_ms": 419.946,
+        "load_ms": 624.772,
+        "model": "coder",
+        "role": "S:transform",
+        "rss_kib": 645472,
+        "tokens_in": 80,
+        "tokens_out": 16,
+        "ttft_ms": 108.728
+      }
+    },
+    "payload_hash": "09b5b7f786e7b32f6b4a45aeda35199b79c04f2a589fc455f8ef6c065e47a04b",
+    "profile": "transform",
+    "role": "S",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-09"
+  },
+  {
+    "attempt": 1,
+    "claim_id": "5ed1ae2f-be03-5f6f-9966-50c0b9f4d71c",
+    "confidence_score": 0.0,
+    "envelope_hash": "1bcab976afa4782dbcac310017d26fbb99501417b922fdd3b5fd562ff6ae8e13",
+    "lineage_hops": [
+      "d2",
+      "s2",
+      "f2"
+    ],
+    "model_revision": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF@ebb2015119c907b064c512bf053e945850b5875f",
+    "node_id": "f2",
+    "parents": [
+      "87e140b32cf6947eaafa01331447198ce458465de797ec1dbdee22422a8b477c",
+      "c40a66b54e5b855aedb9b66e5e177dae1d17f61f904a3e5c2d4888dbcb4c10dd"
+    ],
+    "payload": {
+      "accepted": false,
+      "answer_ref": "c40a66b54e5b855aedb9b66e5e177dae1d17f61f904a3e5c2d4888dbcb4c10dd",
+      "check": false,
+      "metric": {
+        "error": null,
+        "latency_ms": 585.124,
+        "load_ms": 624.772,
+        "model": "coder",
+        "role": "F:contract-audit",
+        "rss_kib": 645472,
+        "tokens_in": 91,
+        "tokens_out": 7,
+        "ttft_ms": 427.474
+      },
+      "verdict": "pass"
+    },
+    "payload_hash": "0ffde99e37a4efff444e8af9691d781e25e2b6b406b774689e31722f675d830c",
+    "profile": "contract-audit",
+    "role": "F",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-09"
+  },
+  {
+    "attempt": 2,
+    "claim_id": "a3d598cf-4cd9-523a-bd4c-2929dd8e7db5",
+    "confidence_score": 0.5,
+    "envelope_hash": "88f5329501d1ca0b274092fd91e138a3cfd3a99a96b9e84eefee71516cbd1a4a",
+    "lineage_hops": [
+      "d2"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "d2",
+    "parents": [],
+    "payload": {
+      "focus": "multiplication",
+      "metric": {
+        "error": null,
+        "latency_ms": 226.44,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "D:schema",
+        "rss_kib": 641284,
+        "tokens_in": 71,
+        "tokens_out": 7,
+        "ttft_ms": 52.136
+      },
+      "valid": true
+    },
+    "payload_hash": "2186e8612ccb99b35af5ba45b5b7f08180a363137ec57f5ab18cba4bce22a633",
+    "profile": "schema",
+    "role": "D",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-09"
+  },
+  {
+    "attempt": 2,
+    "claim_id": "ba90357f-603b-5008-824f-bcb835974ba2",
+    "confidence_score": 0.5,
+    "envelope_hash": "261a8aa6a8e7d96a2f65dc6c1a712f9293b345b2dd8ddf4ba3537cebd4305421",
+    "lineage_hops": [
+      "d2",
+      "s2"
+    ],
+    "model_revision": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF@ebb2015119c907b064c512bf053e945850b5875f",
+    "node_id": "s2",
+    "parents": [
+      "88f5329501d1ca0b274092fd91e138a3cfd3a99a96b9e84eefee71516cbd1a4a"
+    ],
+    "payload": {
+      "answer": 128,
+      "metric": {
+        "error": null,
+        "latency_ms": 423.246,
+        "load_ms": 624.772,
+        "model": "coder",
+        "role": "S:transform",
+        "rss_kib": 645472,
+        "tokens_in": 80,
+        "tokens_out": 16,
+        "ttft_ms": 108.91
+      }
+    },
+    "payload_hash": "907620c57220a218751064e41e5f3b7c31bd39861fdd4198e4436453fa7e28be",
+    "profile": "transform",
+    "role": "S",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-09"
+  },
+  {
+    "attempt": 2,
+    "claim_id": "06663d90-204a-5caa-b294-f75cc7f45421",
+    "confidence_score": 0.0,
+    "envelope_hash": "b54a1baad95d310745055fb4d108a75a60f76fba19709f9d3eb30ad2c9102cfa",
+    "lineage_hops": [
+      "d2",
+      "s2",
+      "f3"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "f3",
+    "parents": [
+      "261a8aa6a8e7d96a2f65dc6c1a712f9293b345b2dd8ddf4ba3537cebd4305421",
+      "88f5329501d1ca0b274092fd91e138a3cfd3a99a96b9e84eefee71516cbd1a4a"
+    ],
+    "payload": {
+      "accepted": false,
+      "answer_ref": "261a8aa6a8e7d96a2f65dc6c1a712f9293b345b2dd8ddf4ba3537cebd4305421",
+      "check": false,
+      "metric": {
+        "error": null,
+        "latency_ms": 538.546,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "F:counterexample",
+        "rss_kib": 641288,
+        "tokens_in": 90,
+        "tokens_out": 7,
+        "ttft_ms": 365.462
+      },
+      "verdict": "pass"
+    },
+    "payload_hash": "b21b6507f288959c1eb9a21ae23b3c2a6d581f077be0bff6ceebd6af2496fd0d",
+    "profile": "counterexample",
+    "role": "F",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-09"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "856da7b9-e046-53f2-a7d9-37f4c3bfa57f",
+    "confidence_score": 0.5,
+    "envelope_hash": "5f51d833454bd00ec190b66687bf1db2bd6294f784a5483eb8265cd84d1614b2",
+    "lineage_hops": [
+      "d3"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "d3",
+    "parents": [],
+    "payload": {
+      "focus": "read only this record",
+      "metric": {
+        "error": null,
+        "latency_ms": 771.07,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "D:constraints",
+        "rss_kib": 642140,
+        "tokens_in": 102,
+        "tokens_out": 9,
+        "ttft_ms": 530.756
+      },
+      "valid": true
+    },
+    "payload_hash": "500737ebff6154095219bfb2c3d17bbb8b20706345d5753fcec5035b90e51b24",
+    "profile": "constraints",
+    "role": "D",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-10"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "1a36ce37-77e1-54a3-8f67-2492104f801d",
+    "confidence_score": 0.5,
+    "envelope_hash": "5e9dd289ef0884c7338cf9d717f21bfbb11f5cabcc58467e7f35127ac785110f",
+    "lineage_hops": [
+      "d3",
+      "s3"
+    ],
+    "model_revision": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF@ebb2015119c907b064c512bf053e945850b5875f",
+    "node_id": "s3",
+    "parents": [
+      "5f51d833454bd00ec190b66687bf1db2bd6294f784a5483eb8265cd84d1614b2"
+    ],
+    "payload": {
+      "answer": 13,
+      "metric": {
+        "error": null,
+        "latency_ms": 1118.289,
+        "load_ms": 624.772,
+        "model": "coder",
+        "role": "S:expression",
+        "rss_kib": 645500,
+        "tokens_in": 116,
+        "tokens_out": 15,
+        "ttft_ms": 893.092
+      }
+    },
+    "payload_hash": "5058a657611642e120d013a496f7d30c678cd527383b781dfef140b1f4144733",
+    "profile": "expression",
+    "role": "S",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-10"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "f4112401-3044-5aa0-8c35-a7b14d809f1f",
+    "confidence_score": 1.0,
+    "envelope_hash": "65c2aa46598ed969c8ff961917e95132159f578dc718bb710aa48831eb3a2053",
+    "lineage_hops": [
+      "d3",
+      "s3",
+      "f2"
+    ],
+    "model_revision": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF@ebb2015119c907b064c512bf053e945850b5875f",
+    "node_id": "f2",
+    "parents": [
+      "5e9dd289ef0884c7338cf9d717f21bfbb11f5cabcc58467e7f35127ac785110f",
+      "5f51d833454bd00ec190b66687bf1db2bd6294f784a5483eb8265cd84d1614b2"
+    ],
+    "payload": {
+      "accepted": true,
+      "answer_ref": "5e9dd289ef0884c7338cf9d717f21bfbb11f5cabcc58467e7f35127ac785110f",
+      "check": true,
+      "metric": {
+        "error": null,
+        "latency_ms": 685.052,
+        "load_ms": 624.772,
+        "model": "coder",
+        "role": "F:contract-audit",
+        "rss_kib": 645504,
+        "tokens_in": 121,
+        "tokens_out": 7,
+        "ttft_ms": 534.075
+      },
+      "verdict": "pass"
+    },
+    "payload_hash": "e537e4444349a51049dee04357b55db83a64ffdbe34de48c3b4367ef8042151f",
+    "profile": "contract-audit",
+    "role": "F",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": true,
+    "task_id": "hold-10"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "316fd124-e4e7-51bf-9518-a6f5974e8957",
+    "confidence_score": 1.0,
+    "envelope_hash": "157704435327d88cfb15a8a02a478416244ebbd1481d0d43507ca355c95d43bd",
+    "lineage_hops": [
+      "d3",
+      "s3",
+      "f2",
+      "cortex"
+    ],
+    "model_revision": "ggml-org/Qwen3.5-4B-GGUF@8d43d974efc48399cb58957ad49c8b26bf5a109c",
+    "node_id": "cortex",
+    "parents": [
+      "65c2aa46598ed969c8ff961917e95132159f578dc718bb710aa48831eb3a2053"
+    ],
+    "payload": {
+      "answer": 13,
+      "claims": [
+        "65c2aa46598ed969c8ff961917e95132159f578dc718bb710aa48831eb3a2053"
+      ],
+      "metric": {
+        "error": null,
+        "latency_ms": 1000.825,
+        "load_ms": 3995.637,
+        "model": "cortex",
+        "role": "C:readout",
+        "rss_kib": 5832028,
+        "tokens_in": 118,
+        "tokens_out": 8,
+        "ttft_ms": 270.295
+      }
+    },
+    "payload_hash": "6b9ccf3da9017b6a4b0bf5b93b9bcf92cfe0ca699ba407a00d2e7b7939279690",
+    "profile": "readout",
+    "role": "C",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": true,
+    "task_id": "hold-10"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "0647cdb4-5eec-58db-823e-f6f52fdb57ee",
+    "confidence_score": 0.5,
+    "envelope_hash": "2eb797eb0a5081c7676bf54e065db81c70983adf2f6ce5830c90f738e07a286d",
+    "lineage_hops": [
+      "d4"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "d4",
+    "parents": [],
+    "payload": {
+      "focus": "transform",
+      "metric": {
+        "error": null,
+        "latency_ms": 517.073,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "D:plan",
+        "rss_kib": 645092,
+        "tokens_in": 118,
+        "tokens_out": 6,
+        "ttft_ms": 374.575
+      },
+      "valid": true
+    },
+    "payload_hash": "2ee646317b72ed8be73f4f85083bde17ad105ee771e649b791e742c80d4d63e8",
+    "profile": "plan",
+    "role": "D",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-11"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "289cad67-1373-5cde-8d14-79d18a2104dc",
+    "confidence_score": 0.5,
+    "envelope_hash": "4369bb10b23b4f5b11eb185a16ed390cd2b568294dbaa3f1405e03961c472620",
+    "lineage_hops": [
+      "d4",
+      "s4"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "s4",
+    "parents": [
+      "2eb797eb0a5081c7676bf54e065db81c70983adf2f6ce5830c90f738e07a286d"
+    ],
+    "payload": {
+      "answer": null,
+      "metric": {
+        "error": null,
+        "latency_ms": 1221.421,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "S:direct",
+        "rss_kib": 645092,
+        "tokens_in": 129,
+        "tokens_out": 30,
+        "ttft_ms": 581.299
+      }
+    },
+    "payload_hash": "b75cc8b6abf1114d494fd64ae0187d267f3c9874837b170d888fa14832c92091",
+    "profile": "direct",
+    "role": "S",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-11"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "5f7ab9e8-ee25-5d1f-9284-d0c422277dab",
+    "confidence_score": 0.0,
+    "envelope_hash": "ac6f90b62828cd25a68e299d85f411eccd6ef291dee1de6e75303847aed0d26d",
+    "lineage_hops": [
+      "d4",
+      "s4",
+      "f3"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "f3",
+    "parents": [
+      "2eb797eb0a5081c7676bf54e065db81c70983adf2f6ce5830c90f738e07a286d",
+      "4369bb10b23b4f5b11eb185a16ed390cd2b568294dbaa3f1405e03961c472620"
+    ],
+    "payload": {
+      "accepted": false,
+      "answer_ref": "4369bb10b23b4f5b11eb185a16ed390cd2b568294dbaa3f1405e03961c472620",
+      "check": false,
+      "metric": {
+        "error": null,
+        "latency_ms": 810.615,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "F:counterexample",
+        "rss_kib": 646992,
+        "tokens_in": 134,
+        "tokens_out": 7,
+        "ttft_ms": 633.644
+      },
+      "verdict": "pass"
+    },
+    "payload_hash": "762885b883f6dc2555126887cb6c5a3ef2045d1b945040977ac2eaca5cc43e4a",
+    "profile": "counterexample",
+    "role": "F",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-11"
+  },
+  {
+    "attempt": 1,
+    "claim_id": "7e939485-164a-5c5a-bd55-91a934369663",
+    "confidence_score": 0.5,
+    "envelope_hash": "159769378ea11f0c5b06cab94120ce9528576692253322ebea93264dbc0d8e48",
+    "lineage_hops": [
+      "d4"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "d4",
+    "parents": [],
+    "payload": {
+      "focus": "transform",
+      "metric": {
+        "error": null,
+        "latency_ms": 130.759,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "D:plan",
+        "rss_kib": 646996,
+        "tokens_in": 118,
+        "tokens_out": 6,
+        "ttft_ms": 24.102
+      },
+      "valid": true
+    },
+    "payload_hash": "6c9d1a73c21cc7edb8960c0667f0045e88f427f3049c013b7c4becf3cf40f3cb",
+    "profile": "plan",
+    "role": "D",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-11"
+  },
+  {
+    "attempt": 1,
+    "claim_id": "e5e3be87-3e83-5c2b-9ac0-a00de7437be7",
+    "confidence_score": 0.5,
+    "envelope_hash": "d933eab68d86ab342ac8b7826bd99a503260ea06b87c5ad6843c4de08d427574",
+    "lineage_hops": [
+      "d4",
+      "s5"
+    ],
+    "model_revision": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF@ebb2015119c907b064c512bf053e945850b5875f",
+    "node_id": "s5",
+    "parents": [
+      "159769378ea11f0c5b06cab94120ce9528576692253322ebea93264dbc0d8e48"
+    ],
+    "payload": {
+      "answer": {
+        "active": false,
+        "id": "Maple11",
+        "units": 6
+      },
+      "metric": {
+        "error": null,
+        "latency_ms": 1324.03,
+        "load_ms": 624.772,
+        "model": "coder",
+        "role": "S:alternative",
+        "rss_kib": 645516,
+        "tokens_in": 129,
+        "tokens_out": 37,
+        "ttft_ms": 496.8
+      }
+    },
+    "payload_hash": "0f0b935993d21891847e56ddef94ef518b6cf2e2d55e34088a51943ecf730353",
+    "profile": "alternative",
+    "role": "S",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-11"
+  },
+  {
+    "attempt": 1,
+    "claim_id": "9d0557a4-0a19-5982-9f95-c9d7e9fa10f0",
+    "confidence_score": 1.0,
+    "envelope_hash": "5f7c90182fc6452b8f4ba0671f639b1e81115b438b081bc4289d332e10f2033b",
+    "lineage_hops": [
+      "d4",
+      "s5",
+      "f0"
+    ],
+    "model_revision": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF@ebb2015119c907b064c512bf053e945850b5875f",
+    "node_id": "f0",
+    "parents": [
+      "159769378ea11f0c5b06cab94120ce9528576692253322ebea93264dbc0d8e48",
+      "d933eab68d86ab342ac8b7826bd99a503260ea06b87c5ad6843c4de08d427574"
+    ],
+    "payload": {
+      "accepted": true,
+      "answer_ref": "d933eab68d86ab342ac8b7826bd99a503260ea06b87c5ad6843c4de08d427574",
+      "check": true,
+      "metric": {
+        "error": null,
+        "latency_ms": 736.315,
+        "load_ms": 624.772,
+        "model": "coder",
+        "role": "F:arithmetic-audit",
+        "rss_kib": 645520,
+        "tokens_in": 150,
+        "tokens_out": 7,
+        "ttft_ms": 577.377
+      },
+      "verdict": "pass"
+    },
+    "payload_hash": "f26b386bade6087d4d13b78a7d9503b01c5e9072a9f00393594cf2d5f13e2eb8",
+    "profile": "arithmetic-audit",
+    "role": "F",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": true,
+    "task_id": "hold-11"
+  },
+  {
+    "attempt": 1,
+    "claim_id": "3830e46b-3782-58ce-ba25-e2933a260dd7",
+    "confidence_score": 1.0,
+    "envelope_hash": "e6983ccfa85f8bef1bc40e669ddf0286b9c4c3a314dbe80b38b790681ba8b5e0",
+    "lineage_hops": [
+      "d4",
+      "s5",
+      "f0",
+      "cortex"
+    ],
+    "model_revision": "ggml-org/Qwen3.5-4B-GGUF@8d43d974efc48399cb58957ad49c8b26bf5a109c",
+    "node_id": "cortex",
+    "parents": [
+      "5f7c90182fc6452b8f4ba0671f639b1e81115b438b081bc4289d332e10f2033b"
+    ],
+    "payload": {
+      "answer": {
+        "active": false,
+        "id": "Maple11",
+        "units": 6
+      },
+      "claims": [
+        "5f7c90182fc6452b8f4ba0671f639b1e81115b438b081bc4289d332e10f2033b"
+      ],
+      "metric": {
+        "error": null,
+        "latency_ms": 5391.906,
+        "load_ms": 3995.637,
+        "model": "cortex",
+        "role": "C:readout",
+        "rss_kib": 5831564,
+        "tokens_in": 147,
+        "tokens_out": 24,
+        "ttft_ms": 3205.54
+      }
+    },
+    "payload_hash": "966d6d5367328994001491503e729c0b234a36789a8ee5edccea06d65a39a0da",
+    "profile": "readout",
+    "role": "C",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": true,
+    "task_id": "hold-11"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "c44989b8-74b0-5a22-86b1-b4e4d4538a9b",
+    "confidence_score": 0.5,
+    "envelope_hash": "b32e4bed71d7e600efb2a9fbace6dc16d2f5bd4cb7146804c48afee6f25712a6",
+    "lineage_hops": [
+      "d5"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "d5",
+    "parents": [],
+    "payload": {
+      "focus": "arithmetic expression",
+      "metric": {
+        "error": null,
+        "latency_ms": 451.145,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "D:alternate",
+        "rss_kib": 647000,
+        "tokens_in": 77,
+        "tokens_out": 8,
+        "ttft_ms": 262.884
+      },
+      "valid": true
+    },
+    "payload_hash": "045f93a97ed45d5cd740a8dce75133df0e254f97467e77e6d681c9d97f393b3b",
+    "profile": "alternate",
+    "role": "D",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-12"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "4ba217e3-7128-5dfa-ac1b-b2a3a8e52a62",
+    "confidence_score": 0.5,
+    "envelope_hash": "35e200bb8c8b105cc1640ecb3bb4163c5b7768ba4ef1d9229cff9dc1da12d84a",
+    "lineage_hops": [
+      "d5",
+      "s6"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "s6",
+    "parents": [
+      "b32e4bed71d7e600efb2a9fbace6dc16d2f5bd4cb7146804c48afee6f25712a6"
+    ],
+    "payload": {
+      "answer": "x^2 - y",
+      "metric": {
+        "error": null,
+        "latency_ms": 794.471,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "S:careful",
+        "rss_kib": 647000,
+        "tokens_in": 90,
+        "tokens_out": 18,
+        "ttft_ms": 479.42
+      }
+    },
+    "payload_hash": "e11519d3c0ff75f6fd772c70d59c349196d94ccdad166066c88d3db06ae0cf85",
+    "profile": "careful",
+    "role": "S",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-12"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "b351b0a5-a4da-5de8-8020-1341fa026848",
+    "confidence_score": 0.0,
+    "envelope_hash": "179a0c1af295e62d1dcedf95f142422ddb3f20ada239fdd4f82cb0a2fc2aff20",
+    "lineage_hops": [
+      "d5",
+      "s6",
+      "f1"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "f1",
+    "parents": [
+      "35e200bb8c8b105cc1640ecb3bb4163c5b7768ba4ef1d9229cff9dc1da12d84a",
+      "b32e4bed71d7e600efb2a9fbace6dc16d2f5bd4cb7146804c48afee6f25712a6"
+    ],
+    "payload": {
+      "accepted": false,
+      "answer_ref": "35e200bb8c8b105cc1640ecb3bb4163c5b7768ba4ef1d9229cff9dc1da12d84a",
+      "check": false,
+      "metric": {
+        "error": null,
+        "latency_ms": 570.571,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "F:source-audit",
+        "rss_kib": 647000,
+        "tokens_in": 99,
+        "tokens_out": 7,
+        "ttft_ms": 430.745
+      },
+      "verdict": "pass"
+    },
+    "payload_hash": "bd78c8509904e6a5ff673d0dda8cc3a72c35e8eb9d18cc55e9d97819698f1a5e",
+    "profile": "source-audit",
+    "role": "F",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-12"
+  },
+  {
+    "attempt": 1,
+    "claim_id": "694e33c0-9e35-56d3-9d3a-b8e5131a214a",
+    "confidence_score": 0.5,
+    "envelope_hash": "e7ed5e5a76fee05aebdce9502ffd039ad4c5f81a119514f0fbc486ac69362445",
+    "lineage_hops": [
+      "d5"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "d5",
+    "parents": [],
+    "payload": {
+      "focus": "arithmetic expression",
+      "metric": {
+        "error": null,
+        "latency_ms": 210.132,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "D:alternate",
+        "rss_kib": 647000,
+        "tokens_in": 77,
+        "tokens_out": 8,
+        "ttft_ms": 31.445
+      },
+      "valid": true
+    },
+    "payload_hash": "62f9d35320c06c203a402dd53f1a3e4dd8bf336c3e86e84bf8cd309044ec2d3e",
+    "profile": "alternate",
+    "role": "D",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-12"
+  },
+  {
+    "attempt": 1,
+    "claim_id": "957de2ca-1754-516c-b6fd-cb1aa8ef5803",
+    "confidence_score": 0.5,
+    "envelope_hash": "616f3b243f60adb30e41c796ca7591d86cb5a1b6d3d683d704a5f80224cf0d18",
+    "lineage_hops": [
+      "d5",
+      "s6"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "s6",
+    "parents": [
+      "e7ed5e5a76fee05aebdce9502ffd039ad4c5f81a119514f0fbc486ac69362445"
+    ],
+    "payload": {
+      "answer": "x^2 - y",
+      "metric": {
+        "error": null,
+        "latency_ms": 498.042,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "S:careful",
+        "rss_kib": 647000,
+        "tokens_in": 90,
+        "tokens_out": 18,
+        "ttft_ms": 117.125
+      }
+    },
+    "payload_hash": "70eda21828082ef2fa4293316296f03b67ce76bd834cb4975989d83b789c3cec",
+    "profile": "careful",
+    "role": "S",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-12"
+  },
+  {
+    "attempt": 1,
+    "claim_id": "2a8ce862-7af9-561c-90aa-5becdf957c9a",
+    "confidence_score": 0.0,
+    "envelope_hash": "94824b0989501a305239456706b48440b057fd7060fb4c9f5653e29c31c99850",
+    "lineage_hops": [
+      "d5",
+      "s6",
+      "f2"
+    ],
+    "model_revision": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF@ebb2015119c907b064c512bf053e945850b5875f",
+    "node_id": "f2",
+    "parents": [
+      "616f3b243f60adb30e41c796ca7591d86cb5a1b6d3d683d704a5f80224cf0d18",
+      "e7ed5e5a76fee05aebdce9502ffd039ad4c5f81a119514f0fbc486ac69362445"
+    ],
+    "payload": {
+      "accepted": false,
+      "answer_ref": "616f3b243f60adb30e41c796ca7591d86cb5a1b6d3d683d704a5f80224cf0d18",
+      "check": false,
+      "metric": {
+        "error": null,
+        "latency_ms": 557.66,
+        "load_ms": 624.772,
+        "model": "coder",
+        "role": "F:contract-audit",
+        "rss_kib": 647996,
+        "tokens_in": 99,
+        "tokens_out": 7,
+        "ttft_ms": 404.59
+      },
+      "verdict": "pass"
+    },
+    "payload_hash": "ae4bfac1cadd906b53c793a505d04716bb0b6f212d9b35e29df9d0ce0f34e803",
+    "profile": "contract-audit",
+    "role": "F",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-12"
+  },
+  {
+    "attempt": 2,
+    "claim_id": "8ac4edfb-fa29-5657-960f-61b8570cfee3",
+    "confidence_score": 0.5,
+    "envelope_hash": "15d5113509885257a51db317261b626b13733c545183fa1392c107964759cdae",
+    "lineage_hops": [
+      "d5"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "d5",
+    "parents": [],
+    "payload": {
+      "focus": "arithmetic expression",
+      "metric": {
+        "error": null,
+        "latency_ms": 224.213,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "D:alternate",
+        "rss_kib": 647000,
+        "tokens_in": 77,
+        "tokens_out": 8,
+        "ttft_ms": 24.043
+      },
+      "valid": true
+    },
+    "payload_hash": "db5c9774bbb967a45a01c31f032b7c6d3422c1bab24fd07a81a5ad9c98368677",
+    "profile": "alternate",
+    "role": "D",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-12"
+  },
+  {
+    "attempt": 2,
+    "claim_id": "c1370524-c986-5944-ac82-21ce7f1040ce",
+    "confidence_score": 0.5,
+    "envelope_hash": "d9e7d02ef005d33b66b35ed1c44c52107b20e00d0c4ebd0b8fc3f233da960776",
+    "lineage_hops": [
+      "d5",
+      "s6"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "s6",
+    "parents": [
+      "15d5113509885257a51db317261b626b13733c545183fa1392c107964759cdae"
+    ],
+    "payload": {
+      "answer": "x^2 - y",
+      "metric": {
+        "error": null,
+        "latency_ms": 527.13,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "S:careful",
+        "rss_kib": 647004,
+        "tokens_in": 90,
+        "tokens_out": 18,
+        "ttft_ms": 117.686
+      }
+    },
+    "payload_hash": "9e1d7fa48a1b9f238af385d1efd04ddbf514c37b442a592e5df0baa04a554e83",
+    "profile": "careful",
+    "role": "S",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-12"
+  },
+  {
+    "attempt": 2,
+    "claim_id": "40d00ba9-ff57-5e35-a4e4-d0447618e708",
+    "confidence_score": 0.0,
+    "envelope_hash": "30010925dd0548ec7109fc36cd7ea64607bc4ac1d939892de1879879516ce829",
+    "lineage_hops": [
+      "d5",
+      "s6",
+      "f3"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "f3",
+    "parents": [
+      "15d5113509885257a51db317261b626b13733c545183fa1392c107964759cdae",
+      "d9e7d02ef005d33b66b35ed1c44c52107b20e00d0c4ebd0b8fc3f233da960776"
+    ],
+    "payload": {
+      "accepted": false,
+      "answer_ref": "d9e7d02ef005d33b66b35ed1c44c52107b20e00d0c4ebd0b8fc3f233da960776",
+      "check": false,
+      "metric": {
+        "error": null,
+        "latency_ms": 660.292,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "F:counterexample",
+        "rss_kib": 647008,
+        "tokens_in": 98,
+        "tokens_out": 7,
+        "ttft_ms": 487.033
+      },
+      "verdict": "pass"
+    },
+    "payload_hash": "50d350ec435f90a5fb89933eedd5d6d8211f57d5972077b305089e2f71e96f80",
+    "profile": "counterexample",
+    "role": "F",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-12"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "d7cda396-fa0d-5502-bd5f-21d2063ebcf4",
+    "confidence_score": 0.5,
+    "envelope_hash": "0f1e25461cb757c3680870c124208529fb24820cb953e154adfcd4745a660f43",
+    "lineage_hops": [
+      "d0"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "d0",
+    "parents": [],
+    "payload": {
+      "focus": "multiply",
+      "metric": {
+        "error": null,
+        "latency_ms": 332.967,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "D:quantities",
+        "rss_kib": 647084,
+        "tokens_in": 69,
+        "tokens_out": 6,
+        "ttft_ms": 198.983
+      },
+      "valid": true
+    },
+    "payload_hash": "f370651f464cb94864ea0a7a035c7b87fb8a4181a0756b83d30d495eac9c600a",
+    "profile": "quantities",
+    "role": "D",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-13"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "248d7672-23bd-5170-be49-9ade1c101ef8",
+    "confidence_score": 0.5,
+    "envelope_hash": "ba8ae859a11a1b3dee73b036d35b0bb3380e87e4d6695d9658e41c1986717e63",
+    "lineage_hops": [
+      "d0",
+      "s1"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "s1",
+    "parents": [
+      "0f1e25461cb757c3680870c124208529fb24820cb953e154adfcd4745a660f43"
+    ],
+    "payload": {
+      "answer": null,
+      "metric": {
+        "error": "JSONDecodeError",
+        "latency_ms": 1579.86,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "S:extract",
+        "rss_kib": 655120,
+        "tokens_in": 77,
+        "tokens_out": 44,
+        "ttft_ms": 310.517
+      }
+    },
+    "payload_hash": "ec581ce4c31380d013ae6229604825951c2f57d6e4ea910c700b72f821958c29",
+    "profile": "extract",
+    "role": "S",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-13"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "2a0ef01c-8f36-5c41-9b38-8bb5a68e54f7",
+    "confidence_score": 0.0,
+    "envelope_hash": "01a02e61dc59bdefe4ccd305606501ed615e0bbe2d4acd575c4fb75085f33488",
+    "lineage_hops": [
+      "d0",
+      "s1",
+      "f2"
+    ],
+    "model_revision": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF@ebb2015119c907b064c512bf053e945850b5875f",
+    "node_id": "f2",
+    "parents": [
+      "0f1e25461cb757c3680870c124208529fb24820cb953e154adfcd4745a660f43",
+      "ba8ae859a11a1b3dee73b036d35b0bb3380e87e4d6695d9658e41c1986717e63"
+    ],
+    "payload": {
+      "accepted": false,
+      "answer_ref": "ba8ae859a11a1b3dee73b036d35b0bb3380e87e4d6695d9658e41c1986717e63",
+      "check": false,
+      "metric": {
+        "error": null,
+        "latency_ms": 469.52,
+        "load_ms": 624.772,
+        "model": "coder",
+        "role": "F:contract-audit",
+        "rss_kib": 648012,
+        "tokens_in": 85,
+        "tokens_out": 7,
+        "ttft_ms": 353.176
+      },
+      "verdict": "pass"
+    },
+    "payload_hash": "b06cb3bcd5da41af16cce125a5b785ecfacf63147a3dd08693d584286a51c734",
+    "profile": "contract-audit",
+    "role": "F",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-13"
+  },
+  {
+    "attempt": 1,
+    "claim_id": "46f6d15c-9a10-5f0d-a46f-cfac7beafea4",
+    "confidence_score": 0.5,
+    "envelope_hash": "37d779c985fdc63c221a4030742ed5188d52543def111c0df06274e8eaa400b0",
+    "lineage_hops": [
+      "d0"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "d0",
+    "parents": [],
+    "payload": {
+      "focus": "multiply",
+      "metric": {
+        "error": null,
+        "latency_ms": 184.342,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "D:quantities",
+        "rss_kib": 655124,
+        "tokens_in": 69,
+        "tokens_out": 6,
+        "ttft_ms": 24.912
+      },
+      "valid": true
+    },
+    "payload_hash": "7978e9f7d06b720c52412b6ea7d188695d15333571e81b8a900b9d27236ab34e",
+    "profile": "quantities",
+    "role": "D",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-13"
+  },
+  {
+    "attempt": 1,
+    "claim_id": "fa357d7e-1a30-5082-8678-238e88bdc40f",
+    "confidence_score": 0.5,
+    "envelope_hash": "5ae9ef59c80f024541b257f48415719a22c892f6fbcce64159e799f01393c8c7",
+    "lineage_hops": [
+      "d0",
+      "s4"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "s4",
+    "parents": [
+      "37d779c985fdc63c221a4030742ed5188d52543def111c0df06274e8eaa400b0"
+    ],
+    "payload": {
+      "answer": 289,
+      "metric": {
+        "error": null,
+        "latency_ms": 754.41,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "S:direct",
+        "rss_kib": 655124,
+        "tokens_in": 77,
+        "tokens_out": 16,
+        "ttft_ms": 433.197
+      }
+    },
+    "payload_hash": "522e5bbf495bce4d6780445d239a848e48b271d8a42d3287b272d5a2fd51c1fc",
+    "profile": "direct",
+    "role": "S",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-13"
+  },
+  {
+    "attempt": 1,
+    "claim_id": "dc9d9536-47d7-5d5f-94dc-319be67e8996",
+    "confidence_score": 1.0,
+    "envelope_hash": "c49bac3b821b7863c4874a222b337c7f499275fa87e3cbb4d82a458b0c4c2c0c",
+    "lineage_hops": [
+      "d0",
+      "s4",
+      "f0"
+    ],
+    "model_revision": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF@ebb2015119c907b064c512bf053e945850b5875f",
+    "node_id": "f0",
+    "parents": [
+      "37d779c985fdc63c221a4030742ed5188d52543def111c0df06274e8eaa400b0",
+      "5ae9ef59c80f024541b257f48415719a22c892f6fbcce64159e799f01393c8c7"
+    ],
+    "payload": {
+      "accepted": true,
+      "answer_ref": "5ae9ef59c80f024541b257f48415719a22c892f6fbcce64159e799f01393c8c7",
+      "check": true,
+      "metric": {
+        "error": null,
+        "latency_ms": 538.342,
+        "load_ms": 624.772,
+        "model": "coder",
+        "role": "F:arithmetic-audit",
+        "rss_kib": 648012,
+        "tokens_in": 89,
+        "tokens_out": 7,
+        "ttft_ms": 391.458
+      },
+      "verdict": "pass"
+    },
+    "payload_hash": "374da3d6bc1e934695a254882bc6e68114fe9c98e343fc5dc07daa150e9cf676",
+    "profile": "arithmetic-audit",
+    "role": "F",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": true,
+    "task_id": "hold-13"
+  },
+  {
+    "attempt": 1,
+    "claim_id": "5cc0b555-43dd-58dd-bf24-481bd1eb4b11",
+    "confidence_score": 1.0,
+    "envelope_hash": "1eaf052ad27c337e85beab93d91e44ec170e9404e6c1543a56a6524e2a38a547",
+    "lineage_hops": [
+      "d0",
+      "s4",
+      "f0",
+      "cortex"
+    ],
+    "model_revision": "ggml-org/Qwen3.5-4B-GGUF@8d43d974efc48399cb58957ad49c8b26bf5a109c",
+    "node_id": "cortex",
+    "parents": [
+      "c49bac3b821b7863c4874a222b337c7f499275fa87e3cbb4d82a458b0c4c2c0c"
+    ],
+    "payload": {
+      "answer": 289,
+      "claims": [
+        "c49bac3b821b7863c4874a222b337c7f499275fa87e3cbb4d82a458b0c4c2c0c"
+      ],
+      "metric": {
+        "error": null,
+        "latency_ms": 2669.494,
+        "load_ms": 3995.637,
+        "model": "cortex",
+        "role": "C:readout",
+        "rss_kib": 5832760,
+        "tokens_in": 85,
+        "tokens_out": 9,
+        "ttft_ms": 1897.355
+      }
+    },
+    "payload_hash": "883b0afdb9ead3ea559eb5c72d50d03b2324444fe3fcc41fcaa195af08c7f4f7",
+    "profile": "readout",
+    "role": "C",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": true,
+    "task_id": "hold-13"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "e8b6b4b8-d54b-5d71-8522-d58666cfa9e7",
+    "confidence_score": 0.5,
+    "envelope_hash": "be5ec5f7075b66ebd65b590441d4a4d68f6573e128be645854b645f9251f385b",
+    "lineage_hops": [
+      "d1"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "d1",
+    "parents": [],
+    "payload": {
+      "focus": "record",
+      "metric": {
+        "error": null,
+        "latency_ms": 581.393,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "D:source",
+        "rss_kib": 655124,
+        "tokens_in": 102,
+        "tokens_out": 6,
+        "ttft_ms": 438.742
+      },
+      "valid": true
+    },
+    "payload_hash": "5d9961abd556ddea37cb3d8d2c9a4695af0c57ddccce3695e23647327aa7c30a",
+    "profile": "source",
+    "role": "D",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-14"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "6e290be3-7693-5c7b-b0a3-2316df62ac41",
+    "confidence_score": 0.5,
+    "envelope_hash": "ded829e592b72144195adccf9327cad986a0f36faeeb804186923a4ae782f123",
+    "lineage_hops": [
+      "d1",
+      "s5"
+    ],
+    "model_revision": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF@ebb2015119c907b064c512bf053e945850b5875f",
+    "node_id": "s5",
+    "parents": [
+      "be5ec5f7075b66ebd65b590441d4a4d68f6573e128be645854b645f9251f385b"
+    ],
+    "payload": {
+      "answer": "Alder78",
+      "metric": {
+        "error": null,
+        "latency_ms": 1091.96,
+        "load_ms": 624.772,
+        "model": "coder",
+        "role": "S:alternative",
+        "rss_kib": 648012,
+        "tokens_in": 113,
+        "tokens_out": 17,
+        "ttft_ms": 791.7
+      }
+    },
+    "payload_hash": "9aa79e12832128f432bb5d0c713b2b83bdee3d575ed128ddc91141a8d6c9bdd6",
+    "profile": "alternative",
+    "role": "S",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-14"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "0167c882-c250-599a-a09b-2ab4ea55a2fe",
+    "confidence_score": 1.0,
+    "envelope_hash": "bd2cede1e0da4b8e237eb61896c116aea4c11e74487dd12c7918d94d5e76cd81",
+    "lineage_hops": [
+      "d1",
+      "s5",
+      "f0"
+    ],
+    "model_revision": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF@ebb2015119c907b064c512bf053e945850b5875f",
+    "node_id": "f0",
+    "parents": [
+      "be5ec5f7075b66ebd65b590441d4a4d68f6573e128be645854b645f9251f385b",
+      "ded829e592b72144195adccf9327cad986a0f36faeeb804186923a4ae782f123"
+    ],
+    "payload": {
+      "accepted": true,
+      "answer_ref": "ded829e592b72144195adccf9327cad986a0f36faeeb804186923a4ae782f123",
+      "check": true,
+      "metric": {
+        "error": null,
+        "latency_ms": 556.049,
+        "load_ms": 624.772,
+        "model": "coder",
+        "role": "F:arithmetic-audit",
+        "rss_kib": 648012,
+        "tokens_in": 124,
+        "tokens_out": 7,
+        "ttft_ms": 442.895
+      },
+      "verdict": "pass"
+    },
+    "payload_hash": "6135ca63e33f75f60e386669cefb78184cd693414d87d90b1b40d2d5532d7cf4",
+    "profile": "arithmetic-audit",
+    "role": "F",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": true,
+    "task_id": "hold-14"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "6a28a691-be9b-5882-8553-0657240ab6dc",
+    "confidence_score": 1.0,
+    "envelope_hash": "3fdef8ea939c0055164d3ed72832c1635204c3ad704cbbc47e4f6bd9b33a25fb",
+    "lineage_hops": [
+      "d1",
+      "s5",
+      "f0",
+      "cortex"
+    ],
+    "model_revision": "ggml-org/Qwen3.5-4B-GGUF@8d43d974efc48399cb58957ad49c8b26bf5a109c",
+    "node_id": "cortex",
+    "parents": [
+      "bd2cede1e0da4b8e237eb61896c116aea4c11e74487dd12c7918d94d5e76cd81"
+    ],
+    "payload": {
+      "answer": "Alder78",
+      "claims": [
+        "bd2cede1e0da4b8e237eb61896c116aea4c11e74487dd12c7918d94d5e76cd81"
+      ],
+      "metric": {
+        "error": null,
+        "latency_ms": 3556.571,
+        "load_ms": 3995.637,
+        "model": "cortex",
+        "role": "C:readout",
+        "rss_kib": 5831652,
+        "tokens_in": 120,
+        "tokens_out": 10,
+        "ttft_ms": 2701.484
+      }
+    },
+    "payload_hash": "a35080276875f361ed559c5803f7a81d71709fe01a605a66ecd74cde4c6cb87c",
+    "profile": "readout",
+    "role": "C",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": true,
+    "task_id": "hold-14"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "19a02902-0931-5a78-9612-53e12da1c66e",
+    "confidence_score": 0.5,
+    "envelope_hash": "6df815d9f551d4715c9da0efaf6a35b3798e1ae4e1c5bc10a675636baf9a4e26",
+    "lineage_hops": [
+      "d2"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "d2",
+    "parents": [],
+    "payload": {
+      "focus": "transform data",
+      "metric": {
+        "error": null,
+        "latency_ms": 674.44,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "D:schema",
+        "rss_kib": 655144,
+        "tokens_in": 112,
+        "tokens_out": 7,
+        "ttft_ms": 530.543
+      },
+      "valid": true
+    },
+    "payload_hash": "2357bc77e83dd3f054873eae4ce35b8528483f656d17876e23e92e9caa2ae16b",
+    "profile": "schema",
+    "role": "D",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-15"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "4a630660-8ab7-5a48-8ba5-c5f28347a9ba",
+    "confidence_score": 0.5,
+    "envelope_hash": "fdeb993c630103c98fb580596b8f08dfe5d98e548e3008aa17b1e82b30afce25",
+    "lineage_hops": [
+      "d2",
+      "s6"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "s6",
+    "parents": [
+      "6df815d9f551d4715c9da0efaf6a35b3798e1ae4e1c5bc10a675636baf9a4e26"
+    ],
+    "payload": {
+      "answer": null,
+      "metric": {
+        "error": null,
+        "latency_ms": 770.941,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "S:careful",
+        "rss_kib": 655148,
+        "tokens_in": 125,
+        "tokens_out": 16,
+        "ttft_ms": 478.298
+      }
+    },
+    "payload_hash": "39e29d2b5e7d939042f700150ca94b37c00b8c7b71a569711d291976e8cd8939",
+    "profile": "careful",
+    "role": "S",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-15"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "8a15241a-9eb3-5f1a-9cb0-80576ce5d242",
+    "confidence_score": 0.0,
+    "envelope_hash": "3f78c04b9fefa1d2dbcc840871424d32b3c9c31452f137a348d3bbfca3da976e",
+    "lineage_hops": [
+      "d2",
+      "s6",
+      "f2"
+    ],
+    "model_revision": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF@ebb2015119c907b064c512bf053e945850b5875f",
+    "node_id": "f2",
+    "parents": [
+      "6df815d9f551d4715c9da0efaf6a35b3798e1ae4e1c5bc10a675636baf9a4e26",
+      "fdeb993c630103c98fb580596b8f08dfe5d98e548e3008aa17b1e82b30afce25"
+    ],
+    "payload": {
+      "accepted": false,
+      "answer_ref": "fdeb993c630103c98fb580596b8f08dfe5d98e548e3008aa17b1e82b30afce25",
+      "check": false,
+      "metric": {
+        "error": null,
+        "latency_ms": 585.162,
+        "load_ms": 624.772,
+        "model": "coder",
+        "role": "F:contract-audit",
+        "rss_kib": 651188,
+        "tokens_in": 129,
+        "tokens_out": 7,
+        "ttft_ms": 476.454
+      },
+      "verdict": "pass"
+    },
+    "payload_hash": "8c3e9f4791745edb109261bb054e05d9e7b4a594ebb0bf46f0ea8f9b7684ab88",
+    "profile": "contract-audit",
+    "role": "F",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-15"
+  },
+  {
+    "attempt": 1,
+    "claim_id": "0be4acba-fa20-5bff-b645-0333f492e64f",
+    "confidence_score": 0.5,
+    "envelope_hash": "916f961d9333252f434b60f44e48d353782cfc847f729e817b1b38a35bedf74a",
+    "lineage_hops": [
+      "d2"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "d2",
+    "parents": [],
+    "payload": {
+      "focus": "transform data",
+      "metric": {
+        "error": null,
+        "latency_ms": 139.063,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "D:schema",
+        "rss_kib": 655152,
+        "tokens_in": 112,
+        "tokens_out": 7,
+        "ttft_ms": 23.521
+      },
+      "valid": true
+    },
+    "payload_hash": "38648f64449f07ecab2c5f409cf6ae15065212f05f126dfe4bd30da558d251e5",
+    "profile": "schema",
+    "role": "D",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-15"
+  },
+  {
+    "attempt": 1,
+    "claim_id": "e8fb4419-61a4-56d3-abf0-681c81891bdf",
+    "confidence_score": 0.5,
+    "envelope_hash": "e2df0e4d10417891073ed86727f69666c4893e9f14f9b1286824e93f2ddea92e",
+    "lineage_hops": [
+      "d2",
+      "s6"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "s6",
+    "parents": [
+      "916f961d9333252f434b60f44e48d353782cfc847f729e817b1b38a35bedf74a"
+    ],
+    "payload": {
+      "answer": null,
+      "metric": {
+        "error": null,
+        "latency_ms": 376.107,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "S:careful",
+        "rss_kib": 655152,
+        "tokens_in": 125,
+        "tokens_out": 16,
+        "ttft_ms": 21.373
+      }
+    },
+    "payload_hash": "4bc71c0a0e41c2238262e4e7231cb09f9852a4d9a7ac29a3bf47e3b056f798cb",
+    "profile": "careful",
+    "role": "S",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-15"
+  },
+  {
+    "attempt": 1,
+    "claim_id": "2c881943-ec09-5ac4-861e-e2196f08d5db",
+    "confidence_score": 0.0,
+    "envelope_hash": "f5ab1da360bc64db20f636d9bf4751e60658b69bb0cbfbd3f2f9f8764fb76dc8",
+    "lineage_hops": [
+      "d2",
+      "s6",
+      "f3"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "f3",
+    "parents": [
+      "916f961d9333252f434b60f44e48d353782cfc847f729e817b1b38a35bedf74a",
+      "e2df0e4d10417891073ed86727f69666c4893e9f14f9b1286824e93f2ddea92e"
+    ],
+    "payload": {
+      "accepted": false,
+      "answer_ref": "e2df0e4d10417891073ed86727f69666c4893e9f14f9b1286824e93f2ddea92e",
+      "check": false,
+      "metric": {
+        "error": null,
+        "latency_ms": 581.961,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "F:counterexample",
+        "rss_kib": 655156,
+        "tokens_in": 128,
+        "tokens_out": 7,
+        "ttft_ms": 464.81
+      },
+      "verdict": "pass"
+    },
+    "payload_hash": "24e5f8be45df80b9ed9941a85ad806156fde4870c83b8ae747539381351946e8",
+    "profile": "counterexample",
+    "role": "F",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-15"
+  },
+  {
+    "attempt": 2,
+    "claim_id": "fab77e57-b289-5d5d-88d3-5d2c0230ff07",
+    "confidence_score": 0.5,
+    "envelope_hash": "4e961f5ddbebc159956ffc7ed8c26727d857c9a7c121d259367ce60b4c1bf39b",
+    "lineage_hops": [
+      "d2"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "d2",
+    "parents": [],
+    "payload": {
+      "focus": "transform data",
+      "metric": {
+        "error": null,
+        "latency_ms": 176.838,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "D:schema",
+        "rss_kib": 655156,
+        "tokens_in": 112,
+        "tokens_out": 7,
+        "ttft_ms": 22.425
+      },
+      "valid": true
+    },
+    "payload_hash": "0eaaccba7f20b28bd4804fc83b9597fd2108bd3eab7c200906c6e09ef9715f10",
+    "profile": "schema",
+    "role": "D",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-15"
+  },
+  {
+    "attempt": 2,
+    "claim_id": "3226ef3f-2831-5720-9def-962ac02c960e",
+    "confidence_score": 0.5,
+    "envelope_hash": "2d8b6782cc406abd385fda359808a9a1d9ba785bd86e3a08c59a7bc83731955d",
+    "lineage_hops": [
+      "d2",
+      "s2"
+    ],
+    "model_revision": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF@ebb2015119c907b064c512bf053e945850b5875f",
+    "node_id": "s2",
+    "parents": [
+      "4e961f5ddbebc159956ffc7ed8c26727d857c9a7c121d259367ce60b4c1bf39b"
+    ],
+    "payload": {
+      "answer": {
+        "count": 7,
+        "item": "Juniper98"
+      },
+      "metric": {
+        "error": null,
+        "latency_ms": 994.067,
+        "load_ms": 624.772,
+        "model": "coder",
+        "role": "S:transform",
+        "rss_kib": 651192,
+        "tokens_in": 124,
+        "tokens_out": 31,
+        "ttft_ms": 464.288
+      }
+    },
+    "payload_hash": "6350e7aac34023af610258d12ff95dcd8ea35aa8e72bcbf9e083fc11805da559",
+    "profile": "transform",
+    "role": "S",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-15"
+  },
+  {
+    "attempt": 2,
+    "claim_id": "832d14a4-da43-54be-96d8-c82f80314aad",
+    "confidence_score": 1.0,
+    "envelope_hash": "d54f88735753b9b9238dc31f0a4f49f026260007497b15f99995e13727d4088f",
+    "lineage_hops": [
+      "d2",
+      "s2",
+      "f1"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "f1",
+    "parents": [
+      "2d8b6782cc406abd385fda359808a9a1d9ba785bd86e3a08c59a7bc83731955d",
+      "4e961f5ddbebc159956ffc7ed8c26727d857c9a7c121d259367ce60b4c1bf39b"
+    ],
+    "payload": {
+      "accepted": true,
+      "answer_ref": "2d8b6782cc406abd385fda359808a9a1d9ba785bd86e3a08c59a7bc83731955d",
+      "check": true,
+      "metric": {
+        "error": null,
+        "latency_ms": 729.405,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "F:source-audit",
+        "rss_kib": 655156,
+        "tokens_in": 139,
+        "tokens_out": 7,
+        "ttft_ms": 581.908
+      },
+      "verdict": "pass"
+    },
+    "payload_hash": "2f41fd37002f47d59eab7b70fc107283233380bc873ce61f5117613e09ca806c",
+    "profile": "source-audit",
+    "role": "F",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": true,
+    "task_id": "hold-15"
+  },
+  {
+    "attempt": 2,
+    "claim_id": "3956845c-7de2-5e04-80c7-b681267f5ad6",
+    "confidence_score": 1.0,
+    "envelope_hash": "f607d792a6933acad6d30e008c6903d2401322f1643c1ab4a2aa4b457ce35bd8",
+    "lineage_hops": [
+      "d2",
+      "s2",
+      "f1",
+      "cortex"
+    ],
+    "model_revision": "ggml-org/Qwen3.5-4B-GGUF@8d43d974efc48399cb58957ad49c8b26bf5a109c",
+    "node_id": "cortex",
+    "parents": [
+      "d54f88735753b9b9238dc31f0a4f49f026260007497b15f99995e13727d4088f"
+    ],
+    "payload": {
+      "answer": {
+        "count": 7,
+        "item": "Juniper98"
+      },
+      "claims": [
+        "d54f88735753b9b9238dc31f0a4f49f026260007497b15f99995e13727d4088f"
+      ],
+      "metric": {
+        "error": null,
+        "latency_ms": 1932.121,
+        "load_ms": 3995.637,
+        "model": "cortex",
+        "role": "C:readout",
+        "rss_kib": 5831148,
+        "tokens_in": 137,
+        "tokens_out": 19,
+        "ttft_ms": 272.207
+      }
+    },
+    "payload_hash": "b6d430592121d99a4099247d39ec9e007882875119471bf3553330ec75742391",
+    "profile": "readout",
+    "role": "C",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": true,
+    "task_id": "hold-15"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "5b9eefc5-a2a6-5a14-8e42-9040d6cc21d4",
+    "confidence_score": 0.5,
+    "envelope_hash": "1c7c646f7759cfb555bdfd0e63785e61778d131de933f25d6ecfebbab6e36bf9",
+    "lineage_hops": [
+      "d3"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "d3",
+    "parents": [],
+    "payload": {
+      "focus": "twice x plus y",
+      "metric": {
+        "error": null,
+        "latency_ms": 354.268,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "D:constraints",
+        "rss_kib": 655156,
+        "tokens_in": 75,
+        "tokens_out": 10,
+        "ttft_ms": 165.052
+      },
+      "valid": true
+    },
+    "payload_hash": "b69ed3541628a763e89ffe455a552d30e947b65256a5a0a5a1c4491662d7850f",
+    "profile": "constraints",
+    "role": "D",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-16"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "d7ec3cdb-bc62-557e-bdc9-bf18da02a101",
+    "confidence_score": 0.5,
+    "envelope_hash": "dd763202795c47e4d929f9ca91b88766c2277ead2dc56554790fd30ee47bfe50",
+    "lineage_hops": [
+      "d3",
+      "s7"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "s7",
+    "parents": [
+      "1c7c646f7759cfb555bdfd0e63785e61778d131de933f25d6ecfebbab6e36bf9"
+    ],
+    "payload": {
+      "answer": "2x + y",
+      "metric": {
+        "error": null,
+        "latency_ms": 676.456,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "S:independent",
+        "rss_kib": 655156,
+        "tokens_in": 90,
+        "tokens_out": 17,
+        "ttft_ms": 386.18
+      }
+    },
+    "payload_hash": "b2f62b8dc8268d781614f83e03d8febaba00af911f6c9cc5039735f8eae42ebd",
+    "profile": "independent",
+    "role": "S",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-16"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "03833acd-6c18-5148-a6a1-f75952de58f2",
+    "confidence_score": 0.0,
+    "envelope_hash": "5c00a89a3796a4464086ec7b2254a1880e44b7262355c7d7904e1cac52f3928a",
+    "lineage_hops": [
+      "d3",
+      "s7",
+      "f3"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "f3",
+    "parents": [
+      "1c7c646f7759cfb555bdfd0e63785e61778d131de933f25d6ecfebbab6e36bf9",
+      "dd763202795c47e4d929f9ca91b88766c2277ead2dc56554790fd30ee47bfe50"
+    ],
+    "payload": {
+      "accepted": false,
+      "answer_ref": "dd763202795c47e4d929f9ca91b88766c2277ead2dc56554790fd30ee47bfe50",
+      "check": false,
+      "metric": {
+        "error": null,
+        "latency_ms": 441.739,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "F:counterexample",
+        "rss_kib": 655160,
+        "tokens_in": 95,
+        "tokens_out": 7,
+        "ttft_ms": 282.591
+      },
+      "verdict": "pass"
+    },
+    "payload_hash": "b3e90865c64488aaf2d7c50ebfb1e1e933623edb39dc75c13bcf339f2f8bd36f",
+    "profile": "counterexample",
+    "role": "F",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-16"
+  },
+  {
+    "attempt": 1,
+    "claim_id": "c4dbb907-413f-55f6-8ba7-65fa78cc36d7",
+    "confidence_score": 0.5,
+    "envelope_hash": "c0b2a11f06b581c31e21cffb429fb73500aadc0d7eb8d6ab604d335a107993a4",
+    "lineage_hops": [
+      "d3"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "d3",
+    "parents": [],
+    "payload": {
+      "focus": "twice x plus y",
+      "metric": {
+        "error": null,
+        "latency_ms": 204.704,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "D:constraints",
+        "rss_kib": 655160,
+        "tokens_in": 75,
+        "tokens_out": 10,
+        "ttft_ms": 22.083
+      },
+      "valid": true
+    },
+    "payload_hash": "6c09ecbd0bd13ea296acb45da37c2c59ba8f237dfb1f7ee90e5a04fe32b56e8d",
+    "profile": "constraints",
+    "role": "D",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-16"
+  },
+  {
+    "attempt": 1,
+    "claim_id": "2a2d2259-6229-57e7-827c-a83dafe32cef",
+    "confidence_score": 0.5,
+    "envelope_hash": "e5f8fadeb7616e4683c98f602f63fe2c902b8b1e09724738692bd846fdd6eaaf",
+    "lineage_hops": [
+      "d3",
+      "s3"
+    ],
+    "model_revision": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF@ebb2015119c907b064c512bf053e945850b5875f",
+    "node_id": "s3",
+    "parents": [
+      "c0b2a11f06b581c31e21cffb429fb73500aadc0d7eb8d6ab604d335a107993a4"
+    ],
+    "payload": {
+      "answer": "2x + y",
+      "metric": {
+        "error": null,
+        "latency_ms": 616.103,
+        "load_ms": 624.772,
+        "model": "coder",
+        "role": "S:expression",
+        "rss_kib": 651196,
+        "tokens_in": 89,
+        "tokens_out": 17,
+        "ttft_ms": 376.617
+      }
+    },
+    "payload_hash": "73bc9643304f8b88f0f69c5958d71ab7bc0cb0d748dade5e99386e12b60f6ce7",
+    "profile": "expression",
+    "role": "S",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-16"
+  },
+  {
+    "attempt": 1,
+    "claim_id": "b68fe6e2-7417-5279-97ff-fa2047aeda7d",
+    "confidence_score": 0.0,
+    "envelope_hash": "e1907fada8a6d39d0d4adfbba2209b206abbc138b2233e2322593999cdd47eee",
+    "lineage_hops": [
+      "d3",
+      "s3",
+      "f0"
+    ],
+    "model_revision": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF@ebb2015119c907b064c512bf053e945850b5875f",
+    "node_id": "f0",
+    "parents": [
+      "c0b2a11f06b581c31e21cffb429fb73500aadc0d7eb8d6ab604d335a107993a4",
+      "e5f8fadeb7616e4683c98f602f63fe2c902b8b1e09724738692bd846fdd6eaaf"
+    ],
+    "payload": {
+      "accepted": false,
+      "answer_ref": "e5f8fadeb7616e4683c98f602f63fe2c902b8b1e09724738692bd846fdd6eaaf",
+      "check": false,
+      "metric": {
+        "error": null,
+        "latency_ms": 514.12,
+        "load_ms": 624.772,
+        "model": "coder",
+        "role": "F:arithmetic-audit",
+        "rss_kib": 651196,
+        "tokens_in": 97,
+        "tokens_out": 7,
+        "ttft_ms": 359.538
+      },
+      "verdict": "pass"
+    },
+    "payload_hash": "3ebdc2e0711bb997972a8a4596924af1b207dcf1fdaf9d7b28084ddaf043749b",
+    "profile": "arithmetic-audit",
+    "role": "F",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-16"
+  },
+  {
+    "attempt": 2,
+    "claim_id": "937e6da8-eed0-523c-9a34-6832d9e0d0b9",
+    "confidence_score": 0.5,
+    "envelope_hash": "97797574eec50b84eb4b8c01df7c5cce20197edbe631656ac297a7a46cb31e34",
+    "lineage_hops": [
+      "d3"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "d3",
+    "parents": [],
+    "payload": {
+      "focus": "twice x plus y",
+      "metric": {
+        "error": null,
+        "latency_ms": 303.669,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "D:constraints",
+        "rss_kib": 655160,
+        "tokens_in": 75,
+        "tokens_out": 10,
+        "ttft_ms": 48.244
+      },
+      "valid": true
+    },
+    "payload_hash": "fa9c1700bcc49332911dea9b6e7f5481c2ad1d0a79cef23060456dfbe0a0314b",
+    "profile": "constraints",
+    "role": "D",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-16"
+  },
+  {
+    "attempt": 2,
+    "claim_id": "57f8cfbb-bcb5-5792-bc21-6e2aaa7820e9",
+    "confidence_score": 0.5,
+    "envelope_hash": "b6faee384bc3854e57cc9d7a1e5a757abe11d577b940da5ff074d9d1d58926f3",
+    "lineage_hops": [
+      "d3",
+      "s3"
+    ],
+    "model_revision": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF@ebb2015119c907b064c512bf053e945850b5875f",
+    "node_id": "s3",
+    "parents": [
+      "97797574eec50b84eb4b8c01df7c5cce20197edbe631656ac297a7a46cb31e34"
+    ],
+    "payload": {
+      "answer": "2x + y",
+      "metric": {
+        "error": null,
+        "latency_ms": 430.136,
+        "load_ms": 624.772,
+        "model": "coder",
+        "role": "S:expression",
+        "rss_kib": 651200,
+        "tokens_in": 89,
+        "tokens_out": 17,
+        "ttft_ms": 92.722
+      }
+    },
+    "payload_hash": "4f3fd78359d2077e828c2bc0240aaf33ddaf54ab5020ac512aba4947aaac7bb9",
+    "profile": "expression",
+    "role": "S",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-16"
+  },
+  {
+    "attempt": 2,
+    "claim_id": "fbc8b74e-a707-58c5-8ed3-c1e01656fc6f",
+    "confidence_score": 0.0,
+    "envelope_hash": "780d4420bacb7a6d172236ecc1f6bd55085ed0a491286a195c3ee181a8004bce",
+    "lineage_hops": [
+      "d3",
+      "s3",
+      "f2"
+    ],
+    "model_revision": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF@ebb2015119c907b064c512bf053e945850b5875f",
+    "node_id": "f2",
+    "parents": [
+      "97797574eec50b84eb4b8c01df7c5cce20197edbe631656ac297a7a46cb31e34",
+      "b6faee384bc3854e57cc9d7a1e5a757abe11d577b940da5ff074d9d1d58926f3"
+    ],
+    "payload": {
+      "accepted": false,
+      "answer_ref": "b6faee384bc3854e57cc9d7a1e5a757abe11d577b940da5ff074d9d1d58926f3",
+      "check": false,
+      "metric": {
+        "error": null,
+        "latency_ms": 576.455,
+        "load_ms": 624.772,
+        "model": "coder",
+        "role": "F:contract-audit",
+        "rss_kib": 651204,
+        "tokens_in": 96,
+        "tokens_out": 7,
+        "ttft_ms": 422.175
+      },
+      "verdict": "pass"
+    },
+    "payload_hash": "7be0a75190400e867189c10e0275526a63994db0f2197ab4491e44cc3c5b7e3f",
+    "profile": "contract-audit",
+    "role": "F",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-16"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "067c3029-1c98-527c-8a66-7257a3d11f45",
+    "confidence_score": 0.5,
+    "envelope_hash": "638886d3abc22b5a4740d8e3d228ab82579f06a8d6975daf730c9103477a64f7",
+    "lineage_hops": [
+      "d4"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "d4",
+    "parents": [],
+    "payload": {
+      "focus": "subtask 1",
+      "metric": {
+        "error": null,
+        "latency_ms": 542.598,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "D:plan",
+        "rss_kib": 655168,
+        "tokens_in": 83,
+        "tokens_out": 9,
+        "ttft_ms": 317.747
+      },
+      "valid": true
+    },
+    "payload_hash": "9ead61910832585c2848094175b3ef96c455a772c05a6a8cdbd7ff0e08e41759",
+    "profile": "plan",
+    "role": "D",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-17"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "cca17354-1cd0-588a-acce-65c3b7a9cb69",
+    "confidence_score": 0.5,
+    "envelope_hash": "136430b9e0eee985d0352c25e32c0262eca38119478a24f5ad2893b146841a66",
+    "lineage_hops": [
+      "d4",
+      "s4"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "s4",
+    "parents": [
+      "638886d3abc22b5a4740d8e3d228ab82579f06a8d6975daf730c9103477a64f7"
+    ],
+    "payload": {
+      "answer": 55,
+      "metric": {
+        "error": null,
+        "latency_ms": 683.837,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "S:direct",
+        "rss_kib": 655168,
+        "tokens_in": 95,
+        "tokens_out": 15,
+        "ttft_ms": 379.569
+      }
+    },
+    "payload_hash": "ef41186af1f26f7c8f2b4ef76118cfcccc6041ad4f4d376abd8e35f87cf31f70",
+    "profile": "direct",
+    "role": "S",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-17"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "5721ef3a-6a73-59b8-a89a-d92a049071b0",
+    "confidence_score": 0.0,
+    "envelope_hash": "2d444b0cf09fdc79029a1502e6266b604845ec77b4e615d41fb894a17f68e086",
+    "lineage_hops": [
+      "d4",
+      "s4",
+      "f0"
+    ],
+    "model_revision": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF@ebb2015119c907b064c512bf053e945850b5875f",
+    "node_id": "f0",
+    "parents": [
+      "136430b9e0eee985d0352c25e32c0262eca38119478a24f5ad2893b146841a66",
+      "638886d3abc22b5a4740d8e3d228ab82579f06a8d6975daf730c9103477a64f7"
+    ],
+    "payload": {
+      "accepted": false,
+      "answer_ref": "136430b9e0eee985d0352c25e32c0262eca38119478a24f5ad2893b146841a66",
+      "check": false,
+      "metric": {
+        "error": null,
+        "latency_ms": 534.201,
+        "load_ms": 624.772,
+        "model": "coder",
+        "role": "F:arithmetic-audit",
+        "rss_kib": 651216,
+        "tokens_in": 103,
+        "tokens_out": 7,
+        "ttft_ms": 384.59
+      },
+      "verdict": "reject"
+    },
+    "payload_hash": "7ab84ffdd7c29f9df89c4d1553f6762e6df57dda09815e4b4daa26bc1fb5a381",
+    "profile": "arithmetic-audit",
+    "role": "F",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-17"
+  },
+  {
+    "attempt": 1,
+    "claim_id": "56427d2d-46e5-5118-86fe-01e8c333bccf",
+    "confidence_score": 0.5,
+    "envelope_hash": "b8d0f3a85d750cba0d58ae63ca51476c6e870eb27cc670cbf6be20eb7fce79b0",
+    "lineage_hops": [
+      "d4"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "d4",
+    "parents": [],
+    "payload": {
+      "focus": "subtask 1",
+      "metric": {
+        "error": null,
+        "latency_ms": 246.153,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "D:plan",
+        "rss_kib": 655168,
+        "tokens_in": 83,
+        "tokens_out": 9,
+        "ttft_ms": 26.379
+      },
+      "valid": true
+    },
+    "payload_hash": "d45a5628a3cdc6650230cb8e917482abbd08b51f19281a778634b5a1645ab53b",
+    "profile": "plan",
+    "role": "D",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-17"
+  },
+  {
+    "attempt": 1,
+    "claim_id": "f5b977b2-75d9-5f9a-8a1d-ec4fd5db9f64",
+    "confidence_score": 0.5,
+    "envelope_hash": "09fa7d2292667ef992645f23edf9b0f9028e201680ced8df4c5b116ac203604c",
+    "lineage_hops": [
+      "d4",
+      "s4"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "s4",
+    "parents": [
+      "b8d0f3a85d750cba0d58ae63ca51476c6e870eb27cc670cbf6be20eb7fce79b0"
+    ],
+    "payload": {
+      "answer": 55,
+      "metric": {
+        "error": null,
+        "latency_ms": 462.687,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "S:direct",
+        "rss_kib": 655168,
+        "tokens_in": 95,
+        "tokens_out": 15,
+        "ttft_ms": 147.764
+      }
+    },
+    "payload_hash": "862f39126821233a5813ba6bd6369dd7e2b6f2fff311a1634d02cef53106b5a6",
+    "profile": "direct",
+    "role": "S",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-17"
+  },
+  {
+    "attempt": 1,
+    "claim_id": "1b783350-a49b-50b6-a492-7658a52c6323",
+    "confidence_score": 0.0,
+    "envelope_hash": "f4a2b97ef83ae3ddff731a045e5e35080e54f9fe19bbf1e17caccf410e071253",
+    "lineage_hops": [
+      "d4",
+      "s4",
+      "f1"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "f1",
+    "parents": [
+      "09fa7d2292667ef992645f23edf9b0f9028e201680ced8df4c5b116ac203604c",
+      "b8d0f3a85d750cba0d58ae63ca51476c6e870eb27cc670cbf6be20eb7fce79b0"
+    ],
+    "payload": {
+      "accepted": false,
+      "answer_ref": "09fa7d2292667ef992645f23edf9b0f9028e201680ced8df4c5b116ac203604c",
+      "check": false,
+      "metric": {
+        "error": null,
+        "latency_ms": 608.992,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "F:source-audit",
+        "rss_kib": 655168,
+        "tokens_in": 102,
+        "tokens_out": 7,
+        "ttft_ms": 437.673
+      },
+      "verdict": "pass"
+    },
+    "payload_hash": "3445c6f505aeac5dbf59b1c653cf60c3216f472dcef4553b11c78dd8f8002c1b",
+    "profile": "source-audit",
+    "role": "F",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-17"
+  },
+  {
+    "attempt": 2,
+    "claim_id": "37c1b3dc-4aa4-58ba-afc7-6799e8396429",
+    "confidence_score": 0.5,
+    "envelope_hash": "98a772d691e088bf69c32fd413bda6ae0660d3e9dc59aef244cf9b2739a91833",
+    "lineage_hops": [
+      "d4"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "d4",
+    "parents": [],
+    "payload": {
+      "focus": "subtask 1",
+      "metric": {
+        "error": null,
+        "latency_ms": 263.421,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "D:plan",
+        "rss_kib": 655168,
+        "tokens_in": 83,
+        "tokens_out": 9,
+        "ttft_ms": 32.126
+      },
+      "valid": true
+    },
+    "payload_hash": "e325fc7f4167d57efa760ef0c220f3f4949bc900a9a7a8ce130a15431a758e17",
+    "profile": "plan",
+    "role": "D",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-17"
+  },
+  {
+    "attempt": 2,
+    "claim_id": "2441a966-4781-5238-a8c4-4b8ac146c0b5",
+    "confidence_score": 0.5,
+    "envelope_hash": "11ad2fd98a0edc671cf6a15396cd5b9f00a9af96fb6c209e72695ab7dc3528a2",
+    "lineage_hops": [
+      "d4",
+      "s4"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "s4",
+    "parents": [
+      "98a772d691e088bf69c32fd413bda6ae0660d3e9dc59aef244cf9b2739a91833"
+    ],
+    "payload": {
+      "answer": 55,
+      "metric": {
+        "error": null,
+        "latency_ms": 421.453,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "S:direct",
+        "rss_kib": 655168,
+        "tokens_in": 95,
+        "tokens_out": 15,
+        "ttft_ms": 102.577
+      }
+    },
+    "payload_hash": "8992b059ae8ade6b892c0846d5dc1d02aa425f9a6bbdea7d616a6cdb142132bc",
+    "profile": "direct",
+    "role": "S",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-17"
+  },
+  {
+    "attempt": 2,
+    "claim_id": "7ac32ba6-512a-5434-b1e8-bf460aa451a4",
+    "confidence_score": 0.0,
+    "envelope_hash": "aadab957fa25817310309594965ce68b47912b4ed5af937aed21e528827af944",
+    "lineage_hops": [
+      "d4",
+      "s4",
+      "f3"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "f3",
+    "parents": [
+      "11ad2fd98a0edc671cf6a15396cd5b9f00a9af96fb6c209e72695ab7dc3528a2",
+      "98a772d691e088bf69c32fd413bda6ae0660d3e9dc59aef244cf9b2739a91833"
+    ],
+    "payload": {
+      "accepted": false,
+      "answer_ref": "11ad2fd98a0edc671cf6a15396cd5b9f00a9af96fb6c209e72695ab7dc3528a2",
+      "check": false,
+      "metric": {
+        "error": null,
+        "latency_ms": 558.509,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "F:counterexample",
+        "rss_kib": 655168,
+        "tokens_in": 101,
+        "tokens_out": 7,
+        "ttft_ms": 383.372
+      },
+      "verdict": "pass"
+    },
+    "payload_hash": "7625942acdf459f7462d57285d9367e89427aa1264133bc9bae12ca942b79fda",
+    "profile": "counterexample",
+    "role": "F",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-17"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "e23aefa1-4c95-5ae2-820a-f2ad9192cad4",
+    "confidence_score": 0.5,
+    "envelope_hash": "82d61c3e35a9168418dd4c094f5a708ebb70a6c5fe29a02b7efeb399b8965b5c",
+    "lineage_hops": [
+      "d5"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "d5",
+    "parents": [],
+    "payload": {
+      "focus": "city",
+      "metric": {
+        "error": null,
+        "latency_ms": 630.546,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "D:alternate",
+        "rss_kib": 655172,
+        "tokens_in": 102,
+        "tokens_out": 6,
+        "ttft_ms": 485.758
+      },
+      "valid": true
+    },
+    "payload_hash": "4f0605a6260cbb75b5bd32754db38b50fd6495c6eb6d42c654bc85c1da6e9c95",
+    "profile": "alternate",
+    "role": "D",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-18"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "49eeb773-157b-5596-967e-51ed4e66b14d",
+    "confidence_score": 0.5,
+    "envelope_hash": "fc61e2982158458a0334f8909736e4a3841e9a17a052eee46894bed1e11acb30",
+    "lineage_hops": [
+      "d5",
+      "s5"
+    ],
+    "model_revision": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF@ebb2015119c907b064c512bf053e945850b5875f",
+    "node_id": "s5",
+    "parents": [
+      "82d61c3e35a9168418dd4c094f5a708ebb70a6c5fe29a02b7efeb399b8965b5c"
+    ],
+    "payload": {
+      "answer": "Lima",
+      "metric": {
+        "error": null,
+        "latency_ms": 783.506,
+        "load_ms": 624.772,
+        "model": "coder",
+        "role": "S:alternative",
+        "rss_kib": 651224,
+        "tokens_in": 113,
+        "tokens_out": 15,
+        "ttft_ms": 544.14
+      }
+    },
+    "payload_hash": "9212b68940bc0ce186604aeb47911b8763cb3d58b58f4e544bab84b4cd4f18f5",
+    "profile": "alternative",
+    "role": "S",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-18"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "2d04563f-1d4b-5c33-b12d-2e5c3f44cd35",
+    "confidence_score": 1.0,
+    "envelope_hash": "cf93714a3c7c45d75d0c23088495893d1721ad3dd667db4ea2bbee6519c88bc8",
+    "lineage_hops": [
+      "d5",
+      "s5",
+      "f1"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "f1",
+    "parents": [
+      "82d61c3e35a9168418dd4c094f5a708ebb70a6c5fe29a02b7efeb399b8965b5c",
+      "fc61e2982158458a0334f8909736e4a3841e9a17a052eee46894bed1e11acb30"
+    ],
+    "payload": {
+      "accepted": true,
+      "answer_ref": "fc61e2982158458a0334f8909736e4a3841e9a17a052eee46894bed1e11acb30",
+      "check": true,
+      "metric": {
+        "error": null,
+        "latency_ms": 721.451,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "F:source-audit",
+        "rss_kib": 655172,
+        "tokens_in": 121,
+        "tokens_out": 7,
+        "ttft_ms": 571.684
+      },
+      "verdict": "pass"
+    },
+    "payload_hash": "32a853d0314b35f419f6aa51dcde9080e538644875b6a8f6dd99c241ce71d24f",
+    "profile": "source-audit",
+    "role": "F",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": true,
+    "task_id": "hold-18"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "c9f8a08c-1b09-5243-9f72-9f55d346da77",
+    "confidence_score": 1.0,
+    "envelope_hash": "850cbcbccb878dc1dda58623cebdf2af3a95c1a2d9a72e6aefa7a33736945a43",
+    "lineage_hops": [
+      "d5",
+      "s5",
+      "f1",
+      "cortex"
+    ],
+    "model_revision": "ggml-org/Qwen3.5-4B-GGUF@8d43d974efc48399cb58957ad49c8b26bf5a109c",
+    "node_id": "cortex",
+    "parents": [
+      "cf93714a3c7c45d75d0c23088495893d1721ad3dd667db4ea2bbee6519c88bc8"
+    ],
+    "payload": {
+      "answer": "Lima",
+      "claims": [
+        "cf93714a3c7c45d75d0c23088495893d1721ad3dd667db4ea2bbee6519c88bc8"
+      ],
+      "metric": {
+        "error": null,
+        "latency_ms": 3356.023,
+        "load_ms": 3995.637,
+        "model": "cortex",
+        "role": "C:readout",
+        "rss_kib": 5988984,
+        "tokens_in": 118,
+        "tokens_out": 8,
+        "ttft_ms": 2697.138
+      }
+    },
+    "payload_hash": "8a36483b687f7ee6e354064121d213315ea207d41638785064c0128a58949df7",
+    "profile": "readout",
+    "role": "C",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": true,
+    "task_id": "hold-18"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "45c4eef7-a741-545b-b91a-ae224990f90e",
+    "confidence_score": 0.5,
+    "envelope_hash": "2155cf633b8ef63900dc575ddee63d93f0bff66a5d6d6f0b581d7bdd415094a9",
+    "lineage_hops": [
+      "d0"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "d0",
+    "parents": [],
+    "payload": {
+      "focus": "transform",
+      "metric": {
+        "error": null,
+        "latency_ms": 660.458,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "D:quantities",
+        "rss_kib": 655172,
+        "tokens_in": 119,
+        "tokens_out": 6,
+        "ttft_ms": 513.598
+      },
+      "valid": true
+    },
+    "payload_hash": "5db56fdfdda51290f23c50f228bf7396efa8e91d05a298d594d24b727eee389b",
+    "profile": "quantities",
+    "role": "D",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-19"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "da43126d-2800-5972-b1a4-035cd3c456b4",
+    "confidence_score": 0.5,
+    "envelope_hash": "caf107df137567555db81419673f724f0ead640cc6e6d70853c9e6574e41c6da",
+    "lineage_hops": [
+      "d0",
+      "s1"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "s1",
+    "parents": [
+      "2155cf633b8ef63900dc575ddee63d93f0bff66a5d6d6f0b581d7bdd415094a9"
+    ],
+    "payload": {
+      "answer": null,
+      "metric": {
+        "error": null,
+        "latency_ms": 1039.526,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "S:extract",
+        "rss_kib": 655172,
+        "tokens_in": 129,
+        "tokens_out": 19,
+        "ttft_ms": 569.723
+      }
+    },
+    "payload_hash": "5b3479f090cf1bcccad4d951c122a220cd8d52132dfb6bf30d337d18cda6cdde",
+    "profile": "extract",
+    "role": "S",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-19"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "877764f4-2920-5e83-8804-4a960ecd4ccd",
+    "confidence_score": 0.0,
+    "envelope_hash": "3f668499f02560f7006efc8cebce1002be0c19a5926c9b12242ff765552b4d99",
+    "lineage_hops": [
+      "d0",
+      "s1",
+      "f0"
+    ],
+    "model_revision": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF@ebb2015119c907b064c512bf053e945850b5875f",
+    "node_id": "f0",
+    "parents": [
+      "2155cf633b8ef63900dc575ddee63d93f0bff66a5d6d6f0b581d7bdd415094a9",
+      "caf107df137567555db81419673f724f0ead640cc6e6d70853c9e6574e41c6da"
+    ],
+    "payload": {
+      "accepted": false,
+      "answer_ref": "caf107df137567555db81419673f724f0ead640cc6e6d70853c9e6574e41c6da",
+      "check": false,
+      "metric": {
+        "error": null,
+        "latency_ms": 771.448,
+        "load_ms": 624.772,
+        "model": "coder",
+        "role": "F:arithmetic-audit",
+        "rss_kib": 651224,
+        "tokens_in": 136,
+        "tokens_out": 7,
+        "ttft_ms": 652.141
+      },
+      "verdict": "pass"
+    },
+    "payload_hash": "152419a39488cc27200f180ebbc8ee18acc6c225728e6d0b2ec912d7e2664a5b",
+    "profile": "arithmetic-audit",
+    "role": "F",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-19"
+  },
+  {
+    "attempt": 1,
+    "claim_id": "83162d8a-2416-53de-ae15-ff1ff61eac9a",
+    "confidence_score": 0.5,
+    "envelope_hash": "c0bdaa2903e329e0c0c70fbdc6c3c72d131466cae192857a480f3476ad439bdd",
+    "lineage_hops": [
+      "d0"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "d0",
+    "parents": [],
+    "payload": {
+      "focus": "transform",
+      "metric": {
+        "error": null,
+        "latency_ms": 176.27,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "D:quantities",
+        "rss_kib": 655172,
+        "tokens_in": 119,
+        "tokens_out": 6,
+        "ttft_ms": 31.809
+      },
+      "valid": true
+    },
+    "payload_hash": "82939973d49a30f17de40ecc7005d7cf4c775dda1b0594e70aa69d76e57c870b",
+    "profile": "quantities",
+    "role": "D",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-19"
+  },
+  {
+    "attempt": 1,
+    "claim_id": "9006696e-173b-5f74-a461-701179c29e7f",
+    "confidence_score": 0.5,
+    "envelope_hash": "a983e3a67518c84975e0d8e33ee332376187b2a4bb726f488883ce57d20b4db8",
+    "lineage_hops": [
+      "d0",
+      "s1"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "s1",
+    "parents": [
+      "c0bdaa2903e329e0c0c70fbdc6c3c72d131466cae192857a480f3476ad439bdd"
+    ],
+    "payload": {
+      "answer": null,
+      "metric": {
+        "error": null,
+        "latency_ms": 479.47,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "S:extract",
+        "rss_kib": 655172,
+        "tokens_in": 129,
+        "tokens_out": 19,
+        "ttft_ms": 33.994
+      }
+    },
+    "payload_hash": "a2349f21bfd21039b8d49dc15c096dec3bd708bd14d05eb473d40768bc164234",
+    "profile": "extract",
+    "role": "S",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-19"
+  },
+  {
+    "attempt": 1,
+    "claim_id": "5d286876-7f91-58cb-8404-f39621b07c34",
+    "confidence_score": 0.0,
+    "envelope_hash": "8502146b25f4b8fa9925352cff9bf55a0f45a45c6ba18922f93b3839e1a9f1ff",
+    "lineage_hops": [
+      "d0",
+      "s1",
+      "f1"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "f1",
+    "parents": [
+      "a983e3a67518c84975e0d8e33ee332376187b2a4bb726f488883ce57d20b4db8",
+      "c0bdaa2903e329e0c0c70fbdc6c3c72d131466cae192857a480f3476ad439bdd"
+    ],
+    "payload": {
+      "accepted": false,
+      "answer_ref": "a983e3a67518c84975e0d8e33ee332376187b2a4bb726f488883ce57d20b4db8",
+      "check": false,
+      "metric": {
+        "error": null,
+        "latency_ms": 683.309,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "F:source-audit",
+        "rss_kib": 655172,
+        "tokens_in": 135,
+        "tokens_out": 7,
+        "ttft_ms": 506.463
+      },
+      "verdict": "pass"
+    },
+    "payload_hash": "de72956981c7f2e0fac3a4a5efa3e3529f3ea1074b92d0eb9f57ab346a810b74",
+    "profile": "source-audit",
+    "role": "F",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-19"
+  },
+  {
+    "attempt": 2,
+    "claim_id": "9b483cee-4b70-533e-9610-66b9fe3d9518",
+    "confidence_score": 0.5,
+    "envelope_hash": "3f5eaa254c8be48e0f62d4933e3235b95a488c5601397a97765affa70750d44d",
+    "lineage_hops": [
+      "d0"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "d0",
+    "parents": [],
+    "payload": {
+      "focus": "transform",
+      "metric": {
+        "error": null,
+        "latency_ms": 176.297,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "D:quantities",
+        "rss_kib": 655176,
+        "tokens_in": 119,
+        "tokens_out": 6,
+        "ttft_ms": 31.396
+      },
+      "valid": true
+    },
+    "payload_hash": "204a42aa78d0aef1b55151f7df121448c9cbb1c7025ade58b37944650744530b",
+    "profile": "quantities",
+    "role": "D",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-19"
+  },
+  {
+    "attempt": 2,
+    "claim_id": "4b087538-922d-5567-989d-7120a8324e32",
+    "confidence_score": 0.5,
+    "envelope_hash": "78cbfbdf896cb7a1e9f9ed896615c94329a1d28fb078e8232e4904c2d81262d4",
+    "lineage_hops": [
+      "d0",
+      "s1"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "s1",
+    "parents": [
+      "3f5eaa254c8be48e0f62d4933e3235b95a488c5601397a97765affa70750d44d"
+    ],
+    "payload": {
+      "answer": null,
+      "metric": {
+        "error": null,
+        "latency_ms": 559.499,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "S:extract",
+        "rss_kib": 655176,
+        "tokens_in": 129,
+        "tokens_out": 19,
+        "ttft_ms": 33.351
+      }
+    },
+    "payload_hash": "973fc0be63733c805d590fbd372c10f4d56479d6d2c82b0c3d3eb2bba535ff04",
+    "profile": "extract",
+    "role": "S",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-19"
+  },
+  {
+    "attempt": 2,
+    "claim_id": "d3a125f3-f520-5c17-88e1-be4534afaf9c",
+    "confidence_score": 0.0,
+    "envelope_hash": "0ec5839f1e32e62c42158f333001318ecc22d5a706086e51e3d878e0dc0122ab",
+    "lineage_hops": [
+      "d0",
+      "s1",
+      "f2"
+    ],
+    "model_revision": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF@ebb2015119c907b064c512bf053e945850b5875f",
+    "node_id": "f2",
+    "parents": [
+      "3f5eaa254c8be48e0f62d4933e3235b95a488c5601397a97765affa70750d44d",
+      "78cbfbdf896cb7a1e9f9ed896615c94329a1d28fb078e8232e4904c2d81262d4"
+    ],
+    "payload": {
+      "accepted": false,
+      "answer_ref": "78cbfbdf896cb7a1e9f9ed896615c94329a1d28fb078e8232e4904c2d81262d4",
+      "check": false,
+      "metric": {
+        "error": null,
+        "latency_ms": 657.066,
+        "load_ms": 624.772,
+        "model": "coder",
+        "role": "F:contract-audit",
+        "rss_kib": 651224,
+        "tokens_in": 135,
+        "tokens_out": 7,
+        "ttft_ms": 534.899
+      },
+      "verdict": "pass"
+    },
+    "payload_hash": "f3566483662870121c7addce85ad53e3ef0b82a1a27091cc33ef55e07a330909",
+    "profile": "contract-audit",
+    "role": "F",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-19"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "72bb1a6c-7a56-50c8-9a17-f02a4737783b",
+    "confidence_score": 0.5,
+    "envelope_hash": "d3f6ae1234c986cfacf22c6e7cc2433c4701eac570c4e0cf2d746864260f470c",
+    "lineage_hops": [
+      "d1"
+    ],
+    "model_revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67",
+    "node_id": "d1",
+    "parents": [],
+    "payload": {
+      "focus": "three times the sum",
+      "metric": {
+        "error": null,
+        "latency_ms": 434.433,
+        "load_ms": 617.724,
+        "model": "worker",
+        "role": "D:source",
+        "rss_kib": 655184,
+        "tokens_in": 79,
+        "tokens_out": 9,
+        "ttft_ms": 263.389
+      },
+      "valid": true
+    },
+    "payload_hash": "5c77fb44d2fa4f8fb904979cd110b6e97e7f85ad256177d0c44c7087d6ae524f",
+    "profile": "source",
+    "role": "D",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-20"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "5799e37c-a70c-51a0-9da3-a25b13a2f442",
+    "confidence_score": 0.5,
+    "envelope_hash": "7cdda24fcce0930de19b7e78730ec8786d8a83da7cc36b19ac127768257957f7",
+    "lineage_hops": [
+      "d1",
+      "s2"
+    ],
+    "model_revision": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF@ebb2015119c907b064c512bf053e945850b5875f",
+    "node_id": "s2",
+    "parents": [
+      "d3f6ae1234c986cfacf22c6e7cc2433c4701eac570c4e0cf2d746864260f470c"
+    ],
+    "payload": {
+      "answer": "3 * (x + y)",
+      "metric": {
+        "error": null,
+        "latency_ms": 815.815,
+        "load_ms": 624.772,
+        "model": "coder",
+        "role": "S:transform",
+        "rss_kib": 651240,
+        "tokens_in": 93,
+        "tokens_out": 19,
+        "ttft_ms": 412.68
+      }
+    },
+    "payload_hash": "a251c15ee845897706be8fb842583d783bb683dcd19999775f05db25a7285561",
+    "profile": "transform",
+    "role": "S",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": false,
+    "task_id": "hold-20"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "76485074-8918-5358-a36b-d1ba05b01bfa",
+    "confidence_score": 1.0,
+    "envelope_hash": "484eff39cb66bc6bd96a104c65a12e0acf2680cf1350e3e3455a8519fdf61df2",
+    "lineage_hops": [
+      "d1",
+      "s2",
+      "f2"
+    ],
+    "model_revision": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF@ebb2015119c907b064c512bf053e945850b5875f",
+    "node_id": "f2",
+    "parents": [
+      "7cdda24fcce0930de19b7e78730ec8786d8a83da7cc36b19ac127768257957f7",
+      "d3f6ae1234c986cfacf22c6e7cc2433c4701eac570c4e0cf2d746864260f470c"
+    ],
+    "payload": {
+      "accepted": true,
+      "answer_ref": "7cdda24fcce0930de19b7e78730ec8786d8a83da7cc36b19ac127768257957f7",
+      "check": true,
+      "metric": {
+        "error": null,
+        "latency_ms": 530.487,
+        "load_ms": 624.772,
+        "model": "coder",
+        "role": "F:contract-audit",
+        "rss_kib": 651240,
+        "tokens_in": 102,
+        "tokens_out": 7,
+        "ttft_ms": 375.717
+      },
+      "verdict": "pass"
+    },
+    "payload_hash": "84a1a81c572e827e503c65c1ad4de22698d961282ea86c5fe087dcba820d62b6",
+    "profile": "contract-audit",
+    "role": "F",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": true,
+    "task_id": "hold-20"
+  },
+  {
+    "attempt": 0,
+    "claim_id": "0cc4b61f-5fc2-59b3-95f1-8c1f6d07c2db",
+    "confidence_score": 1.0,
+    "envelope_hash": "1af4204a6829183b38a656d39f1a785b33451cf84a0eaaad2160ce50fcd1433c",
+    "lineage_hops": [
+      "d1",
+      "s2",
+      "f2",
+      "cortex"
+    ],
+    "model_revision": "ggml-org/Qwen3.5-4B-GGUF@8d43d974efc48399cb58957ad49c8b26bf5a109c",
+    "node_id": "cortex",
+    "parents": [
+      "484eff39cb66bc6bd96a104c65a12e0acf2680cf1350e3e3455a8519fdf61df2"
+    ],
+    "payload": {
+      "answer": "3 * (x + y)",
+      "claims": [
+        "484eff39cb66bc6bd96a104c65a12e0acf2680cf1350e3e3455a8519fdf61df2"
+      ],
+      "metric": {
+        "error": null,
+        "latency_ms": 1401.781,
+        "load_ms": 3995.637,
+        "model": "cortex",
+        "role": "C:readout",
+        "rss_kib": 5991568,
+        "tokens_in": 100,
+        "tokens_out": 13,
+        "ttft_ms": 266.716
+      }
+    },
+    "payload_hash": "13f2671204bb44c1f8d2aea654591f179f643f7e5fb2868fb96bd28643bc3ca6",
+    "profile": "readout",
+    "role": "C",
+    "run_id": "8427d7d0-d27d-4cfe-93a9-1d62b5c4680d",
+    "schema": "GS/claim/1",
+    "symbolic_verified": true,
+    "task_id": "hold-20"
+  }
+]

@@ -1,0 +1,73 @@
+{
+  "restored_source": "d002670d82157125dcc1e21b746ee3f4840be55a",
+  "base_commit": "61edf760961e39e3d02787f24cbd0deec22d71af",
+  "parent_snapshot": "ad905e17fa69ad71e7634ed42d28fc324a71f25749afa643f2ca0d73a4982536",
+  "parent_sha256": "ef95d94d5021e1f511230536c5ba0401e2c11ff96b4e928d720e70e1fbb8d336",
+  "prior_experiment": "525a6ee8f471e2431c77b6004d7ffe1a3beed32b5e523900917ab06cba7610c9",
+  "ledger_before": {
+    "done": 5
+  },
+  "ledger_after": {
+    "done": 6
+  },
+  "native_job": {
+    "data": {
+      "receipt": {
+        "id": "GS-BOOT-7ba7e64861ce",
+        "input_sha256": "8a214b01a51c4490cd04f29a0cb3b92d3010ea3156dac2abcbe495b15e3ae9ac",
+        "kind": "arithmetic",
+        "result": {
+          "count": 4,
+          "max": 10,
+          "min": 1,
+          "sum": 21
+        },
+        "result_sha256": "2ea170715ef52476d10fe1c7b99bce89201c8d891f9dd05696b669e3c6130ed4",
+        "status": "done"
+      },
+      "row": {
+        "description": "Geometric swarm roles native restoration check",
+        "id": "GS-BOOT-7ba7e64861ce",
+        "kind": "arithmetic",
+        "payload": {
+          "values": [
+            6,
+            10,
+            4,
+            1
+          ]
+        }
+      },
+      "source": "nexus-integration"
+    },
+    "sha256": "ebd9088ffe8eda6b20579dcc53af643be529c5726777561266d3434ea8eb886e"
+  },
+  "snapshot": {
+    "anchor": "e635baf02d684e5b14eed200080d50e9fc601d3998e861974b14d6951e958a6a",
+    "sha256": "084902d93ae682646c94eee807865a0e24dd12b78571a8bfbe120964ef608a15"
+  },
+  "memory": {
+    "project": "nexus-integration",
+    "owned": 6,
+    "imported": 0,
+    "anchor": "f6f4886ac81706940f5af30865dfad07dd0cf84fc3c60e198714dcc1959c2d6a",
+    "packets": [
+      "08ad76b472fe702d699cc1931a2dcbb04a870b7e365c5bab5498a3a9513fe949",
+      "5853a8ba6cce048c56fb079ad17c0068f0801bb208889944df994776e44f2f90",
+      "9608416a4f049757419a0280508e5de6da4ea2afe7d045a45fc19b36cfae7153",
+      "a18ce15743aed2f3d25cc0df9a9f56f08b18bd647a7fd5c687378b4bac1a8687",
+      "eb8fc5ff9b35d5c39a5e00be8f29b1885fe1551dd97c6ab0d7a84ca65ac55f89",
+      "ebd9088ffe8eda6b20579dcc53af643be529c5726777561266d3434ea8eb886e"
+    ]
+  },
+  "resources": {
+    "cpu": 9,
+    "ram_available": 9002242048,
+    "disk_available": 18307919872,
+    "ffmpeg": true,
+    "codex_cli_present": true,
+    "openclaw_present": false,
+    "gpu_verified": false
+  },
+  "runner_dispatches": 0
+}

@@ -14,7 +14,7 @@ class Core(unittest.TestCase):
   return d,s
  def f0(self,d,s,verdict="pass"):
   checked=checker(self.task,s["payload"]["answer"])
-  return self.bus.admit(envelope(self.run,s["task_id"],self.f,"test",{"check":checked,"accepted":bool(checked and verdict=="pass"),"verdict":verdict},[d,s],s["lineage_hops"]+[self.f.id],s["attempt"],1. if checked else 0.,bool(checked)))
+  return self.bus.admit(envelope(self.run,s["task_id"],self.f,"test",{"answer_ref":s["envelope_hash"],"check":checked,"accepted":bool(checked and verdict=="pass"),"verdict":verdict},[d,s],s["lineage_hops"]+[self.f.id],s["attempt"],1. if checked else 0.,bool(checked)))
  def readout(self,f,answer=42):return envelope(self.run,"t",self.c,"test",{"answer":answer,"claims":[f["envelope_hash"]]},[f],f["lineage_hops"]+[self.c.id],f["attempt"],1.,True)
  def test_topology(self):
   d=self.top.describe();self.assertEqual(d["nodes"],21);self.assertGreater(d["triangles"],20);self.assertEqual(d["max_dag_hops"],3)
@@ -45,7 +45,7 @@ class Core(unittest.TestCase):
   with self.assertRaises(Reject):validation(d)
  def test_rehashed_wrong(self):
   d,s=self.solver(99)
-  bad=envelope(self.run,"t",self.f,"test",{"check":True,"accepted":True,"verdict":"pass"},[d,s],s["lineage_hops"]+[self.f.id],symbolic=True)
+  bad=envelope(self.run,"t",self.f,"test",{"answer_ref":s["envelope_hash"],"check":True,"accepted":True,"verdict":"pass"},[d,s],s["lineage_hops"]+[self.f.id],symbolic=True)
   with self.assertRaises(Reject):self.bus.admit(bad)
   f=self.f0(d,s);self.assertFalse(f["payload"]["accepted"])
   with self.assertRaises(Reject):self.bus.admit(self.readout(f))
@@ -67,7 +67,7 @@ class Core(unittest.TestCase):
   e=envelope(str(uuid.uuid4()),"t",self.d,"test",{"focus":"x"})
   with self.assertRaises(Reject):self.bus.admit(e)
  def test_cycle_lineage(self):
-  d,s=self.solver();e=envelope(self.run,"t",self.f,"test",{"check":True,"accepted":True,"verdict":"pass"},[d,s],[self.d.id,self.d.id,self.f.id],symbolic=True)
+  d,s=self.solver();e=envelope(self.run,"t",self.f,"test",{"answer_ref":s["envelope_hash"],"check":True,"accepted":True,"verdict":"pass"},[d,s],[self.d.id,self.d.id,self.f.id],symbolic=True)
   with self.assertRaises(Reject):self.bus.admit(e)
  def test_bad_retry(self):
   e=envelope(self.run,"t",self.d,"test",{},attempt=3)
@@ -112,6 +112,15 @@ class Core(unittest.TestCase):
  def test_arrival_order_of_independent_claims(self):
   a=self.d0("t");b=self.d0("u");self.assertEqual({x["task_id"]for x in self.bus.export()},{"t","u"})
   self.assertEqual(aggregate([a["payload"],b["payload"]]),aggregate([b["payload"],a["payload"]]))
+ def test_falsifier_wrong_reference(self):
+  d,s=self.solver()
+  bad=envelope(self.run,"t",self.f,"test",{"answer_ref":"0"*64,"check":True,"accepted":True,"verdict":"pass"},[d,s],s["lineage_hops"]+[self.f.id],symbolic=True)
+  with self.assertRaisesRegex(Reject,"reference mismatch"):self.bus.admit(bad)
+ def test_pinned_model_revision(self):
+  self.bus.close()
+  self.bus=Bus(self.path,self.top,[self.task,self.other],self.run,{"worker":"expected","coder":"expected","cortex":"expected"})
+  with self.assertRaisesRegex(Reject,"revision mismatch"):self.d0()
+  self.bus.admit(envelope(self.run,"t",self.d,"expected",{"focus":"x"}))
  def test_bounded_budget_leases(self):
   l=LeaseBook(2);a=l.acquire(1);b=l.acquire(2)
   with self.assertRaises(Reject):l.acquire(3)

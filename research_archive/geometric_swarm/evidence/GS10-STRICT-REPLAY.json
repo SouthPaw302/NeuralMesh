@@ -1,0 +1,38 @@
+{
+  "schema": "GS/higher-order-audit/1",
+  "runs": {
+    "calibration": {
+      "events": 48,
+      "accepted_falsifiers": 6,
+      "readouts": 0,
+      "state_updates": 48,
+      "max_abs_state_difference": 0.0,
+      "max_abs_relabel_difference": 0.0,
+      "pinned_model_lineage": true
+    },
+    "fixed": {
+      "events": 145,
+      "accepted_falsifiers": 13,
+      "readouts": 13,
+      "state_updates": 145,
+      "max_abs_state_difference": 0.0,
+      "max_abs_relabel_difference": 0.0,
+      "pinned_model_lineage": true
+    },
+    "adaptive": {
+      "events": 110,
+      "accepted_falsifiers": 14,
+      "readouts": 14,
+      "state_updates": 110,
+      "max_abs_state_difference": 0.0,
+      "max_abs_relabel_difference": 0.0,
+      "pinned_model_lineage": true
+    }
+  },
+  "dimension": 384,
+  "geometric_update": "Normalize(.35 local text projection + .65 weighted parent aggregation)",
+  "all_token_ceilings_respected": true,
+  "cache_hits": 797,
+  "cache_misses": 112,
+  "scope": "post-run deterministic replay, not used for preregistered policy decisions; no trained simplicial neural layers"
+}

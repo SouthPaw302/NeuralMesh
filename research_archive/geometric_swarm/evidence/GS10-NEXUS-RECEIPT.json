@@ -1,0 +1,77 @@
+{
+  "parent_checkpoint": "e635baf02d684e5b14eed200080d50e9fc601d3998e861974b14d6951e958a6a",
+  "prior_calibration": "525a6ee8f471e2431c77b6004d7ffe1a3beed32b5e523900917ab06cba7610c9",
+  "native_job": {
+    "schema": "NEXUS/EXPERIMENT/1",
+    "project": "nexus-integration",
+    "id": "GS10-21c156878c79",
+    "backend": "gs10-geometric-benchmark-qualification",
+    "anchor": "574cf01c5952f495745584c137641ffaece09015155f2c40f3de0edd4da6b776",
+    "result": {
+      "prereg_commit": "9e6f045a59d18df991eed6970975cfdf2bb6ff75",
+      "holdout_trials": 100,
+      "zero_false_accepts_geometric": true,
+      "scientific_advantage_supported": false,
+      "geometric_replay": {
+        "schema": "GS/higher-order-audit/1",
+        "runs": {
+          "calibration": {
+            "events": 48,
+            "accepted_falsifiers": 6,
+            "readouts": 0,
+            "state_updates": 48,
+            "max_abs_state_difference": 0.0,
+            "max_abs_relabel_difference": 0.0,
+            "pinned_model_lineage": true
+          },
+          "fixed": {
+            "events": 145,
+            "accepted_falsifiers": 13,
+            "readouts": 13,
+            "state_updates": 145,
+            "max_abs_state_difference": 0.0,
+            "max_abs_relabel_difference": 0.0,
+            "pinned_model_lineage": true
+          },
+          "adaptive": {
+            "events": 110,
+            "accepted_falsifiers": 14,
+            "readouts": 14,
+            "state_updates": 110,
+            "max_abs_state_difference": 0.0,
+            "max_abs_relabel_difference": 0.0,
+            "pinned_model_lineage": true
+          }
+        },
+        "dimension": 384,
+        "geometric_update": "Normalize(.35 local text projection + .65 weighted parent aggregation)",
+        "all_token_ceilings_respected": true,
+        "cache_hits": 797,
+        "cache_misses": 112,
+        "scope": "post-run deterministic replay, not used for preregistered policy decisions; no trained simplicial neural layers"
+      },
+      "sampled_real_model_calls": 369,
+      "github_actions": 0,
+      "promoted": false
+    },
+    "lineage": {
+      "data": {
+        "domain": "science",
+        "artifact_sha": "574cf01c5952f495745584c137641ffaece09015155f2c40f3de0edd4da6b776",
+        "parents": [
+          "525a6ee8f471e2431c77b6004d7ffe1a3beed32b5e523900917ab06cba7610c9",
+          "e635baf02d684e5b14eed200080d50e9fc601d3998e861974b14d6951e958a6a"
+        ],
+        "operator": "nexus-host"
+      },
+      "sha256": "a8534708650a74d94ee39b6c15adce43088d2e89f1b072610e802b117186c773"
+    },
+    "elapsed_seconds": 3.3177456210000855,
+    "promoted": false
+  },
+  "checkpoint": {
+    "anchor": "26dc8108119ccc0e5262e048542afb652525c670704adf80b62995f776d462ab",
+    "sha256": "cff80a8e15e88fa2fddc1c8f30a86f4afa3ec0b333c2cf9a854a7ef982e1eb48"
+  },
+  "scope": "Restored Nexus job executed explicit vector-state replay and verified actual previously collected native llama.cpp benchmark evidence, not a claim of new model training."
+}

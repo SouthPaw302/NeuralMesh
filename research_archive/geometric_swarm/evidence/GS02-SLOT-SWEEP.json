@@ -1,0 +1,237 @@
+{
+  "slot_sweep": [
+    {
+      "slots": 1,
+      "physical_requests": 4,
+      "load_ms": 618.4992650000822,
+      "elapsed_ms": 803.7299000000075,
+      "results": [
+        {
+          "answer": {
+            "answer": 7
+          },
+          "metric": {
+            "model": "worker",
+            "role": "slot-probe",
+            "ttft_ms": 234.284,
+            "latency_ms": 330.681,
+            "tokens_in": 49,
+            "tokens_out": 7,
+            "rss_kib": 612700,
+            "load_ms": 618.499,
+            "error": null
+          }
+        },
+        {
+          "answer": {
+            "answer": 9
+          },
+          "metric": {
+            "model": "worker",
+            "role": "slot-probe",
+            "ttft_ms": 698.328,
+            "latency_ms": 798.909,
+            "tokens_in": 49,
+            "tokens_out": 7,
+            "rss_kib": 613360,
+            "load_ms": 618.499,
+            "error": null
+          }
+        },
+        {
+          "answer": {
+            "answer": 12
+          },
+          "metric": {
+            "model": "worker",
+            "role": "slot-probe",
+            "ttft_ms": 384.225,
+            "latency_ms": 499.39,
+            "tokens_in": 50,
+            "tokens_out": 8,
+            "rss_kib": 613360,
+            "load_ms": 618.499,
+            "error": null
+          }
+        },
+        {
+          "answer": {
+            "answer": 5
+          },
+          "metric": {
+            "model": "worker",
+            "role": "slot-probe",
+            "ttft_ms": 546.81,
+            "latency_ms": 647.328,
+            "tokens_in": 49,
+            "tokens_out": 7,
+            "rss_kib": 613360,
+            "load_ms": 618.499,
+            "error": null
+          }
+        }
+      ],
+      "peak_sampled_rss_kib": 613360,
+      "correct": 4
+    },
+    {
+      "slots": 2,
+      "physical_requests": 4,
+      "load_ms": 607.0131499998297,
+      "elapsed_ms": 841.9428110000808,
+      "results": [
+        {
+          "answer": {
+            "answer": 7
+          },
+          "metric": {
+            "model": "worker",
+            "role": "slot-probe",
+            "ttft_ms": 399.169,
+            "latency_ms": 566.124,
+            "tokens_in": 49,
+            "tokens_out": 7,
+            "rss_kib": 643316,
+            "load_ms": 607.013,
+            "error": null
+          }
+        },
+        {
+          "answer": {
+            "answer": 9
+          },
+          "metric": {
+            "model": "worker",
+            "role": "slot-probe",
+            "ttft_ms": 399.432,
+            "latency_ms": 563.521,
+            "tokens_in": 49,
+            "tokens_out": 7,
+            "rss_kib": 643316,
+            "load_ms": 607.013,
+            "error": null
+          }
+        },
+        {
+          "answer": {
+            "answer": 12
+          },
+          "metric": {
+            "model": "worker",
+            "role": "slot-probe",
+            "ttft_ms": 658.836,
+            "latency_ms": 839.374,
+            "tokens_in": 50,
+            "tokens_out": 8,
+            "rss_kib": 643568,
+            "load_ms": 607.013,
+            "error": null
+          }
+        },
+        {
+          "answer": {
+            "answer": 5
+          },
+          "metric": {
+            "model": "worker",
+            "role": "slot-probe",
+            "ttft_ms": 657.889,
+            "latency_ms": 821.032,
+            "tokens_in": 49,
+            "tokens_out": 7,
+            "rss_kib": 643568,
+            "load_ms": 607.013,
+            "error": null
+          }
+        }
+      ],
+      "peak_sampled_rss_kib": 643568,
+      "correct": 4
+    },
+    {
+      "slots": 4,
+      "physical_requests": 4,
+      "load_ms": 762.1732140000859,
+      "elapsed_ms": 1112.8874500000165,
+      "results": [
+        {
+          "answer": {
+            "answer": 7
+          },
+          "metric": {
+            "model": "worker",
+            "role": "slot-probe",
+            "ttft_ms": 212.81,
+            "latency_ms": 1060.615,
+            "tokens_in": 49,
+            "tokens_out": 7,
+            "rss_kib": 700652,
+            "load_ms": 762.173,
+            "error": null
+          }
+        },
+        {
+          "answer": {
+            "answer": 9
+          },
+          "metric": {
+            "model": "worker",
+            "role": "slot-probe",
+            "ttft_ms": 844.289,
+            "latency_ms": 1093.055,
+            "tokens_in": 49,
+            "tokens_out": 7,
+            "rss_kib": 700652,
+            "load_ms": 762.173,
+            "error": null
+          }
+        },
+        {
+          "answer": {
+            "answer": 12
+          },
+          "metric": {
+            "model": "worker",
+            "role": "slot-probe",
+            "ttft_ms": 847.088,
+            "latency_ms": 1110.459,
+            "tokens_in": 50,
+            "tokens_out": 8,
+            "rss_kib": 700652,
+            "load_ms": 762.173,
+            "error": null
+          }
+        },
+        {
+          "answer": {
+            "answer": 5
+          },
+          "metric": {
+            "model": "worker",
+            "role": "slot-probe",
+            "ttft_ms": 846.629,
+            "latency_ms": 1092.851,
+            "tokens_in": 49,
+            "tokens_out": 7,
+            "rss_kib": 700652,
+            "load_ms": 762.173,
+            "error": null
+          }
+        }
+      ],
+      "peak_sampled_rss_kib": 700652,
+      "correct": 4
+    }
+  ],
+  "embedding": {
+    "same_text": true,
+    "contradiction_preserved": true,
+    "contradiction_cosine": 0.9276254773139954,
+    "hits": 2,
+    "misses": 2
+  },
+  "ollama": {
+    "available": false,
+    "qualified": false
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "model_loads": [
+    {
+      "model": "worker",
+      "load_ms": 617.7236490000269,
+      "slots": 1,
+      "revision": "Qwen/Qwen2.5-0.5B-Instruct-GGUF@9217f5db79a29953eb74d5343926648285ec7e67"
+    },
+    {
+      "model": "coder",
+      "load_ms": 624.7723120000046,
+      "slots": 1,
+      "revision": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF@ebb2015119c907b064c512bf053e945850b5875f"
+    },
+    {
+      "model": "cortex",
+      "load_ms": 3208.6990799998603,
+      "slots": 1,
+      "revision": "ggml-org/Qwen3.5-4B-GGUF@8d43d974efc48399cb58957ad49c8b26bf5a109c"
+    },
+    {
+      "model": "cortex",
+      "load_ms": 3546.3547029999063,
+      "slots": 1,
+      "revision": "ggml-org/Qwen3.5-4B-GGUF@8d43d974efc48399cb58957ad49c8b26bf5a109c"
+    },
+    {
+      "model": "cortex",
+      "load_ms": 3995.636977999993,
+      "slots": 1,
+      "revision": "ggml-org/Qwen3.5-4B-GGUF@8d43d974efc48399cb58957ad49c8b26bf5a109c"
+    }
+  ],
+  "physical_call_overlap": 2,
+  "embedding_hits": 1181,
+  "embedding_misses": 51,
+  "frozen_policy_sha": "5948830b30fc1e8b56346c6a591ba558c7833d6db8d12c04daad8a7b4a525aeb",
+  "calibration_cases": 16,
+  "holdout_cases": 20,
+  "logical_profile_coverage": {
+    "D:0:quantities:worker": 3,
+    "S:0:compute:coder": 2,
+    "F:0:arithmetic-audit:coder": 4,
+    "D:1:source:worker": 2,
+    "S:1:extract:worker": 2,
+    "F:1:source-audit:worker": 4,
+    "D:2:schema:worker": 3,
+    "S:2:transform:coder": 2,
+    "F:3:counterexample:worker": 4,
+    "D:5:alternate:worker": 3,
+    "S:5:alternative:coder": 2,
+    "F:2:contract-audit:coder": 4,
+    "D:3:constraints:worker": 3,
+    "S:3:expression:coder": 2,
+    "D:4:plan:worker": 2,
+    "S:4:direct:worker": 1,
+    "S:6:careful:worker": 2,
+    "S:8:minimal:coder": 1,
+    "S:9:crosscheck:worker": 1,
+    "S:7:independent:worker": 1
+  },
+  "truth_opened": false,
+  "github_actions": 0
+}

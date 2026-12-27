@@ -1,0 +1,434 @@
+{
+  "schema": "GS/policy/1",
+  "weights": [
+    0.65,
+    0.2,
+    0.15
+  ],
+  "calibration_sha": "974dba07236e1eb9ca317944473ff242f116fe532c3854b373454072c8db52a7",
+  "records": {
+    "D:0:quantities:worker": {
+      "role": "D",
+      "model": "worker",
+      "samples": [
+        [
+          true,
+          633.465,
+          6
+        ],
+        [
+          true,
+          788.911,
+          6
+        ],
+        [
+          true,
+          410.222,
+          6
+        ]
+      ],
+      "quarantine": false,
+      "recovery": 0
+    },
+    "S:0:compute:coder": {
+      "role": "S",
+      "model": "coder",
+      "samples": [
+        [
+          true,
+          962.129,
+          15
+        ],
+        [
+          true,
+          724.364,
+          16
+        ]
+      ],
+      "quarantine": false,
+      "recovery": 0
+    },
+    "F:0:arithmetic-audit:coder": {
+      "role": "F",
+      "model": "coder",
+      "samples": [
+        [
+          true,
+          748.425,
+          7
+        ],
+        [
+          true,
+          640.014,
+          7
+        ],
+        [
+          false,
+          593.535,
+          7
+        ],
+        [
+          true,
+          545.733,
+          7
+        ]
+      ],
+      "quarantine": false,
+      "recovery": 0
+    },
+    "D:1:source:worker": {
+      "role": "D",
+      "model": "worker",
+      "samples": [
+        [
+          true,
+          891.048,
+          6
+        ],
+        [
+          true,
+          554.368,
+          8
+        ]
+      ],
+      "quarantine": false,
+      "recovery": 0
+    },
+    "S:1:extract:worker": {
+      "role": "S",
+      "model": "worker",
+      "samples": [
+        [
+          false,
+          1268.334,
+          17
+        ],
+        [
+          false,
+          1534.546,
+          28
+        ]
+      ],
+      "quarantine": false,
+      "recovery": 0
+    },
+    "F:1:source-audit:worker": {
+      "role": "F",
+      "model": "worker",
+      "samples": [
+        [
+          false,
+          1017.641,
+          7
+        ],
+        [
+          true,
+          749.768,
+          7
+        ],
+        [
+          false,
+          844.168,
+          7
+        ],
+        [
+          false,
+          804.692,
+          7
+        ]
+      ],
+      "quarantine": false,
+      "recovery": 0
+    },
+    "D:2:schema:worker": {
+      "role": "D",
+      "model": "worker",
+      "samples": [
+        [
+          true,
+          1022.27,
+          6
+        ],
+        [
+          true,
+          694.61,
+          7
+        ],
+        [
+          true,
+          713.509,
+          7
+        ]
+      ],
+      "quarantine": false,
+      "recovery": 0
+    },
+    "S:2:transform:coder": {
+      "role": "S",
+      "model": "coder",
+      "samples": [
+        [
+          false,
+          1938.853,
+          38
+        ],
+        [
+          true,
+          1402.288,
+          32
+        ]
+      ],
+      "quarantine": false,
+      "recovery": 0
+    },
+    "F:3:counterexample:worker": {
+      "role": "F",
+      "model": "worker",
+      "samples": [
+        [
+          false,
+          1261.992,
+          7
+        ],
+        [
+          false,
+          827.505,
+          7
+        ],
+        [
+          true,
+          828.252,
+          7
+        ],
+        [
+          true,
+          698.086,
+          7
+        ]
+      ],
+      "quarantine": false,
+      "recovery": 0
+    },
+    "D:5:alternate:worker": {
+      "role": "D",
+      "model": "worker",
+      "samples": [
+        [
+          true,
+          801.158,
+          10
+        ],
+        [
+          true,
+          490.048,
+          7
+        ],
+        [
+          true,
+          698.471,
+          6
+        ]
+      ],
+      "quarantine": false,
+      "recovery": 0
+    },
+    "S:5:alternative:coder": {
+      "role": "S",
+      "model": "coder",
+      "samples": [
+        [
+          false,
+          994.025,
+          17
+        ],
+        [
+          false,
+          755.506,
+          18
+        ]
+      ],
+      "quarantine": false,
+      "recovery": 0
+    },
+    "F:2:contract-audit:coder": {
+      "role": "F",
+      "model": "coder",
+      "samples": [
+        [
+          false,
+          827.611,
+          7
+        ],
+        [
+          false,
+          643.639,
+          7
+        ],
+        [
+          false,
+          642.838,
+          7
+        ],
+        [
+          false,
+          455.816,
+          7
+        ]
+      ],
+      "quarantine": false,
+      "recovery": 0
+    },
+    "D:3:constraints:worker": {
+      "role": "D",
+      "model": "worker",
+      "samples": [
+        [
+          true,
+          806.955,
+          9
+        ],
+        [
+          true,
+          773.019,
+          9
+        ],
+        [
+          true,
+          474.506,
+          10
+        ]
+      ],
+      "quarantine": false,
+      "recovery": 0
+    },
+    "S:3:expression:coder": {
+      "role": "S",
+      "model": "coder",
+      "samples": [
+        [
+          true,
+          952.654,
+          15
+        ],
+        [
+          false,
+          766.772,
+          17
+        ]
+      ],
+      "quarantine": false,
+      "recovery": 0
+    },
+    "D:4:plan:worker": {
+      "role": "D",
+      "model": "worker",
+      "samples": [
+        [
+          true,
+          761.291,
+          6
+        ],
+        [
+          true,
+          643.319,
+          9
+        ]
+      ],
+      "quarantine": false,
+      "recovery": 0
+    },
+    "S:4:direct:worker": {
+      "role": "S",
+      "model": "worker",
+      "samples": [
+        [
+          true,
+          1185.511,
+          15
+        ]
+      ],
+      "quarantine": false,
+      "recovery": 0
+    },
+    "S:6:careful:worker": {
+      "role": "S",
+      "model": "worker",
+      "samples": [
+        [
+          false,
+          1361.878,
+          16
+        ],
+        [
+          false,
+          828.509,
+          10
+        ]
+      ],
+      "quarantine": false,
+      "recovery": 0
+    },
+    "S:8:minimal:coder": {
+      "role": "S",
+      "model": "coder",
+      "samples": [
+        [
+          true,
+          1184.296,
+          19
+        ]
+      ],
+      "quarantine": false,
+      "recovery": 0
+    },
+    "S:9:crosscheck:worker": {
+      "role": "S",
+      "model": "worker",
+      "samples": [
+        [
+          false,
+          1054.845,
+          16
+        ]
+      ],
+      "quarantine": false,
+      "recovery": 0
+    },
+    "S:7:independent:worker": {
+      "role": "S",
+      "model": "worker",
+      "samples": [
+        [
+          true,
+          1261.343,
+          15
+        ]
+      ],
+      "quarantine": false,
+      "recovery": 0
+    }
+  },
+  "coverage": {
+    "D:0:quantities:worker": 3,
+    "S:0:compute:coder": 2,
+    "F:0:arithmetic-audit:coder": 4,
+    "D:1:source:worker": 2,
+    "S:1:extract:worker": 2,
+    "F:1:source-audit:worker": 4,
+    "D:2:schema:worker": 3,
+    "S:2:transform:coder": 2,
+    "F:3:counterexample:worker": 4,
+    "D:5:alternate:worker": 3,
+    "S:5:alternative:coder": 2,
+    "F:2:contract-audit:coder": 4,
+    "D:3:constraints:worker": 3,
+    "S:3:expression:coder": 2,
+    "D:4:plan:worker": 2,
+    "S:4:direct:worker": 1,
+    "S:6:careful:worker": 2,
+    "S:8:minimal:coder": 1,
+    "S:9:crosscheck:worker": 1,
+    "S:7:independent:worker": 1
+  },
+  "policy_hash": "5948830b30fc1e8b56346c6a591ba558c7833d6db8d12c04daad8a7b4a525aeb"
+}

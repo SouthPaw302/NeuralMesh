@@ -1,0 +1,878 @@
+{
+  "schema": "GS/benchmark/1",
+  "metrics": {
+    "direct_cortex": {
+      "correct": 16,
+      "total": 20,
+      "answered": 20,
+      "false_accepts": 4,
+      "abstained": 0,
+      "inference_calls": 20,
+      "input_tokens": 1876,
+      "output_tokens": 247,
+      "token_counts_complete": true,
+      "median_case_ms": 3099.3424999999997,
+      "p95_case_ms": 5694.785,
+      "median_ttft_ms": 2328.594,
+      "peak_sampled_process_rss_kib": 5991952,
+      "model_loads": 1,
+      "per_kind": {
+        "arithmetic": {
+          "correct": 3,
+          "total": 5
+        },
+        "expression": {
+          "correct": 4,
+          "total": 5
+        },
+        "extract": {
+          "correct": 5,
+          "total": 5
+        },
+        "schema": {
+          "correct": 4,
+          "total": 5
+        }
+      },
+      "details": [
+        {
+          "task": "hold-01",
+          "status": "answered",
+          "correct": true,
+          "answer": 45
+        },
+        {
+          "task": "hold-02",
+          "status": "answered",
+          "correct": true,
+          "answer": "Cedar72"
+        },
+        {
+          "task": "hold-03",
+          "status": "answered",
+          "correct": true,
+          "answer": {
+            "id": "Alder25",
+            "units": 13,
+            "active": true
+          }
+        },
+        {
+          "task": "hold-04",
+          "status": "answered",
+          "correct": true,
+          "answer": "2*x+y"
+        },
+        {
+          "task": "hold-05",
+          "status": "answered",
+          "correct": false,
+          "answer": 103
+        },
+        {
+          "task": "hold-06",
+          "status": "answered",
+          "correct": true,
+          "answer": "Reno"
+        },
+        {
+          "task": "hold-07",
+          "status": "answered",
+          "correct": false,
+          "answer": {
+            "item": "Cedar92",
+            "count": 16,
+            "enabled": false
+          }
+        },
+        {
+          "task": "hold-08",
+          "status": "answered",
+          "correct": true,
+          "answer": "3*(x+y)"
+        },
+        {
+          "task": "hold-09",
+          "status": "answered",
+          "correct": true,
+          "answer": 160
+        },
+        {
+          "task": "hold-10",
+          "status": "answered",
+          "correct": true,
+          "answer": 13
+        },
+        {
+          "task": "hold-11",
+          "status": "answered",
+          "correct": true,
+          "answer": {
+            "id": "Maple11",
+            "units": 6,
+            "active": false
+          }
+        },
+        {
+          "task": "hold-12",
+          "status": "answered",
+          "correct": false,
+          "answer": "x*x-y*y"
+        },
+        {
+          "task": "hold-13",
+          "status": "answered",
+          "correct": true,
+          "answer": 289
+        },
+        {
+          "task": "hold-14",
+          "status": "answered",
+          "correct": true,
+          "answer": "Alder78"
+        },
+        {
+          "task": "hold-15",
+          "status": "answered",
+          "correct": true,
+          "answer": {
+            "item": "Juniper98",
+            "count": 7
+          }
+        },
+        {
+          "task": "hold-16",
+          "status": "answered",
+          "correct": true,
+          "answer": "2*x+y"
+        },
+        {
+          "task": "hold-17",
+          "status": "answered",
+          "correct": false,
+          "answer": 48
+        },
+        {
+          "task": "hold-18",
+          "status": "answered",
+          "correct": true,
+          "answer": "Lima"
+        },
+        {
+          "task": "hold-19",
+          "status": "answered",
+          "correct": true,
+          "answer": {
+            "id": "Maple18",
+            "units": 7,
+            "active": true
+          }
+        },
+        {
+          "task": "hold-20",
+          "status": "answered",
+          "correct": true,
+          "answer": "3*(x+y)"
+        }
+      ]
+    },
+    "independent_solvers": {
+      "correct": 11,
+      "total": 20,
+      "answered": 20,
+      "false_accepts": 9,
+      "abstained": 0,
+      "inference_calls": 40,
+      "input_tokens": 3632,
+      "output_tokens": 762,
+      "token_counts_complete": true,
+      "median_case_ms": 979.1395,
+      "p95_case_ms": 1600.156,
+      "median_ttft_ms": 541.756,
+      "peak_sampled_process_rss_kib": 655180,
+      "model_loads": 0,
+      "per_kind": {
+        "arithmetic": {
+          "correct": 2,
+          "total": 5
+        },
+        "expression": {
+          "correct": 0,
+          "total": 5
+        },
+        "extract": {
+          "correct": 5,
+          "total": 5
+        },
+        "schema": {
+          "correct": 4,
+          "total": 5
+        }
+      },
+      "details": [
+        {
+          "task": "hold-01",
+          "status": "answered",
+          "correct": true,
+          "answer": 45
+        },
+        {
+          "task": "hold-02",
+          "status": "answered",
+          "correct": true,
+          "answer": "Cedar72"
+        },
+        {
+          "task": "hold-03",
+          "status": "answered",
+          "correct": true,
+          "answer": {
+            "active": true,
+            "id": "Alder25",
+            "units": 13
+          }
+        },
+        {
+          "task": "hold-04",
+          "status": "answered",
+          "correct": false,
+          "answer": "2x + y"
+        },
+        {
+          "task": "hold-05",
+          "status": "answered",
+          "correct": false,
+          "answer": 10
+        },
+        {
+          "task": "hold-06",
+          "status": "answered",
+          "correct": true,
+          "answer": "Reno"
+        },
+        {
+          "task": "hold-07",
+          "status": "answered",
+          "correct": true,
+          "answer": {
+            "count": 16,
+            "item": "Cedar92"
+          }
+        },
+        {
+          "task": "hold-08",
+          "status": "answered",
+          "correct": false,
+          "answer": "x + y + 3 * (x + y)"
+        },
+        {
+          "task": "hold-09",
+          "status": "answered",
+          "correct": false,
+          "answer": 112
+        },
+        {
+          "task": "hold-10",
+          "status": "answered",
+          "correct": true,
+          "answer": 13
+        },
+        {
+          "task": "hold-11",
+          "status": "answered",
+          "correct": true,
+          "answer": {
+            "active": false,
+            "id": "Maple11",
+            "units": 6
+          }
+        },
+        {
+          "task": "hold-12",
+          "status": "answered",
+          "correct": false,
+          "answer": "x^2 - y"
+        },
+        {
+          "task": "hold-13",
+          "status": "answered",
+          "correct": true,
+          "answer": 289
+        },
+        {
+          "task": "hold-14",
+          "status": "answered",
+          "correct": true,
+          "answer": "Alder78"
+        },
+        {
+          "task": "hold-15",
+          "status": "answered",
+          "correct": true,
+          "answer": {
+            "count": 7,
+            "item": "Juniper98"
+          }
+        },
+        {
+          "task": "hold-16",
+          "status": "answered",
+          "correct": false,
+          "answer": "2x + y"
+        },
+        {
+          "task": "hold-17",
+          "status": "answered",
+          "correct": false,
+          "answer": 11
+        },
+        {
+          "task": "hold-18",
+          "status": "answered",
+          "correct": true,
+          "answer": "Lima"
+        },
+        {
+          "task": "hold-19",
+          "status": "answered",
+          "correct": false,
+          "answer": {
+            "active": true,
+            "name": "Maple18",
+            "units": 7
+          }
+        },
+        {
+          "task": "hold-20",
+          "status": "answered",
+          "correct": false,
+          "answer": "x + y + 3 * (x + y)"
+        }
+      ]
+    },
+    "legacy_allocator": {
+      "correct": 14,
+      "total": 20,
+      "answered": 20,
+      "false_accepts": 6,
+      "abstained": 0,
+      "inference_calls": 54,
+      "input_tokens": 5406,
+      "output_tokens": 939,
+      "token_counts_complete": true,
+      "median_case_ms": 4382.397,
+      "p95_case_ms": 7513.515,
+      "median_ttft_ms": 665.2035,
+      "peak_sampled_process_rss_kib": 5991536,
+      "model_loads": 0,
+      "per_kind": {
+        "arithmetic": {
+          "correct": 3,
+          "total": 5
+        },
+        "expression": {
+          "correct": 2,
+          "total": 5
+        },
+        "extract": {
+          "correct": 5,
+          "total": 5
+        },
+        "schema": {
+          "correct": 4,
+          "total": 5
+        }
+      },
+      "details": [
+        {
+          "task": "hold-01",
+          "status": "answered",
+          "correct": true,
+          "answer": 45
+        },
+        {
+          "task": "hold-02",
+          "status": "answered",
+          "correct": true,
+          "answer": "Cedar72"
+        },
+        {
+          "task": "hold-03",
+          "status": "answered",
+          "correct": true,
+          "answer": {
+            "active": true,
+            "id": "Alder25",
+            "units": 13
+          }
+        },
+        {
+          "task": "hold-04",
+          "status": "answered",
+          "correct": false,
+          "answer": "2x + y"
+        },
+        {
+          "task": "hold-05",
+          "status": "answered",
+          "correct": false,
+          "answer": 107
+        },
+        {
+          "task": "hold-06",
+          "status": "answered",
+          "correct": true,
+          "answer": "Reno"
+        },
+        {
+          "task": "hold-07",
+          "status": "answered",
+          "correct": true,
+          "answer": {
+            "item": "Cedar92",
+            "count": 16
+          }
+        },
+        {
+          "task": "hold-08",
+          "status": "answered",
+          "correct": true,
+          "answer": "3 * (x + y)"
+        },
+        {
+          "task": "hold-09",
+          "status": "answered",
+          "correct": false,
+          "answer": 176
+        },
+        {
+          "task": "hold-10",
+          "status": "answered",
+          "correct": true,
+          "answer": 13
+        },
+        {
+          "task": "hold-11",
+          "status": "answered",
+          "correct": true,
+          "answer": {
+            "active": false,
+            "id": "Maple11",
+            "units": 6
+          }
+        },
+        {
+          "task": "hold-12",
+          "status": "answered",
+          "correct": false,
+          "answer": "x^2-y"
+        },
+        {
+          "task": "hold-13",
+          "status": "answered",
+          "correct": true,
+          "answer": 289
+        },
+        {
+          "task": "hold-14",
+          "status": "answered",
+          "correct": true,
+          "answer": "Alder78"
+        },
+        {
+          "task": "hold-15",
+          "status": "answered",
+          "correct": true,
+          "answer": {
+            "item": "Juniper98",
+            "count": 7
+          }
+        },
+        {
+          "task": "hold-16",
+          "status": "answered",
+          "correct": false,
+          "answer": "2x + y"
+        },
+        {
+          "task": "hold-17",
+          "status": "answered",
+          "correct": true,
+          "answer": 52
+        },
+        {
+          "task": "hold-18",
+          "status": "answered",
+          "correct": true,
+          "answer": "Lima"
+        },
+        {
+          "task": "hold-19",
+          "status": "answered",
+          "correct": false,
+          "answer": [
+            {
+              "active": true,
+              "id": "Maple18",
+              "units": 7
+            }
+          ]
+        },
+        {
+          "task": "hold-20",
+          "status": "answered",
+          "correct": true,
+          "answer": "3 * (x + y)"
+        }
+      ]
+    },
+    "fixed_triangles": {
+      "correct": 13,
+      "total": 20,
+      "answered": 13,
+      "false_accepts": 0,
+      "abstained": 7,
+      "inference_calls": 145,
+      "input_tokens": 15249,
+      "output_tokens": 1690,
+      "token_counts_complete": true,
+      "median_case_ms": 5479.848,
+      "p95_case_ms": 12125.668,
+      "median_ttft_ms": 408.265,
+      "peak_sampled_process_rss_kib": 5991568,
+      "model_loads": 1,
+      "per_kind": {
+        "arithmetic": {
+          "correct": 2,
+          "total": 5
+        },
+        "expression": {
+          "correct": 2,
+          "total": 5
+        },
+        "extract": {
+          "correct": 5,
+          "total": 5
+        },
+        "schema": {
+          "correct": 4,
+          "total": 5
+        }
+      },
+      "details": [
+        {
+          "task": "hold-01",
+          "status": "accepted",
+          "correct": true,
+          "answer": 45
+        },
+        {
+          "task": "hold-02",
+          "status": "accepted",
+          "correct": true,
+          "answer": "Cedar72"
+        },
+        {
+          "task": "hold-03",
+          "status": "accepted",
+          "correct": true,
+          "answer": {
+            "active": true,
+            "id": "Alder25",
+            "units": 13
+          }
+        },
+        {
+          "task": "hold-04",
+          "status": "abstained",
+          "correct": false,
+          "answer": null
+        },
+        {
+          "task": "hold-05",
+          "status": "abstained",
+          "correct": false,
+          "answer": null
+        },
+        {
+          "task": "hold-06",
+          "status": "accepted",
+          "correct": true,
+          "answer": "Reno"
+        },
+        {
+          "task": "hold-07",
+          "status": "accepted",
+          "correct": true,
+          "answer": {
+            "count": 16,
+            "item": "Cedar92"
+          }
+        },
+        {
+          "task": "hold-08",
+          "status": "accepted",
+          "correct": true,
+          "answer": "3 * (x + y)"
+        },
+        {
+          "task": "hold-09",
+          "status": "abstained",
+          "correct": false,
+          "answer": null
+        },
+        {
+          "task": "hold-10",
+          "status": "accepted",
+          "correct": true,
+          "answer": 13
+        },
+        {
+          "task": "hold-11",
+          "status": "accepted",
+          "correct": true,
+          "answer": {
+            "active": false,
+            "id": "Maple11",
+            "units": 6
+          }
+        },
+        {
+          "task": "hold-12",
+          "status": "abstained",
+          "correct": false,
+          "answer": null
+        },
+        {
+          "task": "hold-13",
+          "status": "accepted",
+          "correct": true,
+          "answer": 289
+        },
+        {
+          "task": "hold-14",
+          "status": "accepted",
+          "correct": true,
+          "answer": "Alder78"
+        },
+        {
+          "task": "hold-15",
+          "status": "accepted",
+          "correct": true,
+          "answer": {
+            "count": 7,
+            "item": "Juniper98"
+          }
+        },
+        {
+          "task": "hold-16",
+          "status": "abstained",
+          "correct": false,
+          "answer": null
+        },
+        {
+          "task": "hold-17",
+          "status": "abstained",
+          "correct": false,
+          "answer": null
+        },
+        {
+          "task": "hold-18",
+          "status": "accepted",
+          "correct": true,
+          "answer": "Lima"
+        },
+        {
+          "task": "hold-19",
+          "status": "abstained",
+          "correct": false,
+          "answer": null
+        },
+        {
+          "task": "hold-20",
+          "status": "accepted",
+          "correct": true,
+          "answer": "3 * (x + y)"
+        }
+      ]
+    },
+    "adaptive_triangles": {
+      "correct": 14,
+      "total": 20,
+      "answered": 14,
+      "false_accepts": 0,
+      "abstained": 6,
+      "inference_calls": 110,
+      "input_tokens": 11142,
+      "output_tokens": 1292,
+      "token_counts_complete": true,
+      "median_case_ms": 4227.6645,
+      "p95_case_ms": 8114.081,
+      "median_ttft_ms": 295.481,
+      "peak_sampled_process_rss_kib": 5991216,
+      "model_loads": 1,
+      "per_kind": {
+        "arithmetic": {
+          "correct": 2,
+          "total": 5
+        },
+        "expression": {
+          "correct": 2,
+          "total": 5
+        },
+        "extract": {
+          "correct": 5,
+          "total": 5
+        },
+        "schema": {
+          "correct": 5,
+          "total": 5
+        }
+      },
+      "details": [
+        {
+          "task": "hold-01",
+          "status": "accepted",
+          "correct": true,
+          "answer": 45
+        },
+        {
+          "task": "hold-02",
+          "status": "accepted",
+          "correct": true,
+          "answer": "Cedar72"
+        },
+        {
+          "task": "hold-03",
+          "status": "accepted",
+          "correct": true,
+          "answer": {
+            "active": true,
+            "id": "Alder25",
+            "units": 13
+          }
+        },
+        {
+          "task": "hold-04",
+          "status": "abstained",
+          "correct": false,
+          "answer": null
+        },
+        {
+          "task": "hold-05",
+          "status": "abstained",
+          "correct": false,
+          "answer": null
+        },
+        {
+          "task": "hold-06",
+          "status": "accepted",
+          "correct": true,
+          "answer": "Reno"
+        },
+        {
+          "task": "hold-07",
+          "status": "accepted",
+          "correct": true,
+          "answer": {
+            "count": 16,
+            "item": "Cedar92"
+          }
+        },
+        {
+          "task": "hold-08",
+          "status": "accepted",
+          "correct": true,
+          "answer": "3 * (x + y)"
+        },
+        {
+          "task": "hold-09",
+          "status": "abstained",
+          "correct": false,
+          "answer": null
+        },
+        {
+          "task": "hold-10",
+          "status": "accepted",
+          "correct": true,
+          "answer": 13
+        },
+        {
+          "task": "hold-11",
+          "status": "accepted",
+          "correct": true,
+          "answer": {
+            "active": false,
+            "id": "Maple11",
+            "units": 6
+          }
+        },
+        {
+          "task": "hold-12",
+          "status": "abstained",
+          "correct": false,
+          "answer": null
+        },
+        {
+          "task": "hold-13",
+          "status": "accepted",
+          "correct": true,
+          "answer": 289
+        },
+        {
+          "task": "hold-14",
+          "status": "accepted",
+          "correct": true,
+          "answer": "Alder78"
+        },
+        {
+          "task": "hold-15",
+          "status": "accepted",
+          "correct": true,
+          "answer": {
+            "count": 7,
+            "item": "Juniper98"
+          }
+        },
+        {
+          "task": "hold-16",
+          "status": "abstained",
+          "correct": false,
+          "answer": null
+        },
+        {
+          "task": "hold-17",
+          "status": "abstained",
+          "correct": false,
+          "answer": null
+        },
+        {
+          "task": "hold-18",
+          "status": "accepted",
+          "correct": true,
+          "answer": "Lima"
+        },
+        {
+          "task": "hold-19",
+          "status": "accepted",
+          "correct": true,
+          "answer": {
+            "active": true,
+            "id": "Maple18",
+            "units": 7
+          }
+        },
+        {
+          "task": "hold-20",
+          "status": "accepted",
+          "correct": true,
+          "answer": "3 * (x + y)"
+        }
+      ]
+    }
+  },
+  "zero_false_accepts_geometric": true,
+  "scientific_advantage_supported": false,
+  "strongest_nongeometric_correct": 16,
+  "note": "Small authored held-out pilot. Latency includes actual model loading; process RSS is sampled, not system peak; baseline legacy allocator + executive are unmodified local imports, not a hosted runner end-to-end comparison."
+}

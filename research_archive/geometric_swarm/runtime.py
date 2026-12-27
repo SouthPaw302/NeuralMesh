@@ -142,14 +142,14 @@ async def run(a):
     top=Topology();save(out/"GS03-TOPOLOGY.json",{"geometry":top.describe(),"nodes":[asdict(n)for n in top.nodes.values()],"edges":sorted(top.edges),"triangles":[[n.id for n in t]for t in top.triangles()]})
     embed=EmbedCache(a.cache,lock["embedding"],out/"semantic.sqlite")
     pool=ModelPool(a.cache,lock,out/"runtime-logs",max_inflight=2,slots=a.slots);leases=LeaseBook(4)
-    adapt=Adaptive();coverage={};cal_results=[];cases=fixtures["calibration"];run=str(uuid.uuid4());calbus=Bus(out/"calibration.sqlite",top,cases,run)
+    adapt=Adaptive();coverage={};cal_results=[];cases=fixtures["calibration"];run=str(uuid.uuid4());revisions={m:lock[m]["repo"]+"@"+lock[m]["revision"] for m in ("worker","coder","cortex")};calbus=Bus(out/"calibration.sqlite",top,cases,run,revisions)
     try:
         for i,t in enumerate(cases):
             r=await triangle_trial(pool,t,i,"calibration",top,calbus,lock,embed,leases,cal=adapt,coverage=coverage)
             cal_results.append(r);print("CAL",t["id"],r["status"],r["calls"],round(r["wall_ms"]),flush=True)
         policy=copy.deepcopy(adapt.records);frozen={"schema":"GS/policy/1","weights":WEIGHTS,"calibration_sha":digest(cal_results),"records":policy,"coverage":coverage};frozen["policy_hash"]=digest(frozen)
         save(out/"GS07-FROZEN-POLICY.json",frozen);save(out/"GS07-CALIBRATION.json",cal_results);save(out/"GS07-CALIBRATION-EVENTS.json",calbus.export());calbus.close()
-        policies=pre["policies"];hold=fixtures["holdout"];buses={p:Bus(out/(p+".sqlite"),top,hold,str(uuid.uuid4()))for p in policies if "triangles" in p}
+        policies=pre["policies"];hold=fixtures["holdout"];buses={p:Bus(out/(p+".sqlite"),top,hold,str(uuid.uuid4()),revisions)for p in policies if "triangles" in p}
         results=[]
         # Deterministic rotating policy order, preserving warm cache measurements.
         for i,t in enumerate(hold):
