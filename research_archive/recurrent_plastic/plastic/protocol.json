@@ -1,0 +1,16 @@
+{
+ "scope":"CPU qualification using pinned Sakana upstream recurrent cells on an independently designed synthetic sequential associative-learning task; not paper replication",
+ "source":"https://github.com/SakanaAI/plastic-rnns.git",
+ "revision":"bbd20a0cefab40398e27b8118ecd2ed92d5729c0",
+ "license":"No LICENSE or COPYING file found in pinned repository; upstream source must not be redistributed as part of public research archive. Harness is original.",
+ "training_seeds":[271,811],
+ "split_seed":91207,
+ "test_seeds":[146702,278103],
+ "holdout_fraction":0.2,
+ "episode":"4 A support labels, 4 unseen-in-episode A queries; 4 B support labels, 4 A retention queries, 4 B queries. Each query supplies symbol and zero labels. A/B permutation pair holdout entirely disjoint from train.",
+ "arms":{"plastic_ctm":24,"ctm":32,"plastic_rnn":32,"rnn":43},
+ "training":{"steps":220,"batch_size":32,"adam_lr":0.003,"gradient_clip":10,"no_validation_selection":true},
+ "holdout_episodes_per_seed":256,
+ "metrics":["A_immediate","A_retention","B_after_switch","mean","parameter_count","train_wall_seconds","test_wall_seconds","fast_state_norm","plasticity_disabled_same_checkpoint"],
+ "qualification":"Descriptive pilot only, no postholdout tuning; compare means and paired seeds, no scientific promotion."
+}
