@@ -1,7 +1,10 @@
-# Install under .github/workflows only after review. No automatic run.
+# One research-branch qualification, no production or identity data.
 name: Nexus Keet stack qualification
 on:
   workflow_dispatch:
+  push:
+    branches: [research/keet-peer-interop]
+    paths: [.github/workflows/nexus-keet-stack-qualification.yml]
 permissions:
   contents: read
 jobs:
@@ -33,4 +36,15 @@ jobs:
                   result[name]='available'
               except (OSError,AttributeError) as e:result[name]=type(e).__name__
           print(json.dumps(result))
+          PY
+      - name: Pinned private DHT peer network qualification
+        working-directory: research_archive/keet-peer-interop
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          timeout 100 node native-proof.cjs "$RUNNER_TEMP/nexus-keet-peer" "$RUNNER_TEMP/nexus-keet-peer.json"
+          python3 - "$RUNNER_TEMP/nexus-keet-peer.json" <<'PY'
+          import json,sys
+          r=json.load(open(sys.argv[1]))
+          assert "error" not in r and len(r["tests"]) == 5 and all(v["pass"] for v in r["tests"].values())
+          print(json.dumps({"private_peer_tests":len(r["tests"]),"roundtrip_ms":r["tests"]["hyperswarm-peer-discovery-and-encrypted-roundtrip"]["elapsed_ms"],"actual_keet_messages":0}))
           PY
