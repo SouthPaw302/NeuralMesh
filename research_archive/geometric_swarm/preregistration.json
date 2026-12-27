@@ -1,0 +1,19 @@
+{
+  "schema": "GS/preregistration/1",
+  "fixtures_sha256": "c41930e1dec459b2a9c6cd799313020200dcadc15e8bbdf1acc584242f005cbe",
+  "truth_sha256": "2fa53d03c458827b29c2fb6d9f8abb5a88da1cdfc1014eb0fdc11fce5ea08abc",
+  "calibration_cases": 16,
+  "holdout_cases": 20,
+  "policies": [
+    "direct_cortex",
+    "independent_solvers",
+    "legacy_allocator",
+    "fixed_triangles",
+    "adaptive_triangles"
+  ],
+  "per_case_generated_token_ceiling": 240,
+  "max_attempts": 3,
+  "engineering_gate": "zero accepted wrong hard-checkable claims; complete lineage; no cycles; permutation/arrival invariance; failure/replay rejection",
+  "scientific_gate": "adaptive accuracy must at least match strongest measured non-geometric baseline and reduce false accepts or median elapsed vs fixed; otherwise hypothesized advantage not supported",
+  "stop_rule": "single frozen holdout run; report failures, no parameter retuning on holdout"
+}

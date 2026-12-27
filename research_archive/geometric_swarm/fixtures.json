@@ -1,0 +1,665 @@
+{
+  "schema": "GS/fixtures/1",
+  "calibration": [
+    {
+      "id": "cal-01",
+      "kind": "arithmetic",
+      "prompt": "Calculate 9 times 7.",
+      "spec": {
+        "expression": "a*b",
+        "values": {
+          "a": 9,
+          "b": 7
+        }
+      }
+    },
+    {
+      "id": "cal-02",
+      "kind": "extract",
+      "prompt": "Read only this record: {\"station\": \"Aspen73\", \"count\": 15, \"city\": \"Dover\", \"active\": true}. What is the exact value of the field station?",
+      "spec": {
+        "record": {
+          "station": "Aspen73",
+          "count": 15,
+          "city": "Dover",
+          "active": true
+        },
+        "field": "station"
+      }
+    },
+    {
+      "id": "cal-03",
+      "kind": "schema",
+      "prompt": "Transform this JSON record: {\"name\": \"Maple64\", \"quantity\": 15, \"enabled\": true}. Use exactly these destination-to-source field mappings: {\"id\": \"name\", \"units\": \"quantity\", \"active\": \"enabled\"}. Preserve the original value types.",
+      "spec": {
+        "record": {
+          "name": "Maple64",
+          "quantity": 15,
+          "enabled": true
+        },
+        "mapping": {
+          "id": "name",
+          "units": "quantity",
+          "active": "enabled"
+        }
+      }
+    },
+    {
+      "id": "cal-04",
+      "kind": "expression",
+      "prompt": "Return an arithmetic expression using only x and y, for twice x plus y.",
+      "spec": {
+        "reference": "x*2+y",
+        "visible_tests": [
+          {
+            "x": 6,
+            "y": 5
+          },
+          {
+            "x": 8,
+            "y": 3
+          },
+          {
+            "x": 3,
+            "y": 5
+          },
+          {
+            "x": 3,
+            "y": 4
+          },
+          {
+            "x": -2,
+            "y": -5
+          }
+        ]
+      }
+    },
+    {
+      "id": "cal-05",
+      "kind": "arithmetic",
+      "prompt": "A shelf has 5 boxes with 3 objects each. Another 5 objects are removed. How many remain?",
+      "spec": {
+        "expression": "a*b-c",
+        "values": {
+          "a": 5,
+          "b": 3,
+          "c": 5
+        }
+      }
+    },
+    {
+      "id": "cal-06",
+      "kind": "extract",
+      "prompt": "Read only this record: {\"station\": \"Willow70\", \"count\": 4, \"city\": \"Dover\", \"active\": false}. What is the exact value of the field city?",
+      "spec": {
+        "record": {
+          "station": "Willow70",
+          "count": 4,
+          "city": "Dover",
+          "active": false
+        },
+        "field": "city"
+      }
+    },
+    {
+      "id": "cal-07",
+      "kind": "schema",
+      "prompt": "Transform this JSON record: {\"name\": \"Cedar79\", \"quantity\": 4, \"enabled\": false}. Use exactly these destination-to-source field mappings: {\"item\": \"name\", \"count\": \"quantity\"}. Preserve the original value types.",
+      "spec": {
+        "record": {
+          "name": "Cedar79",
+          "quantity": 4,
+          "enabled": false
+        },
+        "mapping": {
+          "item": "name",
+          "count": "quantity"
+        }
+      }
+    },
+    {
+      "id": "cal-08",
+      "kind": "expression",
+      "prompt": "Return an arithmetic expression using only x and y, for three times the sum of x and y.",
+      "spec": {
+        "reference": "(x+y)*3",
+        "visible_tests": [
+          {
+            "x": 4,
+            "y": 8
+          },
+          {
+            "x": -2,
+            "y": 5
+          },
+          {
+            "x": -1,
+            "y": 0
+          },
+          {
+            "x": 4,
+            "y": 3
+          },
+          {
+            "x": 5,
+            "y": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "cal-09",
+      "kind": "arithmetic",
+      "prompt": "Calculate (15 + 5) times 8.",
+      "spec": {
+        "expression": "(a+b)*c",
+        "values": {
+          "a": 15,
+          "b": 5,
+          "c": 8
+        }
+      }
+    },
+    {
+      "id": "cal-10",
+      "kind": "extract",
+      "prompt": "Read only this record: {\"station\": \"Orchid92\", \"count\": 11, \"city\": \"Quito\", \"active\": true}. What is the exact value of the field count?",
+      "spec": {
+        "record": {
+          "station": "Orchid92",
+          "count": 11,
+          "city": "Quito",
+          "active": true
+        },
+        "field": "count"
+      }
+    },
+    {
+      "id": "cal-11",
+      "kind": "schema",
+      "prompt": "Transform this JSON record: {\"name\": \"Maple18\", \"quantity\": 7, \"enabled\": false}. Use exactly these destination-to-source field mappings: {\"id\": \"name\", \"units\": \"quantity\", \"active\": \"enabled\"}. Preserve the original value types.",
+      "spec": {
+        "record": {
+          "name": "Maple18",
+          "quantity": 7,
+          "enabled": false
+        },
+        "mapping": {
+          "id": "name",
+          "units": "quantity",
+          "active": "enabled"
+        }
+      }
+    },
+    {
+      "id": "cal-12",
+      "kind": "expression",
+      "prompt": "Return an arithmetic expression using only x and y, for the square of x minus y.",
+      "spec": {
+        "reference": "x*x-y",
+        "visible_tests": [
+          {
+            "x": -3,
+            "y": 7
+          },
+          {
+            "x": -4,
+            "y": 6
+          },
+          {
+            "x": -2,
+            "y": 2
+          },
+          {
+            "x": 0,
+            "y": -4
+          },
+          {
+            "x": -2,
+            "y": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "cal-13",
+      "kind": "arithmetic",
+      "prompt": "Calculate 18 times 11.",
+      "spec": {
+        "expression": "a*b",
+        "values": {
+          "a": 18,
+          "b": 11
+        }
+      }
+    },
+    {
+      "id": "cal-14",
+      "kind": "extract",
+      "prompt": "Read only this record: {\"station\": \"Cedar29\", \"count\": 8, \"city\": \"Lima\", \"active\": true}. What is the exact value of the field station?",
+      "spec": {
+        "record": {
+          "station": "Cedar29",
+          "count": 8,
+          "city": "Lima",
+          "active": true
+        },
+        "field": "station"
+      }
+    },
+    {
+      "id": "cal-15",
+      "kind": "schema",
+      "prompt": "Transform this JSON record: {\"name\": \"Maple19\", \"quantity\": 10, \"enabled\": true}. Use exactly these destination-to-source field mappings: {\"item\": \"name\", \"count\": \"quantity\"}. Preserve the original value types.",
+      "spec": {
+        "record": {
+          "name": "Maple19",
+          "quantity": 10,
+          "enabled": true
+        },
+        "mapping": {
+          "item": "name",
+          "count": "quantity"
+        }
+      }
+    },
+    {
+      "id": "cal-16",
+      "kind": "expression",
+      "prompt": "Return an arithmetic expression using only x and y, for twice x plus y.",
+      "spec": {
+        "reference": "x*2+y",
+        "visible_tests": [
+          {
+            "x": 1,
+            "y": 5
+          },
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 5,
+            "y": 4
+          },
+          {
+            "x": -2,
+            "y": -4
+          },
+          {
+            "x": 1,
+            "y": 7
+          }
+        ]
+      }
+    }
+  ],
+  "holdout": [
+    {
+      "id": "hold-01",
+      "kind": "arithmetic",
+      "prompt": "Calculate 3 times 15.",
+      "spec": {
+        "expression": "a*b",
+        "values": {
+          "a": 3,
+          "b": 15
+        }
+      }
+    },
+    {
+      "id": "hold-02",
+      "kind": "extract",
+      "prompt": "Read only this record: {\"station\": \"Cedar72\", \"count\": 5, \"city\": \"Oslo\", \"active\": true}. What is the exact value of the field station?",
+      "spec": {
+        "record": {
+          "station": "Cedar72",
+          "count": 5,
+          "city": "Oslo",
+          "active": true
+        },
+        "field": "station"
+      }
+    },
+    {
+      "id": "hold-03",
+      "kind": "schema",
+      "prompt": "Transform this JSON record: {\"name\": \"Alder25\", \"quantity\": 13, \"enabled\": true}. Use exactly these destination-to-source field mappings: {\"id\": \"name\", \"units\": \"quantity\", \"active\": \"enabled\"}. Preserve the original value types.",
+      "spec": {
+        "record": {
+          "name": "Alder25",
+          "quantity": 13,
+          "enabled": true
+        },
+        "mapping": {
+          "id": "name",
+          "units": "quantity",
+          "active": "enabled"
+        }
+      }
+    },
+    {
+      "id": "hold-04",
+      "kind": "expression",
+      "prompt": "Return an arithmetic expression using only x and y, for twice x plus y.",
+      "spec": {
+        "reference": "x*2+y",
+        "visible_tests": [
+          {
+            "x": -1,
+            "y": 6
+          },
+          {
+            "x": 0,
+            "y": 3
+          },
+          {
+            "x": -1,
+            "y": 2
+          },
+          {
+            "x": -3,
+            "y": 3
+          },
+          {
+            "x": -4,
+            "y": -3
+          }
+        ]
+      }
+    },
+    {
+      "id": "hold-05",
+      "kind": "arithmetic",
+      "prompt": "A shelf has 7 boxes with 17 objects each. Another 10 objects are removed. How many remain?",
+      "spec": {
+        "expression": "a*b-c",
+        "values": {
+          "a": 7,
+          "b": 17,
+          "c": 10
+        }
+      }
+    },
+    {
+      "id": "hold-06",
+      "kind": "extract",
+      "prompt": "Read only this record: {\"station\": \"Maple22\", \"count\": 2, \"city\": \"Reno\", \"active\": false}. What is the exact value of the field city?",
+      "spec": {
+        "record": {
+          "station": "Maple22",
+          "count": 2,
+          "city": "Reno",
+          "active": false
+        },
+        "field": "city"
+      }
+    },
+    {
+      "id": "hold-07",
+      "kind": "schema",
+      "prompt": "Transform this JSON record: {\"name\": \"Cedar92\", \"quantity\": 16, \"enabled\": false}. Use exactly these destination-to-source field mappings: {\"item\": \"name\", \"count\": \"quantity\"}. Preserve the original value types.",
+      "spec": {
+        "record": {
+          "name": "Cedar92",
+          "quantity": 16,
+          "enabled": false
+        },
+        "mapping": {
+          "item": "name",
+          "count": "quantity"
+        }
+      }
+    },
+    {
+      "id": "hold-08",
+      "kind": "expression",
+      "prompt": "Return an arithmetic expression using only x and y, for three times the sum of x and y.",
+      "spec": {
+        "reference": "(x+y)*3",
+        "visible_tests": [
+          {
+            "x": 8,
+            "y": 2
+          },
+          {
+            "x": 0,
+            "y": -5
+          },
+          {
+            "x": -2,
+            "y": -2
+          },
+          {
+            "x": 1,
+            "y": 7
+          },
+          {
+            "x": 3,
+            "y": -2
+          }
+        ]
+      }
+    },
+    {
+      "id": "hold-09",
+      "kind": "arithmetic",
+      "prompt": "Calculate (17 + 3) times 8.",
+      "spec": {
+        "expression": "(a+b)*c",
+        "values": {
+          "a": 17,
+          "b": 3,
+          "c": 8
+        }
+      }
+    },
+    {
+      "id": "hold-10",
+      "kind": "extract",
+      "prompt": "Read only this record: {\"station\": \"Cedar44\", \"count\": 13, \"city\": \"Dover\", \"active\": true}. What is the exact value of the field count?",
+      "spec": {
+        "record": {
+          "station": "Cedar44",
+          "count": 13,
+          "city": "Dover",
+          "active": true
+        },
+        "field": "count"
+      }
+    },
+    {
+      "id": "hold-11",
+      "kind": "schema",
+      "prompt": "Transform this JSON record: {\"name\": \"Maple11\", \"quantity\": 6, \"enabled\": false}. Use exactly these destination-to-source field mappings: {\"id\": \"name\", \"units\": \"quantity\", \"active\": \"enabled\"}. Preserve the original value types.",
+      "spec": {
+        "record": {
+          "name": "Maple11",
+          "quantity": 6,
+          "enabled": false
+        },
+        "mapping": {
+          "id": "name",
+          "units": "quantity",
+          "active": "enabled"
+        }
+      }
+    },
+    {
+      "id": "hold-12",
+      "kind": "expression",
+      "prompt": "Return an arithmetic expression using only x and y, for the square of x minus y.",
+      "spec": {
+        "reference": "x*x-y",
+        "visible_tests": [
+          {
+            "x": 8,
+            "y": -2
+          },
+          {
+            "x": 7,
+            "y": -3
+          },
+          {
+            "x": -5,
+            "y": 7
+          },
+          {
+            "x": 5,
+            "y": -1
+          },
+          {
+            "x": -4,
+            "y": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "hold-13",
+      "kind": "arithmetic",
+      "prompt": "Calculate 17 times 17.",
+      "spec": {
+        "expression": "a*b",
+        "values": {
+          "a": 17,
+          "b": 17
+        }
+      }
+    },
+    {
+      "id": "hold-14",
+      "kind": "extract",
+      "prompt": "Read only this record: {\"station\": \"Alder78\", \"count\": 11, \"city\": \"Oslo\", \"active\": true}. What is the exact value of the field station?",
+      "spec": {
+        "record": {
+          "station": "Alder78",
+          "count": 11,
+          "city": "Oslo",
+          "active": true
+        },
+        "field": "station"
+      }
+    },
+    {
+      "id": "hold-15",
+      "kind": "schema",
+      "prompt": "Transform this JSON record: {\"name\": \"Juniper98\", \"quantity\": 7, \"enabled\": false}. Use exactly these destination-to-source field mappings: {\"item\": \"name\", \"count\": \"quantity\"}. Preserve the original value types.",
+      "spec": {
+        "record": {
+          "name": "Juniper98",
+          "quantity": 7,
+          "enabled": false
+        },
+        "mapping": {
+          "item": "name",
+          "count": "quantity"
+        }
+      }
+    },
+    {
+      "id": "hold-16",
+      "kind": "expression",
+      "prompt": "Return an arithmetic expression using only x and y, for twice x plus y.",
+      "spec": {
+        "reference": "x*2+y",
+        "visible_tests": [
+          {
+            "x": 1,
+            "y": 8
+          },
+          {
+            "x": -4,
+            "y": 6
+          },
+          {
+            "x": 7,
+            "y": -2
+          },
+          {
+            "x": 2,
+            "y": 0
+          },
+          {
+            "x": 5,
+            "y": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "hold-17",
+      "kind": "arithmetic",
+      "prompt": "A shelf has 11 boxes with 5 objects each. Another 3 objects are removed. How many remain?",
+      "spec": {
+        "expression": "a*b-c",
+        "values": {
+          "a": 11,
+          "b": 5,
+          "c": 3
+        }
+      }
+    },
+    {
+      "id": "hold-18",
+      "kind": "extract",
+      "prompt": "Read only this record: {\"station\": \"Alder84\", \"count\": 17, \"city\": \"Lima\", \"active\": false}. What is the exact value of the field city?",
+      "spec": {
+        "record": {
+          "station": "Alder84",
+          "count": 17,
+          "city": "Lima",
+          "active": false
+        },
+        "field": "city"
+      }
+    },
+    {
+      "id": "hold-19",
+      "kind": "schema",
+      "prompt": "Transform this JSON record: {\"name\": \"Maple18\", \"quantity\": 7, \"enabled\": true}. Use exactly these destination-to-source field mappings: {\"id\": \"name\", \"units\": \"quantity\", \"active\": \"enabled\"}. Preserve the original value types.",
+      "spec": {
+        "record": {
+          "name": "Maple18",
+          "quantity": 7,
+          "enabled": true
+        },
+        "mapping": {
+          "id": "name",
+          "units": "quantity",
+          "active": "enabled"
+        }
+      }
+    },
+    {
+      "id": "hold-20",
+      "kind": "expression",
+      "prompt": "Return an arithmetic expression using only x and y, for three times the sum of x and y.",
+      "spec": {
+        "reference": "(x+y)*3",
+        "visible_tests": [
+          {
+            "x": -4,
+            "y": 2
+          },
+          {
+            "x": 3,
+            "y": 6
+          },
+          {
+            "x": -5,
+            "y": -5
+          },
+          {
+            "x": 4,
+            "y": 1
+          },
+          {
+            "x": 2,
+            "y": 8
+          }
+        ]
+      }
+    }
+  ]
+}

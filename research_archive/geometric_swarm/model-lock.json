@@ -1,0 +1,47 @@
+{
+  "coder": {
+    "repo": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF",
+    "revision": "ebb2015119c907b064c512bf053e945850b5875f",
+    "file": "qwen2.5-coder-0.5b-instruct-q4_k_m.gguf",
+    "sha256": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+    "bytes": 491400064,
+    "source": "Official Qwen GGUF, quantization candidate of previously used 0.5B base family"
+  },
+  "worker": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+    "file": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "bytes": 491400032,
+    "source": "Official Qwen GGUF, quantization candidate of previously used 0.5B base family"
+  },
+  "embedding": {
+    "repo": "Xenova/all-MiniLM-L6-v2",
+    "task": "feature-extraction",
+    "dtype": "q8",
+    "file": "onnx/model_quantized.onnx",
+    "revision": "751bff37182d3f1213fa05d7196b954e230abad9",
+    "sha256": "afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1",
+    "bytes": 22972370,
+    "local_model": {
+      "sha256": "afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1",
+      "bytes": 22972370
+    },
+    "tokenizer": {
+      "sha256": "da0e79933b9ed51798a3ae27893d3c5fa4a201126cef75586296df9b4d2c62a0",
+      "bytes": 711661
+    }
+  },
+  "cortex": {
+    "repo": "ggml-org/Qwen3.5-4B-GGUF",
+    "revision": "8d43d974efc48399cb58957ad49c8b26bf5a109c",
+    "file": "Qwen3.5-4B-Q4_K_M.gguf",
+    "sha256": "217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14",
+    "bytes": 3032091584,
+    "engine": {
+      "release": "b12887",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12887/llama-b12887-bin-ubuntu-x64.tar.gz",
+      "sha256": "f4c45856f2afe0505333cd04893526c506ba76b90a98a32ce56319cfb517b620"
+    }
+  }
+}
