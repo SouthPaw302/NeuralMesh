@@ -1,0 +1,3 @@
+# P11 — Official Linux GUI transport candidate
+
+Keet's verified 4.28.3 Linux bundle is used as a complete application rather than extracting an unsupported headless RPC client. This bounded research-branch qualification uses a fresh profile and Xvfb with standard accessibility (AT-SPI). It checks an actual visible application window and an accessible GUI tree. No messages, profile seeds, existing conversations or credentials are used. The app's sandbox settings are not disabled. A passing display test is a prerequisite, not a claim of automatic Keet send/receive or a persistent service. The service transport will remain limited to one approved conversation and the existing private file mailbox. GitHub Actions is finite; it is not an always-on service.
