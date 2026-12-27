@@ -1,0 +1,24 @@
+[Unit]
+Description=Nexus private message file bridge
+After=nexus-keet.service
+Requires=nexus-keet.service
+PartOf=nexus-keet.service
+
+[Service]
+Type=simple
+User=nexus-keet
+Group=nexus-keet
+EnvironmentFile=/etc/nexus-keet/bridge.env
+WorkingDirectory=/opt/nexus-keet/p09
+UMask=0077
+ExecStart=/usr/bin/python3 /opt/nexus-keet/p09/mailbox.py --mailbox /var/lib/nexus-keet/mailbox serve --ready /run/nexus-keet/ready
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/nexus-keet/mailbox
+
+[Install]
+WantedBy=multi-user.target

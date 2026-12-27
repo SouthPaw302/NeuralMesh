@@ -1,0 +1,35 @@
+{
+  "schema": "NEXUS/EXPERIMENT/1",
+  "project": "repo-c002de2cbe26c588cc60",
+  "id": "KEET-P09-62b0130e20",
+  "backend": "native-keet-stack",
+  "anchor": "2bb97384f431368a5a1972e033cf6b67f80e1aa413ec88895f438dc34714c183",
+  "result": {
+    "promoted": false,
+    "p07_service_checks": 14,
+    "p07_adapter_tests": 6,
+    "p08_socket_contract_tests": 7,
+    "p09_mailbox_tests": 3,
+    "exact_repository_layout": true,
+    "actual_keet_messages": 0,
+    "github_actions": 0,
+    "vercel_sandboxes": 0,
+    "external_workers": 0,
+    "live_host_deployed": false,
+    "drive_sync_live_qualified": false,
+    "github_workflow_dispatched": false
+  },
+  "lineage": {
+    "data": {
+      "domain": "software",
+      "artifact_sha": "2bb97384f431368a5a1972e033cf6b67f80e1aa413ec88895f438dc34714c183",
+      "parents": [
+        "61b942fe702552f0450e2825574617886d2ffc90d3069ec1160390b91073ae37"
+      ],
+      "operator": "nexus-host"
+    },
+    "sha256": "040f31c36d08e97ab4888fe71ccf1a71694ad98e5aef8421a901035ad40b4273"
+  },
+  "elapsed_seconds": 1.512841653999999,
+  "promoted": false
+}

@@ -1,0 +1,36 @@
+# Install under .github/workflows only after review. No automatic run.
+name: Nexus Keet stack qualification
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Native file bridge and daemon contract
+        working-directory: research_archive/keet-peer-interop
+        run: |
+          cd p07
+          python3 qualify.py
+          python3 -m unittest -v test_adapter.py test_rpc.py
+          cd ../p08
+          python3 -m unittest -v test_socket_rpc.py
+          cd ../p09
+          python3 -m unittest -v test_mailbox.py
+      - name: Runner socket capabilities (no Keet identity or message)
+        run: |
+          python3 - <<'PY'
+          import socket,json
+          result={}
+          for name,kind in (('AF_UNIX',socket.SOCK_STREAM),('AF_NETLINK',socket.SOCK_RAW)):
+              try:
+                  with socket.socket(getattr(socket,name),kind):pass
+                  result[name]='available'
+              except (OSError,AttributeError) as e:result[name]=type(e).__name__
+          print(json.dumps(result))
+          PY

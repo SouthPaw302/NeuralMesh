@@ -1,0 +1,30 @@
+[Unit]
+Description=Nexus authorized single-room Keet service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=nexus-keet
+Group=nexus-keet
+EnvironmentFile=/etc/nexus-keet/bridge.env
+EnvironmentFile=/etc/nexus-keet/room.env
+WorkingDirectory=/opt/nexus-keet/p08
+StateDirectory=nexus-keet
+StateDirectoryMode=0700
+RuntimeDirectory=nexus-keet
+RuntimeDirectoryMode=0700
+UMask=0077
+ExecStartPre=/usr/bin/rm -f /run/nexus-keet/ready
+ExecStart=/usr/bin/python3 /opt/nexus-keet/p08/run_service.py --keet-app /opt/keet/resources/app --reviewed-cli /opt/keet-cli --dedicated-profile /var/lib/nexus-keet/profile --db /var/lib/nexus-keet/messages.sqlite --ready /run/nexus-keet/ready --reviewed-and-authorized-direct-room
+Restart=on-failure
+RestartSec=5
+KillMode=control-group
+TimeoutStopSec=15
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target
