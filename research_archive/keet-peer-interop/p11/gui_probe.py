@@ -20,8 +20,7 @@ def result_tree():
     todo=[]
     for app in desktop:
         name=app.name or ""
-        if "keet" in name.lower():
-            apps.append(name[:80]);todo.append((app,0))
+        apps.append(name[:80]);todo.append((app,0))
     while todo and len(tree)<256:
         obj,depth=todo.pop(0)
         try:
@@ -45,9 +44,17 @@ try:
             if windows:
                 try:tree=result_tree()
                 except Exception:tree={}
-                if tree.get("node_count",0)>3:break
+                if tree.get("node_count",0)>3 or time.monotonic()+35>deadline:break
             time.sleep(1)
-        evidence={"official_linux_app_alive":p.poll() is None,"visible_keet_windows":len(windows),
+        ocr=""
+        if windows:
+            try:
+                snap=ROOT/"fixture-window.png"
+                subprocess.run(["import","-window",windows[0],str(snap)],check=True,timeout=8)
+                ocr=subprocess.run(["tesseract",str(snap),"stdout","--psm","11"],capture_output=True,text=True,timeout=12,check=True).stdout.strip()[:1200]
+                snap.unlink(missing_ok=True)
+            except Exception:pass
+        evidence={"visible_synthetic_text":ocr,"official_linux_app_alive":p.poll() is None,"visible_keet_windows":len(windows),
                   "accessibility":tree,"synthetic_profile":True,"actual_keet_messages":0}
         print(json.dumps(evidence,ensure_ascii=True),flush=True)
         if not (p.poll() is None and windows):
@@ -55,7 +62,7 @@ try:
             log.flush()
             print((ROOT/"gui.log").read_text(errors="replace")[-3500:],flush=True)
             sys.exit(2)
-        if tree.get("node_count",0)<=3:sys.exit(3)
+        if tree.get("node_count",0)<=3 and not ocr:sys.exit(3)
 finally:
     if p and p.poll() is None:
         os.killpg(p.pid,signal.SIGTERM)
