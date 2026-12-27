@@ -1,8 +1,11 @@
-name: Nexus Keet paired relay qualification P15
+name: Nexus Keet restored-screen diagnosis P16
 on:
-  push:
-    branches: [research/keet-peer-interop]
-    paths: [.github/workflows/nexus-keet-paired-relay.yml]
+  workflow_dispatch:
+    inputs:
+      request_id:
+        description: 'Fresh owner-allocated private diagnostic request ID'
+        required: true
+        type: string
 permissions:
   contents: read
 concurrency:
@@ -12,9 +15,9 @@ jobs:
   relay:
     if: github.repository == 'SouthPaw302/NeuralMesh' && github.ref == 'refs/heads/research/keet-peer-interop' && github.actor == 'SouthPaw302'
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 7
     env:
-      REQUEST_ID: 75cc681dd0b745f9baca7f0f68e5f410
+      REQUEST_ID: ${{ inputs.request_id }}
       PYTHONPATH: .
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -29,7 +32,7 @@ jobs:
       - name: Verify official Keet archive
         run: |
           set -euo pipefail
-          work="$RUNNER_TEMP/keet-p15"
+          work="$RUNNER_TEMP/keet-p16"
           mkdir -m 700 -p "$work"
           curl --fail --location --retry 1 --max-time 70 -o "$work/Keet-x64.tar.gz" https://static.keet.io/downloads/latest/Keet-x64.tar.gz
           echo "33563eecf27fc41c8f458a040950c271422a3b1cefc24bd6c7ad0e278d3fe22b  $work/Keet-x64.tar.gz" | sha256sum -c -
@@ -37,21 +40,21 @@ jobs:
       - name: One-time encrypted private account restore
         env:
           NEURALMESH_DRIVE_SA_JSON: ${{ secrets.NEURALMESH_DRIVE_SA_JSON }}
-        run: python3 research_archive/keet-peer-interop/p15/session_exchange.py prepare "$RUNNER_TEMP/keet-p15"
-      - name: Verify approved direct contact and submit one test invitation
+        run: python3 research_archive/keet-peer-interop/p16/session_exchange.py prepare "$RUNNER_TEMP/keet-p16"
+      - name: Diagnose restored window without sending
         run: |
           set -eu
-          work="$RUNNER_TEMP/keet-p15"
+          work="$RUNNER_TEMP/keet-p16"
           src="research_archive/keet-peer-interop"
-          timeout 275 xvfb-run -a -s '-screen 0 1280x800x24' dbus-run-session -- /usr/bin/python3 "$src/p15/pair.py" "$work/profile" "$work/squashfs-root/AppRun" "$work/updated.cms" "$src/p13/recipient.pem" "$work/contact.clear" "$work/gui-result.json"
-      - name: Store verified receipt and updated encrypted profile privately
+          timeout 100 xvfb-run -a -s '-screen 0 1280x800x24' dbus-run-session -- /usr/bin/python3 "$src/p16/diagnose.py" "$work/profile" "$work/squashfs-root/AppRun" "$work" "$src/p13/recipient.pem"
+      - name: Store sanitized receipt and encrypted diagnostic privately
         if: always() && !cancelled()
         env:
           NEURALMESH_DRIVE_SA_JSON: ${{ secrets.NEURALMESH_DRIVE_SA_JSON }}
         run: |
-          if test -f "$RUNNER_TEMP/keet-p15/gui-result.json"; then
-            python3 research_archive/keet-peer-interop/p15/session_exchange.py finish "$RUNNER_TEMP/keet-p15"
+          if test -f "$RUNNER_TEMP/keet-p16/gui-result.json"; then
+            python3 research_archive/keet-peer-interop/p16/session_exchange.py finish "$RUNNER_TEMP/keet-p16"
           fi
       - name: Remove ephemeral session profile and session material
         if: always()
-        run: rm -rf "$RUNNER_TEMP/keet-p15"
+        run: rm -rf "$RUNNER_TEMP/keet-p16"

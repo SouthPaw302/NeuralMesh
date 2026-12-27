@@ -1,0 +1,57 @@
+name: Nexus Keet paired relay qualification P15
+on:
+  push:
+    branches: [research/keet-peer-interop]
+    paths: [.github/workflows/nexus-keet-paired-relay.yml]
+permissions:
+  contents: read
+concurrency:
+  group: nexus-keet-dedicated-identity
+  cancel-in-progress: false
+jobs:
+  relay:
+    if: github.repository == 'SouthPaw302/NeuralMesh' && github.ref == 'refs/heads/research/keet-peer-interop' && github.actor == 'SouthPaw302'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      REQUEST_ID: REPLACE_WITH_FRESH_OWNER_ALLOCATED_REQUEST
+      PYTHONPATH: .
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned private-writer dependencies
+        run: python3 -m pip install --quiet google-auth==2.40.3 requests==2.32.5
+      - name: Install normal Linux display and OCR dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb xauth xdotool dbus-x11 libnss3 libnspr4 libasound2t64 libgtk-3-0t64 imagemagick tesseract-ocr xz-utils
+      - name: Verify official Keet archive
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/keet-p15"
+          mkdir -m 700 -p "$work"
+          curl --fail --location --retry 1 --max-time 70 -o "$work/Keet-x64.tar.gz" https://static.keet.io/downloads/latest/Keet-x64.tar.gz
+          echo "33563eecf27fc41c8f458a040950c271422a3b1cefc24bd6c7ad0e278d3fe22b  $work/Keet-x64.tar.gz" | sha256sum -c -
+          (cd "$work" && tar -xzf Keet-x64.tar.gz && chmod u+x Keet.AppImage && timeout 30 ./Keet.AppImage --appimage-extract >/dev/null)
+      - name: One-time encrypted private account restore
+        env:
+          NEURALMESH_DRIVE_SA_JSON: ${{ secrets.NEURALMESH_DRIVE_SA_JSON }}
+        run: python3 research_archive/keet-peer-interop/p15/session_exchange.py prepare "$RUNNER_TEMP/keet-p15"
+      - name: Verify approved direct contact and submit one test invitation
+        run: |
+          set -eu
+          work="$RUNNER_TEMP/keet-p15"
+          src="research_archive/keet-peer-interop"
+          timeout 275 xvfb-run -a -s '-screen 0 1280x800x24' dbus-run-session -- /usr/bin/python3 "$src/p15/pair.py" "$work/profile" "$work/squashfs-root/AppRun" "$work/updated.cms" "$src/p13/recipient.pem" "$work/contact.clear" "$work/gui-result.json"
+      - name: Store verified receipt and updated encrypted profile privately
+        if: always() && !cancelled()
+        env:
+          NEURALMESH_DRIVE_SA_JSON: ${{ secrets.NEURALMESH_DRIVE_SA_JSON }}
+        run: |
+          if test -f "$RUNNER_TEMP/keet-p15/gui-result.json"; then
+            python3 research_archive/keet-peer-interop/p15/session_exchange.py finish "$RUNNER_TEMP/keet-p15"
+          fi
+      - name: Remove ephemeral session profile and session material
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/keet-p15"
