@@ -1,0 +1,26 @@
+{
+  "arm": "plastic_ctm",
+  "seed": 811,
+  "test_seed": 278103,
+  "parameters": 3101,
+  "train_seconds": 15.841634501000044,
+  "loss_first": 1.404216068983078,
+  "loss_last": 1.386448037624359,
+  "holdout": {
+    "A_immediate": 0.2333984375,
+    "A_retention": 0.25390625,
+    "B_after_switch": 0.244140625,
+    "mean": 0.24381510416666666,
+    "test_seconds": 0.13533412400011002,
+    "fast_state_norm": 137.2625560760498
+  },
+  "ablation": {
+    "A_immediate": 0.2578125,
+    "A_retention": 0.2568359375,
+    "B_after_switch": 0.2451171875,
+    "mean": 0.2532552083333333,
+    "test_seconds": 0.12249565600006918,
+    "fast_state_norm": 136.9427490234375
+  },
+  "checkpoint_sha256": "b3afc6265147e0a355fb1bed9ed05687d7790ad6af72a8bb2e8fc89ba26c6afa"
+}

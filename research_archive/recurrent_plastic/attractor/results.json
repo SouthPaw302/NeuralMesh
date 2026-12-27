@@ -1,0 +1,724 @@
+{
+  "results": [
+    {
+      "seed": 17,
+      "arm": "deq",
+      "params": 29058,
+      "train_s": 6.322618847000058,
+      "training_loss": [
+        [
+          0,
+          2.5994532108306885
+        ],
+        [
+          25,
+          0.7428763508796692
+        ],
+        [
+          50,
+          0.6225650906562805
+        ],
+        [
+          75,
+          0.6656277775764465
+        ],
+        [
+          100,
+          0.6107458472251892
+        ],
+        [
+          125,
+          0.556444525718689
+        ],
+        [
+          150,
+          0.6379831433296204
+        ],
+        [
+          175,
+          0.5992264747619629
+        ],
+        [
+          199,
+          0.5882045030593872
+        ]
+      ],
+      "validation": {
+        "n": 64,
+        "exact": 0.0,
+        "missing_cell_accuracy": 0.5028571486473083,
+        "clues_preserved": 1.0,
+        "valid_board": 0.0,
+        "valid_and_clues": 0.0,
+        "ms_per_puzzle": 0.5728661718755745,
+        "solver_batches": [
+          {
+            "iters": 5,
+            "rel_residual": 0.14909997582435608,
+            "converged": false
+          },
+          {
+            "iters": 5,
+            "rel_residual": 0.13115523755550385,
+            "converged": false
+          },
+          {
+            "iters": 5,
+            "rel_residual": 0.13419340550899506,
+            "converged": false
+          }
+        ],
+        "mean_batch_iterations": 5.0,
+        "batch_convergence_rate": 0.0
+      },
+      "holdout": {
+        "n": 128,
+        "exact": 0.0078125,
+        "missing_cell_accuracy": 0.49376797676086426,
+        "clues_preserved": 1.0,
+        "valid_board": 0.0078125,
+        "valid_and_clues": 0.0078125,
+        "ms_per_puzzle": 1.0671245937494689,
+        "solver_batches": [
+          {
+            "iters": 5,
+            "rel_residual": 0.14138196408748627,
+            "converged": false
+          },
+          {
+            "iters": 5,
+            "rel_residual": 0.11967603117227554,
+            "converged": false
+          },
+          {
+            "iters": 5,
+            "rel_residual": 0.14674779772758484,
+            "converged": false
+          },
+          {
+            "iters": 5,
+            "rel_residual": 0.1488017439842224,
+            "converged": false
+          },
+          {
+            "iters": 5,
+            "rel_residual": 0.14233344793319702,
+            "converged": false
+          },
+          {
+            "iters": 5,
+            "rel_residual": 0.1534917950630188,
+            "converged": false
+          }
+        ],
+        "mean_batch_iterations": 5.0,
+        "batch_convergence_rate": 0.0
+      }
+    },
+    {
+      "seed": 17,
+      "arm": "fixed5",
+      "params": 29058,
+      "train_s": 6.6527950789999295,
+      "training_loss": [
+        [
+          0,
+          2.6108734607696533
+        ],
+        [
+          25,
+          0.7343750596046448
+        ],
+        [
+          50,
+          0.6390235424041748
+        ],
+        [
+          75,
+          0.669975757598877
+        ],
+        [
+          100,
+          0.5979447960853577
+        ],
+        [
+          125,
+          0.5463175177574158
+        ],
+        [
+          150,
+          0.6431801915168762
+        ],
+        [
+          175,
+          0.5752333402633667
+        ],
+        [
+          199,
+          0.5709492564201355
+        ]
+      ],
+      "validation": {
+        "n": 64,
+        "exact": 0.0,
+        "missing_cell_accuracy": 0.49142858386039734,
+        "clues_preserved": 1.0,
+        "valid_board": 0.0,
+        "valid_and_clues": 0.0,
+        "ms_per_puzzle": 0.32069292187486553
+      },
+      "holdout": {
+        "n": 128,
+        "exact": 0.0,
+        "missing_cell_accuracy": 0.5004794001579285,
+        "clues_preserved": 1.0,
+        "valid_board": 0.0,
+        "valid_and_clues": 0.0,
+        "ms_per_puzzle": 0.30707206250024655
+      }
+    },
+    {
+      "seed": 17,
+      "arm": "fixed1",
+      "params": 29058,
+      "train_s": 2.089310626999918,
+      "training_loss": [
+        [
+          0,
+          2.1558210849761963
+        ],
+        [
+          25,
+          0.7478940486907959
+        ],
+        [
+          50,
+          0.6424396634101868
+        ],
+        [
+          75,
+          0.6665903329849243
+        ],
+        [
+          100,
+          0.6164841055870056
+        ],
+        [
+          125,
+          0.5823045372962952
+        ],
+        [
+          150,
+          0.645703136920929
+        ],
+        [
+          175,
+          0.6118338704109192
+        ],
+        [
+          199,
+          0.5944796204566956
+        ]
+      ],
+      "validation": {
+        "n": 64,
+        "exact": 0.0,
+        "missing_cell_accuracy": 0.4704761803150177,
+        "clues_preserved": 1.0,
+        "valid_board": 0.0,
+        "valid_and_clues": 0.0,
+        "ms_per_puzzle": 0.09622873437464818
+      },
+      "holdout": {
+        "n": 128,
+        "exact": 0.0,
+        "missing_cell_accuracy": 0.488015353679657,
+        "clues_preserved": 1.0,
+        "valid_board": 0.0,
+        "valid_and_clues": 0.0,
+        "ms_per_puzzle": 0.09627105468723585
+      }
+    },
+    {
+      "seed": 29,
+      "arm": "fixed5",
+      "params": 29058,
+      "train_s": 14.508869591000007,
+      "training_loss": [
+        [
+          0,
+          1.7267279624938965
+        ],
+        [
+          25,
+          0.7150054574012756
+        ],
+        [
+          50,
+          0.607685387134552
+        ],
+        [
+          75,
+          0.6689065098762512
+        ],
+        [
+          100,
+          0.6126483082771301
+        ],
+        [
+          125,
+          0.5833405256271362
+        ],
+        [
+          150,
+          0.5922231674194336
+        ],
+        [
+          175,
+          0.5372233986854553
+        ],
+        [
+          199,
+          0.573544979095459
+        ]
+      ],
+      "validation": {
+        "n": 64,
+        "exact": 0.0,
+        "missing_cell_accuracy": 0.47999998927116394,
+        "clues_preserved": 1.0,
+        "valid_board": 0.0,
+        "valid_and_clues": 0.0,
+        "ms_per_puzzle": 0.35546118750140465
+      },
+      "holdout": {
+        "n": 128,
+        "exact": 0.0,
+        "missing_cell_accuracy": 0.5023969411849976,
+        "clues_preserved": 1.0,
+        "valid_board": 0.0,
+        "valid_and_clues": 0.0,
+        "ms_per_puzzle": 0.28432613281204056
+      }
+    },
+    {
+      "seed": 29,
+      "arm": "fixed1",
+      "params": 29058,
+      "train_s": 2.744694705000029,
+      "training_loss": [
+        [
+          0,
+          1.7414623498916626
+        ],
+        [
+          25,
+          0.7351489067077637
+        ],
+        [
+          50,
+          0.599554717540741
+        ],
+        [
+          75,
+          0.6642325520515442
+        ],
+        [
+          100,
+          0.607819676399231
+        ],
+        [
+          125,
+          0.5708950757980347
+        ],
+        [
+          150,
+          0.5795514583587646
+        ],
+        [
+          175,
+          0.5418561100959778
+        ],
+        [
+          199,
+          0.5825503468513489
+        ]
+      ],
+      "validation": {
+        "n": 64,
+        "exact": 0.0,
+        "missing_cell_accuracy": 0.47428572177886963,
+        "clues_preserved": 1.0,
+        "valid_board": 0.0,
+        "valid_and_clues": 0.0,
+        "ms_per_puzzle": 0.3179766874996659
+      },
+      "holdout": {
+        "n": 128,
+        "exact": 0.0,
+        "missing_cell_accuracy": 0.4813039302825928,
+        "clues_preserved": 1.0,
+        "valid_board": 0.0,
+        "valid_and_clues": 0.0,
+        "ms_per_puzzle": 0.26847135156238267
+      }
+    },
+    {
+      "seed": 29,
+      "arm": "deq",
+      "params": 29058,
+      "train_s": 4.380532308000056,
+      "training_loss": [
+        [
+          0,
+          1.7217639684677124
+        ],
+        [
+          25,
+          0.7209261059761047
+        ],
+        [
+          50,
+          0.621275782585144
+        ],
+        [
+          75,
+          0.6999399065971375
+        ],
+        [
+          100,
+          0.6326047778129578
+        ],
+        [
+          125,
+          0.5911510586738586
+        ],
+        [
+          150,
+          0.5765355229377747
+        ],
+        [
+          175,
+          0.5360027551651001
+        ],
+        [
+          199,
+          0.5710686445236206
+        ]
+      ],
+      "validation": {
+        "n": 64,
+        "exact": 0.0,
+        "missing_cell_accuracy": 0.49142858386039734,
+        "clues_preserved": 1.0,
+        "valid_board": 0.0,
+        "valid_and_clues": 0.0,
+        "ms_per_puzzle": 0.3386815156254386,
+        "solver_batches": [
+          {
+            "iters": 5,
+            "rel_residual": 0.204349547624588,
+            "converged": false
+          },
+          {
+            "iters": 5,
+            "rel_residual": 0.19929872453212738,
+            "converged": false
+          },
+          {
+            "iters": 5,
+            "rel_residual": 0.21936610341072083,
+            "converged": false
+          }
+        ],
+        "mean_batch_iterations": 5.0,
+        "batch_convergence_rate": 0.0
+      },
+      "holdout": {
+        "n": 128,
+        "exact": 0.0,
+        "missing_cell_accuracy": 0.4928092062473297,
+        "clues_preserved": 1.0,
+        "valid_board": 0.0,
+        "valid_and_clues": 0.0,
+        "ms_per_puzzle": 0.3452895703119907,
+        "solver_batches": [
+          {
+            "iters": 5,
+            "rel_residual": 0.2060798853635788,
+            "converged": false
+          },
+          {
+            "iters": 5,
+            "rel_residual": 0.20895516872406006,
+            "converged": false
+          },
+          {
+            "iters": 5,
+            "rel_residual": 0.21569852530956268,
+            "converged": false
+          },
+          {
+            "iters": 5,
+            "rel_residual": 0.2022978514432907,
+            "converged": false
+          },
+          {
+            "iters": 5,
+            "rel_residual": 0.20861774682998657,
+            "converged": false
+          },
+          {
+            "iters": 5,
+            "rel_residual": 0.1877828687429428,
+            "converged": false
+          }
+        ],
+        "mean_batch_iterations": 5.0,
+        "batch_convergence_rate": 0.0
+      }
+    },
+    {
+      "seed": 43,
+      "arm": "fixed1",
+      "params": 29058,
+      "train_s": 1.9102790729999697,
+      "training_loss": [
+        [
+          0,
+          2.788677453994751
+        ],
+        [
+          25,
+          0.7554142475128174
+        ],
+        [
+          50,
+          0.6840457916259766
+        ],
+        [
+          75,
+          0.5955889821052551
+        ],
+        [
+          100,
+          0.6389804482460022
+        ],
+        [
+          125,
+          0.5893236398696899
+        ],
+        [
+          150,
+          0.5533840656280518
+        ],
+        [
+          175,
+          0.6007071137428284
+        ],
+        [
+          199,
+          0.6067972183227539
+        ]
+      ],
+      "validation": {
+        "n": 64,
+        "exact": 0.0,
+        "missing_cell_accuracy": 0.5028571486473083,
+        "clues_preserved": 1.0,
+        "valid_board": 0.0,
+        "valid_and_clues": 0.0,
+        "ms_per_puzzle": 0.23496265624878276
+      },
+      "holdout": {
+        "n": 128,
+        "exact": 0.0,
+        "missing_cell_accuracy": 0.5091083645820618,
+        "clues_preserved": 1.0,
+        "valid_board": 0.0,
+        "valid_and_clues": 0.0,
+        "ms_per_puzzle": 0.1772292187496305
+      }
+    },
+    {
+      "seed": 43,
+      "arm": "deq",
+      "params": 29058,
+      "train_s": 5.608146416000068,
+      "training_loss": [
+        [
+          0,
+          2.3619420528411865
+        ],
+        [
+          25,
+          0.7052316665649414
+        ],
+        [
+          50,
+          0.6787595748901367
+        ],
+        [
+          75,
+          0.6031381487846375
+        ],
+        [
+          100,
+          0.6365000605583191
+        ],
+        [
+          125,
+          0.6184025406837463
+        ],
+        [
+          150,
+          0.5696824193000793
+        ],
+        [
+          175,
+          0.6117285490036011
+        ],
+        [
+          199,
+          0.6163081526756287
+        ]
+      ],
+      "validation": {
+        "n": 64,
+        "exact": 0.0,
+        "missing_cell_accuracy": 0.46857142448425293,
+        "clues_preserved": 1.0,
+        "valid_board": 0.0,
+        "valid_and_clues": 0.0,
+        "ms_per_puzzle": 0.6992009218755868,
+        "solver_batches": [
+          {
+            "iters": 5,
+            "rel_residual": 0.20834070444107056,
+            "converged": false
+          },
+          {
+            "iters": 5,
+            "rel_residual": 0.2106204777956009,
+            "converged": false
+          },
+          {
+            "iters": 5,
+            "rel_residual": 0.18445861339569092,
+            "converged": false
+          }
+        ],
+        "mean_batch_iterations": 5.0,
+        "batch_convergence_rate": 0.0
+      },
+      "holdout": {
+        "n": 128,
+        "exact": 0.0,
+        "missing_cell_accuracy": 0.4908916652202606,
+        "clues_preserved": 1.0,
+        "valid_board": 0.0,
+        "valid_and_clues": 0.0,
+        "ms_per_puzzle": 0.6031788359370793,
+        "solver_batches": [
+          {
+            "iters": 5,
+            "rel_residual": 0.1987026333808899,
+            "converged": false
+          },
+          {
+            "iters": 5,
+            "rel_residual": 0.2056186944246292,
+            "converged": false
+          },
+          {
+            "iters": 5,
+            "rel_residual": 0.19191035628318787,
+            "converged": false
+          },
+          {
+            "iters": 5,
+            "rel_residual": 0.21249204874038696,
+            "converged": false
+          },
+          {
+            "iters": 5,
+            "rel_residual": 0.1969578117132187,
+            "converged": false
+          },
+          {
+            "iters": 5,
+            "rel_residual": 0.17688921093940735,
+            "converged": false
+          }
+        ],
+        "mean_batch_iterations": 5.0,
+        "batch_convergence_rate": 0.0
+      }
+    },
+    {
+      "seed": 43,
+      "arm": "fixed5",
+      "params": 29058,
+      "train_s": 7.400645225999938,
+      "training_loss": [
+        [
+          0,
+          2.3344645500183105
+        ],
+        [
+          25,
+          0.6841010451316833
+        ],
+        [
+          50,
+          0.682279646396637
+        ],
+        [
+          75,
+          0.6136603951454163
+        ],
+        [
+          100,
+          0.6455211639404297
+        ],
+        [
+          125,
+          0.6167962551116943
+        ],
+        [
+          150,
+          0.5913891196250916
+        ],
+        [
+          175,
+          0.610745370388031
+        ],
+        [
+          199,
+          0.5914153456687927
+        ]
+      ],
+      "validation": {
+        "n": 64,
+        "exact": 0.0,
+        "missing_cell_accuracy": 0.46095237135887146,
+        "clues_preserved": 1.0,
+        "valid_board": 0.0,
+        "valid_and_clues": 0.0,
+        "ms_per_puzzle": 0.33589176562465184
+      },
+      "holdout": {
+        "n": 128,
+        "exact": 0.0,
+        "missing_cell_accuracy": 0.4908916652202606,
+        "clues_preserved": 1.0,
+        "valid_board": 0.0,
+        "valid_and_clues": 0.0,
+        "ms_per_puzzle": 0.3250027734376104
+      }
+    }
+  ],
+  "total_s": 54.161600890000045,
+  "data_sha256": "9b16d0cfb21a2c34dbe915759d8908e9a89348aba822f60d1ab9a7db1b7bdc40",
+  "torch_version": "2.7.1+cpu"
+}

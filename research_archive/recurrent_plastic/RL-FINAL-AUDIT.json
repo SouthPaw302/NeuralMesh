@@ -1,0 +1,32 @@
+{
+  "jobs": {
+    "trm": {
+      "id": "RL-trm-e1887119e4",
+      "anchor": "bc4506b1cc7aa809842bd9b90432aaab857822e17ed9ff6ebcd8af1ad6123d9c",
+      "seconds": 96.33888390900006,
+      "output_files": 7
+    },
+    "plastic": {
+      "id": "RL-plastic-3e225c81ee",
+      "anchor": "0e37e551189025dcc33e4e6cb85758d6c52891aa56ab2ae279f7d522a683d38c",
+      "seconds": 83.70045286599998,
+      "output_files": 16
+    },
+    "attractor": {
+      "id": "RL-attractor-7d36e34d13",
+      "anchor": "468476a00773681e7eb286ca54468ab7142d245a990de2fcf735b7c814f38253",
+      "seconds": 61.659085980999976,
+      "output_files": 11
+    }
+  },
+  "runs": 23,
+  "native_boot": "RL01-BOOT-8e80e96e1bc0",
+  "checkpoint": {
+    "anchor": "dee12419ed2fc88de24b78835392c376fe815d1472b2a09625a1fe76be3c01e2",
+    "sha256": "117f2b89b5f1ef1a5d2a0cabf54b144bba72551c66955bba0e8d2547289a1863"
+  },
+  "engineering": "PASS",
+  "scientific": "NO_ADVANTAGE_ESTABLISHED",
+  "no_promotion": true,
+  "actions_used": 0
+}

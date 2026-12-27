@@ -1,0 +1,42 @@
+{
+  "schema": "NEXUS/EXPERIMENT/1",
+  "project": "nexus-integration",
+  "id": "RL-attractor-7d36e34d13",
+  "backend": "recurrent-attractor",
+  "anchor": "468476a00773681e7eb286ca54468ab7142d245a990de2fcf735b7c814f38253",
+  "result": {
+    "promoted": false,
+    "experiment": "attractor",
+    "exit_code": 0,
+    "completed": true,
+    "seconds": 61.659085980999976,
+    "outputs": [
+      "results.json",
+      "data.npz",
+      "deq-17.pt",
+      "deq-29.pt",
+      "deq-43.pt",
+      "fixed1-17.pt",
+      "fixed1-29.pt",
+      "fixed1-43.pt",
+      "fixed5-17.pt",
+      "fixed5-29.pt",
+      "fixed5-43.pt"
+    ],
+    "prereg_commit": "bb113cf5a0a144c09bea3da04aa24f84ffc90152"
+  },
+  "lineage": {
+    "data": {
+      "domain": "science",
+      "artifact_sha": "468476a00773681e7eb286ca54468ab7142d245a990de2fcf735b7c814f38253",
+      "parents": [
+        "3cdcfa28f56aa08446be953172bf1f79ee9781e2db195aacc1104e1583c09f2f",
+        "b0cec5659a18fafb15bfeb0d248511e03306580665142cc0b7be91919c21dfb3"
+      ],
+      "operator": "nexus-host"
+    },
+    "sha256": "e155f6702aa7b07113e7b88b820a53c6df58db4a3f79cae00a0062f4c8e46852"
+  },
+  "elapsed_seconds": 61.670276379999905,
+  "promoted": false
+}

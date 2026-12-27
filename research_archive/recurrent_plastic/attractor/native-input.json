@@ -1,0 +1,29 @@
+{
+  "name": "attractor",
+  "argv": [
+    "run.py"
+  ],
+  "input_sha256": {
+    "run.py": "d9e70c0efb8f7a43ec749e104411712ef883f1bab60ae26f9d69fc77385aabad",
+    "protocol.json": "b90a784432a7fb4ec47b36f234c2309b70ee4d88b4a2050ea8123a38cbbd9750"
+  },
+  "output_globs": [
+    "results.json",
+    "data.npz",
+    "*.pt"
+  ],
+  "required": [
+    "results.json",
+    "data.npz",
+    "deq-17.pt",
+    "fixed5-17.pt",
+    "fixed1-17.pt",
+    "deq-29.pt",
+    "fixed5-29.pt",
+    "fixed1-29.pt",
+    "deq-43.pt",
+    "fixed5-43.pt",
+    "fixed1-43.pt"
+  ],
+  "prereg_commit": "bb113cf5a0a144c09bea3da04aa24f84ffc90152"
+}

@@ -1,0 +1,40 @@
+plastic_ctm 271 55 1.4003
+plastic_ctm 271 110 1.3866
+plastic_ctm 271 165 1.3865
+plastic_ctm 271 220 1.3863
+{"arm": "plastic_ctm", "seed": 271, "test_seed": 146702, "parameters": 3101, "train_seconds": 21.037720936000028, "loss_first": 1.423457568883896, "loss_last": 1.3862186133861543, "holdout": {"A_immediate": 0.240234375, "A_retention": 0.2421875, "B_after_switch": 0.263671875, "mean": 0.24869791666666666, "test_seconds": 1.417427269999962, "fast_state_norm": 135.4755916595459}, "ablation": {"A_immediate": 0.25390625, "A_retention": 0.263671875, "B_after_switch": 0.2607421875, "mean": 0.2594401041666667, "test_seconds": 0.5022627390000025, "fast_state_norm": 135.5862522125244}, "checkpoint_sha256": "f13972faf660f29ba46dd8cfca843a7cbc45b4410c6a8aca43d3b42b51394ecc"}
+ctm 271 55 1.3912
+ctm 271 110 1.3865
+ctm 271 165 1.3867
+ctm 271 220 1.3865
+{"arm": "ctm", "seed": 271, "test_seed": 146702, "parameters": 3173, "train_seconds": 15.153202049000015, "loss_first": 1.3987362265586853, "loss_last": 1.3863253057003022, "holdout": {"A_immediate": 0.2431640625, "A_retention": 0.2607421875, "B_after_switch": 0.232421875, "mean": 0.24544270833333334, "test_seconds": 0.18694191700001284, "fast_state_norm": null}, "ablation": null, "checkpoint_sha256": "d3fdefff03904f919df04a76306cf09f5379effe82eff6c8caaa6480cf4dc992"}
+plastic_rnn 271 55 1.3936
+plastic_rnn 271 110 1.3867
+plastic_rnn 271 165 1.3863
+plastic_rnn 271 220 1.3856
+{"arm": "plastic_rnn", "seed": 271, "test_seed": 146702, "parameters": 2725, "train_seconds": 3.256316163000065, "loss_first": 1.4012708842754364, "loss_last": 1.3852504312992096, "holdout": {"A_immediate": 0.212890625, "A_retention": 0.212890625, "B_after_switch": 0.21484375, "mean": 0.21354166666666666, "test_seconds": 0.04243951599994489, "fast_state_norm": 32.40247941017151}, "ablation": {"A_immediate": 0.220703125, "A_retention": 0.23046875, "B_after_switch": 0.2265625, "mean": 0.22591145833333334, "test_seconds": 0.043486264000080155, "fast_state_norm": 4.784646153450012}, "checkpoint_sha256": "99625c7bbd142e656f072fae522922d73212e8d2b18c7a307fd06e75d4611207"}
+rnn 271 55 1.393
+rnn 271 110 1.3868
+rnn 271 165 1.3865
+rnn 271 220 1.3859
+{"arm": "rnn", "seed": 271, "test_seed": 146702, "parameters": 2756, "train_seconds": 2.9853620720000436, "loss_first": 1.4029995501041412, "loss_last": 1.3853083610534669, "holdout": {"A_immediate": 0.2275390625, "A_retention": 0.224609375, "B_after_switch": 0.2275390625, "mean": 0.2265625, "test_seconds": 0.11043117700000948, "fast_state_norm": null}, "ablation": null, "checkpoint_sha256": "c2b7abc0971c18f46366e8f0e4e7ec0b0b4eed1c1d291aecc4c08e4a2667d34a"}
+plastic_ctm 811 55 1.3933
+plastic_ctm 811 110 1.3865
+plastic_ctm 811 165 1.3866
+plastic_ctm 811 220 1.3865
+{"arm": "plastic_ctm", "seed": 811, "test_seed": 278103, "parameters": 3101, "train_seconds": 15.841634501000044, "loss_first": 1.404216068983078, "loss_last": 1.386448037624359, "holdout": {"A_immediate": 0.2333984375, "A_retention": 0.25390625, "B_after_switch": 0.244140625, "mean": 0.24381510416666666, "test_seconds": 0.13533412400011002, "fast_state_norm": 137.2625560760498}, "ablation": {"A_immediate": 0.2578125, "A_retention": 0.2568359375, "B_after_switch": 0.2451171875, "mean": 0.2532552083333333, "test_seconds": 0.12249565600006918, "fast_state_norm": 136.9427490234375}, "checkpoint_sha256": "b3afc6265147e0a355fb1bed9ed05687d7790ad6af72a8bb2e8fc89ba26c6afa"}
+ctm 811 55 1.3918
+ctm 811 110 1.3867
+ctm 811 165 1.3862
+ctm 811 220 1.3863
+{"arm": "ctm", "seed": 811, "test_seed": 278103, "parameters": 3173, "train_seconds": 10.094628708999949, "loss_first": 1.400411069393158, "loss_last": 1.386200499534607, "holdout": {"A_immediate": 0.2216796875, "A_retention": 0.2275390625, "B_after_switch": 0.236328125, "mean": 0.228515625, "test_seconds": 0.10017215000004853, "fast_state_norm": null}, "ablation": null, "checkpoint_sha256": "a2e4ccd4ec1c67cf7228b8eb0f72e9819fbf569bbb66a5daee6272b6171c8a76"}
+plastic_rnn 811 55 1.3944
+plastic_rnn 811 110 1.3867
+plastic_rnn 811 165 1.3869
+plastic_rnn 811 220 1.3866
+{"arm": "plastic_rnn", "seed": 811, "test_seed": 278103, "parameters": 2725, "train_seconds": 3.345728500000064, "loss_first": 1.4031669437885284, "loss_last": 1.3858153522014618, "holdout": {"A_immediate": 0.26171875, "A_retention": 0.232421875, "B_after_switch": 0.2529296875, "mean": 0.2490234375, "test_seconds": 0.03308953800001291, "fast_state_norm": 20.287811279296875}, "ablation": {"A_immediate": 0.259765625, "A_retention": 0.255859375, "B_after_switch": 0.2412109375, "mean": 0.2522786458333333, "test_seconds": 0.032973147000006975, "fast_state_norm": 5.348349153995514}, "checkpoint_sha256": "c80877baa483d9551c588cd3c243493a016f56a4a599b315d500fd21bae74934"}
+rnn 811 55 1.3968
+rnn 811 110 1.3866
+rnn 811 165 1.387
+rnn 811 220 1.3863
+{"arm": "rnn", "seed": 811, "test_seed": 278103, "parameters": 2756, "train_seconds": 1.5044031930000301, "loss_first": 1.4095978915691376, "loss_last": 1.3857004344463348, "holdout": {"A_immediate": 0.2451171875, "A_retention": 0.2470703125, "B_after_switch": 0.2236328125, "mean": 0.23860677083333334, "test_seconds": 0.01922538299993448, "fast_state_norm": null}, "ablation": null, "checkpoint_sha256": "8d1b800649716a3626ec016f4a239b9f59b8ff9f6f86ce23dd599db477835629"}

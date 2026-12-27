@@ -1,0 +1,82 @@
+{
+  "status": "PASS_ARTIFACT_INTEGRITY_NOT_SCIENTIFIC_QUALIFICATION",
+  "result_count": 8,
+  "summary": {
+    "plastic_ctm": {
+      "parameters": 3101,
+      "seeds": [
+        271,
+        811
+      ],
+      "mean_test": {
+        "A_immediate": 0.23681640625,
+        "A_retention": 0.248046875,
+        "B_after_switch": 0.25390625,
+        "mean": 0.24625651041666666,
+        "test_seconds": 0.776380697000036
+      },
+      "mean_ablation": {
+        "A_immediate": 0.255859375,
+        "A_retention": 0.26025390625,
+        "B_after_switch": 0.2529296875,
+        "mean": 0.25634765625,
+        "test_seconds": 0.31237919750003584
+      },
+      "sum_training_seconds": 36.87935543700007
+    },
+    "ctm": {
+      "parameters": 3173,
+      "seeds": [
+        271,
+        811
+      ],
+      "mean_test": {
+        "A_immediate": 0.232421875,
+        "A_retention": 0.244140625,
+        "B_after_switch": 0.234375,
+        "mean": 0.23697916666666669,
+        "test_seconds": 0.14355703350003068
+      },
+      "mean_ablation": null,
+      "sum_training_seconds": 25.247830757999964
+    },
+    "plastic_rnn": {
+      "parameters": 2725,
+      "seeds": [
+        271,
+        811
+      ],
+      "mean_test": {
+        "A_immediate": 0.2373046875,
+        "A_retention": 0.22265625,
+        "B_after_switch": 0.23388671875,
+        "mean": 0.23128255208333331,
+        "test_seconds": 0.0377645269999789
+      },
+      "mean_ablation": {
+        "A_immediate": 0.240234375,
+        "A_retention": 0.2431640625,
+        "B_after_switch": 0.23388671875,
+        "mean": 0.23909505208333331,
+        "test_seconds": 0.038229705500043565
+      },
+      "sum_training_seconds": 6.602044663000129
+    },
+    "rnn": {
+      "parameters": 2756,
+      "seeds": [
+        271,
+        811
+      ],
+      "mean_test": {
+        "A_immediate": 0.236328125,
+        "A_retention": 0.23583984375,
+        "B_after_switch": 0.2255859375,
+        "mean": 0.23258463541666669,
+        "test_seconds": 0.06482827999997198
+      },
+      "mean_ablation": null,
+      "sum_training_seconds": 4.489765265000074
+    }
+  }
+}

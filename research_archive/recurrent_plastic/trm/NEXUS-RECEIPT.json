@@ -1,0 +1,38 @@
+{
+  "schema": "NEXUS/EXPERIMENT/1",
+  "project": "nexus-integration",
+  "id": "RL-trm-e1887119e4",
+  "backend": "recurrent-trm",
+  "anchor": "bc4506b1cc7aa809842bd9b90432aaab857822e17ed9ff6ebcd8af1ad6123d9c",
+  "result": {
+    "promoted": false,
+    "experiment": "trm",
+    "exit_code": 0,
+    "completed": true,
+    "seconds": 96.33888390900006,
+    "outputs": [
+      "results.json",
+      "weights-7301-recurrent.pt",
+      "weights-7301-reset_control.pt",
+      "weights-7302-recurrent.pt",
+      "weights-7302-reset_control.pt",
+      "weights-7303-recurrent.pt",
+      "weights-7303-reset_control.pt"
+    ],
+    "prereg_commit": "bb113cf5a0a144c09bea3da04aa24f84ffc90152"
+  },
+  "lineage": {
+    "data": {
+      "domain": "science",
+      "artifact_sha": "bc4506b1cc7aa809842bd9b90432aaab857822e17ed9ff6ebcd8af1ad6123d9c",
+      "parents": [
+        "3cdcfa28f56aa08446be953172bf1f79ee9781e2db195aacc1104e1583c09f2f",
+        "b0cec5659a18fafb15bfeb0d248511e03306580665142cc0b7be91919c21dfb3"
+      ],
+      "operator": "nexus-host"
+    },
+    "sha256": "fa5155417a652719b6672d54164b25b4adec333435aee7a81ba1b811b44a1889"
+  },
+  "elapsed_seconds": 96.36345206399994,
+  "promoted": false
+}

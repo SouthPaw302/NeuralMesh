@@ -1,0 +1,48 @@
+{
+  "source_commit": "7f7ec510926f82b5f3cec87c7741a1dd877cfea6",
+  "parent_checkpoint": "a21bdb9279ece2f95d1dc726c0e20f7f2cb7c08554a21ed9c24806c1f9a15ab2",
+  "prior_job": "GS20-ed3600c40490",
+  "prior_anchor": "3cdcfa28f56aa08446be953172bf1f79ee9781e2db195aacc1104e1583c09f2f",
+  "native_job": {
+    "data": {
+      "receipt": {
+        "id": "RL01-BOOT-8e80e96e1bc0",
+        "input_sha256": "1c6cbfd3b0b92e925683579253bc2043c198ba847abf8c261a31b66a8f8f7e6b",
+        "kind": "arithmetic",
+        "result": {
+          "count": 3,
+          "max": 11,
+          "min": 3,
+          "sum": 21
+        },
+        "result_sha256": "a2b8d4fa444f838941e270d553581111cdac8ad2189f57aa402049087f730d95",
+        "status": "done"
+      },
+      "row": {
+        "description": "Recurrent learning qualification boot",
+        "id": "RL01-BOOT-8e80e96e1bc0",
+        "kind": "arithmetic",
+        "payload": {
+          "values": [
+            3,
+            7,
+            11
+          ]
+        }
+      },
+      "source": "nexus-integration"
+    },
+    "sha256": "4a9503bdde491d6d66752d5ea103d0a7904b8f9b426e5501ce1e8f1254f0fa46"
+  },
+  "checkpoint": {
+    "anchor": "b0cec5659a18fafb15bfeb0d248511e03306580665142cc0b7be91919c21dfb3",
+    "sha256": "578a9198606d402546e3ea71537bc81ed1d691e2cdb68af90ba4ddfeef8979fd"
+  },
+  "ledger_before": {
+    "done": 7
+  },
+  "ledger_after": {
+    "done": 8
+  },
+  "runner_dispatches": 0
+}

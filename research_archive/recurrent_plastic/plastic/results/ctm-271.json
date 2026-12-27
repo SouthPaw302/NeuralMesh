@@ -1,0 +1,19 @@
+{
+  "arm": "ctm",
+  "seed": 271,
+  "test_seed": 146702,
+  "parameters": 3173,
+  "train_seconds": 15.153202049000015,
+  "loss_first": 1.3987362265586853,
+  "loss_last": 1.3863253057003022,
+  "holdout": {
+    "A_immediate": 0.2431640625,
+    "A_retention": 0.2607421875,
+    "B_after_switch": 0.232421875,
+    "mean": 0.24544270833333334,
+    "test_seconds": 0.18694191700001284,
+    "fast_state_norm": null
+  },
+  "ablation": null,
+  "checkpoint_sha256": "d3fdefff03904f919df04a76306cf09f5379effe82eff6c8caaa6480cf4dc992"
+}

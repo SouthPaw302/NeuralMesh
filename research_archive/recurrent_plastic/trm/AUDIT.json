@@ -1,0 +1,147 @@
+{
+  "schema": "TRM-CPU-QUALIFICATION-AUDIT-v1",
+  "evidence_validated": true,
+  "runs": 6,
+  "chance": 0.125,
+  "aggregate": {
+    "recurrent": {
+      "train_seconds_total": 38.15558939099992,
+      "train_seconds_mean": 12.718529796999974,
+      "iid": {
+        "correct": [
+          180,
+          184,
+          179
+        ],
+        "n": 1536,
+        "accuracy": [
+          0.1171875,
+          0.11979166666666667,
+          0.11653645833333333
+        ],
+        "naive_wilson_interval_final": [
+          0.10143792754022049,
+          0.13354832039593087
+        ],
+        "mean_loss": [
+          2.1073963244756064,
+          2.110190689563751,
+          2.1098768214384713
+        ],
+        "seconds": 0.6978079290001915
+      },
+      "ood": {
+        "correct": [
+          214,
+          201,
+          209
+        ],
+        "n": 1536,
+        "accuracy": [
+          0.13932291666666666,
+          0.130859375,
+          0.13606770833333334
+        ],
+        "naive_wilson_interval_final": [
+          0.11982640433877231,
+          0.15412489039180258
+        ],
+        "mean_loss": [
+          2.0865374008814492,
+          2.0880858302116394,
+          2.088196804126104
+        ],
+        "seconds": 1.1572468499999786
+      }
+    },
+    "reset_control": {
+      "train_seconds_total": 47.48382010899991,
+      "train_seconds_mean": 15.827940036333302,
+      "iid": {
+        "correct": [
+          182,
+          182,
+          182
+        ],
+        "n": 1536,
+        "accuracy": [
+          0.11848958333333333,
+          0.11848958333333333,
+          0.11848958333333333
+        ],
+        "naive_wilson_interval_final": [
+          0.10327080144826696,
+          0.13561195116732677
+        ],
+        "mean_loss": [
+          2.103406608104706,
+          2.103406608104706,
+          2.103406608104706
+        ],
+        "seconds": 0.5257883909998782
+      },
+      "ood": {
+        "correct": [
+          203,
+          203,
+          203
+        ],
+        "n": 1536,
+        "accuracy": [
+          0.13216145833333334,
+          0.13216145833333334,
+          0.13216145833333334
+        ],
+        "naive_wilson_interval_final": [
+          0.11613857049001866,
+          0.1500197148816715
+        ],
+        "mean_loss": [
+          2.0862854023774466,
+          2.0862854023774466,
+          2.0862854023774466
+        ],
+        "seconds": 0.5219969109999738
+      }
+    }
+  },
+  "paired_seed_final_accuracy_diffs": {
+    "iid": [
+      0.0,
+      0.005859375,
+      -0.01171875
+    ],
+    "ood": [
+      0.0,
+      0.009765625,
+      0.001953125
+    ]
+  },
+  "weights": {
+    "weights-7303-reset_control.pt": {
+      "bytes": 242053,
+      "sha256": "3260ae171858dd88167705c79d426bc759978ba2180bb09b4547ea51c71ce5c5"
+    },
+    "weights-7301-recurrent.pt": {
+      "bytes": 241969,
+      "sha256": "3c7c5915acd4a73b3e439cd82e65309e4f8b2bc465072043630523384ba462bd"
+    },
+    "weights-7302-recurrent.pt": {
+      "bytes": 241969,
+      "sha256": "2e71337a623a1e1a242ee3e59baa01507af2d41001eb485a541cf7dbd1d49842"
+    },
+    "weights-7302-reset_control.pt": {
+      "bytes": 242053,
+      "sha256": "a0f8277665e7c88c2cffb6d8f07a9aee6454dff03dc72c717e43e8fabcb317b4"
+    },
+    "weights-7301-reset_control.pt": {
+      "bytes": 242053,
+      "sha256": "aaf4f6830ed5525f2f921b943fd4e7b40e927f56414130365fa211739ed083f8"
+    },
+    "weights-7303-recurrent.pt": {
+      "bytes": 241969,
+      "sha256": "0105e7a8e472f187a831f714aa0c72ce56be0b214020da7735c132c10458dfa1"
+    }
+  },
+  "scope": "Wilson intervals naively pool independent cases, ignoring training-seed variance; descriptive only. Training budget fixed; conclusions limited to this task and budget."
+}

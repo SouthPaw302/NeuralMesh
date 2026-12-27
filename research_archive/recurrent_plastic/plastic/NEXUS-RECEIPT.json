@@ -1,0 +1,47 @@
+{
+  "schema": "NEXUS/EXPERIMENT/1",
+  "project": "nexus-integration",
+  "id": "RL-plastic-3e225c81ee",
+  "backend": "recurrent-plastic",
+  "anchor": "0e37e551189025dcc33e4e6cb85758d6c52891aa56ab2ae279f7d522a683d38c",
+  "result": {
+    "promoted": false,
+    "experiment": "plastic",
+    "exit_code": 0,
+    "completed": true,
+    "seconds": 83.70045286599998,
+    "outputs": [
+      "ctm-271.json",
+      "ctm-811.json",
+      "plastic_ctm-271.json",
+      "plastic_ctm-811.json",
+      "plastic_rnn-271.json",
+      "plastic_rnn-811.json",
+      "rnn-271.json",
+      "rnn-811.json",
+      "ctm-271.pt",
+      "ctm-811.pt",
+      "plastic_ctm-271.pt",
+      "plastic_ctm-811.pt",
+      "plastic_rnn-271.pt",
+      "plastic_rnn-811.pt",
+      "rnn-271.pt",
+      "rnn-811.pt"
+    ],
+    "prereg_commit": "bb113cf5a0a144c09bea3da04aa24f84ffc90152"
+  },
+  "lineage": {
+    "data": {
+      "domain": "science",
+      "artifact_sha": "0e37e551189025dcc33e4e6cb85758d6c52891aa56ab2ae279f7d522a683d38c",
+      "parents": [
+        "3cdcfa28f56aa08446be953172bf1f79ee9781e2db195aacc1104e1583c09f2f",
+        "b0cec5659a18fafb15bfeb0d248511e03306580665142cc0b7be91919c21dfb3"
+      ],
+      "operator": "nexus-host"
+    },
+    "sha256": "73fe02d827b9efc1fe99b9344cf579403ee4c0aa5775b0ce4b939d995a58fc43"
+  },
+  "elapsed_seconds": 83.70930864299999,
+  "promoted": false
+}

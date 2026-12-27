@@ -1,0 +1,18 @@
+{
+  "upstream": "https://github.com/SamsungSAILMontreal/TinyRecursiveModels",
+  "paper": "https://arxiv.org/abs/2510.04871",
+  "commit": "c01103738605ba39d1430519b1ee0c62f4c707f8",
+  "license": "MIT",
+  "source_hashes": {
+    "LICENSE": "d0f3040c4aa4468bf36b4e19de1bf039bd0d691703966689487bf1b42b700e6a",
+    "README.md": "d5111daa7c446d518e959396e1b9d9e0668523e91ada96786696087c53e2df47",
+    "models/recursive_reasoning/trm.py": "3454818b64a1abb45c062782d380aa4bb560e2cb35db9cc309cf367ca3ac262c",
+    "models/common.py": "fa749ad9b68ac0852f9cda157baa3a9c2ff8abaee973751b32b7cd010a4cf859",
+    "models/layers.py": "519d38a4668c343868bf31a5853cab7f455f9dcac0cbcc36e02f95dce9fb01e7",
+    "models/sparse_embedding.py": "9429742ce022918751331acf92c1a9b8d0f2f364e9acef5d71fb81b886c7a2d0"
+  },
+  "protocol_sha256": "863675ba00f9bbcb18cfc943547270f1052a58ab80db5d0a9dd40ba2195b50f4",
+  "run_sha256": "544b4cd4183233ce8bc3ab41fbeddbeb8168d690285070e1714aabaf5265cbcc",
+  "official_checkpoint": "None linked from official README or releases endpoint; training from scratch",
+  "full_paper_replication": false
+}

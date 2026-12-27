@@ -1,0 +1,25 @@
+{
+  "name": "trm",
+  "argv": [
+    "run.py"
+  ],
+  "input_sha256": {
+    "run.py": "544b4cd4183233ce8bc3ab41fbeddbeb8168d690285070e1714aabaf5265cbcc",
+    "PROTOCOL.md": "863675ba00f9bbcb18cfc943547270f1052a58ab80db5d0a9dd40ba2195b50f4",
+    "PROVENANCE.json": "3af9d10160d9c2461b730fba1b5a13c5015375423a2dc4783d50b6b1ab10796a"
+  },
+  "output_globs": [
+    "results.json",
+    "weights-*.pt"
+  ],
+  "required": [
+    "results.json",
+    "weights-7301-recurrent.pt",
+    "weights-7301-reset_control.pt",
+    "weights-7302-recurrent.pt",
+    "weights-7302-reset_control.pt",
+    "weights-7303-recurrent.pt",
+    "weights-7303-reset_control.pt"
+  ],
+  "prereg_commit": "bb113cf5a0a144c09bea3da04aa24f84ffc90152"
+}
