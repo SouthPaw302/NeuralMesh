@@ -1,0 +1,38 @@
+{
+  "schema": "NEXUS/EXPERIMENT/1",
+  "project": "repo-c002de2cbe26c588cc60",
+  "id": "KEET-P05-return-8f999b96",
+  "backend": "keet-official-client-return-evidence",
+  "anchor": "b1da46dc37ab95ca391b5cac3e8459ced017b36580702ee8e61a5be0096dd2ff",
+  "result": {
+    "official_client_version": "4.28.3",
+    "test_identity": "independent Nexus Test",
+    "target_verified_against_user_provided_profile": true,
+    "message_request_sent": true,
+    "recipient_join_event_visible": true,
+    "recipient_reply_visible": true,
+    "actual_two_way_keet_chat": true,
+    "message_delivery_confirmed_by_reply": true,
+    "automated_send_adapter_qualified": false,
+    "host_mediated_gui": true,
+    "worker_stopped": true,
+    "worker_duration_ms": 349210,
+    "active_cpu_ms": 59562,
+    "github_runners": 0,
+    "screenshot_sha256": "8b3e467a352eb29fdd26b9d2fa8116b13deb57c1d0ad3e667ea7db4d885636b2",
+    "promoted": false
+  },
+  "lineage": {
+    "data": {
+      "domain": "software",
+      "artifact_sha": "b1da46dc37ab95ca391b5cac3e8459ced017b36580702ee8e61a5be0096dd2ff",
+      "parents": [
+        "4b00b1cc0207157ffbeda6a0af02418a773d66c8bdce8ec79e50f0f88e10b068"
+      ],
+      "operator": "nexus-host"
+    },
+    "sha256": "31873368f9f6e7e675c3bfb8062cc1525326e40c07392dab2bc5856a9ee186ac"
+  },
+  "elapsed_seconds": 0.005469551999908617,
+  "promoted": false
+}
