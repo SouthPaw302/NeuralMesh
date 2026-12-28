@@ -1,0 +1,36 @@
+{
+  "batch": "AB07",
+  "oauth_reused_after_reattach": true,
+  "github_review": {
+    "source_commit": "296442668d252c11fd7700af0d87b921a2d39137",
+    "file": "nexus/integration_agent_bridge/mailbox.mjs",
+    "result": "SUCCESS",
+    "duration_seconds": 17.831626705,
+    "findings": [
+      "id TEXT NOT NULL UNIQUE",
+      "UNIQUE(sender,nonce)",
+      "changed digest throws idempotency conflict",
+      "INSERT and SELECT are separate operations; lost response can be retried using same nonce"
+    ],
+    "independent_source_check": true,
+    "worktree_clean": true
+  },
+  "wrapper": {
+    "status": "SUCCESS",
+    "response": "226 AB07-R1\n",
+    "duration_seconds": 1.964943796,
+    "num_turns": 1,
+    "usage": {
+      "input_tokens": 12187,
+      "output_tokens": 81,
+      "thinking_tokens": 71,
+      "cache_read_tokens": 0,
+      "total_tokens": 12268
+    }
+  },
+  "bounds_tests": "2/2 passed",
+  "workflow_yaml_parsed": true,
+  "runner_registered": false,
+  "runner_dispatched": false,
+  "notes": "OAuth profile remains isolated on authorized local computer; no credentials in sources."
+}

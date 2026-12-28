@@ -1,0 +1,43 @@
+name: Nexus companion research qualification
+
+# Research/manual only. No trigger on commits or PRs; never persist or transfer OAuth tokens.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nexus-companion-qualification
+  cancel-in-progress: false
+
+jobs:
+  official-cli:
+    # Operator must register a dedicated trusted Linux runner with this label.
+    # Never use a shared credentialed runner for untrusted forks.
+    runs-on: [self-hosted, linux, nexus-agy]
+    timeout-minutes: 5
+    steps:
+      - name: Check out exact requested research revision
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d37597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify existing native CLI and authorized account
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = 'refs/heads/research/cross-platform-agent-bridge'
+          test -n "${NEXUS_AGY_BIN:-}"
+          test -n "${NEXUS_AGY_HOME:-}"
+          "$NEXUS_AGY_BIN" --version
+          # Do not print account identity or profile contents.
+          HOME="$NEXUS_AGY_HOME" "$NEXUS_AGY_BIN" login --status >/dev/null
+      - name: Bounded synthetic repo-review request
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 nexus/integration_agent_bridge/ab07-companion/companion.py \
+            --binary "$NEXUS_AGY_BIN" --home "$NEXUS_AGY_HOME" \
+            --workspace "$GITHUB_WORKSPACE" --timeout 90 \
+            --prompt 'Read nexus/integration_agent_bridge/mailbox.mjs only. State the exact uniqueness constraint and behavior on changed message body with the same nonce. Do not edit, run commands or send data. This is a public synthetic review.'
+          test -z "$(git status --porcelain)"
