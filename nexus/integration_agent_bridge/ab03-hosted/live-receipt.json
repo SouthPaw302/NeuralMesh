@@ -1,0 +1,24 @@
+{
+  "batch": "AB03",
+  "status": "PASS_REMOTE_GEMINI_TOOL_INVOCATION",
+  "deployment": "dpl_HxpkhNaYnEsVkN6oXFXKGjDf4N6p",
+  "endpoint": "https://nexus-mcp-qualification.vercel.app/api/mcp",
+  "source_commit": "eb331f26ab23f08f86ae13e01a1c46fdf6444cd0",
+  "gemini_supplied": {
+    "status": "NEXUS_AB03_OK",
+    "receipt": "55bdb0c0-d1bd-49db-b6dd-fb9e719fbe6e",
+    "timestamp": "2026-12-28T04:37:01.517Z"
+  },
+  "server_log": {
+    "method": "POST",
+    "path": "/api/mcp",
+    "timestamp": "2026-12-28T04:37:01.518Z",
+    "region": "cle1",
+    "request_id": "sjv89-1798432621420-f86692e48fbc",
+    "receipt": "55bdb0c0-d1bd-49db-b6dd-fb9e719fbe6e",
+    "tool_timestamp": "2026-12-28T04:37:01.517Z"
+  },
+  "scope": "Owner reported actual Gemini custom-app call and exact result matches independent server log. Public synthetic connectivity only; no private mailbox, automatic Atlas wake, or authenticated peer yet.",
+  "github_actions_minutes": 0,
+  "main_untouched": true
+}
