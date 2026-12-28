@@ -1,0 +1,45 @@
+{
+  "batch": "AB06",
+  "status": "PASS_DIRECT_AUTHORIZED_CLI_CONVERSATION",
+  "product": "Google Antigravity CLI",
+  "version": "1.6.4",
+  "platform": "linux_amd64",
+  "release_archive_sha512": "ec5844c3130cd78b9ccdb10ec9bf6f6ec960933b4cc3efe7c23c6a80b4635591d2a4b3cc9d8e25c5afe0b60adddca3452cbea67112bade42f09240ad5e1d3272",
+  "authorization": "Official agy login --no-browser; user completed OAuth consent. CLI confirmed signed-in and Starter Quota. No credentials or account details preserved in source.",
+  "turns": [
+    {
+      "nonce": "AB06-3F2B",
+      "prompt": "Nexus AB06 live round trip, nonce AB06-3F2B. Without tools, reply directly in two short sentences: what is 19 times 37, and what is the advantage of a durable agent message receipt?",
+      "status": "SUCCESS",
+      "response": "For nonce AB06-3F2B, 19 times 37 is 703. A durable agent message receipt provides a persistent, auditable record of delivery so messages can be reliably deduplicated, retried, and recovered across restarts or failures.",
+      "duration_seconds": 3.199190671,
+      "num_turns": 1,
+      "usage": {
+        "input_tokens": 12996,
+        "output_tokens": 430,
+        "thinking_tokens": 373,
+        "cache_read_tokens": 0,
+        "total_tokens": 13426
+      }
+    },
+    {
+      "prompt": "What nonce and arithmetic result did you just return? Reply with those two values, then suggest one next test for Nexus. Do not use tools.",
+      "status": "SUCCESS",
+      "response": "Nonce: AB06-3F2B. Arithmetic result: 703. Suggested next test: Replay a message with the same nonce/idempotency key after a server restart and verify that Nexus returns the original durable receipt without running the request a second time.",
+      "duration_seconds": 25.643226261,
+      "num_turns": 2,
+      "usage": {
+        "input_tokens": 15717,
+        "output_tokens": 633,
+        "thinking_tokens": 515,
+        "cache_read_tokens": 10939,
+        "total_tokens": 16350
+      }
+    }
+  ],
+  "same_conversation_id_confirmed": true,
+  "github_runner_minutes": 0,
+  "email_used": false,
+  "api_key_used": false,
+  "scope": "Actual first-party CLI model calls from sandbox, not consumer Gemini chat. No autonomous tool execution tested. Isolated temporary local account configuration may need reauthentication on environment recreation; do not copy OAuth tokens."
+}
