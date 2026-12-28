@@ -1,0 +1,17 @@
+{
+  "name": "nexus-agent-messageboard",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "node --test bridge.test.mjs",
+    "start": "node server.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "zod": "4.3.6"
+  },
+  "private": true
+}

@@ -1,0 +1,24 @@
+
+> nexus-agent-messageboard@1.0.0 test
+> node --test bridge.test.mjs
+
+▶ independent agent MCP sessions, persistence and authorization
+  ✔ discovery and authenticated heartbeat (17.22473ms)
+  ✔ unauthenticated and invalid credentials rejected (1.705813ms)
+  ✔ send and receipt only stored (5.509788ms)
+  ✔ deduplicate retry and reject altered payload (15.53073ms)
+  ✔ recipient-only inbox and receipt (26.071588ms)
+  ✔ acknowledge and verify sender sees it (18.152877ms)
+  ✔ reverse reply with lineage (16.985981ms)
+  ✔ cursor and schema validation (20.145454ms)
+  ✔ restart retains exact receipt and content (29.876115ms)
+✔ independent agent MCP sessions, persistence and authorization (239.850407ms)
+ℹ transport: http
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 623.260263
