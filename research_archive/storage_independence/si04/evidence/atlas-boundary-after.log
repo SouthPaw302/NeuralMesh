@@ -1,0 +1,12 @@
+test_case_collision (__main__.Boundary.test_case_collision) ... ok
+test_digest_trailing_newline (__main__.Boundary.test_digest_trailing_newline) ... ok
+test_get_destination_ancestor_symlink (__main__.Boundary.test_get_destination_ancestor_symlink) ... ok
+test_project_trailing_newline (__main__.Boundary.test_project_trailing_newline) ... ok
+test_rename_race_no_overwrite (__main__.Boundary.test_rename_race_no_overwrite) ... ok
+test_vault_root_ancestor_symlink (__main__.Boundary.test_vault_root_ancestor_symlink) ... ok
+test_windows_unsafe_names (__main__.Boundary.test_windows_unsafe_names) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.011s
+
+OK

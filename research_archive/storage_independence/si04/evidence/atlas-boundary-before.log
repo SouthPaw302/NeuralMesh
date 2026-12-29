@@ -1,0 +1,136 @@
+test_case_collision (__main__.Boundary.test_case_collision) ... FAIL
+test_digest_trailing_newline (__main__.Boundary.test_digest_trailing_newline) ... FAIL
+test_get_destination_ancestor_symlink (__main__.Boundary.test_get_destination_ancestor_symlink) ... FAIL
+test_project_trailing_newline (__main__.Boundary.test_project_trailing_newline) ... FAIL
+test_rename_race_no_overwrite (__main__.Boundary.test_rename_race_no_overwrite) ... FAIL
+test_vault_root_ancestor_symlink (__main__.Boundary.test_vault_root_ancestor_symlink) ... FAIL
+test_windows_unsafe_names (__main__.Boundary.test_windows_unsafe_names) ... 
+  test_windows_unsafe_names (__main__.Boundary.test_windows_unsafe_names) (name='NUL') ... FAIL
+  test_windows_unsafe_names (__main__.Boundary.test_windows_unsafe_names) (name='CON.txt') ... FAIL
+  test_windows_unsafe_names (__main__.Boundary.test_windows_unsafe_names) (name='foo:stream') ... FAIL
+  test_windows_unsafe_names (__main__.Boundary.test_windows_unsafe_names) (name='foo.') ... FAIL
+  test_windows_unsafe_names (__main__.Boundary.test_windows_unsafe_names) (name='foo ') ... FAIL
+  test_windows_unsafe_names (__main__.Boundary.test_windows_unsafe_names) (name='x/aux.dat') ... FAIL
+  test_windows_unsafe_names (__main__.Boundary.test_windows_unsafe_names) (name='foo?x') ... FAIL
+
+======================================================================
+FAIL: test_case_collision (__main__.Boundary.test_case_collision)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "atlas-boundary-test.py", line 27, in test_case_collision
+    with self.assertRaises(ValueError):pack(self.v,'0'*64,{'A/foo':self.source,'a/bar':self.source})
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_digest_trailing_newline (__main__.Boundary.test_digest_trailing_newline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "atlas-boundary-test.py", line 11, in test_digest_trailing_newline
+    with self.assertRaises(ValueError):self.v.head(self.sha+'\n')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_get_destination_ancestor_symlink (__main__.Boundary.test_get_destination_ancestor_symlink)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "atlas-boundary-test.py", line 20, in test_get_destination_ancestor_symlink
+    with self.assertRaises((ValueError,OSError)):self.v.get(self.sha,self.root/'link'/'nested'/'data')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (<class 'ValueError'>, <class 'OSError'>) not raised
+
+======================================================================
+FAIL: test_project_trailing_newline (__main__.Boundary.test_project_trailing_newline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "atlas-boundary-test.py", line 13, in test_project_trailing_newline
+    with self.assertRaises(ValueError):LocalBlobStore(self.root/'vault','alpha\n')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_rename_race_no_overwrite (__main__.Boundary.test_rename_race_no_overwrite)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "atlas-boundary-test.py", line 39, in test_rename_race_no_overwrite
+    if os.name=='posix' and raced_called[0]:self.fail('overwrote concurrently-created directory')
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: overwrote concurrently-created directory
+
+======================================================================
+FAIL: test_vault_root_ancestor_symlink (__main__.Boundary.test_vault_root_ancestor_symlink)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "atlas-boundary-test.py", line 16, in test_vault_root_ancestor_symlink
+    with self.assertRaises((ValueError,OSError)):LocalBlobStore(self.root/'link'/'nested','alpha')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (<class 'ValueError'>, <class 'OSError'>) not raised
+
+======================================================================
+FAIL: test_windows_unsafe_names (__main__.Boundary.test_windows_unsafe_names) (name='NUL')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "atlas-boundary-test.py", line 25, in test_windows_unsafe_names
+    with self.assertRaises(ValueError):pack(self.v,'0'*64,{name:self.source})
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_windows_unsafe_names (__main__.Boundary.test_windows_unsafe_names) (name='CON.txt')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "atlas-boundary-test.py", line 25, in test_windows_unsafe_names
+    with self.assertRaises(ValueError):pack(self.v,'0'*64,{name:self.source})
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_windows_unsafe_names (__main__.Boundary.test_windows_unsafe_names) (name='foo:stream')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "atlas-boundary-test.py", line 25, in test_windows_unsafe_names
+    with self.assertRaises(ValueError):pack(self.v,'0'*64,{name:self.source})
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_windows_unsafe_names (__main__.Boundary.test_windows_unsafe_names) (name='foo.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "atlas-boundary-test.py", line 25, in test_windows_unsafe_names
+    with self.assertRaises(ValueError):pack(self.v,'0'*64,{name:self.source})
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_windows_unsafe_names (__main__.Boundary.test_windows_unsafe_names) (name='foo ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "atlas-boundary-test.py", line 25, in test_windows_unsafe_names
+    with self.assertRaises(ValueError):pack(self.v,'0'*64,{name:self.source})
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_windows_unsafe_names (__main__.Boundary.test_windows_unsafe_names) (name='x/aux.dat')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "atlas-boundary-test.py", line 25, in test_windows_unsafe_names
+    with self.assertRaises(ValueError):pack(self.v,'0'*64,{name:self.source})
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_windows_unsafe_names (__main__.Boundary.test_windows_unsafe_names) (name='foo?x')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "atlas-boundary-test.py", line 25, in test_windows_unsafe_names
+    with self.assertRaises(ValueError):pack(self.v,'0'*64,{name:self.source})
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.027s
+
+FAILED (failures=13)

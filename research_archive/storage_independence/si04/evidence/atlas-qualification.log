@@ -1,0 +1,15 @@
+test_bad_logical_filename (__main__.Independent.test_bad_logical_filename) ... ok
+test_concurrent_duplicate_put (__main__.Independent.test_concurrent_duplicate_put) ... ok
+test_get_does_not_overwrite (__main__.Independent.test_get_does_not_overwrite) ... ok
+test_invalid_project_and_digest (__main__.Independent.test_invalid_project_and_digest) ... ok
+test_manifest_hash_invalid (__main__.Independent.test_manifest_hash_invalid) ... ok
+test_native_catalog_artifact_exact_roundtrip (__main__.Independent.test_native_catalog_artifact_exact_roundtrip) ... ok
+test_project_isolation (__main__.Independent.test_project_isolation) ... ok
+test_symlink_project_rejected (__main__.Independent.test_symlink_project_rejected) ... ok
+test_tamper_existing_blob (__main__.Independent.test_tamper_existing_blob) ... ok
+test_wrong_hash_leaves_empty (__main__.Independent.test_wrong_hash_leaves_empty) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.140s
+
+OK

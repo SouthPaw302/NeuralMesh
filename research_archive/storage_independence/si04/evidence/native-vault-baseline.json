@@ -1,0 +1,60 @@
+{
+  "experiment_anchor": "6be86be779266b2f50ffa2f95960205447a715912c4422d2c23e20473df81feb",
+  "native_receipt": {
+    "anchor": "6be86be779266b2f50ffa2f95960205447a715912c4422d2c23e20473df81feb",
+    "backend": "calibration",
+    "elapsed_seconds": 0.034821142999931,
+    "id": "I141-calibration",
+    "lineage": {
+      "data": {
+        "artifact_sha": "6be86be779266b2f50ffa2f95960205447a715912c4422d2c23e20473df81feb",
+        "domain": "math",
+        "operator": "nexus-host",
+        "parents": []
+      },
+      "sha256": "32368cd01041c0de74f529864c023875c478aeb4ecba659e51e2cad5621825b8"
+    },
+    "project": "si04-fixture",
+    "promoted": false,
+    "result": {
+      "after_mse": 2.465190328815662e-32,
+      "before_mse": 10.640625,
+      "mode": "numeric calibration training; new lifecycle proof only",
+      "promoted": false,
+      "restored_exact": true,
+      "updates": 400
+    },
+    "schema": "NEXUS/EXPERIMENT/1"
+  },
+  "experiment_checks": [
+    "idempotent submit",
+    "conflicting ID rejected",
+    "unregistered backend rejected",
+    "tampered input rejected",
+    "real training update",
+    "duplicate run rejected",
+    "capacity preflight",
+    "failed backend recorded",
+    "failed receipt rejected",
+    "exact project/experiment restore",
+    "tampered artifact rejected",
+    "restored artifact reverified"
+  ],
+  "catalog_checks": [
+    "register only verified experiment",
+    "idempotent registration",
+    "deny ungranted outbound",
+    "explicit grant",
+    "authorized import",
+    "deduplicate import",
+    "exact weight manifest",
+    "deny unauthorized incoming",
+    "reject bad archive SHA",
+    "deny transitive re-export",
+    "revoke outbound grant",
+    "Pulse feedback retained as unverified",
+    "reject wrong domain criterion",
+    "snapshot and artifact restoration"
+  ],
+  "model_restored_exact": true
+}

@@ -1,0 +1,17 @@
+test_concurrent_duplicate_writes (test_si04.TestSI04VaultAndManifest.test_concurrent_duplicate_writes) ... ok
+test_corrupted_blob (test_si04.TestSI04VaultAndManifest.test_corrupted_blob) ... ok
+test_dedup (test_si04.TestSI04VaultAndManifest.test_dedup) ... ok
+test_interrupted_or_failed_read_leaves_no_destination (test_si04.TestSI04VaultAndManifest.test_interrupted_or_failed_read_leaves_no_destination) ... ok
+test_invalid_paths_rejected (test_si04.TestSI04VaultAndManifest.test_invalid_paths_rejected) ... ok
+test_native_catalog_anchor_fixture (test_si04.TestSI04VaultAndManifest.test_native_catalog_anchor_fixture)
+Connect a fixture shaped like catalog.py's Catalog record/anchor. ... ok
+test_restore_existing_destination_refused (test_si04.TestSI04VaultAndManifest.test_restore_existing_destination_refused) ... ok
+test_round_trip (test_si04.TestSI04VaultAndManifest.test_round_trip) ... ok
+test_scope_isolation (test_si04.TestSI04VaultAndManifest.test_scope_isolation) ... ok
+test_wrong_digest_rejected (test_si04.TestSI04VaultAndManifest.test_wrong_digest_rejected) ... ok
+test_wrong_manifest_digest (test_si04.TestSI04VaultAndManifest.test_wrong_manifest_digest) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.042s
+
+OK
