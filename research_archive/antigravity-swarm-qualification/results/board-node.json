@@ -1,0 +1,47 @@
+{
+  "ts": {
+    "1": {
+      "wall_ms": 291.735247,
+      "rows": 240,
+      "unique_sequences": 240,
+      "unique_payloads": 240,
+      "errors": [],
+      "median_ms": 0.7150479999999675,
+      "p95_ms": 3.8411389999999983
+    },
+    "4": {
+      "wall_ms": 388.12674200000004,
+      "rows": 240,
+      "unique_sequences": 143,
+      "unique_payloads": 240,
+      "errors": [],
+      "median_ms": 0.8759860000000117,
+      "p95_ms": 5.26076599999999
+    },
+    "boundary": {
+      "unauthenticated_write_status": 200,
+      "cross_sender_duplicate": true,
+      "same_sequence": true
+    }
+  },
+  "nexus": {
+    "1": {
+      "wall_ms": 42.875005999999985,
+      "rows": 240,
+      "unique_sequences": 240,
+      "unique_payloads": 240,
+      "errors": [],
+      "median_ms": 0.10594700000001467,
+      "p95_ms": 0.41918999999995776
+    },
+    "4": {
+      "wall_ms": 241.95205299999986,
+      "rows": 240,
+      "unique_sequences": 240,
+      "unique_payloads": 240,
+      "errors": [],
+      "median_ms": 0.15955600000006598,
+      "p95_ms": 1.699434999999994
+    }
+  }
+}

@@ -1,0 +1,31 @@
+
+added 95 packages in 6s
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+> nexus-agent-messageboard@1.0.0 test
+> node --test bridge.test.mjs
+
+▶ independent agent MCP sessions, persistence and authorization
+  ✔ discovery and authenticated heartbeat (44.52377ms)
+  ✔ unauthenticated and invalid credentials rejected (5.435028ms)
+  ✔ send and receipt only stored (21.043056ms)
+  ✔ deduplicate retry and reject altered payload (16.778261ms)
+  ✔ recipient-only inbox and receipt (31.872952ms)
+  ✔ acknowledge and verify sender sees it (31.207238ms)
+  ✔ reverse reply with lineage (21.648212ms)
+  ✔ cursor and schema validation (34.728404ms)
+  ✔ restart retains exact receipt and content (60.696564ms)
+✔ independent agent MCP sessions, persistence and authorization (489.595237ms)
+ℹ transport: http
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1052.508824

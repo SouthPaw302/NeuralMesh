@@ -1,0 +1,30 @@
+test_parse_mentions (tests.test_store.TestProtocolAndMentions.test_parse_mentions) ... ok
+test_parse_mentions_start_and_punctuation (tests.test_store.TestProtocolAndMentions.test_parse_mentions_start_and_punctuation) ... ok
+test_resolve_db_path_precedence (tests.test_store.TestProtocolAndMentions.test_resolve_db_path_precedence) ... ok
+test_validate_member_name (tests.test_store.TestProtocolAndMentions.test_validate_member_name) ... ok
+test_add_member_brief_wakeup_cursor_and_killed_name_rejection (tests.test_store.TestSwarmStore.test_add_member_brief_wakeup_cursor_and_killed_name_rejection) ... ok
+test_channels_cross_channel_wakeup_archive_and_main_rejection (tests.test_store.TestSwarmStore.test_channels_cross_channel_wakeup_archive_and_main_rejection) ... ok
+test_detect_stall (tests.test_store.TestSwarmStore.test_detect_stall) ... ok
+test_detect_stall_unfinished_work_and_record_stall_alert_dedup (tests.test_store.TestSwarmStore.test_detect_stall_unfinished_work_and_record_stall_alert_dedup) ... ok
+test_join_member_and_rejoin_and_group_kill (tests.test_store.TestSwarmStore.test_join_member_and_rejoin_and_group_kill) ... ok
+test_large_message_artifact_offloading_preserves_mentions (tests.test_store.TestSwarmStore.test_large_message_artifact_offloading_preserves_mentions) ... ok
+test_meta_title_and_plan_persistence (tests.test_store.TestSwarmStore.test_meta_title_and_plan_persistence) ... ok
+test_v030_seqs_point_read_timeline_and_fork_handoff_digests (tests.test_store.TestSwarmStore.test_v030_seqs_point_read_timeline_and_fork_handoff_digests) ... ok
+test_v040_toml_parser_config_roundtrip_and_store_health_check (tests.test_store.TestSwarmStore.test_v040_toml_parser_config_roundtrip_and_store_health_check) ... ok
+test_v050_task_dag_store_cycles_unblocking_and_toml_roundtrip (tests.test_store.TestSwarmStore.test_v050_task_dag_store_cycles_unblocking_and_toml_roundtrip) ... ok
+test_v060_fts5_search_turn_telemetry_and_board_compaction (tests.test_store.TestSwarmStore.test_v060_fts5_search_turn_telemetry_and_board_compaction) ... ok
+test_v070_get_board_digest_snapshot (tests.test_store.TestSwarmStore.test_v070_get_board_digest_snapshot) ... ok
+test_v080_owned_path_globs_member_policies_collisions_and_toml (tests.test_store.TestSwarmStore.test_v080_owned_path_globs_member_policies_collisions_and_toml) ... ok
+test_v090_multi_swarm_registry_and_constant_time_bearer_auth (tests.test_store.TestSwarmStore.test_v090_multi_swarm_registry_and_constant_time_bearer_auth) ... ok
+test_v120_online_sqlite_checkpoints_and_undoable_time_travel_restore (tests.test_store.TestSwarmStore.test_v120_online_sqlite_checkpoints_and_undoable_time_travel_restore) ... ok
+test_v130_hooks_store_redaction_wildcard_toml_and_deliveries (tests.test_store.TestSwarmStore.test_v130_hooks_store_redaction_wildcard_toml_and_deliveries) ... ok
+test_v140_opencode_driver_validation_and_micro_benchmark (tests.test_store.TestSwarmStore.test_v140_opencode_driver_validation_and_micro_benchmark) ... ok
+test_wait_for_messages_concurrent_wakeup_and_timeout (tests.test_store.TestSwarmStore.test_wait_for_messages_concurrent_wakeup_and_timeout) ... ok
+test_20_thread_sqlite_wal_high_contention_torture (tests.test_stress.TestV100ConcurrencyStressAndReleaseGates.test_20_thread_sqlite_wal_high_contention_torture) ... ok
+test_concurrent_diamond_dag_fan_out_fan_in_stress (tests.test_stress.TestV100ConcurrencyStressAndReleaseGates.test_concurrent_diamond_dag_fan_out_fan_in_stress) ... ok
+test_v100_cli_version_cookbook_validate_dag_demo_and_web_version (tests.test_stress.TestV100ConcurrencyStressAndReleaseGates.test_v100_cli_version_cookbook_validate_dag_demo_and_web_version) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 2.846s
+
+OK

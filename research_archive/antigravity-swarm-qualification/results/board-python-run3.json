@@ -1,0 +1,23 @@
+{
+  "1": {
+    "wall_ms": 37.26688300002934,
+    "rows": 240,
+    "unique_sequences": 240,
+    "unique_payloads": 240,
+    "errors": [],
+    "median_ms": 0.05572250000795975,
+    "p95_ms": 0.4688730000452779
+  },
+  "4": {
+    "wall_ms": 82.06973200003631,
+    "rows": 240,
+    "unique_sequences": 240,
+    "unique_payloads": 240,
+    "errors": [],
+    "median_ms": 0.07820550001724769,
+    "p95_ms": 5.910381000035159
+  },
+  "retry": {
+    "duplicate_payload_distinct_sequences": true
+  }
+}

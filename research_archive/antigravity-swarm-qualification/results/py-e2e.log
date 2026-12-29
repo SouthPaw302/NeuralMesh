@@ -1,0 +1,9 @@
+test_demo_swarm_script_executes_cleanly_without_leaked_daemons (tests.test_e2e_swarm.TestEndToEndSwarmPipeline.test_demo_swarm_script_executes_cleanly_without_leaked_daemons) ... ok
+test_multi_agent_worktree_channels_external_join_merge_and_kill (tests.test_e2e_swarm.TestEndToEndSwarmPipeline.test_multi_agent_worktree_channels_external_join_merge_and_kill) ... ok
+test_all_package_modules_import_cleanly (tests.test_e2e_swarm.TestPython39Compatibility.test_all_package_modules_import_cleanly) ... ok
+test_py_compile_and_python39_ast_rules (tests.test_e2e_swarm.TestPython39Compatibility.test_py_compile_and_python39_ast_rules) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 2.207s
+
+OK

@@ -1,0 +1,31 @@
+{
+  "unauthenticated_write_status": 401,
+  "authenticated_worker_status": 200,
+  "same_token_coordinator_status": 200,
+  "sender_values": [
+    "worker",
+    "coordinator"
+  ],
+  "separate_store_wake": [
+    {
+      "received": true,
+      "ms": 131.02646699996967
+    },
+    {
+      "received": true,
+      "ms": 131.59307600005832
+    },
+    {
+      "received": true,
+      "ms": 130.62053700002707
+    },
+    {
+      "received": true,
+      "ms": 130.86341599989737
+    },
+    {
+      "received": true,
+      "ms": 130.6334840001
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+
+added 3 packages in 4s
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+> antigravity-swarm@1.0.0 test
+> npm run build && npm run build:tests && node --test dist-tests/tests/*.test.js
+
+
+> antigravity-swarm@1.0.0 build
+> tsc -p tsconfig.json
+
+
+> antigravity-swarm@1.0.0 build:tests
+> tsc -p tsconfig.test.json
+
+▶ SwarmEngine core board, channels, mentions, wait/wake, fork & ownership
+  ✔ handles worker add (single, n, tasks), name validation, retired names, and ownership rules (24.467478ms)
+  ✔ enforces mention parsing, code-span isolation, idempotent request_id, and historical channel visibility (32.454111ms)
+  ✔ supports event-driven async swarm_wait wakeups, park_guard, and conversation fork (59.862329ms)
+✔ SwarmEngine core board, channels, mentions, wait/wake, fork & ownership (119.797816ms)
+▶ HTTP + SSE Server (ETag, delta, frame security, control actions)
+  ✔ serves snapshots, ETag unchanged, delta mode, frame security, and live SSE events (224.923906ms)
+✔ HTTP + SSE Server (ETag, delta, frame security, control actions) (226.630079ms)
+▶ MCP stdio JSON-RPC 2.0 server, WorkerRunner & CLI
+  ✔ handles initialize, tools/list, and tools/call over JSON-RPC stdio (16.083859ms)
+  ✔ runs LocalDeterministicProvider and handles QuotaExhaustedError -> model switch recovery (13.613795ms)
+  ✔ executes agswarm CLI init, demo, and status cleanly (489.564905ms)
+✔ MCP stdio JSON-RPC 2.0 server, WorkerRunner & CLI (520.801465ms)
+▶ Git workspace isolation (share worktree & branch clone + kill cleanup)
+  ✔ creates real git worktree for share and git clone for branch, then removes them on kill (240.644597ms)
+  ✔ fails gracefully when workspace is not a git repo (18.268069ms)
+✔ Git workspace isolation (share worktree & branch clone + kill cleanup) (261.324734ms)
+ℹ tests 9
+ℹ suites 4
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1091.83149
