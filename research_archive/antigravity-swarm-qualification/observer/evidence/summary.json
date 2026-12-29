@@ -1,0 +1,19 @@
+{
+  "cli_status": {
+    "status": "SUCCESS",
+    "duration_seconds": 21.003510945,
+    "num_turns": 1,
+    "usage": {
+      "input_tokens": 47846,
+      "output_tokens": 1248,
+      "thinking_tokens": 693,
+      "cache_read_tokens": 70118,
+      "total_tokens": 49094
+    }
+  },
+  "process_exit": 0,
+  "integrity": {
+    "records": 50,
+    "head_sha256": "ad28ed3a12fa2f27b522511d9806cd368a41bd1a134ad5fc654a31e27e52ccf4"
+  }
+}

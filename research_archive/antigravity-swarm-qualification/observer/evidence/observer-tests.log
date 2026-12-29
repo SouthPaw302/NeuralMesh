@@ -1,0 +1,10 @@
+test_hash_tamper_rejected (test_observer.ObserverTests.test_hash_tamper_rejected) ... ok
+test_metadata_allowlist_and_text_off (test_observer.ObserverTests.test_metadata_allowlist_and_text_off) ... ok
+test_partial_dedup_and_gap (test_observer.ObserverTests.test_partial_dedup_and_gap) ... ok
+test_symlink_rejected (test_observer.ObserverTests.test_symlink_rejected) ... ok
+test_truncate_detect (test_observer.ObserverTests.test_truncate_detect) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.006s
+
+OK
