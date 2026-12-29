@@ -1,0 +1,78 @@
+{
+  "schema": "nexus.open_source_audit.v1",
+  "date": "2026-12-29",
+  "scope": "public source snapshot only; no production deployment or full security audit",
+  "source_refs": {
+    "neuralmesh": "61edf760961e39e3d02787f24cbd0deec22d71af",
+    "nexus": "d002670d82157125dcc1e21b746ee3f4840be55a",
+    "godrender": "dc6ad2a41100d774be558abb5ff4211170d375c2",
+    "hs_research": "861a512db6e225bc058f5fdc6902ef2de4544e8e"
+  },
+  "repository_inventory": {
+    "total": 30,
+    "public": 17,
+    "nonempty_public_trees_inspected": 16,
+    "detected_mit": 2,
+    "no_detected_project_license": 14
+  },
+  "native_review": {
+    "cli": "Antigravity 1.6.5",
+    "mode": "source-only native swarm",
+    "model": "Gemini Helium High",
+    "single_session_attempt": "command permission denied",
+    "worker_reports": 3,
+    "board_rows": 6,
+    "coordinator_status": "quota error; synthesis not completed; Atlas consolidated",
+    "coordinator_observed_seconds": 75.7533,
+    "worker_report_sha256": {
+      "architecture": "ce8af926f633eb07fb862d1ec36cf6a82d58ddf3f62370c86a162aacc858775d",
+      "media": "fcddaeb29bb7e5c3405e58a98aa9ac0ad61bf2ee333bf0651ee327c970ca0181",
+      "workflow": "c8b5e0cdf3bf7efe2ce1a36521ce1444c7dfacfcebe82e6bc45524f48ea6ef21"
+    }
+  },
+  "public_source_quickstart": {
+    "exit_code": 0,
+    "extracted_files": 181,
+    "tests": {
+      "n02": {
+        "passed": 5,
+        "total": 5
+      },
+      "n03": {
+        "passed": 10,
+        "total": 10
+      },
+      "n04_n10": {
+        "passed": 6,
+        "total": 6
+      }
+    },
+    "total_unit_tests": 21,
+    "protocol": {
+      "verified_messages": 16,
+      "done": 5,
+      "rejected": 1,
+      "skipped": 2
+    },
+    "memory_retrieval": {
+      "passed": 10,
+      "total": 10
+    },
+    "router_heldout": {
+      "passed": 8,
+      "total": 8
+    },
+    "restoration": {
+      "fresh_process": true,
+      "different_directory": true,
+      "cross_conversation": false,
+      "manifest_sha256": "a1b75447d026b8c99c18430d8703b23d4e90863c1e8e7b76ff7b7228f6417e83"
+    },
+    "evidence_sha256": "42712e76a6ecf0548c49dfa7d0a42a959db2f8d8f00466cf2a09190769cb76f7",
+    "owner_services_used": false,
+    "pretrained_inference_this_run": false
+  },
+  "runner_dispatch_count": 0,
+  "main_changed": false,
+  "license_grant": false
+}
