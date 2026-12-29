@@ -1,0 +1,20 @@
+{
+  "arms": {
+    "direct-stock": {
+      "cases": 4,
+      "wall_tok_s": 5.109883257316422,
+      "median_wall_s": 7.884827636999944,
+      "exact_vs_patched": 4
+    },
+    "direct-patched": {
+      "cases": 4,
+      "wall_tok_s": 3.3987032433287725,
+      "median_wall_s": 15.684305070499931,
+      "exact_vs_patched": 4
+    }
+  },
+  "errors": {
+    "splice-k0": "splice-k0 exited 1",
+    "splice-online": "Remote end closed connection without response"
+  }
+}

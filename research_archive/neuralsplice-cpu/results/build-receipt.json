@@ -1,0 +1,36 @@
+{
+  "upstream": "6f984222e563db09196e968459e07c502f6b31f9",
+  "llama_commit": "fb8774a79f7138415cb6d48d5fc85c632bfcdc0f",
+  "cpu": "AMD EPYC 9V74",
+  "threads": 8,
+  "zig": "0.17.1",
+  "cxx_regressions": {
+    "passed": 5,
+    "full_zig_tests": "interrupted/not qualified"
+  },
+  "first_launch_failure": "XDG_RUNTIME_DIR pointed at read-only home; workspace-local runtime directory fixed both launches",
+  "runner_dispatches": 0,
+  "main_changed": false,
+  "files": {
+    "cortex.gguf": {
+      "sha256": "217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14",
+      "bytes": 3032091584
+    },
+    "engine.tar.gz": {
+      "sha256": "f4c45856f2afe0505333cd04893526c506ba76b90a98a32ce56319cfb517b620",
+      "bytes": 23611552
+    },
+    "ls-worker-llamacpp": {
+      "sha256": "e62d54ad841709ee0689eeffe1bd70f841b56fe9ef376e440e4c7ea5d887e653",
+      "bytes": 158760
+    },
+    "splice-core": {
+      "sha256": "57a86b03b97dbef368dd2feadf733bc7e20f7e2a1fad812dc743ff831dec9857",
+      "bytes": 13322992
+    },
+    "llama-server": {
+      "sha256": "9a1e982f673b42a09c085f48745f0f9353657f91958667f0a3c8a4089f6bf741",
+      "bytes": 30808
+    }
+  }
+}

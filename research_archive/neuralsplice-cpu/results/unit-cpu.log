@@ -1,0 +1,15 @@
+g++ -O2 -Wall -Wextra -std=c++17 -o test_reflex_price test_reflex_price.cpp
+g++ -O2 -Wall -Wextra -std=c++17 -o test_verify_limit test_verify_limit.cpp
+g++ -O2 -Wall -Wextra -std=c++17 -o test_verify_rows test_verify_rows.cpp
+g++ -O2 -Wall -Wextra -std=c++17 -o test_econ_gate test_econ_gate.cpp
+g++ -O2 -Wall -Wextra -std=c++17 -o test_draft_pick test_draft_pick.cpp
+PASS verify limit
+FAIL prefix=255 width=3 row=3 logit=0 0x1.03p+8 vs 0x1.02p+8
+FAIL prefix=255 width=2 row=2 logit=0 0x1.02p+8 vs 0x1.01p+8
+FAIL prefix=255 width=4 row=4 logit=0 0x1.04p+8 vs 0x1.03p+8
+FAIL prefix=255 width=8 row=8 logit=0 0x1.08p+8 vs 0x1.07p+8
+FAIL prefix=4095 width=2 row=2 logit=0 0x1.002p+12 vs 0x1.001p+12
+FAIL prefix=4095 width=4 row=4 logit=0 0x1.004p+12 vs 0x1.003p+12
+FAIL prefix=4095 width=8 row=8 logit=0 0x1.008p+12 vs 0x1.007p+12
+PASS verify rows
+test_econ_gate: ok

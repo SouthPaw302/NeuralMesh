@@ -1,0 +1,49 @@
+{
+  "source": "d002670d82157125dcc1e21b746ee3f4840be55a",
+  "prior_snapshot": "ad905e17fa69ad71e7634ed42d28fc324a71f25749afa643f2ca0d73a4982536",
+  "ledger_before": {
+    "done": 5
+  },
+  "ledger_after": {
+    "done": 6
+  },
+  "receipt": {
+    "data": {
+      "receipt": {
+        "id": "BOOTNS935fa756ae",
+        "input_sha256": "a749d938255bdc933ae1e33075bab81e8d499f0dafcd776b10e07df862368a20",
+        "kind": "arithmetic",
+        "result": {
+          "count": 3,
+          "max": 2026,
+          "min": 12,
+          "sum": 2067
+        },
+        "result_sha256": "7c9dcb7affb2236dab36dc57a6abd6617272d574f687f69c1c9b18d0772b5998",
+        "status": "done"
+      },
+      "row": {
+        "description": "NeuralSplice native boot check",
+        "id": "BOOTNS935fa756ae",
+        "kind": "arithmetic",
+        "payload": {
+          "values": [
+            12,
+            29,
+            2026
+          ]
+        }
+      },
+      "source": "nexus-integration"
+    },
+    "sha256": "8999b29b521b2263145a5b6831cb715f9b7d82d8777ddbddc83514378d2d2324"
+  },
+  "snapshot": {
+    "anchor": "e80dd3a9ec0cf7e74ff4e37ff8115d41ef33facb731d2dc440f513d9359e6c66",
+    "path": "results/snapshots/e80dd3a9ec0cf7e74ff4e37ff8115d41ef33facb731d2dc440f513d9359e6c66.zip",
+    "sha256": "f4d65ba6437a62bd3522c33dda3baf117639a445dc49277d0b836a33b1e9f587"
+  },
+  "model_verified": "15b7917c9f77bfc64f1f009dc94946cb153c3d4619407bcd719d40a15360ea6e",
+  "runner_dispatches": 0,
+  "pulse_scope": "local native receipt; no remote federation"
+}
