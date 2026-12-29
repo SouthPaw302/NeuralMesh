@@ -1,0 +1,227 @@
+{
+  "experiment": "AS02 native Antigravity swarm",
+  "runtime": "agy v1.6.5",
+  "backend": "local",
+  "schema_version": 1,
+  "board_created_at": "2026-12-29T06:24:06Z",
+  "member_count": 3,
+  "distinct_conversation_count": 3,
+  "members": {
+    "alpha": {
+      "role": "worker",
+      "desired_state": "RUNNING",
+      "desired_model": "gemini-helium-low",
+      "applied_model": "gemini-helium-low",
+      "workspace_mode": "inherit",
+      "phase": "RUNNING",
+      "wake_mode": "mentions",
+      "wait_since": 3,
+      "last_read_seq": 3,
+      "last_nudged_seq": 3,
+      "last_park_blocked_seq": 0,
+      "killed": false,
+      "model": "gemini-helium-low"
+    },
+    "beta": {
+      "role": "worker",
+      "desired_state": "RUNNING",
+      "desired_model": "gemini-helium-low",
+      "applied_model": "gemini-helium-low",
+      "workspace_mode": "inherit",
+      "phase": "RUNNING",
+      "wake_mode": "mentions",
+      "wait_since": 4,
+      "last_read_seq": 4,
+      "last_nudged_seq": 4,
+      "last_park_blocked_seq": 0,
+      "killed": false,
+      "model": "gemini-helium-low"
+    },
+    "coordinator": {
+      "role": "coordinator",
+      "desired_state": "RUNNING",
+      "desired_model": "gemini-helium-low",
+      "applied_model": "gemini-helium-low",
+      "workspace_mode": "inherit",
+      "phase": "RUNNING",
+      "wake_mode": "mentions",
+      "wait_since": 4,
+      "last_read_seq": 4,
+      "last_nudged_seq": 4,
+      "last_park_blocked_seq": 0,
+      "killed": false,
+      "model": "gemini-helium-low"
+    }
+  },
+  "board": [
+    {
+      "seq": 1,
+      "agent": "coordinator",
+      "kind": "brief",
+      "text": "@alpha Do not use any files, terminal, web, or extra agents. Independently compute 37 * 19, then post the result on the native swarm board addressed to @beta (include your exact calculation and result, and do not mention @coordinator). Then stop and wait.",
+      "time": "2026-12-29 01:24:06",
+      "request_id_present": true,
+      "author_conversation_present": true,
+      "author_step_index": 3
+    },
+    {
+      "seq": 2,
+      "agent": "coordinator",
+      "kind": "brief",
+      "text": "@beta Do not use any files, terminal, web, or extra agents. Independently compute 14 * 23. Wait on the native swarm board if needed until @alpha posts the result of 37 * 19 to you (call swarm_wait if it has not arrived yet, and read_board to inspect it). Then post to @coordinator [done] with your result for 14 * 23, alpha's result for 37 * 19, and the sum of both results. Then stop and wait.",
+      "time": "2026-12-29 01:24:06",
+      "request_id_present": true,
+      "author_conversation_present": true,
+      "author_step_index": 4
+    },
+    {
+      "seq": 3,
+      "agent": "alpha",
+      "text": "@beta [done] 37 * 19 = 37 * (20 - 1) = 740 - 37 = 703",
+      "time": "2026-12-29 01:24:08",
+      "request_id_present": true,
+      "author_conversation_present": true,
+      "author_step_index": 2
+    },
+    {
+      "seq": 4,
+      "agent": "beta",
+      "text": "@coordinator [done] beta (14 * 23) = 322; alpha (37 * 19, #3) = 703; sum = 322 + 703 = 1025.",
+      "time": "2026-12-29 01:24:11",
+      "request_id_present": true,
+      "author_conversation_present": true,
+      "author_step_index": 4
+    }
+  ],
+  "coordinator_tools": [
+    {
+      "name": "swarm",
+      "action": "title",
+      "duration_seconds": 1.306548436,
+      "step_index": 2,
+      "argument_keys": [
+        "action",
+        "title"
+      ]
+    },
+    {
+      "name": "swarm",
+      "action": "add",
+      "duration_seconds": 1.028517483,
+      "step_index": 3,
+      "argument_keys": [
+        "action",
+        "brief",
+        "name"
+      ]
+    },
+    {
+      "name": "swarm",
+      "action": "add",
+      "duration_seconds": 0.645138746,
+      "step_index": 4,
+      "argument_keys": [
+        "action",
+        "brief",
+        "name"
+      ]
+    },
+    {
+      "name": "read_board",
+      "action": null,
+      "duration_seconds": 0.137715881,
+      "step_index": 9,
+      "argument_keys": [
+        "since"
+      ]
+    }
+  ],
+  "advertised_tools": [
+    "ask_custom_permission",
+    "ask_permission",
+    "ask_question",
+    "browser_click_element",
+    "browser_drag_pixel_to_pixel",
+    "browser_get_dom",
+    "browser_get_network_request",
+    "browser_input",
+    "browser_list_network_requests",
+    "browser_mouse_down",
+    "browser_mouse_up",
+    "browser_move_mouse",
+    "browser_press_key",
+    "browser_refresh_page",
+    "browser_resize_window",
+    "browser_scroll",
+    "browser_scroll_dom",
+    "browser_select_option",
+    "browser_subagent",
+    "call_mcp_tool",
+    "capture_browser_console_logs",
+    "capture_browser_screenshot",
+    "click_browser_pixel",
+    "command_status",
+    "define_subagent",
+    "delete_knowledge",
+    "execute_browser_javascript",
+    "find_by_name",
+    "finish",
+    "generate_image",
+    "grep_search",
+    "invoke_subagent",
+    "list_browser_pages",
+    "list_dir",
+    "list_permissions",
+    "list_plugin_accounts",
+    "list_resources",
+    "manage_inbox",
+    "manage_subagents",
+    "manage_task",
+    "multi_replace_file_content",
+    "notebook_edit",
+    "notebook_execution",
+    "open_browser_url",
+    "read_browser_page",
+    "read_resource",
+    "read_url_content",
+    "replace_file_content",
+    "run_command",
+    "run_workflow",
+    "schedule",
+    "search_marketplace",
+    "search_web",
+    "sed_file",
+    "send_command_input",
+    "send_message",
+    "view_file",
+    "wait",
+    "wait_5_seconds",
+    "write_to_file"
+  ],
+  "permission_mode": "request-review",
+  "expanded_commands": [
+    {
+      "name": "swarm",
+      "type": "skill"
+    }
+  ],
+  "coordinator_result": {
+    "status": "SUCCESS",
+    "response": "Created the native swarm **native swarm arithmetic probe** with two workers (`alpha` and `beta`) on the default model (**Gemini Helium (Low)**). Waiting for `alpha` to compute `37 * 19` and hand off to `beta`, and for `beta` to compute `14 * 23` and report the combined sum.\nNative swarm run completed and verified:\n\n- **alpha** (`#3`): `37 * 19 = 703` \u2014 addressed to `@beta` (`37 * (20 - 1) = 740 - 37 = 703`)\n- **beta** (`#4`): `14 * 23 = 322` \u2014 combined with alpha's `#3` result and posted to `@coordinator`: `322 + 703 = 1025`\n- **Verification**: `37 * 19 = 703` \u2713, `14 * 23 = 322` \u2713, `703 + 322 = 1025` \u2713\n\nBoth workers used the default model (**Gemini Helium (Low)**), no extra agents or external tools were used, and the run finished cleanly.\n",
+    "duration_seconds": 14.817070862,
+    "num_turns": 1,
+    "usage": {
+      "input_tokens": 43008,
+      "output_tokens": 1097,
+      "thinking_tokens": 556,
+      "cache_read_tokens": 33531,
+      "total_tokens": 44105
+    }
+  },
+  "deterministic_check": {
+    "alpha": 703,
+    "beta": 322,
+    "sum": 1025,
+    "correct": true
+  }
+}
