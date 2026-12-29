@@ -1,0 +1,55 @@
+{
+  "schema": "NEXUS-SI05/qualification/v1",
+  "synthetic_only": true,
+  "checks": [
+    {
+      "check": "actual_synthetic_model_trained",
+      "pass": true
+    },
+    {
+      "check": "two_ciphertext_only_logical_replicas",
+      "pass": true
+    },
+    {
+      "check": "all_ciphertext_objects_verified_primary-volume",
+      "pass": true
+    },
+    {
+      "check": "all_ciphertext_objects_verified_replica-volume",
+      "pass": true
+    },
+    {
+      "check": "fresh_restore_exact",
+      "pass": true
+    },
+    {
+      "check": "restored_model_prediction_parity",
+      "pass": true
+    },
+    {
+      "check": "bounded_replica_copy",
+      "pass": true
+    },
+    {
+      "check": "stale_signed_replica_rejected",
+      "pass": true
+    },
+    {
+      "check": "cross_object_replica_rejected",
+      "pass": true
+    }
+  ],
+  "total": 9,
+  "passed": 9,
+  "trained_rows": 400,
+  "holdout_rows": 200,
+  "correct": 189,
+  "prediction_parity": true,
+  "payload_bytes": 700,
+  "ciphertext_bytes": 2359,
+  "seal_ms": 13.984,
+  "restore_ms": 19.291,
+  "physical_backups": false,
+  "owner_key_provisioned": false,
+  "production": false
+}
