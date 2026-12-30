@@ -1,4 +1,5 @@
 import {auth} from '../lib/protocol.mjs';
+import {isRoutingRequest,routingRequest} from '../lib/deterministic-router.mjs';
 import {verifiedRequest,runSyntheticGateCheck} from '../lib/evidence-ledger-gate.mjs';
 export function handleEvidenceBody(body,res){
  if(body?.kind==='evidence_gate_selftest'){
@@ -14,5 +15,6 @@ export default function handler(req,res){
  if(req.method!=='POST'){res.setHeader('Allow','POST');return res.status(405).json({error:'Method not allowed'});}
  let body;try{body=typeof req.body==='string'?JSON.parse(req.body):req.body;}catch{return res.status(400).json({error:'Invalid JSON'});}
  // This entry point is ALWAYS typed: stripped/mismatched envelopes never become chat.
+ if(isRoutingRequest(body)){const routed=routingRequest(body);return res.status(routed.http).json(routed.body);}
  return handleEvidenceBody(body,res);
 }

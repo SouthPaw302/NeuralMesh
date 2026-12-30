@@ -249,6 +249,7 @@ function lock() {
  $('nexusStatus').textContent='Not checked';$('nexusModelList').replaceChildren();$('nexusRefresh').disabled=false;
  session++;
  if($('evidenceGateInput')){$('evidenceGateInput').value='';$('evidenceGateResult').textContent='';$('evidenceGateResult').hidden=true;$('evidenceGateStatus').textContent='Not tested';$('evidenceGateTest').disabled=false;$('evidenceGateSubmit').disabled=false;}
+ if($('routingInput')){$('routingInput').value='';$('routingResult').textContent='';$('routingResult').hidden=true;$('routingStatus').textContent='Not checked';$('routingSubmit').disabled=false;$('routingStatusCheck').disabled=false;}
  token='';
  busy=false;
  researchBusy=false;
@@ -819,6 +820,25 @@ async function evidenceGateCall(body,button){
 }
 $('evidenceGateTest')?.addEventListener('click',()=>evidenceGateCall({kind:'evidence_gate_selftest'},$('evidenceGateTest')));
 $('evidenceGateForm')?.addEventListener('submit',event=>{event.preventDefault();try{const parsed=JSON.parse($('evidenceGateInput').value);if(parsed?.kind!=='typed_evidence')throw Error();evidenceGateCall(parsed,$('evidenceGateSubmit'));}catch{$('evidenceGateStatus').textContent='Enter a valid signed typed-evidence JSON request.';}});
+async function runTypedRoute(body,button){
+ const current=session;if(!token)return;button.disabled=true;$('routingStatus').textContent='Executing bounded local route…';
+ try{
+  const response=await fetch('/api/evidence',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(body),cache:'no-store'});
+  const result=await response.json();if(current!==session||!token)return;
+  if(result.schema==='NM/ROUTING/1'){
+   $('routingStatus').textContent=result.route+' · '+result.status+' · '+result.elapsedMs+' ms · '+result.modelCalls+' model calls';
+   if(body.kind!=='routing_capabilities'){
+    // Private owner trace includes only bounded route metadata, never payload, claims or outputs.
+    $('trace').textContent=JSON.stringify({execution:'server-local',route:result.route,status:result.status,authority:result.authority,elapsedMs:result.elapsedMs,modelCalls:result.modelCalls,runnerDispatches:result.runnerDispatches},null,2);
+    feed('Typed route '+result.status,'research','research');
+   }
+  }else $('routingStatus').textContent=typeof result.error==='string'?result.error:'Routing unavailable.';
+  $('routingResult').textContent=JSON.stringify(result,null,2);$('routingResult').hidden=false;
+ }catch{if(current===session&&token)$('routingStatus').textContent='Routing service unavailable.';}
+ finally{if(current===session)button.disabled=false;}
+}
+$('routingStatusCheck')?.addEventListener('click',()=>runTypedRoute({kind:'routing_capabilities'},$('routingStatusCheck')));
+$('routingForm')?.addEventListener('submit',event=>{event.preventDefault();try{const q=JSON.parse($('routingInput').value);if(!['deterministic_task','semantic_agreement'].includes(q?.kind))throw Error();runTypedRoute(q,$('routingSubmit'));}catch{$('routingStatus').textContent='Enter a supported typed routing request.';}});
 $('nexusRefresh').onclick=refreshNexus;
 $('new').onclick=newChat;
 $('remember').onchange=save;

@@ -4,6 +4,7 @@ import {isBrainWrite} from '../lib/brain-intent.mjs';
 import {browserHint} from '../lib/browser-route-hint.mjs';
 import {auth,key,seal,open,validate,validId,readZip} from '../lib/protocol.mjs';
 import {looksTyped} from '../lib/evidence-ledger-gate.mjs';
+import {isRoutingRequest,routingRequest} from '../lib/deterministic-router.mjs';
 import {handleEvidenceBody} from './evidence.mjs';
 const repo='https://api.github.com/repos/SouthPaw302/NeuralMesh',wf='stage21-chat.yml';
 const stage25Ref='stage25/operational-mesh';
@@ -71,6 +72,10 @@ export async function handleMesh(req,res,project=null){res.setHeader('Cache-Cont
  // Explicit typed contracts are handled locally after owner auth and before runner credentials or dispatch.
  if(req.method==='POST'){
   let request;try{request=typeof req.body==='string'?JSON.parse(req.body):req.body;}catch{return send(res,400,{error:'Invalid JSON'});}
+  if(isRoutingRequest(request)){
+   if(project)return send(res,403,{error:'Typed routing is owner-only'});
+   const routed=routingRequest(request);return send(res,routed.http,routed.body);
+  }
   if(looksTyped(request)||request?.kind==='evidence_gate_selftest'){
    if(project)return send(res,403,{error:'Typed evidence is owner-only'});
    return handleEvidenceBody(request,res);
