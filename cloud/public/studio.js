@@ -248,6 +248,7 @@ async function refreshNexus() {
 function lock() {
  $('nexusStatus').textContent='Not checked';$('nexusModelList').replaceChildren();$('nexusRefresh').disabled=false;
  session++;
+ if($('evidenceGateInput')){$('evidenceGateInput').value='';$('evidenceGateResult').textContent='';$('evidenceGateResult').hidden=true;$('evidenceGateStatus').textContent='Not tested';$('evidenceGateTest').disabled=false;$('evidenceGateSubmit').disabled=false;}
  token='';
  busy=false;
  researchBusy=false;
@@ -805,6 +806,19 @@ function form(id, handler) {
 $('unlock').onclick=connect;
 $('loginForm').onsubmit=connect;
 $('lock').onclick=lock;
+// Owner-only typed verification never enters chat history, journal, public trace, or model context.
+async function evidenceGateCall(body,button){
+ const current=session;if(!token)return;button.disabled=true;$('evidenceGateStatus').textContent='Verifying locally…';
+ try{const response=await fetch('/api/evidence',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(body),cache:'no-store'});const result=await response.json();if(current!==session||!token)return;
+  if(result.schema==='NM/ELG/SELFTEST/1')$('evidenceGateStatus').textContent=`${result.passed}/${result.total} synthetic checks passed · ${result.modelCalls} model calls · ${result.runnerDispatches} runner dispatches`;
+  else if(result.schema==='NM/ELG/RESULT/1')$('evidenceGateStatus').textContent=`${result.answer} · ${result.reason} · ${result.modelCalls} model calls`;
+  else $('evidenceGateStatus').textContent=typeof result.error==='string'?result.error:'Verification unavailable.';
+  const out=$('evidenceGateResult');out.textContent=JSON.stringify(result,null,2);out.hidden=false;
+ }catch{if(current===session&&token)$('evidenceGateStatus').textContent='Verification service unavailable.';}
+ finally{if(current===session)button.disabled=false;}
+}
+$('evidenceGateTest')?.addEventListener('click',()=>evidenceGateCall({kind:'evidence_gate_selftest'},$('evidenceGateTest')));
+$('evidenceGateForm')?.addEventListener('submit',event=>{event.preventDefault();try{const parsed=JSON.parse($('evidenceGateInput').value);if(parsed?.kind!=='typed_evidence')throw Error();evidenceGateCall(parsed,$('evidenceGateSubmit'));}catch{$('evidenceGateStatus').textContent='Enter a valid signed typed-evidence JSON request.';}});
 $('nexusRefresh').onclick=refreshNexus;
 $('new').onclick=newChat;
 $('remember').onchange=save;

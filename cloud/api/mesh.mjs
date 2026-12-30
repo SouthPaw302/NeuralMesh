@@ -3,9 +3,13 @@ import {makeExperience,journalName,uuid} from '../lib/experience.mjs';
 import {isBrainWrite} from '../lib/brain-intent.mjs';
 import {browserHint} from '../lib/browser-route-hint.mjs';
 import {auth,key,seal,open,validate,validId,readZip} from '../lib/protocol.mjs';
+import {looksTyped} from '../lib/evidence-ledger-gate.mjs';
+import {handleEvidenceBody} from './evidence.mjs';
 const repo='https://api.github.com/repos/SouthPaw302/NeuralMesh',wf='stage21-chat.yml';
 const stage25Ref='stage25/operational-mesh';
 const submissions=new Map();
+// Warm-instance idempotency only. The durable ledger remains a separate improvement.
+const submissionDigest=q=>crypto.createHash('sha256').update(JSON.stringify(q,(_key,value)=>value&&typeof value==='object'&&!Array.isArray(value)?Object.fromEntries(Object.keys(value).sort().map(k=>[k,value[k]])):value)).digest('hex');
 function targetRef(project=null){
  const env=process.env;
  // Project requests must never run against a deployment lacking stateless isolation.
@@ -64,6 +68,14 @@ async function readResult(artifact,run,id,k,kind){
  return answer;
 }
 export async function handleMesh(req,res,project=null){res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');const password=process.env.NEURALMESH_ACCESS_TOKEN;if(!project){if(!password||password.length<24)return send(res,503,{error:'Owner access is not configured'});if(!auth(req.headers.authorization,password))return send(res,401,{error:'Access denied'});}try{
+ // Explicit typed contracts are handled locally after owner auth and before runner credentials or dispatch.
+ if(req.method==='POST'){
+  let request;try{request=typeof req.body==='string'?JSON.parse(req.body):req.body;}catch{return send(res,400,{error:'Invalid JSON'});}
+  if(looksTyped(request)||request?.kind==='evidence_gate_selftest'){
+   if(project)return send(res,403,{error:'Typed evidence is owner-only'});
+   return handleEvidenceBody(request,res);
+  }
+ }
  if(!process.env.NEURALMESH_GITHUB_TOKEN)return send(res,503,{error:'GitHub bridge credentials are not configured'});
  const k=key(process.env.NEURALMESH_BRIDGE_KEY);
  const target=targetRef(project),{ref}=target;
@@ -102,10 +114,12 @@ export async function handleMesh(req,res,project=null){res.setHeader('Cache-Cont
  const submissionKey=ref+':'+(target.sha??'')+':'+q.id;
  const now=Date.now();
  for(const [entry,value] of submissions)if(value.expires<now)submissions.delete(entry);
- if(!submissions.has(submissionKey)){
+ const fingerprint=submissionDigest(q),existingSubmission=submissions.get(submissionKey);
+ if(existingSubmission&&existingSubmission.fingerprint!==fingerprint)return send(res,409,{error:'Client request ID already bound to different input'});
+ if(!existingSubmission){
   if(submissions.size>=128)return send(res,429,{error:'Too many pending submissions'});
   const result=dispatch().catch(error=>{submissions.delete(submissionKey);throw error;});
-  submissions.set(submissionKey,{result,expires:now+60000});
+  submissions.set(submissionKey,{result,expires:now+60000,fingerprint});
  }
  return send(res,202,await submissions.get(submissionKey).result);}
  if(req.method!=='GET'){res.setHeader('Allow','GET, POST');return send(res,405,{error:'Method not allowed'});}
