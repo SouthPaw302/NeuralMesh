@@ -1,0 +1,7 @@
+# Public NeuralMesh trace terminal
+
+Public link `/trace.html` is visible before the owner login. The terminal polls a read-only fixed API `/api/public-trace` every 90 seconds, with shared provider snapshot caching (150 s). No model or runner is started by opening, refreshing, or polling the page. Events describe observed public workflow metadata, not raw logs nor a guaranteed stream of every Nexus activity.
+
+Scope: recent ten main-branch workflow_dispatch records for the existing public chat workflow, aggregate state and phase counts of one latest active (or latest completed) run. Anonymous GitHub REST calls only; no tokens accepted or used, no request body, credentials, raw messages, run IDs, repository links, commit SHAs, actors, job names, or logs returned. Only fixed stage names, bounded counts, enumerated status, coarse duration, and minute-level observation time. Private owner and project routes unchanged. Missing data is explicitly unavailable; no activity is fabricated. Rate-limited public metadata may be temporarily unavailable; CDN caching bounds typical polling demand.
+
+Local qualification: eight endpoint/contract tests, 21 existing regressions, actual anonymous public metadata fetch returned ten completed public executions and seven phase summaries. Local headless browser install was blocked; verify the live preview separately before promotion. No production merge or runner dispatch.

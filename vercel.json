@@ -6,6 +6,9 @@
     },
     "api/connect.js": {
       "maxDuration": 60
+    },
+    "api/public-trace.js": {
+      "maxDuration": 20
     }
   },
   "headers": [
